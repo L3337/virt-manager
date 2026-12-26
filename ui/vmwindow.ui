@@ -485,6 +485,11 @@
                 <property name="receives-default">False</property>
                 <property name="tooltip-text" translatable="yes">Switch to fullscreen view</property>
                 <signal name="toggled" handler="on_control_fullscreen_toggled" swapped="no"/>
+                <child internal-child="accessible">
+                  <object class="AtkObject" id="control-fullscreen-accessible">
+                    <property name="AtkObject::accessible-name">Fullscreen</property>
+                  </object>
+                </child>
                 <child>
                   <object class="GtkImage" id="control-fullscreen-image">
                     <property name="visible">True</property>
@@ -497,6 +502,58 @@
                 <property name="expand">False</property>
                 <property name="fill">False</property>
                 <property name="position">3</property>
+              </packing>
+            </child>
+            <child>
+              <object class="GtkToggleButton" id="control-fullscreen-pin">
+                <property name="no-show-all">True</property>
+                <property name="can-focus">True</property>
+                <property name="receives-default">False</property>
+                <property name="tooltip-text" translatable="yes">Keep toolbar visible</property>
+                <signal name="toggled" handler="on_control_fullscreen_pin_toggled" swapped="no"/>
+                <child internal-child="accessible">
+                  <object class="AtkObject" id="control-fullscreen-pin-accessible">
+                    <property name="AtkObject::accessible-name">Fullscreen Pin</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkImage" id="control-fullscreen-pin-image">
+                    <property name="visible">True</property>
+                    <property name="can-focus">False</property>
+                    <property name="icon-name">window-pin</property>
+                  </object>
+                </child>
+              </object>
+              <packing>
+                <property name="expand">False</property>
+                <property name="fill">False</property>
+                <property name="position">4</property>
+              </packing>
+            </child>
+            <child>
+              <object class="GtkButton" id="control-minimize">
+                <property name="no-show-all">True</property>
+                <property name="can-focus">True</property>
+                <property name="receives-default">False</property>
+                <property name="tooltip-text" translatable="yes">Minimize window</property>
+                <signal name="clicked" handler="on_control_minimize_clicked" swapped="no"/>
+                <child internal-child="accessible">
+                  <object class="AtkObject" id="control-minimize-accessible">
+                    <property name="AtkObject::accessible-name">Fullscreen Minimize</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkImage" id="control-minimize-image">
+                    <property name="visible">True</property>
+                    <property name="can-focus">False</property>
+                    <property name="icon-name">window-minimize</property>
+                  </object>
+                </child>
+              </object>
+              <packing>
+                <property name="expand">False</property>
+                <property name="fill">False</property>
+                <property name="position">5</property>
               </packing>
             </child>
           </object>

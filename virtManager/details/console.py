@@ -5,8 +5,11 @@
 # This work is licensed under the GNU GPLv2 or later.
 # See the COPYING file in the top-level directory.
 
+import cairo
+
 from gi.repository import Gtk
 from gi.repository import Gdk
+from gi.repository import GdkPixbuf
 
 from virtinst import log
 
@@ -414,9 +417,9 @@ class vmmConsolePages(vmmGObjectUI):
             on_send_key_fn=self._do_send_key,
             on_minimize_fn=self._minimize_window,
         )
-        self.widget("console-overlay").add_overlay(
-            self._overlay_toolbar_fullscreen.timed_revealer.get_overlay_widget()
-        )
+        # Fullscreen chrome is owned by the VM window, so the old
+        # three-button overlay is created only for cleanup compatibility.
+        self._overlay_toolbar_fullscreen.timed_revealer.get_overlay_widget().hide()
 
         # When the gtk-vnc and spice-gtk widgets are in non-scaling mode, we
         # make them fill the whole window, and they paint the non-VM areas of
@@ -428,6 +431,21 @@ class vmmConsolePages(vmmGObjectUI):
         self.widget("console-pages").set_show_tabs(False)
         self.widget("serial-pages").set_show_tabs(False)
         self.widget("console-gfx-pages").set_show_tabs(False)
+
+        self._paused_pixbuf = None
+        self._last_console_pixbuf = None
+        self._console_cache_id = None
+        self._pause_inset_left = 0
+        self._pause_inset_top = 0
+        self._paused_capture_id = None
+        self._paused_capture_tries = 0
+        self._paused_area = Gtk.DrawingArea()
+        self._paused_area.set_halign(Gtk.Align.FILL)
+        self._paused_area.set_valign(Gtk.Align.FILL)
+        self._paused_area.get_accessible().set_name("Paused display")
+        self._paused_area.connect("draw", self._draw_paused_display_cb)
+        self.widget("console-overlay").add_overlay(self._paused_area)
+        self._paused_area.hide()
 
         self._consolemenu = _ConsoleMenu(
             self._on_console_menu_show_cb, self._on_console_menu_toggled_cb
@@ -454,6 +472,11 @@ class vmmConsolePages(vmmGObjectUI):
         if self._viewer:
             self._viewer.cleanup()  # pragma: no cover
         self._viewer = None
+        self._stop_console_frame_cache()
+        self._cancel_paused_capture_retry()
+        self._paused_pixbuf = None
+        self._last_console_pixbuf = None
+        self._paused_area.hide()
 
         self._overlay_toolbar_fullscreen.cleanup()
 
@@ -542,6 +565,224 @@ class vmmConsolePages(vmmGObjectUI):
     # Scaling APIs #
     ################
 
+    def _pixbuf_is_blank(self, pixbuf):
+        if pixbuf is None:
+            return True
+        width = pixbuf.get_width()
+        height = pixbuf.get_height()
+        if width <= 0 or height <= 0:
+            return True
+
+        pixels = pixbuf.get_pixels()
+        channels = pixbuf.get_n_channels()
+        stride = pixbuf.get_rowstride()
+        step_x = max(1, width // 24)
+        step_y = max(1, height // 24)
+        for y in range(0, height, step_y):
+            row = y * stride
+            for x in range(0, width, step_x):
+                offset = row + x * channels
+                if channels >= 4 and pixels[offset + 3] < 8:
+                    continue
+                if pixels[offset] > 8 or pixels[offset + 1] > 8 or pixels[offset + 2] > 8:
+                    return False
+        return True
+
+    def _usable_pixbuf_copy(self, pixbuf):
+        if self._pixbuf_is_blank(pixbuf):
+            return None
+        if pixbuf.get_has_alpha():
+            pixbuf = pixbuf.composite_color_simple(
+                pixbuf.get_width(),
+                pixbuf.get_height(),
+                GdkPixbuf.InterpType.NEAREST,
+                255,
+                1,
+                0,
+                0,
+            )
+        elif pixbuf is not None:
+            pixbuf = pixbuf.copy()
+        if pixbuf is None or self._pixbuf_is_blank(pixbuf):
+            return None
+        return pixbuf
+
+    def _safe_get_pixbuf(self):
+        if not self._viewer or not self._viewer.console_is_open():
+            return None
+        try:
+            return self._viewer.console_get_pixbuf()
+        except Exception:
+            log.debug("Could not capture console image", exc_info=True)
+            return None
+
+    def _capture_widget_pixbuf(self):
+        if not self._viewer:
+            return None
+        display = self._viewer.console_get_display()
+        if display is None or not display.get_mapped():
+            return None
+        alloc = display.get_allocation()
+        if alloc.width <= 1 or alloc.height <= 1:
+            return None
+        try:
+            surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, alloc.width, alloc.height)
+            cr = cairo.Context(surface)
+            display.draw(cr)
+            return Gdk.pixbuf_get_from_surface(surface, 0, 0, alloc.width, alloc.height)
+        except Exception:
+            log.debug("Could not capture console widget image", exc_info=True)
+            return None
+
+    def _capture_console_pixbuf(self):
+        pixbuf = self._usable_pixbuf_copy(self._safe_get_pixbuf())
+        if pixbuf is not None:
+            return pixbuf
+        return self._usable_pixbuf_copy(self._capture_widget_pixbuf())
+
+    def _cache_console_frame(self):
+        if self.vm and self.vm.is_paused():
+            return
+        pixbuf = self._capture_console_pixbuf()
+        if pixbuf is not None:
+            self._last_console_pixbuf = pixbuf
+
+    def _console_frame_cache_cb(self):
+        if not self._viewer or not self._viewer.console_is_open():
+            self._console_cache_id = None
+            return False
+        self._cache_console_frame()
+        return True
+
+    def _start_console_frame_cache(self):
+        self._cache_console_frame()
+        if self._console_cache_id is None:
+            self._console_cache_id = self.timeout_add(1000, self._console_frame_cache_cb)
+
+    def _stop_console_frame_cache(self):
+        if self._console_cache_id:
+            self.remove_gobject_timeout(self._console_cache_id)
+            self._console_cache_id = None
+
+    def _make_paused_pixbuf(self, pixbuf):
+        gray = pixbuf.copy()
+        if gray is None:
+            return None
+        pixbuf.saturate_and_pixelate(gray, 0.0, False)
+        width = gray.get_width()
+        height = gray.get_height()
+        small = gray.scale_simple(
+            max(1, width // 8),
+            max(1, height // 8),
+            GdkPixbuf.InterpType.BILINEAR,
+        )
+        if small is None:
+            return gray
+        blurred = small.scale_simple(width, height, GdkPixbuf.InterpType.BILINEAR)
+        return blurred if blurred is not None else gray
+
+    def _capture_paused_display(self):
+        pixbuf = self._capture_console_pixbuf()
+        if pixbuf is None:
+            pixbuf = self._usable_pixbuf_copy(self._last_console_pixbuf)
+        if pixbuf is None:
+            return False
+        paused = self._make_paused_pixbuf(pixbuf)
+        if paused is None:
+            return False
+        self._paused_pixbuf = paused
+        self._last_console_pixbuf = pixbuf
+        return True
+
+    def _draw_paused_display_cb(self, widget, cr):
+        alloc = widget.get_allocation()
+        pixbuf = self._paused_pixbuf
+        if pixbuf is not None:
+            cr.set_source_rgb(0, 0, 0)
+            cr.paint()
+            inset_left = self._pause_inset_left
+            inset_top = self._pause_inset_top
+            avail_w = max(alloc.width - inset_left, 1)
+            avail_h = max(alloc.height - inset_top, 1)
+            pix_w = pixbuf.get_width()
+            pix_h = pixbuf.get_height()
+            if pix_w <= avail_w:
+                x = inset_left + (avail_w - pix_w) // 2
+            else:
+                x = inset_left
+            if pix_h <= avail_h:
+                y = inset_top + (avail_h - pix_h) // 2
+            else:
+                y = inset_top
+            Gdk.cairo_set_source_pixbuf(cr, pixbuf, x, y)
+            cr.paint()
+        else:
+            # Keep the live last frame visible if no still could be captured.
+            cr.save()
+            cr.set_operator(cairo.OPERATOR_SOURCE)
+            cr.set_source_rgba(0, 0, 0, 0)
+            cr.paint()
+            cr.restore()
+
+        label = _("Paused")
+        cr.select_font_face("Sans", 0, 1)
+        cr.set_font_size(22)
+        extents = cr.text_extents(label)
+        pad_x = 16
+        pad_y = 10
+        box_w = extents.width + pad_x * 2
+        box_h = extents.height + pad_y * 2
+        box_x = (alloc.width - box_w) / 2
+        box_y = self._pause_inset_top + 18
+        cr.set_source_rgba(0, 0, 0, 0.55)
+        cr.rectangle(box_x, box_y, box_w, box_h)
+        cr.fill()
+        cr.set_source_rgb(1, 1, 1)
+        cr.move_to(box_x + pad_x, box_y + pad_y + extents.height)
+        cr.show_text(label)
+        return False
+
+    def _cancel_paused_capture_retry(self):
+        if self._paused_capture_id:
+            self.remove_gobject_timeout(self._paused_capture_id)
+            self._paused_capture_id = None
+        self._paused_capture_tries = 0
+
+    def _retry_paused_capture_cb(self):
+        self._paused_capture_id = None
+        if not self.vm or not self.vm.is_paused():
+            return False
+        self.vmwindow_sync_paused_display(
+            True, self._pause_inset_left, self._pause_inset_top
+        )
+        return False
+
+    def vmwindow_sync_paused_display(self, paused, inset_left=0, inset_top=0):
+        self._pause_inset_left = max(0, int(inset_left))
+        self._pause_inset_top = max(0, int(inset_top))
+        if not paused or not self._viewer_is_visible():
+            self._cancel_paused_capture_retry()
+            self._paused_pixbuf = None
+            self._paused_area.hide()
+            if self._viewer and self._viewer.console_is_open():
+                self._start_console_frame_cache()
+            return
+
+        self._stop_console_frame_cache()
+        if self._paused_pixbuf is None:
+            self._capture_paused_display()
+
+        self._paused_area.show()
+        self._paused_area.queue_draw()
+        if self._paused_pixbuf is None and self._paused_capture_tries < 10:
+            if not self._paused_capture_id:
+                self._paused_capture_tries += 1
+                self._paused_capture_id = self.timeout_add(
+                    200, self._retry_paused_capture_cb
+                )
+        elif self._paused_pixbuf is not None:
+            self._cancel_paused_capture_retry()
+
     def _sync_scaling_with_display(self):
         if not self._viewer:
             return
@@ -569,10 +810,8 @@ class vmmConsolePages(vmmGObjectUI):
         if do_fullscreen:
             self._in_fullscreen = True
             self.topwin.fullscreen()
-            self._overlay_toolbar_fullscreen.timed_revealer.force_reveal(True)
         else:
             self._in_fullscreen = False
-            self._overlay_toolbar_fullscreen.timed_revealer.force_reveal(False)
             self.topwin.unfullscreen()
 
         self._sync_scaling_with_display()
@@ -596,6 +835,11 @@ class vmmConsolePages(vmmGObjectUI):
 
         if self._viewer is None:
             return
+        self._stop_console_frame_cache()
+        self._cancel_paused_capture_retry()
+        self._paused_pixbuf = None
+        self._last_console_pixbuf = None
+        self._paused_area.hide()
         self._viewer.console_remove_display_from_widget(self.widget("console-gfx-viewport"))
         self._viewer.cleanup()
         self._viewer = None
@@ -832,6 +1076,7 @@ class vmmConsolePages(vmmGObjectUI):
 
         # Make sure modifiers are set correctly
         self._viewer_sync_modifiers()
+        self._start_console_frame_cache()
 
     def _connect_viewer_signals(self):
         self._viewer.connect("add-display-widget", self._viewer_add_display_cb)

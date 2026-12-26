@@ -130,24 +130,26 @@ def _checkConsoleStandard(app, dom):
     # Fullscreen testing
     app.details_open_menu(win, "^View$")
     win.find("Fullscreen", "check menu item").click()
-    fstb = win.find("Fullscreen Toolbar")
-    lib.utils.check(lambda: fstb.showing)
+    sendkey = win.find("Send Key", "push button")
+    lib.utils.check(lambda: sendkey.showing)
+    lib.utils.check(lambda: win.find("Fullscreen Pin").showing)
+    lib.utils.check(lambda: win.find("Fullscreen Minimize").showing)
     lib.utils.check(lambda: win.size != newsize)
 
     # Wait for toolbar to hide, then reveal it again
-    lib.utils.check(lambda: not fstb.showing, timeout=5)
-    app.rawinput.point(win.position[0] + win.size[0] / 2, 0)
-    lib.utils.check(lambda: fstb.showing)
+    lib.utils.check(lambda: not sendkey.showing, timeout=5)
+    app.rawinput.point(win.position[0] + win.size[0] / 2, win.position[1])
+    lib.utils.check(lambda: sendkey.showing)
     # Move it off and have it hide again
     win.point()
-    lib.utils.check(lambda: not fstb.showing, timeout=5)
-    app.rawinput.point(win.position[0] + win.size[0] / 2, 0)
-    lib.utils.check(lambda: fstb.showing)
+    lib.utils.check(lambda: not sendkey.showing, timeout=5)
+    app.rawinput.point(win.position[0] + win.size[0] / 2, win.position[1])
+    lib.utils.check(lambda: sendkey.showing)
 
     # Click stuff and exit fullscreen
-    win.find("Fullscreen Send Key").click()
+    win.find("Send Key", "push button").click()
     app.rawinput.pressKey("Escape")
-    win.find("Fullscreen Exit").click()
+    win.find("Fullscreen", "toggle button").click()
     lib.utils.check(lambda: win.size == newsize)
 
     # Trigger pointer grab, verify title was updated

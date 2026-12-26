@@ -60,6 +60,8 @@ class vmmVMWindow(vmmGObjectUI):
             self.widget("details-toolbar").hide()
             self.widget("control-window-menu").hide()
             self.widget("control-fullscreen").hide()
+            self.widget("control-fullscreen-pin").hide()
+            self.widget("control-minimize").hide()
             self.widget("details-menubar").hide()
             pages = self.widget("details-pages")
             pages.set_current_page(DETAILS_PAGE_DETAILS)
@@ -93,6 +95,15 @@ class vmmVMWindow(vmmGObjectUI):
         self._vmmenu = None
         self._hamburger_menu = None
         self._runpause_action = None
+        self._fullscreen_pinned = False
+        self._fullscreen_pause_pinned = False
+        self._fullscreen_pause_pin_dismissed = False
+        self._ignore_pin_toggle = False
+        self._fullscreen_hide_id = None
+        self._fs_overlay_active = False
+        self._fs_overlay_mode = None
+        self._fs_chrome_revealed = False
+        self._init_fullscreen_overlay()
         self.init_menus()
 
         self.builder.connect_signals(
@@ -109,6 +120,8 @@ class vmmVMWindow(vmmGObjectUI):
                 "on_control_shutdown_clicked": self.control_vm_power_menu,
                 "on_control_send_key_clicked": self.control_vm_send_key,
                 "on_control_fullscreen_toggled": self.control_fullscreen,
+                "on_control_fullscreen_pin_toggled": self.control_fullscreen_pin,
+                "on_control_minimize_clicked": self.control_minimize,
                 "on_details_customize_finish_clicked": self.customize_finish,
                 "on_details_cancel_customize_clicked": self._customize_cancel_clicked,
                 "on_details_menu_virtual_manager_activate": self._on_menu_virtual_machine_activate_cb,  # noqa: E501
@@ -175,6 +188,7 @@ class vmmVMWindow(vmmGObjectUI):
         if self._hamburger_menu:
             self._hamburger_menu.destroy()
             self._hamburger_menu = None
+        self._cancel_fullscreen_hide()
 
         if self._window_size:
             self.vm.set_details_window_size(*self._window_size)
@@ -366,27 +380,374 @@ class vmmVMWindow(vmmGObjectUI):
             toolbar.set_orientation(Gtk.Orientation.HORIZONTAL)
             toolbar.set_style(Gtk.ToolbarStyle.BOTH_HORIZ)
 
-        self._place_chrome_controls(left)
+        self._place_chrome_controls(left, fsactive)
 
-        self.widget("details-menubar").set_visible(classic and not fsactive)
-        self.widget("control-window-menu").set_visible((not classic) and not fsactive)
-        self.widget("control-fullscreen").set_visible(show_toolbar)
+        pin = self.widget("control-fullscreen-pin")
+        minimize = self.widget("control-minimize")
+        fullscreen = self.widget("control-fullscreen")
+        pin.set_visible(fsactive)
+        minimize.set_visible(fsactive)
+        fullscreen.set_tooltip_text(
+            _("Leave fullscreen") if fsactive else _("Switch to fullscreen view")
+        )
+        self.widget("control-fullscreen-image").set_from_icon_name(
+            "view-restore" if fsactive else "view-fullscreen", Gtk.IconSize.BUTTON
+        )
+
+        if fsactive:
+            self.widget("details-menubar").set_visible(classic)
+            self.widget("control-window-menu").set_visible(not classic)
+            fullscreen.set_visible(True)
+            toolbar.set_visible(self.config.get_details_show_toolbar())
+            toolbar_box.set_visible(True)
+            self._sync_fullscreen_overlay(classic, left)
+            self._sync_pause_presentation()
+            return
+
+        if self._fs_overlay_active:
+            self._leave_fullscreen_overlay()
+        self._fullscreen_pause_pinned = False
+        self._fullscreen_pause_pin_dismissed = False
+        self._fullscreen_pinned = False
+
+        self.widget("details-menubar").set_visible(classic)
+        self.widget("control-window-menu").set_visible(not classic)
+        fullscreen.set_visible(show_toolbar)
         toolbar.set_visible(show_toolbar)
         # Keep the hamburger reachable when the action toolbar is hidden.
-        toolbar_box.set_visible((not fsactive) and (show_toolbar or not classic))
+        toolbar_box.set_visible(show_toolbar or not classic)
+        self._sync_pause_presentation()
 
-    def _place_chrome_controls(self, left):
+    def _place_chrome_controls(self, left, fsactive=False):
         toolbar_box = self.widget("toolbar-box")
         fullscreen = self.widget("control-fullscreen")
         hamburger = self.widget("control-window-menu")
         toolbar = self.widget("details-toolbar")
         customize = self.widget("customize-toolbar")
+        spacer = self._fs_toolbar_spacer
+        pin = self.widget("control-fullscreen-pin")
+        minimize = self.widget("control-minimize")
         if left:
-            order = [fullscreen, hamburger, toolbar, customize]
+            order = [fullscreen, hamburger, toolbar, customize, spacer, pin, minimize]
         else:
-            order = [hamburger, toolbar, customize, fullscreen]
+            order = [hamburger, toolbar, customize, spacer, pin, minimize, fullscreen]
         for index, widget in enumerate(order):
             toolbar_box.reorder_child(widget, index)
+        spacer.set_visible(bool(left and fsactive))
+
+    def _init_fullscreen_overlay(self):
+        vbox = self.widget("vbox2")
+        self.topwin.remove(vbox)
+
+        self._window_overlay = Gtk.Overlay()
+        self._window_overlay.add(vbox)
+        self.topwin.add(self._window_overlay)
+        self._window_overlay.show()
+
+        self._fs_top_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self._fs_left_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self._fs_top_ebox = self._make_fullscreen_chrome_ebox(self._fs_top_box)
+        self._fs_left_ebox = self._make_fullscreen_chrome_ebox(self._fs_left_box)
+        self._fs_top_ebox.set_halign(Gtk.Align.FILL)
+        self._fs_top_ebox.set_valign(Gtk.Align.START)
+        self._fs_left_ebox.set_halign(Gtk.Align.START)
+        self._fs_left_ebox.set_valign(Gtk.Align.FILL)
+
+        self._fs_hover_top = self._make_fullscreen_hover_strip(True)
+        self._fs_hover_left = self._make_fullscreen_hover_strip(False)
+
+        self._fs_toolbar_spacer = Gtk.Box()
+        self._fs_toolbar_spacer.set_no_show_all(True)
+        self.widget("toolbar-box").pack_start(self._fs_toolbar_spacer, True, True, 0)
+
+    def _make_fullscreen_chrome_ebox(self, child):
+        ebox = Gtk.EventBox()
+        ebox.get_style_context().add_class(Gtk.STYLE_CLASS_BACKGROUND)
+        ebox.add(child)
+        ebox.connect("enter-notify-event", self._fs_chrome_enter_cb)
+        ebox.connect("leave-notify-event", self._fs_chrome_leave_cb)
+        ebox.connect("size-allocate", self._fs_chrome_size_allocate_cb)
+        self._window_overlay.add_overlay(ebox)
+        ebox.hide()
+        return ebox
+
+    def _make_fullscreen_hover_strip(self, top):
+        ebox = Gtk.EventBox()
+        ebox.set_visible_window(True)
+        ebox.override_background_color(
+            Gtk.StateFlags.NORMAL, Gdk.RGBA(0, 0, 0, 0)
+        )
+        if top:
+            ebox.set_size_request(-1, 12)
+            ebox.set_halign(Gtk.Align.FILL)
+            ebox.set_valign(Gtk.Align.START)
+        else:
+            ebox.set_size_request(12, -1)
+            ebox.set_halign(Gtk.Align.START)
+            ebox.set_valign(Gtk.Align.FILL)
+        ebox.connect("enter-notify-event", self._fs_hover_enter_cb)
+        ebox.connect("motion-notify-event", self._fs_hover_enter_cb)
+        ebox.add_events(Gdk.EventMask.POINTER_MOTION_MASK)
+        self._window_overlay.add_overlay(ebox)
+        ebox.hide()
+        return ebox
+
+    def _sync_fullscreen_overlay(self, classic, left):
+        mode = (classic, left)
+        if self._fs_overlay_active and self._fs_overlay_mode == mode:
+            self._update_fullscreen_hover_strips()
+            return
+
+        if self._fs_overlay_active:
+            self._detach_fullscreen_chrome()
+
+        menubar = self.widget("details-menubar")
+        toolbar_box = self.widget("toolbar-box")
+        if classic:
+            menubar.get_parent().remove(menubar)
+            self._fs_top_box.pack_start(menubar, False, True, 0)
+            menubar.show()
+
+        toolbar_box.get_parent().remove(toolbar_box)
+        if left:
+            self._fs_left_box.pack_start(toolbar_box, True, True, 0)
+        else:
+            self._fs_top_box.pack_start(toolbar_box, False, True, 0)
+        toolbar_box.show_all()
+        self.widget("customize-toolbar").hide()
+        self.widget("details-toolbar").set_visible(self.config.get_details_show_toolbar())
+        self.widget("control-fullscreen-pin").set_visible(True)
+        self.widget("control-minimize").set_visible(True)
+        self.widget("control-fullscreen").set_visible(True)
+        self._fs_toolbar_spacer.set_visible(left)
+
+        self._fs_overlay_active = True
+        self._fs_overlay_mode = mode
+        self._set_fullscreen_chrome_revealed(True)
+        self._schedule_fullscreen_hide(2000)
+
+    def _detach_fullscreen_chrome(self):
+        menubar = self.widget("details-menubar")
+        toolbar_box = self.widget("toolbar-box")
+        if menubar.get_parent() == self._fs_top_box:
+            self._fs_top_box.remove(menubar)
+            vbox = self.widget("vbox2")
+            vbox.pack_start(menubar, False, False, 0)
+            vbox.reorder_child(menubar, 0)
+        if toolbar_box.get_parent() in (self._fs_top_box, self._fs_left_box):
+            toolbar_box.get_parent().remove(toolbar_box)
+            chrome = self.widget("chrome-box")
+            chrome.pack_start(toolbar_box, False, True, 0)
+            chrome.reorder_child(toolbar_box, 0)
+        self._fs_top_ebox.hide()
+        self._fs_left_ebox.hide()
+        self._fs_hover_top.hide()
+        self._fs_hover_left.hide()
+        self._fs_toolbar_spacer.hide()
+        self._fs_overlay_active = False
+        self._fs_overlay_mode = None
+        self._fs_chrome_revealed = False
+
+    def _leave_fullscreen_overlay(self):
+        self._cancel_fullscreen_hide()
+        self._detach_fullscreen_chrome()
+        self._fullscreen_pinned = False
+        self._set_fullscreen_pin_button(False)
+
+    def _set_fullscreen_chrome_revealed(self, revealed):
+        self._fs_chrome_revealed = revealed
+        classic, left = self._fs_overlay_mode or (False, False)
+        show_top = revealed and (classic or not left)
+        show_left = revealed and left
+        if show_top:
+            self._fs_top_ebox.show_all()
+            self.widget("details-menubar").set_visible(classic)
+        else:
+            self._fs_top_ebox.hide()
+        if show_left:
+            self._fs_left_ebox.show_all()
+            self.widget("toolbar-box").set_visible(True)
+            self.widget("customize-toolbar").hide()
+            self.widget("details-toolbar").set_visible(self.config.get_details_show_toolbar())
+            self.widget("control-fullscreen-pin").set_visible(True)
+            self.widget("control-minimize").set_visible(True)
+            self.widget("control-fullscreen").set_visible(True)
+            self._fs_toolbar_spacer.set_visible(True)
+        else:
+            self._fs_left_ebox.hide()
+        if show_top and not left:
+            self.widget("toolbar-box").set_visible(True)
+            self.widget("customize-toolbar").hide()
+            self.widget("details-toolbar").set_visible(self.config.get_details_show_toolbar())
+            self.widget("control-window-menu").set_visible(not classic)
+            self.widget("control-fullscreen-pin").set_visible(True)
+            self.widget("control-minimize").set_visible(True)
+            self.widget("control-fullscreen").set_visible(True)
+            self._fs_toolbar_spacer.hide()
+        self._update_fullscreen_hover_strips()
+        if self.vm and self.vm.is_paused():
+            self._sync_paused_console()
+
+    def _update_fullscreen_hover_strips(self):
+        fsactive = self.widget("details-menu-view-fullscreen").get_active()
+        classic = self.config.get_details_menu_style() == "classic"
+        left = self.config.get_details_toolbar_position() == "left"
+        show = fsactive and not self._fs_chrome_revealed and not self._fullscreen_pinned
+        self._fs_hover_top.set_visible(show and (classic or not left))
+        self._fs_hover_left.set_visible(show and left)
+
+    def _fs_hover_enter_cb(self, src, event):
+        ignore = src
+        ignore = event
+        if not self.widget("details-menu-view-fullscreen").get_active():
+            return
+        self._set_fullscreen_chrome_revealed(True)
+        self._schedule_fullscreen_hide(1000)
+
+    def _fs_chrome_enter_cb(self, src, event):
+        ignore = src
+        ignore = event
+        if not self._fullscreen_pinned:
+            self._schedule_fullscreen_hide(1000)
+
+    def _fs_chrome_leave_cb(self, src, event):
+        ignore = src
+        ignore = event
+        if self._fullscreen_pinned:
+            return
+        if self._pointer_over_fullscreen_chrome() or self._fullscreen_popup_open():
+            return
+        self._schedule_fullscreen_hide(1000)
+
+    def _schedule_fullscreen_hide(self, delay):
+        if self._fullscreen_pinned:
+            return
+        self._cancel_fullscreen_hide()
+        self._fullscreen_hide_id = self.timeout_add(delay, self._hide_fullscreen_chrome_cb)
+
+    def _cancel_fullscreen_hide(self):
+        if self._fullscreen_hide_id:
+            self.remove_gobject_timeout(self._fullscreen_hide_id)
+            self._fullscreen_hide_id = None
+
+    def _hide_fullscreen_chrome_cb(self):
+        self._fullscreen_hide_id = None
+        if not self.widget("details-menu-view-fullscreen").get_active():
+            return False
+        if (
+            self._fullscreen_pinned
+            or self._fullscreen_popup_open()
+            or self._pointer_over_fullscreen_chrome()
+        ):
+            self._schedule_fullscreen_hide(1000)
+            return False
+        self._set_fullscreen_chrome_revealed(False)
+        return False
+
+    def _fs_chrome_size_allocate_cb(self, src, allocation):
+        ignore = src
+        ignore = allocation
+        if self.vm and self.vm.is_paused():
+            self._sync_paused_console()
+
+    def _fullscreen_chrome_insets(self):
+        left = 0
+        top = 0
+        if self._fs_overlay_active and self._fs_chrome_revealed:
+            if self._fs_left_ebox.get_visible():
+                left = self._fs_left_ebox.get_allocation().width
+            if self._fs_top_ebox.get_visible():
+                top = self._fs_top_ebox.get_allocation().height
+        return left, top
+
+    def _set_fullscreen_pin_button(self, active):
+        pin = self.widget("control-fullscreen-pin")
+        if pin.get_active() == bool(active):
+            return
+        self._ignore_pin_toggle = True
+        try:
+            pin.set_active(bool(active))
+        finally:
+            self._ignore_pin_toggle = False
+
+    def _set_fullscreen_pinned(self, pinned):
+        self._fullscreen_pinned = bool(pinned)
+        self._set_fullscreen_pin_button(self._fullscreen_pinned)
+        if not self.widget("details-menu-view-fullscreen").get_active():
+            return
+        if self._fullscreen_pinned:
+            self._cancel_fullscreen_hide()
+            self._set_fullscreen_chrome_revealed(True)
+        else:
+            self._schedule_fullscreen_hide(1000)
+
+    def _sync_paused_console(self):
+        if not self._console or not self.vm:
+            return
+        left, top = self._fullscreen_chrome_insets()
+        self._console.vmwindow_sync_paused_display(self.vm.is_paused(), left, top)
+
+    def _sync_pause_presentation(self):
+        if not self.vm or self.is_customize_dialog:
+            return
+
+        paused = self.vm.is_paused()
+        fsactive = self.widget("details-menu-view-fullscreen").get_active()
+        if not paused:
+            self._fullscreen_pause_pin_dismissed = False
+            if self._fullscreen_pause_pinned:
+                self._fullscreen_pause_pinned = False
+                self._set_fullscreen_pinned(False)
+        elif fsactive and not self._fullscreen_pause_pin_dismissed:
+            if not self._fullscreen_pinned:
+                self._fullscreen_pause_pinned = True
+                self._set_fullscreen_pinned(True)
+            elif not self.widget("control-fullscreen-pin").get_active():
+                self._set_fullscreen_pin_button(True)
+
+        if not fsactive:
+            self._fullscreen_pause_pin_dismissed = False
+
+        self._sync_paused_console()
+
+    def _fullscreen_popup_open(self):
+        menus = [self._hamburger_menu, self._shutdownmenu, self._sendkeymenu]
+        for menu in menus:
+            if menu is not None and menu.get_mapped():
+                return True
+        for item in self.widget("details-menubar").get_children():
+            submenu = item.get_submenu() if hasattr(item, "get_submenu") else None
+            if submenu is not None and submenu.get_mapped():
+                return True
+            if submenu is None:
+                continue
+            for child in submenu.get_children():
+                nested = child.get_submenu() if hasattr(child, "get_submenu") else None
+                if nested is not None and nested.get_mapped():
+                    return True
+        return False
+
+    def _pointer_over_fullscreen_chrome(self):
+        for ebox in (self._fs_top_ebox, self._fs_left_ebox):
+            if not ebox.get_visible():
+                continue
+            x, y = ebox.get_pointer()
+            alloc = ebox.get_allocation()
+            if x >= 0 and y >= 0 and x < alloc.width and y < alloc.height:
+                return True
+        return False
+
+    def control_fullscreen_pin(self, src):
+        if self._ignore_pin_toggle:
+            return
+        self._fullscreen_pause_pinned = False
+        if self.vm and self.vm.is_paused() and not src.get_active():
+            self._fullscreen_pause_pin_dismissed = True
+        self._set_fullscreen_pinned(src.get_active())
+
+    def control_minimize(self, src):
+        ignore = src
+        self.topwin.iconify()
 
     def details_console_changed(self, src):
         if self.ignoreDetails:
@@ -485,6 +846,7 @@ class vmmVMWindow(vmmGObjectUI):
 
         self.widget("control-shutdown").set_sensitive(stop)
         self._shutdownmenu.update_widget_states(vm)
+        self._sync_pause_presentation()
 
         self.widget("details-vm-menu").get_submenu().update_widget_states(vm)
 
@@ -793,6 +1155,9 @@ class vmmVMWindow(vmmGObjectUI):
         self._console.vmwindow_set_fullscreen(do_fullscreen)
 
         self._apply_chrome_layout()
+        if do_fullscreen:
+            self._set_fullscreen_chrome_revealed(True)
+            self._schedule_fullscreen_hide(2000)
 
     def _resizeguest_ui_changed_cb(self, src):
         if not src.get_sensitive():
@@ -839,3 +1204,4 @@ class vmmVMWindow(vmmGObjectUI):
 
     def _console_page_changed_cb(self, src):
         self._sync_console_page_menu_state()
+        self._sync_paused_console()

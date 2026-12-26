@@ -271,6 +271,9 @@ class Viewer(vmmGObject):
     def console_get_pixbuf(self):
         return self._get_pixbuf()
 
+    def console_get_display(self):
+        return self._display
+
     def console_open(self):
         return self._open()
 
