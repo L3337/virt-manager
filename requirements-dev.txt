@@ -1,0 +1,7 @@
+# Optional tools for tests and linting.
+-r requirements.txt
+pytest
+pytest-cov
+pylint
+pycodestyle
+codespell

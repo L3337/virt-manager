@@ -1,0 +1,7 @@
+# Runtime Python packages that pip can install.
+# GTK, libvirt, and GObject introspection typelibs still need distro
+# packages; see INSTALL.md.
+PyGObject>=3.31.3
+libvirt-python>=0.6.0
+requests
+argcomplete

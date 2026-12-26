@@ -1,24 +1,103 @@
-# Basic Install
+# Install
 
-For starters, if you just want to run `virt-manager/virt-install` to test out
-changes, it can be done from the source directory:
+## Run from a git checkout
+
+`virt-manager` can be run from the source tree after its dependencies are
+installed:
+
 ```sh
-./virt-manager
+python3 -m venv venv
+source venv/bin/activate
+pip install -e .
+./virt-manager --debug
 ```
 
-For more details on that, see [CONTRIBUTING.md](CONTRIBUTING.md)
+`pip` installs the Python packages listed in [pyproject.toml](pyproject.toml)
+and [requirements.txt](requirements.txt): PyGObject, libvirt-python,
+requests, and argcomplete. Optional test tools are in
+[requirements-dev.txt](requirements-dev.txt).
 
+PyGObject and libvirt-python are published on PyPI as source packages, so
+`pip install` compiles them. That build needs a C compiler and development
+headers. If pip reports that a C or C++ compiler is missing, install the
+build packages listed for your distro below and rerun `pip install -e .`.
+
+Some dependencies cannot be installed with pip. Those are the GTK libraries
+and GObject introspection typelibs that PyGObject loads at runtime, plus a
+few system tools. Install the distro packages below before running
+`pip install`.
+
+The other git wrappers, `./virt-install`, `./virt-clone`, and `./virt-xml`,
+work the same way. See [CONTRIBUTING.md](CONTRIBUTING.md) for more debug
+and test tips.
+
+### Fedora
+
+Install the system libraries pip cannot provide, plus the compiler and
+headers needed to build PyGObject and libvirt-python:
+
+```sh
+sudo dnf install \
+  gtk3 libvirt-glib gtk-vnc2 spice-gtk3 vte291 gtksourceview4 \
+  libosinfo python3-libxml2 dconf glib2 xorriso libvirt-client \
+  gcc python3-devel pkgconf-pkg-config \
+  gobject-introspection-devel cairo-gobject-devel libvirt-devel
+```
+
+To create and run local virtual machines, also install libvirt and QEMU:
+
+```sh
+sudo dnf install libvirt-daemon-kvm qemu-kvm libvirt-daemon-config-network
+sudo systemctl enable --now libvirtd
+```
+
+### Debian / Ubuntu
+
+Install the system libraries pip cannot provide, plus the compiler and
+headers needed to build PyGObject and libvirt-python:
+
+```sh
+sudo apt install \
+  gir1.2-gtk-3.0 gir1.2-libvirt-glib-1.0 gir1.2-libosinfo-1.0 \
+  gir1.2-gtk-vnc-2.0 gir1.2-gtksource-4 gir1.2-vte-2.91 \
+  gir1.2-spiceclientgtk-3.0 python3-libxml2 libosinfo-bin \
+  libglib2.0-bin dconf-gsettings-backend xorriso libvirt-clients \
+  gcc python3-dev pkg-config libgirepository-2.0-dev \
+  libcairo2-dev libvirt-dev
+```
+
+On older Debian or Ubuntu releases, `libgirepository-2.0-dev` may be named
+`libgirepository1.0-dev`.
+
+### Arch Linux
+
+Install the system libraries pip cannot provide, plus the compiler and
+headers needed to build PyGObject and libvirt-python:
+
+```sh
+sudo pacman -S \
+  gtk3 libvirt-glib gtk-vnc spice-gtk vte3 gtksourceview4 \
+  libosinfo python-libxml2 dconf glib2 libisoburn cpio \
+  gcc pkgconf gobject-introspection cairo libvirt
+```
+
+## Install with Meson
 
 To install the software into `/usr/local` (usually), you can do:
+
 ```sh
 meson setup build
 meson install -C build
 ```
 
+Meson also needs `gettext`, `python3-devel` or the distro equivalent, and
+`python3-docutils` to build man pages.
+
 
 ## Pre-requisite software
 
-A detailed dependency list can be found in [virt-manager.spec.in](virt-manager.spec.in) file.
+A detailed RPM dependency list can be found in
+[virt-manager.spec.in](virt-manager.spec.in).
 
 Minimum version requirements of major components:
 

@@ -11,11 +11,9 @@ cd virt-manager
 ./virt-manager --debug
 ```
 
-The other tools like `virt-install` should work similarly. This
-expects you already have a distro provided version of virt-manager
-installed which pulled in all the necessary dependencies. If not,
-see [INSTALL.md](INSTALL.md) for more hints about finding the
-correct dependencies.
+The other tools like `virt-install` should work similarly. Install
+the dependencies first; [INSTALL.md](INSTALL.md) explains the pip
+packages and the distro libraries that pip cannot provide.
 
 ## Bug reporting
 
@@ -46,7 +44,8 @@ The 'test' command requires [`pylint`](https://github.com/PyCQA/pylint),
 [`pycodestyle`](https://github.com/pycqa/pycodestyle) and
 ['pytest'](https://github.com/pytest-dev/pytest/) to be installed.
 If [`codespell`](https://github.com/codespell-project/codespell) is installed,
-it will be invoked as well.
+it will be invoked as well. These tools can be installed with
+`pip install -r requirements-dev.txt`.
 
 Patches to `virtinst/` code should ideally not regress code coverage
 testing. Run `pytest --cov` to see a coverage report

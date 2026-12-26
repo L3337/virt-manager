@@ -3,6 +3,9 @@
 *.gmo
 
 /build
+/venv
+/.venv
+/*.egg-info
 
 /.coverage
 

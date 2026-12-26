@@ -1,3 +1,37 @@
+# virt-manager is built and installed with Meson. This setuptools config
+# lets `pip install -e .` work for local development. Python packages that
+# pip can install are listed below. GTK and GObject introspection libraries
+# still come from distro packages; see INSTALL.md.
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "virt-manager"
+version = "5.1.0"
+description = "Desktop user interface for managing virtual machines"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "GPL-2.0-or-later"}
+dependencies = [
+  "PyGObject>=3.31.3",
+  "libvirt-python>=0.6.0",
+  "requests",
+  "argcomplete",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "pytest-cov",
+  "pylint",
+  "pycodestyle",
+  "codespell",
+]
+
+[tool.setuptools.packages.find]
+include = ["virtinst*", "virtManager*"]
+
 [tool.black]
 line-length = 100
 include = '(\.py|^/virt-(clone|install|manager|xml))$'

@@ -13,7 +13,8 @@ Several command line tools are also provided:
 
 For dependency info and installation instructions, see the
 [INSTALL.md](INSTALL.md) file. If you just want to quickly test the
-code from a git checkout, you can launch any of the commands like:
+code from a git checkout, install the dependencies listed there,
+then launch any of the commands like:
 
 ```sh
 ./virt-manager --debug ...
