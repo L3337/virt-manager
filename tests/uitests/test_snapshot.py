@@ -34,8 +34,6 @@ def testSnapshotLifecycle(app):
     Create/delete/start/stop snapshots
     """
     win = _open_snapshots_window(app)
-    vmrun = win.find("Run", "push button")
-    vmpause = win.find("Pause", "toggle button")
     snaprun = win.find("snapshot-start", "push button")
 
     # Start already running snapshot
@@ -43,24 +41,25 @@ def testSnapshotLifecycle(app):
     win.find(snapname, "table cell").click()
     snaprun.click()
     app.click_alert_button("run the snapshot '%s'" % snapname, "Yes")
-    lib.utils.check(lambda: not vmrun.sensitive)
+    lib.utils.check(lambda: win.find("Pause", "push button").sensitive)
 
     # Start offline snapshot
     snapname = "offline-root"
     win.find(snapname, "table cell").click()
     snaprun.click()
     app.click_alert_button("run the snapshot '%s'" % snapname, "No")
-    lib.utils.check(lambda: not vmrun.sensitive)
+    lib.utils.check(lambda: win.find("Pause", "push button").sensitive)
     snaprun.click()
     app.click_alert_button("run the snapshot '%s'" % snapname, "Yes")
-    lib.utils.check(lambda: vmrun.sensitive)
+    lib.utils.check(lambda: win.find("Run", "push button").sensitive)
 
     # Start paused snapshot
     snapname = "snap-paused"
     win.find(snapname, "table cell").click()
     snaprun.click()
     app.click_alert_button("run the snapshot '%s'" % snapname, "Yes")
-    lib.utils.check(lambda: vmpause.checked)
+    lib.utils.check(lambda: win.find("Run", "push button").sensitive)
+    lib.utils.check(lambda: win.find("Power", "push button").sensitive)
 
     # Edit snapshot
     descui = win.find("snapshot-description")
@@ -137,7 +136,7 @@ def testSnapshotMisc1(app):
 
     # Start the VM, create another snapshot
     vmrun.click()
-    lib.utils.check(lambda: not vmrun.sensitive)
+    lib.utils.check(lambda: win.find("Pause", "push button").sensitive)
     win.find("snapshot-add", "push button").click()
     newwin = app.find_window("Create snapshot")
     newwin.find("internal", "radio button").click()
@@ -158,11 +157,9 @@ def testSnapshotMisc1(app):
     lib.utils.check(lambda: newc.state_selected)
 
     # Trigger another managed save warning
-    smenu = win.find("Menu", "toggle button")
-    smenu.click()
-    save = smenu.find("Save", "menu item")
-    save.click()
-    lib.utils.check(lambda: vmrun.sensitive)
+    win.find("Power", "push button").click()
+    win.find("Save", "menu item").click()
+    lib.utils.check(lambda: win.find("Restore", "push button").sensitive)
     win.find(snapname1, "table cell").click(button=3)
     app.root.find("Start snapshot", "menu item").click()
     app.click_alert_button("run the snapshot '%s'" % snapname1, "Yes")

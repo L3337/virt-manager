@@ -106,7 +106,5 @@ def testMediaHotplug(app):
     lib.utils.check(lambda: not entry.text)
 
     # Shutdown the VM, verify change shows up
-    win.find("Shut Down", "push button").click()
-    run = win.find("Run", "push button")
-    lib.utils.check(lambda: run.sensitive)
+    app.details_shutdown(win)
     lib.utils.check(lambda: entry.text == os.path.abspath(path))

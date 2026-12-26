@@ -16,7 +16,7 @@
         <property name="orientation">vertical</property>
         <child>
           <object class="GtkMenuBar" id="details-menubar">
-            <property name="visible">True</property>
+            <property name="visible">False</property>
             <property name="can-focus">False</property>
             <child>
               <object class="GtkMenuItem" id="file1">
@@ -269,14 +269,6 @@
                 </child>
               </object>
             </child>
-            <child>
-              <object class="GtkMenuItem" id="details-menu-send-key">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
-                <property name="label" translatable="yes">Send _Key</property>
-                <property name="use-underline">True</property>
-              </object>
-            </child>
           </object>
           <packing>
             <property name="expand">False</property>
@@ -285,18 +277,50 @@
           </packing>
         </child>
         <child>
+          <object class="GtkBox" id="chrome-box">
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+            <property name="orientation">vertical</property>
+            <child>
           <object class="GtkBox" id="toolbar-box">
             <property name="visible">True</property>
             <property name="can-focus">False</property>
             <child>
+              <object class="GtkMenuButton" id="control-window-menu">
+                <property name="visible">True</property>
+                <property name="can-focus">True</property>
+                <property name="receives-default">False</property>
+                <property name="tooltip-text" translatable="yes">Window menu</property>
+                <child internal-child="accessible">
+                  <object class="AtkObject" id="control-window-menu-accessible">
+                    <property name="AtkObject::accessible-name">window-menu</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkImage" id="control-window-menu-image">
+                    <property name="visible">True</property>
+                    <property name="can-focus">False</property>
+                    <property name="icon-name">open-menu-symbolic</property>
+                  </object>
+                </child>
+              </object>
+              <packing>
+                <property name="expand">False</property>
+                <property name="fill">False</property>
+                <property name="position">0</property>
+              </packing>
+            </child>
+            <child>
               <object class="GtkToolbar" id="details-toolbar">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
+                <property name="toolbar-style">both-horiz</property>
                 <child>
                   <object class="GtkRadioToolButton" id="control-vm-console">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
                     <property name="tooltip-text" translatable="yes">Show the graphical console</property>
+                    <property name="is-important">True</property>
                     <property name="label" translatable="yes">Console</property>
                     <property name="icon-name">icon_console</property>
                     <property name="active">True</property>
@@ -312,10 +336,27 @@
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
                     <property name="tooltip-text" translatable="yes">Show virtual hardware details</property>
+                    <property name="is-important">True</property>
                     <property name="label" translatable="yes">Details</property>
                     <property name="icon-name">dialog-information</property>
                     <property name="group">control-vm-console</property>
                     <signal name="toggled" handler="on_control_vm_details_toggled" swapped="no"/>
+                  </object>
+                  <packing>
+                    <property name="expand">False</property>
+                    <property name="homogeneous">True</property>
+                  </packing>
+                </child>
+                <child>
+                  <object class="GtkRadioToolButton" id="control-snapshots">
+                    <property name="visible">True</property>
+                    <property name="can-focus">False</property>
+                    <property name="tooltip-text" translatable="yes">Manage VM snapshots</property>
+                    <property name="is-important">True</property>
+                    <property name="label" translatable="yes">Snapshots</property>
+                    <property name="icon-name">vm_clone_wizard</property>
+                    <property name="group">control-vm-console</property>
+                    <signal name="toggled" handler="on_control_snapshots_toggled" swapped="no"/>
                   </object>
                   <packing>
                     <property name="expand">False</property>
@@ -337,6 +378,7 @@
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
                     <property name="tooltip-text" translatable="yes">Power on the virtual machine</property>
+                    <property name="is-important">True</property>
                     <property name="label" translatable="yes">Run</property>
                     <property name="use-underline">True</property>
                     <property name="icon-name">media-playback-start</property>
@@ -345,35 +387,6 @@
                   <packing>
                     <property name="expand">False</property>
                     <property name="homogeneous">True</property>
-                  </packing>
-                </child>
-                <child>
-                  <object class="GtkToggleToolButton" id="control-pause">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                    <property name="tooltip-text" translatable="yes">Pause the virtual machine</property>
-                    <property name="label" translatable="yes">Pause</property>
-                    <property name="use-underline">True</property>
-                    <property name="icon-name">media-playback-pause</property>
-                    <signal name="toggled" handler="on_control_pause_toggled" swapped="no"/>
-                  </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="homogeneous">True</property>
-                  </packing>
-                </child>
-                <child>
-                  <object class="GtkMenuToolButton" id="control-shutdown">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                    <property name="tooltip-text" translatable="yes">Shut down the virtual machine</property>
-                    <property name="label" translatable="yes">_Shut Down</property>
-                    <property name="use-underline">True</property>
-                    <signal name="clicked" handler="on_control_shutdown_clicked" swapped="no"/>
-                  </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="homogeneous">False</property>
                   </packing>
                 </child>
                 <child>
@@ -387,13 +400,15 @@
                   </packing>
                 </child>
                 <child>
-                  <object class="GtkRadioToolButton" id="control-snapshots">
+                  <object class="GtkToolButton" id="control-shutdown">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="label" translatable="yes">Snapshots</property>
-                    <property name="icon-name">vm_clone_wizard</property>
-                    <property name="group">control-vm-console</property>
-                    <signal name="toggled" handler="on_control_snapshots_toggled" swapped="no"/>
+                    <property name="tooltip-text" translatable="yes">Power actions for the virtual machine</property>
+                    <property name="is-important">True</property>
+                    <property name="label" translatable="yes">_Power</property>
+                    <property name="use-underline">True</property>
+                    <property name="icon-name">system-shutdown</property>
+                    <signal name="clicked" handler="on_control_shutdown_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="expand">False</property>
@@ -401,16 +416,18 @@
                   </packing>
                 </child>
                 <child>
-                  <object class="GtkToggleToolButton" id="control-fullscreen">
+                  <object class="GtkToolButton" id="control-send-key">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="tooltip-text" translatable="yes">Switch to fullscreen view</property>
-                    <property name="halign">end</property>
-                    <property name="icon-name">view-fullscreen</property>
-                    <signal name="toggled" handler="on_control_fullscreen_toggled" swapped="no"/>
+                    <property name="tooltip-text" translatable="yes">Send key combination</property>
+                    <property name="is-important">True</property>
+                    <property name="label" translatable="yes">Send _Key</property>
+                    <property name="use-underline">True</property>
+                    <property name="icon-name">preferences-desktop-keyboard-shortcuts</property>
+                    <signal name="clicked" handler="on_control_send_key_clicked" swapped="no"/>
                   </object>
                   <packing>
-                    <property name="expand">True</property>
+                    <property name="expand">False</property>
                     <property name="homogeneous">True</property>
                   </packing>
                 </child>
@@ -418,7 +435,7 @@
               <packing>
                 <property name="expand">True</property>
                 <property name="fill">True</property>
-                <property name="position">0</property>
+                <property name="position">1</property>
               </packing>
             </child>
             <child>
@@ -458,17 +475,38 @@
               <packing>
                 <property name="expand">True</property>
                 <property name="fill">True</property>
-                <property name="position">1</property>
+                <property name="position">2</property>
+              </packing>
+            </child>
+            <child>
+              <object class="GtkToggleButton" id="control-fullscreen">
+                <property name="visible">True</property>
+                <property name="can-focus">True</property>
+                <property name="receives-default">False</property>
+                <property name="tooltip-text" translatable="yes">Switch to fullscreen view</property>
+                <signal name="toggled" handler="on_control_fullscreen_toggled" swapped="no"/>
+                <child>
+                  <object class="GtkImage" id="control-fullscreen-image">
+                    <property name="visible">True</property>
+                    <property name="can-focus">False</property>
+                    <property name="icon-name">view-fullscreen</property>
+                  </object>
+                </child>
+              </object>
+              <packing>
+                <property name="expand">False</property>
+                <property name="fill">False</property>
+                <property name="position">3</property>
               </packing>
             </child>
           </object>
-          <packing>
-            <property name="expand">False</property>
-            <property name="fill">True</property>
-            <property name="position">1</property>
-          </packing>
-        </child>
-        <child>
+              <packing>
+                <property name="expand">False</property>
+                <property name="fill">True</property>
+                <property name="position">0</property>
+              </packing>
+            </child>
+            <child>
           <object class="GtkNotebook" id="details-pages">
             <property name="visible">True</property>
             <property name="can-focus">True</property>
@@ -541,10 +579,17 @@
               </packing>
             </child>
           </object>
+              <packing>
+                <property name="expand">True</property>
+                <property name="fill">True</property>
+                <property name="position">1</property>
+              </packing>
+            </child>
+          </object>
           <packing>
             <property name="expand">True</property>
             <property name="fill">True</property>
-            <property name="position">2</property>
+            <property name="position">1</property>
           </packing>
         </child>
       </object>

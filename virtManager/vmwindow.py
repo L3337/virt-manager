@@ -58,6 +58,8 @@ class vmmVMWindow(vmmGObjectUI):
             self.widget("toolbar-box").show()
             self.widget("customize-toolbar").show()
             self.widget("details-toolbar").hide()
+            self.widget("control-window-menu").hide()
+            self.widget("control-fullscreen").hide()
             self.widget("details-menubar").hide()
             pages = self.widget("details-pages")
             pages.set_current_page(DETAILS_PAGE_DETAILS)
@@ -87,7 +89,10 @@ class vmmVMWindow(vmmGObjectUI):
         self._window_size = None
 
         self._shutdownmenu = None
+        self._sendkeymenu = None
         self._vmmenu = None
+        self._hamburger_menu = None
+        self._runpause_action = None
         self.init_menus()
 
         self.builder.connect_signals(
@@ -100,9 +105,9 @@ class vmmVMWindow(vmmGObjectUI):
                 "on_control_vm_details_toggled": self.details_console_changed,
                 "on_control_vm_console_toggled": self.details_console_changed,
                 "on_control_snapshots_toggled": self.details_console_changed,
-                "on_control_run_clicked": self.control_vm_run,
-                "on_control_shutdown_clicked": self.control_vm_shutdown,
-                "on_control_pause_toggled": self.control_vm_pause,
+                "on_control_run_clicked": self.control_vm_runpause,
+                "on_control_shutdown_clicked": self.control_vm_power_menu,
+                "on_control_send_key_clicked": self.control_vm_send_key,
                 "on_control_fullscreen_toggled": self.control_fullscreen,
                 "on_details_customize_finish_clicked": self.customize_finish,
                 "on_details_cancel_customize_clicked": self._customize_cancel_clicked,
@@ -146,6 +151,9 @@ class vmmVMWindow(vmmGObjectUI):
             self.vm.on_console_autoconnect_changed(self._console_refresh_autoconnect_from_settings)
         )
 
+        for handle in self.config.on_details_layout_changed(self._apply_chrome_layout):
+            self.add_gsettings_handle(handle)
+
         self._refresh_vm_state()
         self.activate_default_page()
 
@@ -164,6 +172,9 @@ class vmmVMWindow(vmmGObjectUI):
         self._shutdownmenu = None
         self._vmmenu.destroy()
         self._vmmenu = None
+        if self._hamburger_menu:
+            self._hamburger_menu.destroy()
+            self._hamburger_menu = None
 
         if self._window_size:
             self.vm.set_details_window_size(*self._window_size)
@@ -257,7 +268,6 @@ class vmmVMWindow(vmmGObjectUI):
     def init_menus(self):
         # Virtual Machine menu
         self._shutdownmenu = vmmenu.VMShutdownMenu(self, lambda: self.vm)
-        self.widget("control-shutdown").set_menu(self._shutdownmenu)
         self.widget("control-shutdown").set_icon_name("system-shutdown")
 
         topmenu = self.widget("details-vm-menu")
@@ -273,7 +283,14 @@ class vmmVMWindow(vmmGObjectUI):
         self.widget("details-menu-view-toolbar").set_active(self.config.get_details_show_toolbar())
 
         # Keycombo menu (ctrl+alt+del etc.)
-        self.widget("details-menu-send-key").set_submenu(self._console.vmwindow_get_keycombo_menu())
+        keymenu = self._console.vmwindow_get_keycombo_menu()
+        self._sendkeymenu = keymenu
+        keymenu.get_accessible().set_name("send-key-menu")
+
+        self._hamburger_menu = Gtk.Menu()
+        self._hamburger_menu.get_accessible().set_name("window-menu-popup")
+        self.widget("control-window-menu").set_popup(self._hamburger_menu)
+        self._apply_chrome_layout()
 
         # Serial list menu
         self.widget("details-menu-view-console-list").set_submenu(
@@ -300,8 +317,76 @@ class vmmVMWindow(vmmGObjectUI):
 
         active = src.get_active()
         self.config.set_details_show_toolbar(active)
+        self._apply_chrome_layout()
+
+    def _window_menu_items(self):
+        return [
+            self.widget("file1"),
+            self.widget("details-vm-menu"),
+            self.widget("view2"),
+        ]
+
+    def _place_window_menus(self, classic):
+        menubar = self.widget("details-menubar")
+        target = menubar if classic else self._hamburger_menu
+        for item in self._window_menu_items():
+            parent = item.get_parent()
+            if parent is target:
+                continue
+            if parent is not None:
+                parent.remove(item)
+            target.append(item)
+            item.show()
+        target.show_all()
+
+    def _apply_chrome_layout(self, *args, **kwargs):
+        ignore = args
+        ignore = kwargs
+        if self.is_customize_dialog or not self.vm:
+            return
+
+        classic = self.config.get_details_menu_style() == "classic"
+        left = self.config.get_details_toolbar_position() == "left"
         fsactive = self.widget("details-menu-view-fullscreen").get_active()
-        self.widget("toolbar-box").set_visible(active and not fsactive)
+        show_toolbar = self.config.get_details_show_toolbar() and not fsactive
+
+        self._place_window_menus(classic)
+
+        chrome = self.widget("chrome-box")
+        toolbar_box = self.widget("toolbar-box")
+        toolbar = self.widget("details-toolbar")
+        if left:
+            chrome.set_orientation(Gtk.Orientation.HORIZONTAL)
+            toolbar_box.set_orientation(Gtk.Orientation.VERTICAL)
+            toolbar.set_orientation(Gtk.Orientation.VERTICAL)
+            toolbar.set_style(Gtk.ToolbarStyle.ICONS)
+        else:
+            chrome.set_orientation(Gtk.Orientation.VERTICAL)
+            toolbar_box.set_orientation(Gtk.Orientation.HORIZONTAL)
+            toolbar.set_orientation(Gtk.Orientation.HORIZONTAL)
+            toolbar.set_style(Gtk.ToolbarStyle.BOTH_HORIZ)
+
+        self._place_chrome_controls(left)
+
+        self.widget("details-menubar").set_visible(classic and not fsactive)
+        self.widget("control-window-menu").set_visible((not classic) and not fsactive)
+        self.widget("control-fullscreen").set_visible(show_toolbar)
+        toolbar.set_visible(show_toolbar)
+        # Keep the hamburger reachable when the action toolbar is hidden.
+        toolbar_box.set_visible((not fsactive) and (show_toolbar or not classic))
+
+    def _place_chrome_controls(self, left):
+        toolbar_box = self.widget("toolbar-box")
+        fullscreen = self.widget("control-fullscreen")
+        hamburger = self.widget("control-window-menu")
+        toolbar = self.widget("details-toolbar")
+        customize = self.widget("customize-toolbar")
+        if left:
+            order = [fullscreen, hamburger, toolbar, customize]
+        else:
+            order = [hamburger, toolbar, customize, fullscreen]
+        for index, widget in enumerate(order):
+            toolbar_box.reorder_child(widget, index)
 
     def details_console_changed(self, src):
         if self.ignoreDetails:
@@ -368,10 +453,9 @@ class vmmVMWindow(vmmGObjectUI):
             text = _("_Restore")
         else:
             text = _("_Run")
-        strip_text = text.replace("_", "")
 
         self.widget("details-vm-menu").get_submenu().change_run_text(text)
-        self.widget("control-run").set_label(strip_text)
+        self._refresh_runpause_button()
 
     def _refresh_title(self):
         title = _("%(vm-name)s on %(connection-name)s") % {
@@ -390,28 +474,19 @@ class vmmVMWindow(vmmGObjectUI):
         self._refresh_title()
 
         self.widget("details-menu-view-toolbar").set_active(self.config.get_details_show_toolbar())
-        self.toggle_toolbar(self.widget("details-menu-view-toolbar"))
+        self._apply_chrome_layout()
 
-        run = vm.is_runable()
         stop = vm.is_stoppable()
-        paused = vm.is_paused()
 
         if vm.managedsave_supported:
             self.change_run_text(vm.has_managed_save())
-
-        self.widget("control-run").set_sensitive(run)
-        self.widget("control-shutdown").set_sensitive(stop)
-        self.widget("control-shutdown").get_menu().update_widget_states(vm)
-        self.widget("control-pause").set_sensitive(stop)
-
-        if paused:
-            pauseTooltip = _("Resume the virtual machine")
         else:
-            pauseTooltip = _("Pause the virtual machine")
-        self.widget("control-pause").set_tooltip_text(pauseTooltip)
+            self._refresh_runpause_button()
+
+        self.widget("control-shutdown").set_sensitive(stop)
+        self._shutdownmenu.update_widget_states(vm)
 
         self.widget("details-vm-menu").get_submenu().update_widget_states(vm)
-        self.set_pause_state(paused)
 
         errmsg = self.vm.snapshots_supported()
         cansnap = not bool(errmsg)
@@ -458,36 +533,101 @@ class vmmVMWindow(vmmGObjectUI):
     def activate_config_page(self):
         self.widget("details-pages").set_current_page(DETAILS_PAGE_DETAILS)
 
-    def set_pause_state(self, state):
-        src = self.widget("control-pause")
-        try:
-            src.handler_block_by_func(self.control_vm_pause)
-            src.set_active(state)
-        finally:
-            src.handler_unblock_by_func(self.control_vm_pause)
+    def _refresh_runpause_button(self):
+        vm = self.vm
+        btn = self.widget("control-run")
 
-    def control_vm_pause(self, src):
-        do_pause = src.get_active()
-
-        # Set button state back to original value: just let the status
-        # update function fix things for us
-        self.set_pause_state(not do_pause)
-
-        if do_pause:
-            vmmenu.VMActionUI.suspend(self, self.vm)
+        if vm.is_runable():
+            restore = vm.managedsave_supported and vm.has_managed_save()
+            self._runpause_action = "run"
+            btn.set_label(_("_Restore") if restore else _("_Run"))
+            btn.set_icon_name("media-playback-start")
+            if restore:
+                btn.set_tooltip_text(_("Restore the virtual machine"))
+            else:
+                btn.set_tooltip_text(_("Power on the virtual machine"))
+            btn.set_sensitive(True)
+        elif vm.is_paused():
+            self._runpause_action = "resume"
+            btn.set_label(_("_Run"))
+            btn.set_icon_name("media-playback-start")
+            btn.set_tooltip_text(_("Resume the virtual machine"))
+            btn.set_sensitive(True)
+        elif vm.is_pauseable():
+            self._runpause_action = "pause"
+            btn.set_label(_("_Pause"))
+            btn.set_icon_name("media-playback-pause")
+            btn.set_tooltip_text(_("Pause the virtual machine"))
+            btn.set_sensitive(True)
         else:
-            vmmenu.VMActionUI.resume(self, self.vm)
+            self._runpause_action = None
+            btn.set_label(_("_Pause"))
+            btn.set_icon_name("media-playback-pause")
+            btn.set_tooltip_text(_("Pause the virtual machine"))
+            btn.set_sensitive(False)
 
     def _on_menu_virtual_machine_activate_cb(self, src):
         self._console_refresh_can_usbredir()
 
-    def control_vm_run(self, src_ignore):
-        if self._details.vmwindow_has_unapplied_changes():
-            return
-        vmmenu.VMActionUI.run(self, self.vm)
+    def control_vm_runpause(self, src_ignore):
+        action = self._runpause_action
+        if action == "run":
+            if self._details.vmwindow_has_unapplied_changes():
+                return
+            vmmenu.VMActionUI.run(self, self.vm)
+        elif action == "pause":
+            vmmenu.VMActionUI.suspend(self, self.vm)
+        elif action == "resume":
+            vmmenu.VMActionUI.resume(self, self.vm)
 
-    def control_vm_shutdown(self, src_ignore):
-        vmmenu.VMActionUI.shutdown(self, self.vm)
+    def _popup_tool_menu(self, button, menu):
+        if not menu:
+            return
+
+        toplevel = button.get_toplevel()
+        gdkwin = toplevel.get_window() if toplevel is not None else None
+        if gdkwin is None:
+            return
+
+        alloc = button.get_allocation()
+        left = self.config.get_details_toolbar_position() == "left"
+        if left:
+            coords = button.translate_coordinates(toplevel, alloc.width, 0)
+        else:
+            coords = button.translate_coordinates(toplevel, 0, alloc.height)
+        if coords is None:
+            return
+        if len(coords) == 3:
+            x, y = coords[1], coords[2]
+        else:
+            x, y = coords
+
+        rect = Gdk.Rectangle()
+        rect.x = x
+        rect.y = y
+        if left:
+            rect.width = 1
+            rect.height = max(alloc.height, 1)
+            menu_gravity = Gdk.Gravity.NORTH_WEST
+            rect_gravity = Gdk.Gravity.NORTH_EAST
+        else:
+            rect.width = max(alloc.width, 1)
+            rect.height = 1
+            menu_gravity = Gdk.Gravity.NORTH_WEST
+            rect_gravity = Gdk.Gravity.SOUTH_WEST
+        menu.popup_at_rect(
+            gdkwin,
+            rect,
+            rect_gravity,
+            menu_gravity,
+            Gtk.get_current_event(),
+        )
+
+    def control_vm_power_menu(self, src):
+        self._popup_tool_menu(src, self._shutdownmenu)
+
+    def control_vm_send_key(self, src):
+        self._popup_tool_menu(src, self._sendkeymenu)
 
     def control_vm_screenshot(self, src):
         ignore = src
@@ -599,6 +739,7 @@ class vmmVMWindow(vmmGObjectUI):
         keycombo_menu = self._console.vmwindow_get_keycombo_menu()
 
         can_sendkey = is_viewer and not paused
+        self.widget("control-send-key").set_sensitive(can_sendkey)
         for c in keycombo_menu.get_children():
             c.set_sensitive(can_sendkey)
 
@@ -651,12 +792,7 @@ class vmmVMWindow(vmmGObjectUI):
         self.widget("control-fullscreen").set_active(do_fullscreen)
         self._console.vmwindow_set_fullscreen(do_fullscreen)
 
-        self.widget("details-menubar").set_visible(not do_fullscreen)
-
-        show_toolbar = not do_fullscreen
-        if not self.widget("details-menu-view-toolbar").get_active():
-            show_toolbar = False  # pragma: no cover
-        self.widget("toolbar-box").set_visible(show_toolbar)
+        self._apply_chrome_layout()
 
     def _resizeguest_ui_changed_cb(self, src):
         if not src.get_sensitive():

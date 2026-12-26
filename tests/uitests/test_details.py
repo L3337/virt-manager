@@ -8,15 +8,16 @@ from . import lib
 
 
 def _stop_vm(win):
+    win.find("Power", "push button").click()
+    win.find("Shut Down", "menu item").click()
     run = win.find("Run", "push button")
-    win.find("Shut Down", "push button").click()
     lib.utils.check(lambda: run.sensitive)
 
 
 def _start_vm(win):
-    run = win.find("Run", "push button")
-    run.click()
-    lib.utils.check(lambda: not run.sensitive)
+    win.find("Run", "push button").click()
+    pause = win.find("Pause", "push button")
+    lib.utils.check(lambda: pause.sensitive)
 
 
 def table_cell_click(app, listw, text):
@@ -131,8 +132,7 @@ def testDetailsStateMisc(app):
     """
     app.uri = tests.utils.URIs.kvm_x86
     win = app.manager_open_details("test", shutdown=True)
-    fmenu = win.find("File", "menu")
-    fmenu.click()
+    fmenu = app.details_open_menu(win, "File")
     fmenu.find("View Manager").click()
     # Double run to hit a show() codepath
     win = app.manager_open_details("test")
@@ -140,7 +140,7 @@ def testDetailsStateMisc(app):
     appl = win.find("config-apply", "push button")
 
     # View Manager option
-    win.find("File", "menu").click()
+    app.details_open_menu(win, "File")
     win.find("View Manager", "menu item").click()
     app.topwin.window_close()
     lib.utils.check(lambda: win.active)
@@ -161,15 +161,17 @@ def testDetailsStateMisc(app):
     app.click_alert_button("name must be specified", "Close")
     lib.utils.check(lambda: not consolebtn.checked)
 
-    # Test the pause toggle
+    # Test the combined Run/Pause button
     win.find("config-cancel").click()
     run.click()
-    lib.utils.check(lambda: not run.sensitive)
-    pause = win.find("Pause", "toggle button")
+    pause = win.find("Pause", "push button")
+    lib.utils.check(lambda: pause.sensitive)
     pause.click()
-    lib.utils.check(lambda: pause.checked)
-    pause.click()
-    lib.utils.check(lambda: not pause.checked)
+    run = win.find("Run", "push button")
+    lib.utils.check(lambda: run.sensitive)
+    run.click()
+    pause = win.find("Pause", "push button")
+    lib.utils.check(lambda: pause.sensitive)
     lib.utils.check(lambda: win.active)
 
 
@@ -406,8 +408,7 @@ def testDetailsEditDiskNet(app):
     appl = win.find("config-apply", "push button")
 
     # Quick test to hit some serialcon.py paths
-    viewmenu = win.find("^View$", "menu")
-    viewmenu.click()
+    viewmenu = app.details_open_menu(win, "^View$")
     textmenu = viewmenu.find("Consoles", "menu")
     textmenu.point()
     conitem = textmenu.find("Serial 1")
@@ -822,19 +823,16 @@ def testDetailsConsoleChecksSSH(app):
     app.topwin.find("test\n", "table cell").doubleClick()
     win = app.find_window("test on")
     conpages = win.find("console-pages")
-    run = win.find("Run", "push button")
-    shutdown = win.find("Shut Down", "push button")
     conbtn = win.find("Console", "radio button")
     detailsbtn = win.find("Details", "radio button")
 
     def _run():
         win.click_title()
-        run.click()
-        lib.utils.check(lambda: not run.sensitive)
+        win.find("Run", "push button").click()
+        lib.utils.check(lambda: win.find("Pause", "push button").sensitive)
 
     def _stop():
-        shutdown.click()
-        lib.utils.check(lambda: not shutdown.sensitive)
+        app.details_shutdown(win)
 
     def _checkcon(msg):
         conbtn.click()
@@ -842,8 +840,7 @@ def testDetailsConsoleChecksSSH(app):
         conpages.find(msg)
 
     def _check_textconsole_menu(msg):
-        vmenu = win.find("^View$", "menu")
-        vmenu.click()
+        vmenu = app.details_open_menu(win, "^View$")
         tmenu = win.find("Consoles", "menu")
         tmenu.point()
         tmenu.find(msg, ".*menu item.*")
@@ -926,19 +923,16 @@ def _testDetailsConsoleChecksTCP(app, fakeuri, msg):
     app.topwin.find("test\n", "table cell").doubleClick()
     win = app.find_window("test on")
     conpages = win.find("console-pages")
-    run = win.find("Run", "push button")
-    shutdown = win.find("Shut Down", "push button")
     conbtn = win.find("Console", "radio button")
     detailsbtn = win.find("Details", "radio button")
 
     def _run():
         win.click_title()
-        run.click()
-        lib.utils.check(lambda: not run.sensitive)
+        win.find("Run", "push button").click()
+        lib.utils.check(lambda: win.find("Pause", "push button").sensitive)
 
     def _stop():
-        shutdown.click()
-        lib.utils.check(lambda: not shutdown.sensitive)
+        app.details_shutdown(win)
 
     def _checkcon(msg):
         conbtn.click()
@@ -994,19 +988,16 @@ def testDetailsConsoleSerialSwitch(app):
     app.topwin.find("test\n", "table cell").doubleClick()
     win = app.find_window("test on")
     conpages = win.find("console-pages")
-    run = win.find("Run", "push button")
-    shutdown = win.find("Shut Down", "push button")
     conbtn = win.find("Console", "radio button")
     detailsbtn = win.find("Details", "radio button")
 
     def _run():
         win.click_title()
-        run.click()
-        lib.utils.check(lambda: not run.sensitive)
+        win.find("Run", "push button").click()
+        lib.utils.check(lambda: win.find("Pause", "push button").sensitive)
 
     def _stop():
-        shutdown.click()
-        lib.utils.check(lambda: not shutdown.sensitive)
+        app.details_shutdown(win)
 
     def _checkcon(msg):
         conbtn.click()
@@ -1015,8 +1006,7 @@ def testDetailsConsoleSerialSwitch(app):
 
     def _open_textconsole_menu():
         conbtn.click()
-        vmenu = win.find("^View$", "menu")
-        vmenu.click()
+        app.details_open_menu(win, "^View$")
         tmenu = win.find("Consoles", "menu")
         tmenu.point()
         app.sleep(0.5)  # give console menu time to dynamically populate

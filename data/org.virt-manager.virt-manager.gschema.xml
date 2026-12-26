@@ -241,7 +241,17 @@
     <key name="show-toolbar" type="b">
       <default>true</default>
       <summary>Whether to show VM button toolbar in Details display</summary>
-      <description>Whether to show toolbar containing Virtual Machine action buttons (such as Run, Pause, Shutdown) in the details display</description>
+      <description>Whether to show toolbar containing Virtual Machine action buttons (such as Run, Pause, Power) in the details display</description>
+    </key>
+    <key name="toolbar-position" type="s">
+      <default>'top'</default>
+      <summary>VM window toolbar position</summary>
+      <description>Where to place the VM window toolbar. top or left.</description>
+    </key>
+    <key name="menu-style" type="s">
+      <default>'hamburger'</default>
+      <summary>VM window menu style</summary>
+      <description>How to show VM window menus. hamburger or classic.</description>
     </key>
   </schema>
 

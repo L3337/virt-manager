@@ -43,6 +43,8 @@ class vmmPreferences(vmmGObjectUI):
         self.refresh_console_resizeguest()
         self.refresh_console_autoredir()
         self.refresh_console_autoconnect()
+        self.refresh_details_toolbar_position()
+        self.refresh_details_menu_style()
         self.refresh_graphics_type()
         self.refresh_storage_format()
         self.refresh_cpu_default()
@@ -71,6 +73,8 @@ class vmmPreferences(vmmGObjectUI):
                 "on_prefs_console_resizeguest_changed": self.change_console_resizeguest,
                 "on_prefs_console_autoredir_changed": self.change_console_autoredir,
                 "on_prefs_console_autoconnect_toggled": self.change_console_autoconnect,
+                "on_prefs_details_toolbar_position_changed": self.change_details_toolbar_position,
+                "on_prefs_details_menu_style_changed": self.change_details_menu_style,
                 "on_prefs_graphics_type_changed": self.change_graphics_type,
                 "on_prefs_storage_format_changed": self.change_storage_format,
                 "on_prefs_cpu_default_changed": self.change_cpu_default,
@@ -125,6 +129,25 @@ class vmmPreferences(vmmGObjectUI):
         model.append([-1, _("System default (%s)") % vals[self.config.default_console_resizeguest]])
         for key, val in vals.items():
             model.append([key, val])
+        combo.set_model(model)
+        uiutil.init_combo_text_column(combo, 1)
+
+        combo = self.widget("prefs-details-toolbar-position")
+        # [gsettings value, string]
+        model = Gtk.ListStore(str, str)
+        for row in [["top", _("Top")], ["left", _("Left")]]:
+            model.append(row)
+        combo.set_model(model)
+        uiutil.init_combo_text_column(combo, 1)
+
+        combo = self.widget("prefs-details-menu-style")
+        # [gsettings value, string]
+        model = Gtk.ListStore(str, str)
+        for row in [
+            ["hamburger", _("Hamburger menu")],
+            ["classic", _("Classic menu bar")],
+        ]:
+            model.append(row)
         combo.set_model(model)
         uiutil.init_combo_text_column(combo, 1)
 
@@ -242,6 +265,16 @@ class vmmPreferences(vmmGObjectUI):
     def refresh_console_autoconnect(self):
         val = self.config.get_console_autoconnect()
         self.widget("prefs-console-autoconnect").set_active(val)
+
+    def refresh_details_toolbar_position(self):
+        combo = self.widget("prefs-details-toolbar-position")
+        val = self.config.get_details_toolbar_position()
+        uiutil.set_list_selection(combo, val)
+
+    def refresh_details_menu_style(self):
+        combo = self.widget("prefs-details-menu-style")
+        val = self.config.get_details_menu_style()
+        uiutil.set_list_selection(combo, val)
 
     def refresh_graphics_type(self):
         combo = self.widget("prefs-graphics-type")
@@ -399,6 +432,16 @@ class vmmPreferences(vmmGObjectUI):
 
     def change_console_autoconnect(self, src):
         self.config.set_console_autoconnect(bool(src.get_active()))
+
+    def change_details_toolbar_position(self, box):
+        val = uiutil.get_list_selection(box)
+        if val:
+            self.config.set_details_toolbar_position(val)
+
+    def change_details_menu_style(self, box):
+        val = uiutil.get_list_selection(box)
+        if val:
+            self.config.set_details_menu_style(val)
 
     def change_graphics_type(self, src):
         val = uiutil.get_list_selection(src)

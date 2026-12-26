@@ -62,10 +62,33 @@ class VMMDogtailApp:
         if click_details:
             win.find("Details", "radio button").click()
         if shutdown:
-            win.find("Shut Down", "push button").click()
-            run = win.find("Run", "push button")
-            utils.check(lambda: run.sensitive)
+            self.details_shutdown(win)
         return win
+
+    def details_open_window_menu(self, win):
+        """
+        Reveal File/Virtual Machine/View when the VM window uses the
+        default hamburger menu.
+        """
+        try:
+            with utils.dogtail_timeout(1):
+                hamburger = win.find("window-menu")
+        except dogtail.tree.SearchError:
+            return
+        if hamburger.showing:
+            hamburger.click()
+
+    def details_open_menu(self, win, menuname):
+        self.details_open_window_menu(win)
+        menu = win.find(menuname, "menu")
+        menu.click()
+        return menu
+
+    def details_shutdown(self, win):
+        win.find("Power", "push button").click()
+        win.find("Shut Down", "menu item").click()
+        run = win.find("Run", "push button")
+        utils.check(lambda: run.sensitive)
 
     def click_alert_button(self, label_text, button_text):
         alert = self.find_window(".*", "alert")

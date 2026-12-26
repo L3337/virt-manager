@@ -79,9 +79,8 @@ def _create_qcow2_file(fn):
 
 
 def _destroy(app, win):
-    smenu = win.find("Menu", "toggle button")
-    smenu.click()
-    smenu.find("Force Off", "menu item").click()
+    win.find("Power", "push button").click()
+    win.find("Force Off", "menu item").click()
     app.click_alert_button("you sure", "Yes")
     run = win.find("Run", "push button")
     lib.utils.check(lambda: run.sensitive)
@@ -101,7 +100,7 @@ def _checkConsoleStandard(app, dom):
     con = win.find("console-gfx-viewport")
     lib.utils.check(lambda: con.showing)
 
-    win.find("Virtual Machine", "menu").click()
+    app.details_open_menu(win, "Virtual Machine")
     win.find("Take Screenshot", "menu item").click()
     chooser = app.root.find(None, "file chooser")
     fname = chooser.find("Name", "text").text
@@ -110,26 +109,26 @@ def _checkConsoleStandard(app, dom):
     os.unlink(fname)
     lib.utils.check(lambda: win.active)
 
-    win.find("Send Key", "menu").click()
+    win.find("Send Key", "push button").click()
     win.find(r"Ctrl\+Alt\+F1", "menu item").click()
-    win.find("Send Key", "menu").click()
+    win.find("Send Key", "push button").click()
     win.find(r"Ctrl\+Alt\+F10", "menu item").click()
-    win.find("Send Key", "menu").click()
+    win.find("Send Key", "push button").click()
     win.find(r"Ctrl\+Alt\+Delete", "menu item").click()
 
     # 'Resize to VM' testing
     oldsize = win.size
-    win.find("^View$", "menu").click()
+    app.details_open_menu(win, "^View$")
     scalemenu = win.find("Scale Display", "menu")
     scalemenu.point()
     scalemenu.find("Never", "radio menu item").click()
-    win.find("^View$", "menu").click()
+    app.details_open_menu(win, "^View$")
     win.find("Resize to VM", "menu item").click()
     newsize = win.size
     lib.utils.check(lambda: oldsize != newsize)
 
     # Fullscreen testing
-    win.find("^View$", "menu").click()
+    app.details_open_menu(win, "^View$")
     win.find("Fullscreen", "check menu item").click()
     fstb = win.find("Fullscreen Toolbar")
     lib.utils.check(lambda: fstb.showing)
@@ -160,18 +159,18 @@ def _checkConsoleStandard(app, dom):
 
     # Tweak scaling
     win.window_maximize()
-    win.find("^View$", "menu").click()
+    app.details_open_menu(win, "^View$")
     scalemenu = win.find("Scale Display", "menu")
     scalemenu.point()
     scalemenu.find("Only", "radio menu item").click()
-    win.find("^View$", "menu").click()
+    app.details_open_menu(win, "^View$")
     scalemenu = win.find("Scale Display", "menu")
     scalemenu.point()
     scalemenu.find("Always", "radio menu item").click()
 
     # 'Resize to VM' again, to hit the scaling->always case
     oldsize = win.size
-    win.find("^View$", "menu").click()
+    app.details_open_menu(win, "^View$")
     win.find("Resize to VM", "menu item").click()
     newsize = win.size
     lib.utils.check(lambda: oldsize != newsize)
@@ -305,8 +304,7 @@ def testConsoleVNCSocket(app, dom):
     lib.utils.check(lambda: con.showing)
 
     def _click_textconsole_menu(msg):
-        vmenu = win.find("^View$", "menu")
-        vmenu.click()
+        vmenu = app.details_open_menu(win, "^View$")
         tmenu = win.find("Consoles", "menu")
         tmenu.point()
         app.sleep(0.5)  # give console menu time to dynamically populate
@@ -326,8 +324,7 @@ def _testConsoleAutoconnect(app, dom, wname):
     lib.utils.check(lambda: con.showing)
 
     # Disable autoconnect
-    vmenu = win.find("^View$", "menu")
-    vmenu.click()
+    vmenu = app.details_open_menu(win, "^View$")
     vmenu.find("Autoconnect").click()
     dom.destroy()
     label = win.find("Guest is not running.")
@@ -407,7 +404,7 @@ def testConsoleSpiceSpecific(app, dom):
 
     # Just ensure the dialog pops up, can't really test much more
     # than that
-    win.find("Virtual Machine", "menu").click()
+    app.details_open_menu(win, "Virtual Machine")
     win.find("Redirect USB", "menu item").click()
 
     usbwin = app.root.find(None, "alert")
@@ -424,8 +421,7 @@ def testConsoleSpiceSpecific(app, dom):
 
     # Test fake guest resize behavior
     def _click_auto():
-        vmenu = win.find("^View$", "menu")
-        vmenu.click()
+        vmenu = app.details_open_menu(win, "^View$")
         smenu = vmenu.find("Scale Display", "menu")
         smenu.point()
         smenu.find("Auto resize VM", "check menu item").click()
@@ -452,8 +448,7 @@ def testVNCSpecific(app, dom):
 
     # Test guest resize behavior
     def _click_auto():
-        vmenu = win.find("^View$", "menu")
-        vmenu.click()
+        vmenu = app.details_open_menu(win, "^View$")
         smenu = vmenu.find("Scale Display", "menu")
         smenu.point()
         smenu.find("Auto resize VM", "check menu item").click()

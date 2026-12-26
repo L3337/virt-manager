@@ -173,7 +173,7 @@ def testNewVMManualDefault(app):
 
     # Delete it from the VM window
     vmwindow = app.find_details_window("vm1")
-    vmwindow.find("Virtual Machine", "menu").click()
+    app.details_open_menu(vmwindow, "Virtual Machine")
     vmwindow.find("Delete", "menu item").click()
 
     delete = app.find_window("Delete")
@@ -350,7 +350,7 @@ def testNewVMCDROMRegular(app):
     vmwindow.find_fuzzy("Begin Installation", "button").click()
     lib.utils.check(lambda: newvm.showing is False)
     vmwindow = app.find_details_window("win8")
-    vmwindow.find_fuzzy("File", "menu").click()
+    app.details_open_menu(vmwindow, "File")
     vmwindow.find_fuzzy("Quit", "menu item").click()
     lib.utils.check(lambda: app.is_running())
 
@@ -1120,9 +1120,7 @@ def testNewVMCustomizeXMLEdit(app):
     tab = win.find("disk-tab")
     mediaent = tab.find("media-entry")
     lib.utils.check(lambda: mediaent.text == existpath)
-    win.find("Shut Down", "push button").click()
-    run = win.find("Run", "push button")
-    lib.utils.check(lambda: run.sensitive)
+    app.details_shutdown(win)
     lib.utils.check(lambda: mediaent.text == "")
 
     # Verify default disk storage was actually created. This has some

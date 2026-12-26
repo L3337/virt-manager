@@ -494,6 +494,34 @@ class vmmConfig:
     def set_details_show_toolbar(self, state):
         self.conf.set("/details/show-toolbar", state)
 
+    def get_details_toolbar_position(self):
+        ret = self.conf.get("/details/toolbar-position")
+        if ret not in ["top", "left"]:
+            ret = "top"  # pragma: no cover
+        return ret
+
+    def set_details_toolbar_position(self, val):
+        self.conf.set("/details/toolbar-position", val)
+
+    def get_details_menu_style(self):
+        ret = self.conf.get("/details/menu-style")
+        if ret not in ["hamburger", "classic"]:
+            ret = "hamburger"  # pragma: no cover
+        return ret
+
+    def set_details_menu_style(self, val):
+        self.conf.set("/details/menu-style", val)
+
+    def on_details_layout_changed(self, cb):
+        handles = []
+        for key in [
+            "/details/show-toolbar",
+            "/details/toolbar-position",
+            "/details/menu-style",
+        ]:
+            handles.append(self.conf.notify_add(key, cb))
+        return handles
+
     # New VM preferences
     def get_graphics_type(self, raw=False):
         ret = self.conf.get("/new-vm/graphics-type")
