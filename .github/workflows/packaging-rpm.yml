@@ -22,27 +22,30 @@ jobs:
           gobject-introspection \
           python3-devel \
           python3-docutils \
-          meson
+          meson \
+          make
 
     - uses: actions/checkout@v7
 
     - name: Build renamed RPM
       run: |
         git config --global --add safe.directory $PWD
-        meson setup build \
-          -Dupdate-icon-cache=false \
-          -Dcompile-schemas=false \
-          -Dtests=disabled
-        meson dist -C build
-        rpmbuild -tb build/meson-dist/virt-manager*.tar.xz
+        mkdir -p "$GITHUB_WORKSPACE/srpm-out" "$GITHUB_WORKSPACE/rpm-out"
+        make -f .copr/Makefile srpm outdir="$GITHUB_WORKSPACE/srpm-out"
+        rpmbuild --rebuild "$GITHUB_WORKSPACE"/srpm-out/l3337-virt-manager-*.src.rpm
         rpm -qip ~/rpmbuild/RPMS/noarch/l3337-virt-manager-[0-9]*.rpm
         rpm -qlp ~/rpmbuild/RPMS/noarch/l3337-virt-manager-[0-9]*.rpm
-        mkdir -p "$GITHUB_WORKSPACE/rpm-out"
+        files=$(rpm -qlp ~/rpmbuild/RPMS/noarch/l3337-virt-manager-[0-9]*.rpm \
+          ~/rpmbuild/RPMS/noarch/l3337-virt-manager-common-*.rpm)
+        if printf '%s\n' "$files" | grep -E '/usr/bin/virt-manager$|/usr/share/virt-manager|/usr/share/locale/'; then
+          echo "RPM owns stock virt-manager paths" >&2
+          exit 1
+        fi
         cp ~/rpmbuild/RPMS/noarch/*.rpm "$GITHUB_WORKSPACE/rpm-out/"
+        cp "$GITHUB_WORKSPACE"/srpm-out/*.src.rpm "$GITHUB_WORKSPACE/rpm-out/"
 
     - name: Upload RPM artifacts
       uses: actions/upload-artifact@v4
       with:
         name: l3337-virt-manager-rpm
-        path: rpm-out/*.rpm
-
+        path: rpm-out/*

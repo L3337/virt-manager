@@ -15,9 +15,19 @@ jobs:
     steps:
     - uses: actions/checkout@v7
 
+    - name: Prepare Flatpak builder environment
+      run: |
+        # The Flathub builder container has no machine-id, so D-Bus cannot
+        # start and flatpak-builder fails while spawning rofiles-fuse.
+        if [ ! -s /etc/machine-id ]; then
+          tr -d '-' < /proc/sys/kernel/random/uuid > /etc/machine-id
+        fi
+        mkdir -p /var/lib/dbus
+        ln -sfn /etc/machine-id /var/lib/dbus/machine-id
+
     - name: Build Flatpak
       run: |
-        packaging/flatpak/build.sh
+        FLATPAK_BUILDER_ARGS=--disable-rofiles-fuse packaging/flatpak/build.sh
         flatpak build-bundle \
           --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \
           packaging/flatpak/repo \

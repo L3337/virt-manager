@@ -306,7 +306,7 @@ def testConsoleVNCSocket(app, dom):
     lib.utils.check(lambda: con.showing)
 
     def _click_textconsole_menu(msg):
-        vmenu = app.details_open_menu(win, "^View$")
+        app.details_open_menu(win, "^View$")
         tmenu = win.find("Consoles", "menu")
         tmenu.point()
         app.sleep(0.5)  # give console menu time to dynamically populate

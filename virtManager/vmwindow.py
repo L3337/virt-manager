@@ -475,9 +475,7 @@ class vmmVMWindow(vmmGObjectUI):
     def _make_fullscreen_hover_strip(self, top):
         ebox = Gtk.EventBox()
         ebox.set_visible_window(True)
-        ebox.override_background_color(
-            Gtk.StateFlags.NORMAL, Gdk.RGBA(0, 0, 0, 0)
-        )
+        ebox.override_background_color(Gtk.StateFlags.NORMAL, Gdk.RGBA(0, 0, 0, 0))
         if top:
             ebox.set_size_request(-1, 12)
             ebox.set_halign(Gtk.Align.FILL)

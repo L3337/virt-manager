@@ -106,10 +106,18 @@ if needed, installs `org.freedesktop.Platform` 25.08, and then installs
 A published Flatpak remote can replace the local repo path later. Until then,
 build from this checkout.
 
-### Fedora COPR
+### Fedora RPM
 
 The Fedora package is named `l3337-virt-manager` and installs
 `/usr/bin/l3337-virt-manager`. It does not replace `/usr/bin/virt-manager`.
+
+Build the RPMs from this checkout:
+
+```sh
+packaging/rpm/build.sh
+sudo dnf install packaging/rpm/out/l3337-virt-manager-*.rpm
+l3337-virt-manager
+```
 
 After the COPR project exists:
 
@@ -118,6 +126,11 @@ sudo dnf copr enable l3337/virt-manager
 sudo dnf install l3337-virt-manager
 l3337-virt-manager
 ```
+
+COPR builds this tree with `.copr/Makefile`, because Meson generates the
+RPM spec file. Create or update the project with `packaging/copr/setup.sh`
+after installing `copr-cli` and saving a token from
+https://copr.fedorainfracloud.org/api/ to `~/.config/copr`.
 
 ## Install with Meson
 

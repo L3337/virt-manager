@@ -131,7 +131,7 @@ Common files used by L3337 virt-manager.
 %{_datadir}/%{pkgdatadir}/virtManager
 
 %{_datadir}/%{pkgdatadir}/icons
-%{_datadir}/icons/hicolor/*/apps/*
+%{_datadir}/icons/hicolor/*/apps/io.github.l3337.virt-manager.png
 
 %{_datadir}/applications/io.github.l3337.virt-manager.desktop
 %{_datadir}/glib-2.0/schemas/io.github.l3337.virt-manager.gschema.xml
@@ -145,3 +145,8 @@ Common files used by L3337 virt-manager.
 %dir %{_datadir}/%{pkgdatadir}
 %{_datadir}/%{pkgdatadir}/locale
 %{_datadir}/%{pkgdatadir}/virtinst
+
+
+%changelog
+* Sun Dec 27 2026 L3337 <L3337@noreply.github.com> - 5.1.0-1
+- Alpha COPR package that installs beside distribution virt-manager

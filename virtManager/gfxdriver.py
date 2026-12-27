@@ -235,9 +235,7 @@ def apply_video_3d(
             if rendernode is not None:
                 spice.rendernode = rendernode or None
     else:
-        remaining_3d = any(
-            v.model == "virtio" and v.accel3d for v in guest.devices.video
-        )
+        remaining_3d = any(v.model == "virtio" and v.accel3d for v in guest.devices.video)
         if spice and not remaining_3d:
             spice.gl = False
             spice.rendernode = None
@@ -292,9 +290,7 @@ def qemu_conf_path(conn):
     except Exception:
         uri_path = None
     if uri_path == "/session":
-        config_home = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser(
-            "~/.config"
-        )
+        config_home = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
         return os.path.join(config_home, "libvirt", "qemu.conf")
     return "/etc/libvirt/qemu.conf"
 
@@ -551,7 +547,9 @@ def probe_graphics(vm, rendernode=None):
         lines.append(_("Guest OS family: %s") % guest_family)
     else:
         lines.append(_("Guest OS family: unknown"))
-    lines.append(_("Guest Mesa and kernel versions stay unknown until the guest agent reports them"))
+    lines.append(
+        _("Guest Mesa and kernel versions stay unknown until the guest agent reports them")
+    )
 
     lines.append(_status_line(_("VirGL"), result["virgl"], _("Stable OpenGL path")))
     lines.append(

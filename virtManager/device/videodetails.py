@@ -116,10 +116,7 @@ class vmmVideoDetails(vmmGObjectUI):
             label.set_size_request(width, -1)
 
     def _current_driver(self):
-        return (
-            uiutil.get_list_selection(self.widget("video-driver"))
-            or gfxdriver.DRIVER_VIRGL
-        )
+        return uiutil.get_list_selection(self.widget("video-driver")) or gfxdriver.DRIVER_VIRGL
 
     def _refresh_caps(self):
         rendernode = uiutil.get_list_selection(self.widget("video-gpu"))
@@ -133,9 +130,7 @@ class vmmVideoDetails(vmmGObjectUI):
         override_ok = self._caps.get("override") != gfxdriver.STATUS_UNAVAILABLE
         self.widget("video-hostmem").set_sensitive(override_ok)
 
-        self.widget("video-caps-label").set_text(
-            "\n".join(self._caps.get("lines") or [])
-        )
+        self.widget("video-caps-label").set_text("\n".join(self._caps.get("lines") or []))
         self.widget("video-warn-label").set_text(self._warning_text())
 
     def _driver_help(self, driver):
@@ -266,9 +261,7 @@ class vmmVideoDetails(vmmGObjectUI):
             self.widget("video-blob").set_active(True)
             self.widget("video-blob").set_sensitive(False)
             if self.widget("video-hostmem").get_value() <= gfxdriver.DEFAULT_HOSTMEM_MIB:
-                self.widget("video-hostmem").set_value(
-                    gfxdriver.DEFAULT_VENUS_HOSTMEM_MIB
-                )
+                self.widget("video-hostmem").set_value(gfxdriver.DEFAULT_VENUS_HOSTMEM_MIB)
         elif show_opts and self._caps:
             self.widget("video-blob").set_sensitive(
                 self._caps.get("blob") != gfxdriver.STATUS_UNAVAILABLE

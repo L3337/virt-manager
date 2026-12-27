@@ -752,9 +752,7 @@ class vmmConsolePages(vmmGObjectUI):
         self._paused_capture_id = None
         if not self.vm or not self.vm.is_paused():
             return False
-        self.vmwindow_sync_paused_display(
-            True, self._pause_inset_left, self._pause_inset_top
-        )
+        self.vmwindow_sync_paused_display(True, self._pause_inset_left, self._pause_inset_top)
         return False
 
     def vmwindow_sync_paused_display(self, paused, inset_left=0, inset_top=0):
@@ -777,9 +775,7 @@ class vmmConsolePages(vmmGObjectUI):
         if self._paused_pixbuf is None and self._paused_capture_tries < 10:
             if not self._paused_capture_id:
                 self._paused_capture_tries += 1
-                self._paused_capture_id = self.timeout_add(
-                    200, self._retry_paused_capture_cb
-                )
+                self._paused_capture_id = self.timeout_add(200, self._retry_paused_capture_cb)
         elif self._paused_pixbuf is not None:
             self._cancel_paused_capture_retry()
 

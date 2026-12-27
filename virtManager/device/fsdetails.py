@@ -283,20 +283,14 @@ class vmmFSDetails(vmmGObjectUI):
         if _EDIT_FS_FORMAT in self._active_edits:
             dev.driver_format = fsformat
 
-        is_virtiofs = (driver == "virtiofs") or (
-            driver is None and dev.driver_type == "virtiofs"
-        )
+        is_virtiofs = (driver == "virtiofs") or (driver is None and dev.driver_type == "virtiofs")
         if is_virtiofs:
             if _EDIT_FS_SANDBOX in self._active_edits:
-                dev.binary_sandbox_mode = uiutil.get_list_selection(
-                    self.widget("fs-sandbox-combo")
-                )
+                dev.binary_sandbox_mode = uiutil.get_list_selection(self.widget("fs-sandbox-combo"))
             if _EDIT_FS_XATTR in self._active_edits:
                 dev.binary_xattr = uiutil.get_list_selection(self.widget("fs-xattr-combo"))
             if _EDIT_FS_CACHE in self._active_edits:
-                dev.binary_cache_mode = uiutil.get_list_selection(
-                    self.widget("fs-cache-combo")
-                )
+                dev.binary_cache_mode = uiutil.get_list_selection(self.widget("fs-cache-combo"))
             if _EDIT_FS_BINARY in self._active_edits:
                 path = self.widget("fs-binary-path").get_text().strip()
                 dev.binary_path = path or None

@@ -111,7 +111,9 @@ class _SystrayIndicator(_Systray):  # pragma: no cover
 
     def __init__(self):
         self._icon = AppIndicator3.Indicator.new(
-            "virt-manager", "io.github.l3337.virt-manager", AppIndicator3.IndicatorCategory.APPLICATION_STATUS
+            "virt-manager",
+            "io.github.l3337.virt-manager",
+            AppIndicator3.IndicatorCategory.APPLICATION_STATUS,
         )
 
     def set_menu(self, menu):
