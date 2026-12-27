@@ -40,8 +40,8 @@ def _show_startup_error(msg, details):
     from .error import vmmErrorDialog
 
     err = vmmErrorDialog.get_instance()
-    title = _("Error starting Virtual Machine Manager")
-    errmsg = _("Error starting Virtual Machine Manager: %(error)s") % {"error": msg}
+    title = _("Error starting L3337 virt-manager")
+    errmsg = _("Error starting L3337 virt-manager: %(error)s") % {"error": msg}
     err.show_err(errmsg, details=details, title=title, modal=True, debug=False)
 
 
@@ -256,7 +256,7 @@ def main():
 
     from .engine import vmmEngine
 
-    Gtk.Window.set_default_icon_name("virt-manager")
+    Gtk.Window.set_default_icon_name("io.github.l3337.virt-manager")
 
     show_window = None
     domain = None

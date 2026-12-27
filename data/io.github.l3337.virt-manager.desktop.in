@@ -1,8 +1,8 @@
 [Desktop Entry]
-Name=Virtual Machine Manager
+Name=L3337 virt-manager
 GenericName=Virtual machine viewer/manager
-Comment=Manage virtual machines
-Icon=virt-manager
+Comment=Alpha build: manage virtual machines
+Icon=io.github.l3337.virt-manager
 Exec=virt-manager
 Type=Application
 Terminal=false

@@ -157,11 +157,11 @@ class vmmConfig:
     def __init__(self, BuildConfig, CLITestOptions):
         self.appname = "virt-manager"
         self.appversion = BuildConfig.version
-        self.conf_dir = "/org/virt-manager/%s/" % self.appname
+        self.conf_dir = "/io/github/l3337/%s/" % self.appname
         self.ui_dir = BuildConfig.ui_dir
 
         self.conf = _SettingsWrapper(
-            "org.virt-manager.virt-manager", CLITestOptions.gsettings_keyfile
+            "io.github.l3337.virt-manager", CLITestOptions.gsettings_keyfile
         )
 
         self.CLITestOptions = CLITestOptions

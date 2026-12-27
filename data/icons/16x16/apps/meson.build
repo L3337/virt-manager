@@ -1,5 +1,5 @@
 icons = files(
-  'virt-manager.png'
+  'io.github.l3337.virt-manager.png'
 )
 
 foreach icon : icons

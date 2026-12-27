@@ -54,7 +54,7 @@ class VMMDogtailApp:
 
     def get_manager(self, check_active=True):
         if not self._manager:
-            self._manager = self.find_window("Virtual Machine Manager", check_active=check_active)
+            self._manager = self.find_window("L3337 virt-manager", check_active=check_active)
         return self._manager
 
     def find_details_window(self, vmname, click_details=False, shutdown=False):
@@ -286,7 +286,7 @@ class VMMDogtailApp:
             "org.freedesktop.DBus",
             None,
         )
-        return "org.virt-manager.virt-manager" in dbus.ListNames()
+        return "io.github.l3337.virt-manager" in dbus.ListNames()
 
     def error_if_already_running(self):
         # Ensure virt-manager isn't already running

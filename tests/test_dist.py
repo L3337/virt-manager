@@ -121,5 +121,5 @@ def test_ui_translatable_atknames():
 
 def test_appstream_validate():
     subprocess.check_call(
-        ["appstream-util", "validate", "data/org.virt_manager.virt-manager.metainfo.xml.in"]
+        ["appstream-util", "validate", "data/io.github.l3337.virt-manager.metainfo.xml.in"]
     )

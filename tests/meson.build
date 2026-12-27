@@ -7,9 +7,9 @@ lint_files = [
 spell_files = lint_files + [
   '*.md',
   'man/*.rst',
-  'data/org.virt-manager.virt-manager.gschema.xml',
-  'data/org.virt_manager.virt-manager.metainfo.xml.in',
-  'data/virt-manager.desktop.in',
+  'data/io.github.l3337.virt-manager.gschema.xml',
+  'data/io.github.l3337.virt-manager.metainfo.xml.in',
+  'data/io.github.l3337.virt-manager.desktop.in',
   'virt-manager.spec.in',
 ]
 

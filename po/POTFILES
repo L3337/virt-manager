@@ -1,5 +1,5 @@
-data/org.virt_manager.virt-manager.metainfo.xml.in
-data/virt-manager.desktop.in
+data/io.github.l3337.virt-manager.metainfo.xml.in
+data/io.github.l3337.virt-manager.desktop.in
 ui/about.ui
 ui/addhardware.ui
 ui/addstorage.ui
