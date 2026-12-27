@@ -47,8 +47,8 @@ jobs:
         meson dist -C build
         rpmbuild -tb build/meson-dist/virt-manager*.tar.xz
         dnf install -y \
-          ~/rpmbuild/RPMS/noarch/virt-install*.rpm \
-          ~/rpmbuild/RPMS/noarch/virt-manager-common*.rpm
+          ~/rpmbuild/RPMS/noarch/l3337-virt-manager-common*.rpm \
+          ~/rpmbuild/RPMS/noarch/l3337-virt-manager-[0-9]*.rpm
 
     - name: Run test suite and generate coverage report
       run: |

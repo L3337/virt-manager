@@ -1,6 +1,7 @@
 virtmanager_lib_sources = files(
   '__init__.py',
   'connectauth.py',
+  'flatpak.py',
   'graphwidgets.py',
   'inspection.py',
   'keyring.py',

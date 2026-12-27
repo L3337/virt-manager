@@ -4,7 +4,6 @@
 # This work is licensed under the GNU GPLv2 or later.
 # See the COPYING file in the top-level directory.
 
-import glob
 import os
 import urllib.parse
 
@@ -12,6 +11,7 @@ from gi.repository import Gtk
 
 from virtinst import log
 
+from .lib import flatpak
 from .lib import uiutil
 from .baseclass import vmmGObjectUI
 from .connmanager import vmmConnectionManager
@@ -25,20 +25,20 @@ def _default_uri():  # pragma: no cover
             return "xen:///"
 
     if (
-        os.path.exists("/usr/bin/qemu")
-        or os.path.exists("/usr/bin/qemu-kvm")
-        or os.path.exists("/usr/bin/kvm")
-        or os.path.exists("/usr/libexec/qemu-kvm")
-        or glob.glob("/usr/bin/qemu-system-*")
+        flatpak.host_exists("/usr/bin/qemu")
+        or flatpak.host_exists("/usr/bin/qemu-kvm")
+        or flatpak.host_exists("/usr/bin/kvm")
+        or flatpak.host_exists("/usr/libexec/qemu-kvm")
+        or flatpak.host_glob("/usr/bin/qemu-system-*")
     ):
         return "qemu:///system"
 
-    if os.path.exists("/usr/lib/libvirt/libvirt_lxc") or os.path.exists(
+    if flatpak.host_exists("/usr/lib/libvirt/libvirt_lxc") or flatpak.host_exists(
         "/usr/lib64/libvirt/libvirt_lxc"
     ):
         return "lxc:///"
 
-    if os.path.exists("/usr/sbin/bhyve"):
+    if flatpak.host_exists("/usr/sbin/bhyve"):
         return "bhyve:///system"
     return None
 

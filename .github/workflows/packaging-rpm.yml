@@ -1,0 +1,48 @@
+name: Build RPM
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+jobs:
+  rpm:
+    runs-on: ubuntu-latest
+    container:
+      image: fedora:latest
+
+    steps:
+    - name: Install RPM build tools
+      run: |
+        dnf install -y \
+          git-core \
+          rpm-build \
+          dnf-plugins-core \
+          gettext \
+          gobject-introspection \
+          python3-devel \
+          python3-docutils \
+          meson
+
+    - uses: actions/checkout@v7
+
+    - name: Build renamed RPM
+      run: |
+        git config --global --add safe.directory $PWD
+        meson setup build \
+          -Dupdate-icon-cache=false \
+          -Dcompile-schemas=false \
+          -Dtests=disabled
+        meson dist -C build
+        rpmbuild -tb build/meson-dist/virt-manager*.tar.xz
+        rpm -qip ~/rpmbuild/RPMS/noarch/l3337-virt-manager-[0-9]*.rpm
+        rpm -qlp ~/rpmbuild/RPMS/noarch/l3337-virt-manager-[0-9]*.rpm
+        mkdir -p "$GITHUB_WORKSPACE/rpm-out"
+        cp ~/rpmbuild/RPMS/noarch/*.rpm "$GITHUB_WORKSPACE/rpm-out/"
+
+    - name: Upload RPM artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: l3337-virt-manager-rpm
+        path: rpm-out/*.rpm
+

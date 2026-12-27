@@ -1,6 +1,7 @@
 scripts = [
   'make_bin_wrapper.py',
   'meson_dist.py',
+  'relocate_locales.py',
 ]
 
 foreach name : scripts

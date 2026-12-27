@@ -67,8 +67,13 @@ class _BuildConfig:
             self.icon_dir = os.path.join(_srcdir, "data")
             self.gsettings_dir = self.icon_dir
         else:  # pragma: no cover
-            self.ui_dir = os.path.join(prefix, "share", "virt-manager", "ui")
-            self.icon_dir = os.path.join(prefix, "share", "virt-manager", "icons")
+            pkgdatadir = _get_param("pkgdatadir", "virt-manager")
+            if pkgdatadir != "virt-manager":
+                # Keep translations out of /usr/share/locale so a renamed
+                # install can sit beside stock virt-manager.
+                self.gettext_dir = os.path.join(prefix, "share", pkgdatadir, "locale")
+            self.ui_dir = os.path.join(prefix, "share", pkgdatadir, "ui")
+            self.icon_dir = os.path.join(prefix, "share", pkgdatadir, "icons")
             self.gsettings_dir = os.path.join(prefix, "share", "glib-2.0", "schemas")
 
 

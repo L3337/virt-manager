@@ -12,3 +12,9 @@
 /data/gschemas.compiled
 
 /coverage.xml
+
+/packaging/flatpak/source
+/packaging/flatpak/build
+/packaging/flatpak/repo
+/packaging/flatpak/flatpak-builder
+/packaging/flatpak/.flatpak-builder

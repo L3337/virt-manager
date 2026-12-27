@@ -160,7 +160,7 @@ class vmmOverlayToolbar:
         # Minimize button
         self._minimize_button = Gtk.ToolButton()
         self._minimize_button.set_label(_("Minimize"))
-        self._minimize_button.set_icon_name("window-minimize")
+        self._minimize_button.set_icon_name("vm_window_minimize-symbolic")
         self._minimize_button.set_tooltip_text(_("Minimize window"))
         self._minimize_button.set_no_show_all(True)
         self._minimize_button.get_accessible().set_name("Fullscreen Minimize")
@@ -170,7 +170,7 @@ class vmmOverlayToolbar:
         # Exit button
         button = Gtk.ToolButton()
         button.set_label(_("Leave Fullscreen"))
-        button.set_icon_name("view-restore")
+        button.set_icon_name("vm_view_restore-symbolic")
         button.set_tooltip_text(_("Leave fullscreen"))
         button.show()
         button.get_accessible().set_name("Fullscreen Exit")

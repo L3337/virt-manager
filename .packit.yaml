@@ -1,8 +1,12 @@
+# Packit previously built upstream virt-manager COPR packages from this tree.
+# This fork publishes a renamed side-by-side RPM instead, so automatic
+# Packit COPR builds are disabled until a dedicated COPR project exists.
+#
 # See the documentation for more information:
 # https://packit.dev/docs/configuration/
 
 upstream_package_name: virt-manager
-downstream_package_name: virt-manager
+downstream_package_name: l3337-virt-manager
 
 specfile_path: build/virt-manager.spec
 
@@ -17,10 +21,4 @@ actions:
   post-upstream-clone:
     - meson setup build -Dupdate-icon-cache=false -Dcompile-schemas=false -Dtests=disabled
 
-jobs:
-  - job: copr_build
-    # Run on every PR
-    trigger: pull_request
-    # Defaults to x86_64 unless architecture is explicitly specified
-    targets:
-      - fedora-all
+jobs: []
