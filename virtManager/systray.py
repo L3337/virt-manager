@@ -111,11 +111,11 @@ class _SystrayIndicator(_Systray):  # pragma: no cover
 
     def __init__(self):
         self._icon = AppIndicator3.Indicator.new(
-            "virt-manager", "virt-manager", AppIndicator3.IndicatorCategory.APPLICATION_STATUS
+            "virt-manager", "io.github.l3337.virt-manager", AppIndicator3.IndicatorCategory.APPLICATION_STATUS
         )
 
     def set_menu(self, menu):
-        hide_item = Gtk.MenuItem.new_with_mnemonic(_("_Show Virtual Machine Manager"))
+        hide_item = Gtk.MenuItem.new_with_mnemonic(_("_Show L3337 virt-manager"))
         hide_item.connect("activate", _toggle_manager)
         hide_item.show()
         menu.insert(hide_item, len(menu.get_children()) - 1)
@@ -142,10 +142,10 @@ class _SystrayStatusIcon(_Systray):  # pragma: no cover
 
     def __init__(self):
         self._icon = Gtk.StatusIcon()
-        self._icon.set_property("icon-name", "virt-manager")
+        self._icon.set_property("icon-name", "io.github.l3337.virt-manager")
         self._icon.connect("activate", _toggle_manager)
         self._icon.connect("popup-menu", self._popup_cb)
-        self._icon.set_tooltip_text(_("Virtual Machine Manager"))
+        self._icon.set_tooltip_text(_("L3337 virt-manager"))
         self._menu = None
 
     def is_embedded(self):

@@ -201,7 +201,7 @@ def connect_error(conn, errmsg, tb, warnconsole):
     details += "Libvirt URI is: %s\n\n" % conn.get_uri()
     details += tb
 
-    title = _("Virtual Machine Manager Connection Failure")
+    title = _("L3337 virt-manager Connection Failure")
 
     ConnectError = collections.namedtuple("ConnectError", ["msg", "details", "title"])
     return ConnectError(msg, details, title)

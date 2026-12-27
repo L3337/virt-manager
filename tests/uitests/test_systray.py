@@ -15,7 +15,7 @@ def testSystrayFake(app):
 
     systray = app.root.find("vmm-fake-systray", check_active=False)
     systray.grab_focus()
-    manager = app.root.find("Virtual Machine Manager", check_active=False)
+    manager = app.root.find("L3337 virt-manager", check_active=False)
 
     # Add a connection to trigger systray update
     uri = tests.utils.URIs.kvm_x86
@@ -99,7 +99,7 @@ def testSystrayToggle(app):
 
     systray = app.root.find("vmm-fake-systray", check_active=False)
     systray.grab_focus()
-    manager = app.root.find("Virtual Machine Manager", check_active=False)
+    manager = app.root.find("L3337 virt-manager", check_active=False)
     manager.grab_focus()
 
     manager.find("Edit", "menu").click()

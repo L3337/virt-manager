@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>org.virt_manager.virt-manager</id>
+  <id>io.github.l3337.virt-manager</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-2.0+</project_license>
-  <name>Virtual Machine Manager</name>
-  <developer id="org.virt_manager">
-    <name>The Virtual Machine Manager contributors</name>
+  <name>L3337 virt-manager</name>
+  <developer id="io.github.l3337">
+    <name>L3337</name>
   </developer>
-  <summary>Graphically manage KVM, Xen, or LXC via libvirt</summary>
+  <summary>Alpha build: graphically manage KVM, Xen, or LXC via libvirt</summary>
   <description>
     <p>
-   Virtual Machine Manager provides a graphical tool for administering virtual
-   machines for KVM, Xen, and LXC. Start, stop, add or remove virtual devices,
-   connect to a graphical or serial console, and see resource usage statistics
-   for existing VMs on local or remote machines. Uses libvirt as the backend
-   management API.
+   L3337 virt-manager is an alpha fork of Virtual Machine Manager. It provides
+   a graphical tool for administering virtual machines for KVM, Xen, and LXC.
+   Start, stop, add or remove virtual devices, connect to a graphical or serial
+   console, and see resource usage statistics for existing VMs on local or
+   remote machines. Uses libvirt as the backend management API.
   </p>
   </description>
   <screenshots>
@@ -31,9 +31,8 @@
       <caption>Graphical console connection for a virtual machine</caption>
     </screenshot>
   </screenshots>
-  <url type="homepage">https://www.virt-manager.org/</url>
-  <url type="bugtracker">https://github.com/virt-manager/virt-manager/issues/new/choose</url>
-  <url type="translate">https://translate.fedoraproject.org/projects/virt-manager/virt-manager/</url>
+  <url type="homepage">https://github.com/L3337/virt-manager</url>
+  <url type="bugtracker">https://github.com/L3337/virt-manager/issues</url>
   <translation type="gettext">virt-manager</translation>
   <keywords>
     <keyword>virtualization</keyword>
@@ -43,9 +42,9 @@
   </keywords>
   <content_rating type="oars-1.1"/>
   <provides>
-    <id>virt-manager.desktop</id>
+    <id>io.github.l3337.virt-manager.desktop</id>
   </provides>
-  <launchable type="desktop-id">virt-manager.desktop</launchable>
+  <launchable type="desktop-id">io.github.l3337.virt-manager.desktop</launchable>
   <releases>
     <release version="5.1.0" date="2025-08-26"/>
     <release version="5.0.0" date="2024-11-26"/>

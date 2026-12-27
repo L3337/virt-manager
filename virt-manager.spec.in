@@ -12,7 +12,7 @@ Version: @VERSION@
 Release: 1%{?dist}
 %global verrel %{version}-%{release}
 
-Summary: Desktop tool for managing virtual machines via libvirt
+Summary: Alpha desktop tool for managing virtual machines via libvirt
 License: GPL-2.0-or-later
 BuildArch: noarch
 URL: https://virt-manager.org/
@@ -147,9 +147,9 @@ machine).
 %{_datadir}/%{name}/icons
 %{_datadir}/icons/hicolor/*/apps/*
 
-%{_datadir}/applications/%{name}.desktop
-%{_datadir}/glib-2.0/schemas/org.virt-manager.virt-manager.gschema.xml
-%{_datadir}/metainfo/org.virt_manager.virt-manager.metainfo.xml
+%{_datadir}/applications/io.github.l3337.virt-manager.desktop
+%{_datadir}/glib-2.0/schemas/io.github.l3337.virt-manager.gschema.xml
+%{_datadir}/metainfo/io.github.l3337.virt-manager.metainfo.xml
 
 
 %files common -f %{name}.lang

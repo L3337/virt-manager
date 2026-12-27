@@ -207,7 +207,7 @@ class vmmEngine(vmmGObject):
             self._application.add_window(Gtk.Window())
 
     def _init_gtk_application(self):
-        self._application = Gtk.Application(application_id="org.virt-manager.virt-manager", flags=0)
+        self._application = Gtk.Application(application_id="io.github.l3337.virt-manager", flags=0)
         self._application.register(None)
         self._application.connect("activate", self._on_gtk_application_activated)
 

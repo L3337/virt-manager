@@ -1,11 +1,11 @@
 fs = import('fs')
 
-desktop_file = files('virt-manager.desktop.in')
+desktop_file = files('io.github.l3337.virt-manager.desktop.in')
 
-metainfo_file = files('org.virt_manager.virt-manager.metainfo.xml.in')
+metainfo_file = files('io.github.l3337.virt-manager.metainfo.xml.in')
 
 install_data(
-  'org.virt-manager.virt-manager.gschema.xml',
+  'io.github.l3337.virt-manager.gschema.xml',
   install_dir: datadir / 'glib-2.0' / 'schemas',
 )
 
