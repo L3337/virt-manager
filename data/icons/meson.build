@@ -6,6 +6,7 @@ subdir('24x24')
 subdir('32x32')
 subdir('48x48')
 subdir('256x256')
+subdir('scalable')
 
 foreach icon : install_icons
   if icon['cat'] == 'apps'

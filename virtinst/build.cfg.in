@@ -1,5 +1,6 @@
 [config]
 version = @version@
 prefix = @prefix@
+pkgdatadir = @pkgdatadir@
 default_graphics = @default_graphics@
 default_hvs = @default_hvs@

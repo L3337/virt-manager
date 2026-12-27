@@ -2,12 +2,14 @@
 
 %global default_hvs         "qemu,xen,lxc"
 %global have_spice          %{defined fedora}
+%global app_command         l3337-virt-manager
+%global pkgdatadir          l3337-virt-manager
 
 
 
 # End local config
 
-Name: virt-manager
+Name: l3337-virt-manager
 Version: @VERSION@
 Release: 1%{?dist}
 %global verrel %{version}-%{release}
@@ -15,11 +17,10 @@ Release: 1%{?dist}
 Summary: Alpha desktop tool for managing virtual machines via libvirt
 License: GPL-2.0-or-later
 BuildArch: noarch
-URL: https://virt-manager.org/
-Source0: https://releases.pagure.org/%{name}/%{name}-%{version}.tar.xz
+URL: https://github.com/L3337/virt-manager
+Source0: virt-manager-%{version}.tar.xz
 
-
-Requires: virt-manager-common = %{verrel}
+Requires: %{name}-common = %{verrel}
 Requires: python3-gobject >= 3.31.3
 Requires: gtk3 >= 3.22.0
 Requires: libvirt-glib >= 0.0.9
@@ -65,15 +66,17 @@ BuildRequires: meson
 
 
 %description
-Virtual Machine Manager provides a graphical tool for administering virtual
-machines for KVM, Xen, and LXC. Start, stop, add or remove virtual devices,
-connect to a graphical or serial console, and see resource usage statistics
-for existing VMs on local or remote machines. Uses libvirt as the backend
-management API.
+L3337 virt-manager is an alpha fork of Virtual Machine Manager. It provides
+a graphical tool for administering virtual machines for KVM, Xen, and LXC.
+Start, stop, add or remove virtual devices, connect to a graphical or serial
+console, and see resource usage statistics for existing VMs on local or
+remote machines. Uses libvirt as the backend management API.
+
+This package installs beside the distribution virt-manager package.
 
 
 %package common
-Summary: Common files used by the different Virtual Machine Manager interfaces
+Summary: Common files used by L3337 virt-manager
 
 Requires: python3-argcomplete
 Requires: python3-libvirt
@@ -86,29 +89,11 @@ Requires: python3-gobject-base
 Requires: xorriso
 
 %description common
-Common files used by the different virt-manager interfaces, as well as
-virt-install related tools.
-
-
-%package -n virt-install
-Summary: Utilities for installing virtual machines
-
-Requires: virt-manager-common = %{verrel}
-# For 'virsh console'
-Requires: libvirt-client
-
-Provides: virt-install
-Provides: virt-clone
-Provides: virt-xml
-
-%description -n virt-install
-Package includes several command line utilities, including virt-install
-(build and install new VMs) and virt-clone (clone an existing virtual
-machine).
+Common files used by L3337 virt-manager.
 
 
 %prep
-%autosetup -p1
+%autosetup -n virt-manager-%{version} -p1
 
 
 %build
@@ -119,6 +104,9 @@ machine).
 %meson \
     -Ddefault-hvs=%{default_hvs} \
     %{?_default_graphics} \
+    -Dapp-command=%{app_command} \
+    -Dpkgdatadir=%{pkgdatadir} \
+    -Dinstall-cli=false \
     -Dupdate-icon-cache=false \
     -Dcompile-schemas=false \
     -Dtests=disabled
@@ -127,24 +115,22 @@ machine).
 %install
 %meson_install
 
-%find_lang %{name}
-
 %if 0%{?py_byte_compile:1}
 # https://docs.fedoraproject.org/en-US/packaging-guidelines/Python_Appendix/#manual-bytecompilation
-%py_byte_compile %{__python3} %{buildroot}%{_datadir}/virt-manager/
+%py_byte_compile %{__python3} %{buildroot}%{_datadir}/%{pkgdatadir}/
 %endif
 
 
 
 %files
-%{_bindir}/%{name}
+%{_bindir}/%{app_command}
 
-%{_mandir}/man1/%{name}.1*
+%{_mandir}/man1/%{app_command}.1*
 
-%{_datadir}/%{name}/ui
-%{_datadir}/%{name}/virtManager
+%{_datadir}/%{pkgdatadir}/ui
+%{_datadir}/%{pkgdatadir}/virtManager
 
-%{_datadir}/%{name}/icons
+%{_datadir}/%{pkgdatadir}/icons
 %{_datadir}/icons/hicolor/*/apps/*
 
 %{_datadir}/applications/io.github.l3337.virt-manager.desktop
@@ -152,23 +138,10 @@ machine).
 %{_datadir}/metainfo/io.github.l3337.virt-manager.metainfo.xml
 
 
-%files common -f %{name}.lang
+%files common
 %license COPYING
 %doc README.md NEWS.md
 
-%dir %{_datadir}/%{name}
-%{_datadir}/%{name}/virtinst
-
-
-%files -n virt-install
-%{_mandir}/man1/virt-install.1*
-%{_mandir}/man1/virt-clone.1*
-%{_mandir}/man1/virt-xml.1*
-
-%{_datadir}/bash-completion/completions/virt-install
-%{_datadir}/bash-completion/completions/virt-clone
-%{_datadir}/bash-completion/completions/virt-xml
-
-%{_bindir}/virt-install
-%{_bindir}/virt-clone
-%{_bindir}/virt-xml
+%dir %{_datadir}/%{pkgdatadir}
+%{_datadir}/%{pkgdatadir}/locale
+%{_datadir}/%{pkgdatadir}/virtinst

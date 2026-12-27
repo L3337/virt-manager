@@ -9,6 +9,8 @@ import subprocess
 
 from virtinst import log
 
+from .lib import flatpak
+
 
 DRIVER_VIRGL = "virgl"
 DRIVER_VENUS = "venus"
@@ -274,8 +276,12 @@ def find_render_server():
     found = shutil.which("virgl_render_server")
     if found:
         return found
+    found = flatpak.host_which("virgl_render_server")
+    if found:
+        return found
     for path in _RENDER_SERVER_PATHS:
-        if os.path.isfile(path) and os.access(path, os.X_OK):
+        mapped = flatpak.host_fs_path(path)
+        if os.path.isfile(mapped) and os.access(mapped, os.X_OK):
             return path
     return None
 
@@ -320,7 +326,7 @@ def read_seccomp_sandbox(conn):
 
     conf = qemu_conf_path(conn)
     try:
-        with open(conf, "r") as handle:
+        with open(flatpak.host_fs_path(conf), "r") as handle:
             text = handle.read()
     except FileNotFoundError:
         return True
@@ -390,11 +396,15 @@ def _drm_driver_for_node(rendernode):
 
 
 def _qemu_device_help(emulator):
-    if not emulator or not os.path.exists(emulator):
+    if not emulator:
+        return None
+    if not flatpak.in_flatpak() and not os.path.exists(emulator):
+        return None
+    if flatpak.in_flatpak() and not flatpak.host_exists(emulator):
         return None
     for dev in ["virtio-vga-gl", "virtio-gpu-gl", "virtio-gpu"]:
         try:
-            out = subprocess.check_output(
+            out = flatpak.run_host_command(
                 [emulator, "-device", "%s,help" % dev],
                 stderr=subprocess.STDOUT,
                 timeout=5,

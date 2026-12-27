@@ -9,7 +9,8 @@ python3 = python.find_installation('python3')
 prefix = get_option('prefix')
 datadir = prefix / get_option('datadir')
 bindir = prefix / get_option('bindir')
-pkgdir = datadir / 'virt-manager'
+pkgdir = datadir / get_option('pkgdatadir')
+app_command = get_option('app-command')
 
 # figure out if we are building from git
 git = run_command('test', '-e', '.git', check: false).returncode() == 0
@@ -22,11 +23,16 @@ subdir('virtinst')
 subdir('virtManager')
 subdir('po')
 
-bin_data = [
-  {'pkgname': 'virtinst', 'filename': 'virtinstall', 'toolname': 'virt-install'},
-  {'pkgname': 'virtinst', 'filename': 'virtclone', 'toolname': 'virt-clone'},
-  {'pkgname': 'virtinst', 'filename': 'virtxml', 'toolname': 'virt-xml'},
-  {'pkgname': 'virtManager', 'filename': 'virtmanager', 'toolname': 'virt-manager'},
+bin_data = []
+if get_option('install-cli')
+  bin_data += [
+    {'pkgname': 'virtinst', 'filename': 'virtinstall', 'toolname': 'virt-install'},
+    {'pkgname': 'virtinst', 'filename': 'virtclone', 'toolname': 'virt-clone'},
+    {'pkgname': 'virtinst', 'filename': 'virtxml', 'toolname': 'virt-xml'},
+  ]
+endif
+bin_data += [
+  {'pkgname': 'virtManager', 'filename': 'virtmanager', 'toolname': app_command},
 ]
 
 foreach bin : bin_data
@@ -45,6 +51,10 @@ gnome.post_install(
   glib_compile_schemas: get_option('compile-schemas'),
   gtk_update_icon_cache: get_option('update-icon-cache'),
 )
+
+if get_option('pkgdatadir') != 'virt-manager'
+  meson.add_install_script(relocate_locales_prog.full_path(), get_option('pkgdatadir'))
+endif
 
 if git
   spec_conf = configuration_data({

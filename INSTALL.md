@@ -81,6 +81,44 @@ sudo pacman -S \
   gcc pkgconf gobject-introspection cairo libvirt
 ```
 
+## Alpha tester packages
+
+This tree is an alpha fork named **L3337 virt-manager**. The public packages
+install beside distribution virt-manager. Local virtual machines still need
+host libvirt and QEMU, and testers should connect to `qemu:///system`.
+
+### Flatpak
+
+The Flatpak is the main public try-it path. It talks to the host
+`qemu:///system` libvirt instance and does not use the Flathub QEMU session
+extension.
+
+```sh
+packaging/flatpak/build.sh
+packaging/flatpak/install.sh
+flatpak run io.github.l3337.virt-manager
+```
+
+The local repo contains only this app. `install.sh` adds the Flathub remote
+if needed, installs `org.freedesktop.Platform` 25.08, and then installs
+`io.github.l3337.virt-manager`.
+
+A published Flatpak remote can replace the local repo path later. Until then,
+build from this checkout.
+
+### Fedora COPR
+
+The Fedora package is named `l3337-virt-manager` and installs
+`/usr/bin/l3337-virt-manager`. It does not replace `/usr/bin/virt-manager`.
+
+After the COPR project exists:
+
+```sh
+sudo dnf copr enable l3337/virt-manager
+sudo dnf install l3337-virt-manager
+l3337-virt-manager
+```
+
 ## Install with Meson
 
 To install the software into `/usr/local` (usually), you can do:

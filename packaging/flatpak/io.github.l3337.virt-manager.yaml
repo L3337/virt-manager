@@ -1,0 +1,565 @@
+app-id: io.github.l3337.virt-manager
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+command: virt-manager
+finish-args:
+  # USB device redirection
+  - --device=all
+  # Access to various folders that might be shared to VMs
+  - --filesystem=xdg-documents
+  - --filesystem=xdg-download
+  - --filesystem=xdg-music
+  - --filesystem=xdg-pictures
+  - --filesystem=xdg-public-share
+  - --filesystem=xdg-videos
+  # Access to the UNIX socket for the local libvirtd system instance
+  - --filesystem=/run/libvirt
+  # Access to the UNIX socket for the local libvirtd session instance
+  - --filesystem=xdg-run/libvirt
+  # Access to ssh configuration and keys
+  - --filesystem=~/.ssh
+  # Access to ssh-agent pid and socket
+  - --socket=ssh-auth
+  # Host OS and config are needed for QEMU, qemu.conf, and graphics probes
+  - --filesystem=host-os:ro
+  - --filesystem=host-etc:ro
+  # KDE stores the GTK dark color scheme in ~/.config/gtk-3.0. Flatpak
+  # remaps XDG_CONFIG_HOME, so the sandbox needs this directory to pick
+  # up colors.css, gtk.css, and settings.ini.
+  - --filesystem=xdg-config/gtk-3.0:ro
+  # Host disk paths must stay real host paths for qemu:///system
+  - --filesystem=home
+  # Allow host QEMU property probes through flatpak-spawn --host
+  - --talk-name=org.freedesktop.Flatpak
+  - --own-name=io.github.l3337.virt-manager
+  - --share=ipc
+  - --share=network
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --socket=wayland
+  # virt-manager implements fetching secrets over dbus without importing libsecret, so no added dependency
+  - --talk-name=org.freedesktop.secrets
+  - --talk-name=org.kde.StatusNotifierWatcher
+  # TODO: figure out if notifications is needed
+  #- --talk-name=org.freedesktop.Notifications
+  # TODO: also enable pcsc and cups?
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/applications/mimeinfo.cache
+  - /share/bash-completion
+  - /share/icons/hicolor/icon-theme.cache
+  - /share/man
+  - /share/pkgconfig
+  - '*.la'
+modules:
+  - name: virt-manager
+    buildsystem: meson
+    config-opts:
+      - -Dtests=disabled
+    sources:
+      - type: dir
+        path: source
+
+    modules:
+      - shared-modules/intltool/intltool-0.51.json
+      - shared-modules/libayatana-appindicator/libayatana-appindicator-gtk3.json
+
+      - name: pygobject
+        buildsystem: meson
+        sources:
+          - type: archive
+            url: https://download.gnome.org/sources/pygobject/3.59/pygobject-3.59.0.tar.gz
+            sha256: 62fc52cba426017137bbb2f5ec15e08f9684bd54599075769776c19c90ce7b90
+            x-checker-data:
+              type: gnome
+              name: pygobject
+              stable-only: true
+        modules:
+          - name: pycairo
+            buildsystem: meson
+            sources:
+              - type: archive
+                url: https://github.com/pygobject/pycairo/releases/download/v1.29.2/pycairo-1.29.2.tar.gz
+                sha256: 3e69fff74fe64f5ba2dfa31f67c6bdf26413342574047437d2ac520d35e9a489
+                x-checker-data:
+                  type: json
+                  url: https://api.github.com/repos/pygobject/pycairo/releases/latest
+                  version-query: |
+                    .tag_name | sub("^v"; "")
+                  url-query: |
+                    .assets | map(select(.name=="pycairo-\($version).tar.gz")) | first | .browser_download_url
+
+      - name: xorriso
+        buildsystem: autotools
+        sources:
+          - type: archive
+            url: https://www.gnu.org/software/xorriso/xorriso-1.5.8.pl02.tar.gz
+            sha256: b1455ecafbf0692ddafe1d71002a96f2ce2d77f4deae602678261ce033f97bc8
+            x-checker-data:
+              type: anitya
+              project-id: 13270
+              stable-only: true
+              url-template: https://www.gnu.org/software/xorriso/xorriso-$version.tar.gz
+
+      - name: libvirt
+        buildsystem: meson
+        build-options:
+          cflags: -I/app/include/tirpc
+        config-opts:
+          - --libexec=/app/lib/libvirt
+          - --sbindir=/app/bin
+          - --localstatedir=/var
+          - -Ddriver_qemu=enabled
+          - -Drunstatedir=/run
+          - -Drpath=enabled
+          - -Dqemu_user=qemu
+          - -Dqemu_group=qemu
+          - -Dqemu_datadir=/app/lib/extensions/share/qemu
+          - -Ddocs=enabled
+          - -Dtests=disabled
+          - -Dstorage_mpath=disabled
+          - -Dfirewalld=disabled
+          - -Dfirewalld_zone=disabled
+          - -Dinit_script=none
+          - -Dsysctl_config=disabled
+          - -Dlibssh=enabled
+          - -Dlibssh2=enabled
+        sources:
+          - type: archive
+            url: https://libvirt.org/sources/libvirt-12.10.0.tar.xz
+            sha256: 1971a88810afa93f9b82699e6c4a948664edef5aa91b19f1ffacb98b7093c588
+            x-checker-data:
+              type: anitya
+              project-id: 13830
+              stable-only: true
+              url-template: https://libvirt.org/sources/libvirt-$version.tar.xz
+              is-important: true
+          - type: patch
+            path: patches/libvirt-use-monitor-in-xdg-runtime-dir.patch
+        cleanup:
+          - /etc/logrotate.d
+          - /share/doc
+        modules:
+          - name: json-c
+            buildsystem: cmake-ninja
+            config-opts:
+              - -DENABLE_THREADING=ON
+              - -DDISABLE_WERROR=ON
+              - -DBUILD_TESTING=OFF
+            sources:
+              - type: archive
+                url: https://s3.amazonaws.com/json-c_releases/releases/json-c-0.18.tar.gz
+                sha256: 876ab046479166b869afc6896d288183bbc0e5843f141200c677b3e8dfb11724
+              - type: patch
+                path: patches/json-c-c56fbb30f56ebf8dd9b79746875598a61d8c62ee.patch
+          - name: libnl
+            config-opts:
+              - --enable-cli=no
+              - --disable-static
+            sources:
+              - type: archive
+                url: https://github.com/thom311/libnl/releases/download/libnl3_12_0/libnl-3.12.0.tar.gz
+                sha256: fc51ca7196f1a3f5fdf6ffd3864b50f4f9c02333be28be4eeca057e103c0dd18
+                x-checker-data:
+                  type: json
+                  url: https://api.github.com/repos/thom311/libnl/releases/latest
+                  version-query: .tag_name | ( sub("^libnl"; "") | gsub("_"; ".")
+                    )
+                  url-query: .assets[] | select(.name=="libnl-" + $version + ".tar.gz")
+                    | .browser_download_url
+            cleanup:
+              - /etc
+              - /share/man
+          - name: libtirpc
+            config-opts:
+              - --disable-gssapi
+            sources:
+              - type: archive
+                url: https://downloads.sourceforge.net/sourceforge/libtirpc/libtirpc-1.3.8.tar.bz2
+                sha256: 8839959bfcc7a0f4c609d8e4f53f1c67ae33de23775ec35beb39ff15adf11920
+                x-checker-data:
+                  type: anitya
+                  project-id: 1740
+                  stable-only: true
+                  url-template: https://downloads.sourceforge.net/sourceforge/libtirpc/libtirpc-$version.tar.bz2
+          - name: python-docutils
+            buildsystem: simple
+            build-commands:
+              - pip3 install --verbose --exists-action=i --no-index --find-links="file://${PWD}"
+                --prefix=${FLATPAK_DEST} "docutils"
+            sources:
+              - type: file
+                url: https://files.pythonhosted.org/packages/32/91/30151a39f7570f448ed84529390628a651d7f27c87d73c9b887f8189695e/docutils-0.23-py3-none-any.whl
+                sha256: 25d013af9bf23bc1c7b2b093dff4208166c53a94786c9e447808335ef1185fea
+                x-checker-data:
+                  type: pypi
+                  name: docutils
+                  packagetype: bdist_wheel
+            cleanup:
+              - '*'
+          - name: rpcsvc-proto
+            sources:
+              - type: archive
+                url: https://github.com/thkukuk/rpcsvc-proto/archive/v1.4.4/rpcsvc-proto-1.4.4.tar.gz
+                sha256: 7988641deae8463303b6273d7af98ece09111c385d4c9134a142a5fad3cdfef8
+                x-checker-data:
+                  type: anitya
+                  project-id: 155452
+                  stable-only: true
+                  url-template: https://github.com/thkukuk/rpcsvc-proto/archive/v$version/rpcsvc-proto-$version.tar.gz
+              - type: shell
+                commands:
+                  - autoreconf -ifv
+            cleanup:
+              - '*'
+          - name: libssh
+            cleanup:
+              - /include
+              - /share
+            buildsystem: cmake-ninja
+            builddir: true
+            sources:
+              - type: archive
+                url: https://www.libssh.org/files/0.12/libssh-0.12.2.tar.xz
+                sha256: 49560f677d96e3706a904ac2de1116e25f3680937d51e5c92198fcba4a1c1e9f
+                x-checker-data:
+                  type: anitya
+                  project-id: 1729
+                  stable-only: true
+                  url-template: https://www.libssh.org/files/$major.$minor/libssh-$version.tar.xz
+                  is-important: true
+          - name: libssh2
+            buildsystem: cmake-ninja
+            config-opts:
+              - -DCMAKE_BUILD_TYPE=RelWithDebInfo
+              - -DCMAKE_C_FLAGS=-fPIC
+            sources:
+              - type: archive
+                url: https://www.libssh2.org/download/libssh2-1.11.1.tar.gz
+                sha256: d9ec76cbe34db98eec3539fe2c899d26b0c837cb3eb466a56b0f109cabf658f7
+                x-checker-data:
+                  type: anitya
+                  project-id: 1730
+                  stable-only: true
+                  url-template: https://www.libssh2.org/download/libssh2-$version.tar.gz
+                  is-important: true
+
+      - name: libvirt-glib
+        buildsystem: meson
+        config-opts:
+          - -Drpath=enabled
+          - -Ddocs=disabled
+          - -Dtests=disabled
+          - -Dintrospection=enabled
+          - -Dvapi=disabled
+        sources:
+          - type: archive
+            url: https://libvirt.org/sources/glib/libvirt-glib-5.0.0.tar.xz
+            sha256: 9bfec346382416a3575d87299bc641b2a464aa519fd9b1287e318aa43a2f3b8b
+            x-checker-data:
+              type: anitya
+              project-id: 11560
+              stable-only: true
+              url-template: https://libvirt.org/sources/glib/libvirt-glib-$version.tar.xz
+              is-important: true
+        cleanup:
+          - /share/gtk-doc
+
+      - name: libvirt-python
+        buildsystem: simple
+        build-commands:
+          - python3 setup.py build
+          - python3 setup.py install --skip-build --prefix=/app --root=/ --optimize=1
+        sources:
+          - type: archive
+            url: https://libvirt.org/sources/python/libvirt_python-12.10.0.tar.gz
+            sha256: a9ba640a820cc13ec76c6136375e15db624dbf9980acb45a823f05a7a9fb15f3
+            x-checker-data:
+              type: anitya
+              project-id: 13830
+              stable-only: true
+              url-template: https://libvirt.org/sources/python/libvirt_python-$version.tar.gz
+              is-important: true
+
+      - name: gtk-vnc
+        buildsystem: meson
+        sources:
+          - type: archive
+            url: https://download.gnome.org/sources/gtk-vnc/1.6/gtk-vnc-1.6.0.tar.xz
+            sha256: 0e1a1023f191a842e994e5d10053bbe0e76d5f5fb9ec2eb525e2f8fdea57347f
+            x-checker-data:
+              type: anitya
+              project-id: 13142
+              stable-only: true
+              url-template: https://download.gnome.org/sources/gtk-vnc/$version0.$version1/gtk-vnc-$version.tar.xz
+
+      - name: spice-gtk
+        buildsystem: meson
+        config-opts:
+          - -Dgtk_doc=disabled
+          - -Dvapi=disabled
+          - -Dusb-acl-helper-dir=/app/lib
+        sources:
+          - type: archive
+            url: https://www.spice-space.org/download/gtk/spice-gtk-0.43.tar.xz
+            sha256: cee26e5b2d22909f35b40a94398d1e863ca3962ee46494ca97aab206abc3203b
+            x-checker-data:
+              type: anitya
+              project-id: 11576
+              stable-only: true
+              url-template: https://www.spice-space.org/download/gtk/spice-gtk-$version.tar.xz
+        modules:
+          - name: python-pyparsing
+            buildsystem: simple
+            build-commands:
+              - pip3 install --verbose --exists-action=i --no-index --find-links=file://${PWD}
+                --prefix=${FLATPAK_DEST} pyparsing --no-build-isolation
+            sources:
+              - type: file
+                url: https://files.pythonhosted.org/packages/38/bb/d215ee7c73b61497b28a5503f9f53523f294fcc936762b7caf90e0c1c2b5/pyparsing-3.3.3-py3-none-any.whl
+                sha256: ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4
+                x-checker-data:
+                  type: pypi
+                  name: pyparsing
+                  packagetype: bdist_wheel
+            cleanup:
+              - '*'
+          - name: libcacard
+            sources:
+              - type: archive
+                url: https://www.spice-space.org/download/libcacard/libcacard-2.8.2.tar.xz
+                sha256: 45fc28a6ff3c7a359d4448132ca190f0a9c760540c445dba4597a5b71de40f68
+                x-checker-data:
+                  type: anitya
+                  project-id: 18776
+                  stable-only: true
+                  url-template: https://www.spice-space.org/download/libcacard/libcacard-$version.tar.xz
+          - name: phodav
+            buildsystem: meson
+            config-opts:
+              - -Dgtk_doc=disabled
+              - -Dsbindir=bin
+            sources:
+              - type: archive
+                url: https://download.gnome.org/sources/phodav/3.0/phodav-3.0.tar.xz
+                sha256: 392ec2d06d50300dcff1ef269a2a985304e29bce3520002fca29f2edc1d138d1
+                x-checker-data:
+                  type: anitya
+                  project-id: 9670
+                  stable-only: true
+                  url-template: https://download.gnome.org/sources/phodav/$version0.$version1/phodav-$version.tar.xz
+          - name: usbredir
+            buildsystem: meson
+            config-opts:
+              - --sbindir=/app/bin
+            sources:
+              - type: archive
+                url: https://spice-space.org/download/usbredir/usbredir-0.15.0.tar.xz
+                sha256: 6dc2a380277688a068191245dac2ab7063a552999d8ac3ad8e841c10ff050961
+                x-checker-data:
+                  type: anitya
+                  project-id: 16012
+                  stable-only: true
+                  url-template: https://spice-space.org/download/usbredir/usbredir-$version.tar.xz
+          - name: usbutils
+            buildsystem: meson
+            sources:
+              - type: archive
+                url: https://www.kernel.org/pub/linux/utils/usb/usbutils/usbutils-020.tar.xz
+                sha256: 20287d68fcd9ebb50a05ba0645a4af7583bd8dfc7307215ba121e4bc6d057aa1
+                x-checker-data:
+                  type: anitya
+                  project-id: 5061
+                  stable-only: true
+                  url-template: https://www.kernel.org/pub/linux/utils/usb/usbutils/usbutils-$version.tar.xz
+            modules:
+              - name: hwids
+                buildsystem: simple
+                build-commands:
+                  - for ids in pci.ids usb.ids; do install -Dm644 "$ids" /app/share/hwdata/${ids};
+                    done
+                sources:
+                  - type: archive
+                    url: https://github.com/gentoo/hwids/archive/hwids-20210613.tar.gz
+                    sha256: e28f1787290e9ea17426aa4090bbf6aca9bbc9e6cd14da232778bfaef4938bc1
+                    x-checker-data:
+                      type: anitya
+                      project-id: 233488
+                      stable-only: true
+                      url-template: https://github.com/gentoo/hwids/archive/hwids-$version.tar.gz
+          - name: spice-protocol
+            buildsystem: meson
+            sources:
+              - type: archive
+                url: https://gitlab.freedesktop.org/spice/spice-protocol/-/archive/v0.14.5/spice-protocol-v0.14.5.tar.gz
+                sha256: 1be179b3dfbb23946432275f4b7a4b59bb5e9acc25c3128bc930b8264a9f0a20
+                x-checker-data:
+                  type: anitya
+                  project-id: 14892
+                  stable-only: true
+                  url-template: https://gitlab.freedesktop.org/spice/spice-protocol/-/archive/v$version/spice-protocol-v$version.tar.gz
+          - name: python3-six
+            buildsystem: simple
+            build-commands:
+              - >-
+                pip3 install --verbose --exists-action=i --no-index
+                --find-links="file://${PWD}" --prefix=${FLATPAK_DEST} "six"
+                --no-build-isolation --ignore-installed
+            sources:
+              - type: file
+                url: >-
+                  https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl
+                sha256: 4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274
+                x-checker-data:
+                  type: pypi
+                  name: six
+                  packagetype: bdist_wheel
+
+      - name: gtksourceview4
+        buildsystem: meson
+        config-opts:
+          - -Dvapi=false
+        sources:
+          - type: archive
+            url: https://download.gnome.org/sources/gtksourceview/4.8/gtksourceview-4.8.4.tar.xz
+            sha256: 7ec9d18fb283d1f84a3a3eff3b7a72b09a10c9c006597b3fbabbb5958420a87d
+            x-checker-data:
+              type: gnome
+              name: gtksourceview
+              versions:
+                <: 5.0.0
+              version-scheme: odd-minor-is-unstable
+
+      - name: vte291
+        buildsystem: meson
+        config-opts:
+          - -Dgtk4=false
+          - -D_systemd=false
+          - -Dvapi=false
+        sources:
+          - type: archive
+            url: https://download.gnome.org/sources/vte/0.84/vte-0.84.1.tar.xz
+            sha256: aca1caa8478aebcdbb1d67897fb3511eb7601debae6810e16a15b6fa25f31ac8
+            x-checker-data:
+              type: gnome
+              name: vte
+              stable-only: true
+        cleanup:
+          - /bin
+          - /etc
+          - /lib/systemd
+          - /libexec
+          - /share/gir-1.0
+          - /share/vala
+        modules:
+          - name: fast_float
+            buildsystem: cmake-ninja
+            config-opts:
+              - -GNinja
+              - -DFASTFLOAT_TEST:BOOL=OFF
+            sources:
+              - type: archive
+                url: https://github.com/fastfloat/fast_float/archive/refs/tags/v9.0.0.tar.gz
+                sha256: cfba46a91942ccf9261a442f3e07b7b3e08f59cf50cbcaeff2c442732f2441d7
+                x-checker-data:
+                  type: anitya
+                  project-id: 214353
+                  stable-only: true
+                  url-template: https://github.com/fastfloat/fast_float/archive/refs/tags/v$version.tar.gz
+
+      - name: python3-requests
+        buildsystem: simple
+        build-commands:
+          - pip3 install --verbose --exists-action=i --no-index --find-links="file://${PWD}"
+            --prefix=${FLATPAK_DEST} "requests" --no-build-isolation
+        sources:
+          - type: file
+            url: https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl
+            sha256: 0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3
+            x-checker-data:
+              type: pypi
+              name: urllib3
+              packagetype: bdist_wheel
+          - type: file
+            url: https://files.pythonhosted.org/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl
+            sha256: ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c
+            x-checker-data:
+              type: pypi
+              name: idna
+              packagetype: bdist_wheel
+          - type: file
+            url: https://files.pythonhosted.org/packages/d2/0d/07ab8eb9b7015274353eac2add4067bde1ab1b51912bbae505392905eedd/charset_normalizer-3.5.3-py3-none-any.whl
+            sha256: 96e268b0cbda016ac519513294fcd17032264085b600abaac58b93049477e132
+            x-checker-data:
+              type: pypi
+              name: charset_normalizer
+              packagetype: bdist_wheel
+          - type: file
+            url: https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl
+            sha256: 7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f
+            x-checker-data:
+              type: pypi
+              name: certifi
+              packagetype: bdist_wheel
+          - type: file
+            url: https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl
+            sha256: 2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0
+            x-checker-data:
+              type: pypi
+              name: requests
+              packagetype: bdist_wheel
+
+      - name: libosinfo
+        buildsystem: meson
+        config-opts:
+          - -Dwith-usb-ids-path=/app/share/hwdata/usb.ids
+          - -Dwith-pci-ids-path=/app/share/hwdata/pci.ids
+          - -Denable-gtk-doc=false
+        sources:
+          - type: archive
+            url: https://gitlab.com/libosinfo/libosinfo/-/releases/v1.12.0/downloads/libosinfo-1.12.0.tar.xz
+            sha256: ad8557ece26793da43d26de565e3d68ce2ee6bfb8d0113b7cc7dfe07f6bfc6b6
+            x-checker-data:
+              type: anitya
+              project-id: 155460
+              stable-only: true
+              url-template: https://gitlab.com/libosinfo/libosinfo/-/releases/v$version/downloads/libosinfo-$version.tar.xz
+              is-important: true
+          - type: patch
+            path: patches/libosinfo-0adf38535637ec668e658d43f04f60f11f51574f.patch
+        cleanup:
+          - /share/gtk-doc
+          - /share/vala
+        modules:
+          - name: osinfo-db
+            buildsystem: simple
+            build-commands:
+              - osinfo-db-import --system osinfo-db.tar.xz
+            sources:
+              - type: file
+                url: https://gitlab.com/libosinfo/osinfo-db/-/releases/v20260812/downloads/osinfo-db-20260812.tar.xz
+                sha256: f13ed6e1e480b5266d39cad7f0010febdf0265dfc45579de2fb34543bc6b35de
+                dest-filename: osinfo-db.tar.xz
+                x-checker-data:
+                  type: anitya
+                  project-id: 226784
+                  stable-only: true
+                  url-template: https://gitlab.com/libosinfo/osinfo-db/-/releases/v$version/downloads/osinfo-db-$version.tar.xz
+                  is-important: true
+            modules:
+              - name: osinfo-db-tools
+                buildsystem: meson
+                sources:
+                  - type: archive
+                    url: https://gitlab.com/libosinfo/osinfo-db-tools/-/releases/v1.12.0/downloads/osinfo-db-tools-1.12.0.tar.xz
+                    sha256: f3315f675d18770f25dea8ed04b20b8fc80efb00f60c37ee5e815f9c3776e7f3
+                    x-checker-data:
+                      type: anitya
+                      project-id: 226782
+                      stable-only: true
+                      url-template: https://gitlab.com/libosinfo/osinfo-db-tools/-/releases/v$version/downloads/osinfo-db-tools-$version.tar.xz
+                      is-important: true
+                cleanup:
+                  - '*'

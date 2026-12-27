@@ -391,7 +391,8 @@ class vmmVMWindow(vmmGObjectUI):
             _("Leave fullscreen") if fsactive else _("Switch to fullscreen view")
         )
         self.widget("control-fullscreen-image").set_from_icon_name(
-            "view-restore" if fsactive else "view-fullscreen", Gtk.IconSize.BUTTON
+            "vm_view_restore-symbolic" if fsactive else "vm_view_fullscreen-symbolic",
+            Gtk.IconSize.BUTTON,
         )
 
         if fsactive:

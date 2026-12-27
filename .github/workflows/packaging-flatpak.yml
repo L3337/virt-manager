@@ -1,0 +1,31 @@
+name: Build Flatpak
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+jobs:
+  flatpak:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-25.08
+      options: --privileged
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Build Flatpak
+      run: |
+        packaging/flatpak/build.sh
+        flatpak build-bundle \
+          --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \
+          packaging/flatpak/repo \
+          io.github.l3337.virt-manager.flatpak \
+          io.github.l3337.virt-manager
+
+    - name: Upload Flatpak bundle
+      uses: actions/upload-artifact@v4
+      with:
+        name: l3337-virt-manager-flatpak
+        path: io.github.l3337.virt-manager.flatpak
