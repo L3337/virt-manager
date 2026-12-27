@@ -18,3 +18,8 @@
 /packaging/flatpak/repo
 /packaging/flatpak/flatpak-builder
 /packaging/flatpak/.flatpak-builder
+
+/packaging/rpm/build
+/packaging/rpm/out
+/packaging/rpm/rpmbuild
+/.copr-build
