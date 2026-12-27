@@ -267,9 +267,7 @@ class VMActionUI:
                 VMActionUI._offer_3d_fallback(src, vm, experimental, error, details)
 
             if experimental:
-                vmmAsyncJob.simple_async_noshow(
-                    vm.startup, [], src, errorintro, errorcb=errorcb
-                )
+                vmmAsyncJob.simple_async_noshow(vm.startup, [], src, errorintro, errorcb=errorcb)
             else:
                 vmmAsyncJob.simple_async_noshow(vm.startup, [], src, errorintro)
 
