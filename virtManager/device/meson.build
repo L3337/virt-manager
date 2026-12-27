@@ -6,6 +6,7 @@ virtmanager_device_sources = files(
   'mediacombo.py',
   'netlist.py',
   'tpmdetails.py',
+  'videodetails.py',
   'vsockdetails.py',
 )
 

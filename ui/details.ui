@@ -3927,70 +3927,14 @@
                                 <property name="label-xalign">0</property>
                                 <property name="shadow-type">none</property>
                                 <child>
-                                  <!-- n-columns=2 n-rows=2 -->
-                                  <object class="GtkGrid">
+                                  <object class="GtkBox" id="video-alignment">
                                     <property name="visible">True</property>
                                     <property name="can-focus">False</property>
+                                    <property name="margin-start">0</property>
+                                    <property name="margin-end">24</property>
                                     <property name="margin-top">3</property>
-                                    <property name="row-spacing">6</property>
-                                    <property name="column-spacing">6</property>
                                     <child>
-                                      <object class="GtkLabel" id="label18">
-                                        <property name="visible">True</property>
-                                        <property name="can-focus">False</property>
-                                        <property name="halign">end</property>
-                                        <property name="label" translatable="yes">M_odel:</property>
-                                        <property name="use-underline">True</property>
-                                        <property name="mnemonic-widget">video-model-text</property>
-                                      </object>
-                                      <packing>
-                                        <property name="left-attach">0</property>
-                                        <property name="top-attach">0</property>
-                                      </packing>
-                                    </child>
-                                    <child>
-                                      <object class="GtkComboBox" id="video-model">
-                                        <property name="visible">True</property>
-                                        <property name="can-focus">False</property>
-                                        <property name="has-entry">True</property>
-                                        <signal name="changed" handler="on_video_model_combo_changed" swapped="no"/>
-                                        <child internal-child="entry">
-                                          <object class="GtkEntry" id="video-model-text">
-                                            <property name="can-focus">True</property>
-                                          </object>
-                                        </child>
-                                      </object>
-                                      <packing>
-                                        <property name="left-attach">1</property>
-                                        <property name="top-attach">0</property>
-                                      </packing>
-                                    </child>
-                                    <child>
-                                      <object class="GtkLabel" id="label9">
-                                        <property name="visible">True</property>
-                                        <property name="can-focus">False</property>
-                                        <property name="halign">end</property>
-                                        <property name="label" translatable="yes">_3D acceleration:</property>
-                                        <property name="use-underline">True</property>
-                                        <property name="mnemonic-widget">video-3d</property>
-                                      </object>
-                                      <packing>
-                                        <property name="left-attach">0</property>
-                                        <property name="top-attach">1</property>
-                                      </packing>
-                                    </child>
-                                    <child>
-                                      <object class="GtkCheckButton" id="video-3d">
-                                        <property name="visible">True</property>
-                                        <property name="can-focus">True</property>
-                                        <property name="receives-default">False</property>
-                                        <property name="draw-indicator">True</property>
-                                        <signal name="toggled" handler="on_video_3d_toggled" swapped="no"/>
-                                      </object>
-                                      <packing>
-                                        <property name="left-attach">1</property>
-                                        <property name="top-attach">1</property>
-                                      </packing>
+                                      <placeholder/>
                                     </child>
                                   </object>
                                 </child>

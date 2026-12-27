@@ -913,9 +913,25 @@ class vmmDomain(vmmLibvirtObject):
 
         self._process_device_define(editdev, xmlobj, do_hotplug)
 
-    def define_video(self, devobj, do_hotplug, model=_SENTINEL, accel3d=_SENTINEL):
+    def define_video(
+        self,
+        devobj,
+        do_hotplug,
+        model=_SENTINEL,
+        accel3d=_SENTINEL,
+        blob=_SENTINEL,
+        gfxdriver=_SENTINEL,
+        hostmem_mib=_SENTINEL,
+        rendernode=_SENTINEL,
+        sync_3d=_SENTINEL,
+    ):
+        from .. import gfxdriver as gfxdriver_mod
+
         xmlobj = self._make_xmlobj_to_define()
-        editdev = self._lookup_device_to_define(xmlobj, devobj, do_hotplug)
+        # Always edit the persistent XML. qemu:override and aliases live on
+        # that document, and a running VM's live device object can otherwise
+        # allocate a second user alias during hotplug.
+        editdev = self._lookup_device_to_define(xmlobj, devobj, False)
         if not editdev:
             return  # pragma: no cover
 
@@ -931,11 +947,39 @@ class vmmDomain(vmmLibvirtObject):
             editdev.ram = None
             editdev.vgamem = None
             editdev.accel3d = None
+            editdev.blob = None
+            gfxdriver_mod.apply_video_3d(
+                xmlobj, editdev, accel3d=False, blob=False, gfxdriver="virgl"
+            )
 
-        if accel3d != _SENTINEL:
-            editdev.accel3d = accel3d
+        if accel3d != _SENTINEL or blob != _SENTINEL or gfxdriver != _SENTINEL:
+            gfxdriver_mod.apply_video_3d(
+                xmlobj,
+                editdev,
+                accel3d=None if accel3d == _SENTINEL else accel3d,
+                blob=None if blob == _SENTINEL else blob,
+                gfxdriver=None if gfxdriver == _SENTINEL else gfxdriver,
+                hostmem_mib=None if hostmem_mib == _SENTINEL else hostmem_mib,
+                rendernode=None if rendernode == _SENTINEL else rendernode,
+                sync_graphics=bool(sync_3d) and sync_3d != _SENTINEL,
+            )
 
-        self._process_device_define(editdev, xmlobj, do_hotplug)
+        if do_hotplug:
+            hotplug_dev = devobj or editdev
+            hotplug_dev.model = editdev.model
+            hotplug_dev.accel3d = editdev.accel3d
+            hotplug_dev.blob = editdev.blob
+            hotplug_dev.alias.name = editdev.alias.name
+            self.hotplug(device=hotplug_dev)
+        else:
+            self._redefine_xmlobj(xmlobj)
+
+    def define_graphics_fallback(self, mode):
+        from .. import gfxdriver as gfxdriver_mod
+
+        xmlobj = self._make_xmlobj_to_define()
+        gfxdriver_mod.apply_fallback(xmlobj, mode)
+        self._redefine_xmlobj(xmlobj)
 
     def define_watchdog(self, devobj, do_hotplug, model=_SENTINEL, action=_SENTINEL):
         xmlobj = self._make_xmlobj_to_define()
@@ -1017,6 +1061,10 @@ class vmmDomain(vmmLibvirtObject):
             editdev.source_units = newdev.source_units
             editdev.source = newdev.source
             editdev.target = newdev.target
+            editdev.binary_path = newdev.binary_path
+            editdev.binary_xattr = newdev.binary_xattr
+            editdev.binary_cache_mode = newdev.binary_cache_mode
+            editdev.binary_sandbox_mode = newdev.binary_sandbox_mode
 
         self._process_device_define(editdev, xmlobj, do_hotplug)
 

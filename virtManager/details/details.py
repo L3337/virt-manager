@@ -17,6 +17,7 @@ from ..baseclass import vmmGObjectUI
 from ..device.addstorage import vmmAddStorage
 from ..device.fsdetails import vmmFSDetails
 from ..device.gfxdetails import vmmGraphicsDetails
+from ..device.videodetails import vmmVideoDetails
 from ..device.mediacombo import vmmMediaCombo
 from ..device.netlist import vmmNetworkList
 from ..device.tpmdetails import vmmTPMDetails
@@ -351,6 +352,10 @@ class vmmDetails(vmmGObjectUI):
         self.widget("graphics-align").add(self.gfxdetails.top_box)
         self.gfxdetails.connect("changed", _e(EDIT_GFX))
 
+        self.videodetails = vmmVideoDetails(self.vm, self.builder, self.topwin)
+        self.widget("video-alignment").add(self.videodetails.top_box)
+        self.videodetails.connect("changed", _e(EDIT_VIDEO_3D))
+
         self.netlist = vmmNetworkList(self.conn, self.builder, self.topwin)
         self.widget("network-source-label-align").add(self.netlist.top_label)
         self.widget("network-source-ui-align").add(self.netlist.top_box)
@@ -436,8 +441,6 @@ class vmmDetails(vmmGObjectUI):
                 "on_network_link_state_checkbox_toggled": _e(EDIT_NET_LINKSTATE),
                 "on_network_refresh_ip_clicked": self._refresh_ip_clicked_cb,
                 "on_sound_model_combo_changed": _e(EDIT_SOUND_MODEL),
-                "on_video_model_combo_changed": self._video_model_changed_cb,
-                "on_video_3d_toggled": self._video_3d_toggled_cb,
                 "on_watchdog_model_combo_changed": _e(EDIT_WATCHDOG_MODEL),
                 "on_watchdog_action_combo_changed": _e(EDIT_WATCHDOG_ACTION),
                 "on_smartcard_mode_combo_changed": _e(EDIT_SMARTCARD_MODE),
@@ -479,6 +482,8 @@ class vmmDetails(vmmGObjectUI):
 
         self.gfxdetails.cleanup()
         self.gfxdetails = None
+        self.videodetails.cleanup()
+        self.videodetails = None
         self.fsDetails.cleanup()
         self.fsDetails = None
         self.netlist.cleanup()
@@ -784,10 +789,6 @@ class vmmDetails(vmmGObjectUI):
         # Sound model
         sound_dev = self.widget("sound-model")
         vmmAddHardware.build_sound_combo(self.vm, sound_dev)
-
-        # Video model combo
-        video_dev = self.widget("video-model")
-        vmmAddHardware.build_video_combo(self.vm, video_dev)
 
         # Watchdog model combo
         combo = self.widget("watchdog-model")
@@ -1142,15 +1143,6 @@ class vmmDetails(vmmGObjectUI):
 
     def _cpu_topology_changed_cb(self, src):
         self._sync_cpu_topology_ui()
-
-    def _video_model_changed_cb(self, src):
-        model = uiutil.get_list_selection(self.widget("video-model"))
-        uiutil.set_grid_row_visible(self.widget("video-3d"), model == "virtio")
-        self._enable_apply(EDIT_VIDEO_MODEL)
-
-    def _video_3d_toggled_cb(self, src):
-        self.widget("video-3d").set_inconsistent(False)
-        self._enable_apply(EDIT_VIDEO_3D)
 
     def _config_bootdev_selected(self):
         boot_row = self._get_config_boot_selection()
@@ -1558,13 +1550,10 @@ class vmmDetails(vmmGObjectUI):
     def _apply_video(self, devobj):
         kwargs = {}
 
-        if self._edited(EDIT_VIDEO_MODEL):
-            model = uiutil.get_list_selection(self.widget("video-model"))
-            if model:
-                kwargs["model"] = model
-
-        if self._edited(EDIT_VIDEO_3D):
-            kwargs["accel3d"] = self.widget("video-3d").get_active()
+        if self._edited(EDIT_VIDEO_MODEL) or self._edited(EDIT_VIDEO_3D):
+            if not self.videodetails.confirm_apply():
+                return False
+            kwargs = self.videodetails.get_values()
 
         return self._change_config(self.vm.define_video, kwargs, devobj=devobj)
 
@@ -2135,13 +2124,7 @@ class vmmDetails(vmmGObjectUI):
         self.widget("hostdev-rombar").set_active(rom_bar)
 
     def _refresh_video_page(self, vid):
-        model = vid.model
-        uiutil.set_list_selection(self.widget("video-model"), model)
-
-        if vid.accel3d is None:
-            self.widget("video-3d").set_inconsistent(True)
-        else:
-            self.widget("video-3d").set_active(vid.accel3d)
+        self.videodetails.set_dev(vid)
 
         if self.vm.xmlobj.devices.graphics and len(self.vm.xmlobj.devices.video) <= 1:
             self._disable_device_remove(

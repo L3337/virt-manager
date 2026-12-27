@@ -15,7 +15,7 @@ from ..baseclass import vmmGObjectUI
 from ..storagebrowse import vmmStorageBrowser
 
 
-_EDIT_FS_ENUM = range(1, 8)
+_EDIT_FS_ENUM = range(1, 12)
 (
     _EDIT_FS_TYPE,
     _EDIT_FS_DRIVER,
@@ -24,6 +24,10 @@ _EDIT_FS_ENUM = range(1, 8)
     _EDIT_FS_READONLY,
     _EDIT_FS_TARGET,
     _EDIT_FS_FORMAT,
+    _EDIT_FS_SANDBOX,
+    _EDIT_FS_XATTR,
+    _EDIT_FS_CACHE,
+    _EDIT_FS_BINARY,
 ) = _EDIT_FS_ENUM
 
 
@@ -55,6 +59,10 @@ class vmmFSDetails(vmmGObjectUI):
                 "on_fs_source_changed": _e(_EDIT_FS_SOURCE),
                 "on_fs_ram_source_changed": _e(_EDIT_FS_RAM_SOURCE),
                 "on_fs_target_changed": _e(_EDIT_FS_TARGET),
+                "on_fs_sandbox_combo_changed": _e(_EDIT_FS_SANDBOX),
+                "on_fs_xattr_combo_changed": _e(_EDIT_FS_XATTR),
+                "on_fs_cache_combo_changed": _e(_EDIT_FS_CACHE),
+                "on_fs_binary_path_changed": _e(_EDIT_FS_BINARY),
             }
         )
 
@@ -118,6 +126,35 @@ class vmmFSDetails(vmmGObjectUI):
             self.conn.is_qemu() or self.conn.is_test() or self.conn.is_lxc()
         )
 
+        uiutil.build_simple_combo(
+            self.widget("fs-sandbox-combo"),
+            [
+                [None, _("Hypervisor default")],
+                ["namespace", _("Namespace")],
+                ["chroot", _("Chroot")],
+            ],
+            sort=False,
+        )
+        uiutil.build_simple_combo(
+            self.widget("fs-xattr-combo"),
+            [
+                [None, _("Hypervisor default")],
+                [True, _("On")],
+                [False, _("Off")],
+            ],
+            sort=False,
+        )
+        uiutil.build_simple_combo(
+            self.widget("fs-cache-combo"),
+            [
+                [None, _("Hypervisor default")],
+                ["auto", _("Auto")],
+                ["always", _("Always")],
+                ["never", _("Never")],
+            ],
+            sort=False,
+        )
+
     ##############
     # UI syncing #
     ##############
@@ -156,6 +193,12 @@ class vmmFSDetails(vmmGObjectUI):
                 "<small>%s</small>" % xmlutil.xml_escape(label)
             )
 
+        is_virtiofs = fsdriver == "virtiofs"
+        uiutil.set_grid_row_visible(self.widget("fs-sandbox-combo"), is_virtiofs)
+        uiutil.set_grid_row_visible(self.widget("fs-sandbox-hint"), is_virtiofs)
+        uiutil.set_grid_row_visible(self.widget("fs-xattr-combo"), is_virtiofs)
+        self.widget("fs-advanced-expander").set_visible(is_virtiofs)
+
     ##############
     # Public API #
     ##############
@@ -167,6 +210,11 @@ class vmmFSDetails(vmmGObjectUI):
         self.widget("fs-source").set_text("")
         self.widget("fs-target").set_text("")
         self.widget("fs-readonly").set_active(False)
+        uiutil.set_list_selection(self.widget("fs-sandbox-combo"), None)
+        uiutil.set_list_selection(self.widget("fs-xattr-combo"), None)
+        uiutil.set_list_selection(self.widget("fs-cache-combo"), None)
+        self.widget("fs-binary-path").set_text("")
+        self.widget("fs-advanced-expander").set_expanded(False)
         self._sync_ui()
         self._active_edits = []
 
@@ -183,7 +231,15 @@ class vmmFSDetails(vmmGObjectUI):
             self.widget("fs-ram-source-spin").set_value(int(dev.source) // 1024)
         self.widget("fs-target").set_text(dev.target or "")
         self.widget("fs-readonly").set_active(dev.readonly)
+        uiutil.set_list_selection(self.widget("fs-sandbox-combo"), dev.binary_sandbox_mode)
+        uiutil.set_list_selection(self.widget("fs-xattr-combo"), dev.binary_xattr)
+        uiutil.set_list_selection(self.widget("fs-cache-combo"), dev.binary_cache_mode)
+        self.widget("fs-binary-path").set_text(dev.binary_path or "")
+        self.widget("fs-advanced-expander").set_expanded(
+            bool(dev.binary_cache_mode or dev.binary_path)
+        )
 
+        self._sync_ui()
         self._active_edits = []
 
     ###################
@@ -226,6 +282,29 @@ class vmmFSDetails(vmmGObjectUI):
                 dev.accessmode = dev.default_accessmode()
         if _EDIT_FS_FORMAT in self._active_edits:
             dev.driver_format = fsformat
+
+        is_virtiofs = (driver == "virtiofs") or (
+            driver is None and dev.driver_type == "virtiofs"
+        )
+        if is_virtiofs:
+            if _EDIT_FS_SANDBOX in self._active_edits:
+                dev.binary_sandbox_mode = uiutil.get_list_selection(
+                    self.widget("fs-sandbox-combo")
+                )
+            if _EDIT_FS_XATTR in self._active_edits:
+                dev.binary_xattr = uiutil.get_list_selection(self.widget("fs-xattr-combo"))
+            if _EDIT_FS_CACHE in self._active_edits:
+                dev.binary_cache_mode = uiutil.get_list_selection(
+                    self.widget("fs-cache-combo")
+                )
+            if _EDIT_FS_BINARY in self._active_edits:
+                path = self.widget("fs-binary-path").get_text().strip()
+                dev.binary_path = path or None
+        elif _EDIT_FS_DRIVER in self._active_edits:
+            dev.binary_sandbox_mode = None
+            dev.binary_xattr = None
+            dev.binary_cache_mode = None
+            dev.binary_path = None
 
     def build_device(self):
         self._active_edits = _EDIT_FS_ENUM[:]

@@ -9,6 +9,7 @@ from gi.repository import Gtk
 from virtinst import log
 
 from .asyncjob import vmmAsyncJob
+from . import gfxdriver
 
 
 ####################################################################
@@ -257,7 +258,62 @@ class VMActionUI:
         else:
             # Regular startup
             errorintro = _("Error starting domain")
-            vmmAsyncJob.simple_async_noshow(vm.startup, [], src, errorintro)
+            experimental = gfxdriver.guest_uses_experimental_3d(vm.xmlobj)
+
+            def errorcb(error, details):
+                if not experimental:
+                    src.err.show_err(errorintro + ": " + error, details=details)
+                    return
+                VMActionUI._offer_3d_fallback(src, vm, experimental, error, details)
+
+            if experimental:
+                vmmAsyncJob.simple_async_noshow(
+                    vm.startup, [], src, errorintro, errorcb=errorcb
+                )
+            else:
+                vmmAsyncJob.simple_async_noshow(vm.startup, [], src, errorintro)
+
+    @staticmethod
+    def _offer_3d_fallback(src, vm, experimental, error, details):
+        pretty = _("Venus") if experimental == gfxdriver.DRIVER_VENUS else _("DRM native context")
+        dialog = Gtk.MessageDialog(
+            src.topwin,
+            flags=Gtk.DialogFlags.DESTROY_WITH_PARENT,
+            message_type=Gtk.MessageType.WARNING,
+            buttons=Gtk.ButtonsType.NONE,
+        )
+        dialog.set_title(_("%s failed to start") % pretty)
+        dialog.set_markup("<b>%s</b>" % (_("%s failed to start") % pretty))
+        dialog.format_secondary_text(
+            _(
+                "QEMU reported: %(error)s\n\n"
+                "This usually means the host cannot start this graphics mode, "
+                "or this guest/host combination does not support it yet.\n\n"
+                "Switch to a graphics mode that is more likely to work?"
+            )
+            % {"error": error}
+        )
+        dialog.add_button(_("Keep current settings"), 1)
+        dialog.add_button(_("Disable 3D"), 2)
+        dialog.add_button(_("Switch to VirGL"), 3)
+        response = dialog.run()
+        dialog.destroy()
+
+        mode = None
+        if response == 2:
+            mode = "disable"
+        elif response == 3:
+            mode = "virgl"
+        if not mode:
+            src.err.show_err(_("Error starting domain: %s") % error, details=details)
+            return
+
+        try:
+            vm.define_graphics_fallback(mode)
+        except Exception as e:
+            src.err.show_err(_("Error changing VM configuration: %s") % str(e))
+            return
+        VMActionUI.run(src, vm)
 
     @staticmethod
     def shutdown(src, vm):

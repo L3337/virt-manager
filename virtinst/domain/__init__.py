@@ -20,6 +20,7 @@ from .keywrap import DomainKeyWrap
 from .sysinfo import DomainSysinfo
 from .vcpus import DomainVCPUs
 from .xmlnsqemu import DomainXMLNSQemu
+from .xmlnsqemu import DomainXMLNSQemuOverride
 from .launch_security import DomainLaunchSecurity
 
 __all__ = [local for local in locals() if local.startswith("Domain")]

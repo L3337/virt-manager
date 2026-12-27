@@ -34,6 +34,12 @@ CSSDATA = """
 .vmm-header {
     background-color: #0072A8
 }
+
+/* Keep combo arrows pointing down inside expanders.
+ * Some themes style every descendant arrow as an expander arrow. */
+expander combobox arrow {
+    -gtk-icon-source: -gtk-icontheme("go-down-symbolic");
+}
 """
 
 

@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated with glade 3.38.2 -->
+<interface>
+  <requires lib="gtk+" version="3.22"/>
+  <object class="GtkAdjustment" id="video-hostmem-adjustment">
+    <property name="lower">256</property>
+    <property name="upper">16384</property>
+    <property name="value">256</property>
+    <property name="step-increment">256</property>
+    <property name="page-increment">1024</property>
+  </object>
+  <!-- n-columns=2 n-rows=12 -->
+  <object class="GtkGrid" id="vmm-video-details">
+    <property name="visible">True</property>
+    <property name="can-focus">False</property>
+    <property name="row-spacing">6</property>
+    <property name="column-spacing">6</property>
+    <child>
+      <object class="GtkLabel" id="video-model-label">
+        <property name="visible">True</property>
+        <property name="can-focus">False</property>
+        <property name="halign">end</property>
+        <property name="label" translatable="yes">M_odel:</property>
+        <property name="use-underline">True</property>
+        <property name="mnemonic-widget">video-model-text</property>
+      </object>
+      <packing>
+        <property name="left-attach">0</property>
+        <property name="top-attach">0</property>
+      </packing>
+    </child>
+    <child>
+      <object class="GtkComboBox" id="video-model">
+        <property name="visible">True</property>
+        <property name="can-focus">False</property>
+        <property name="hexpand">True</property>
+        <property name="has-entry">True</property>
+        <signal name="changed" handler="on_video_model_combo_changed" swapped="no"/>
+        <child internal-child="entry">
+          <object class="GtkEntry" id="video-model-text">
+            <property name="can-focus">True</property>
+          </object>
+        </child>
+      </object>
+      <packing>
+        <property name="left-attach">1</property>
+        <property name="top-attach">0</property>
+      </packing>
+    </child>
+    <child>
+      <object class="GtkLabel" id="video-3d-label">
+        <property name="visible">True</property>
+        <property name="can-focus">False</property>
+        <property name="halign">end</property>
+        <property name="tooltip-text" translatable="yes">VirGL is the default 3D path. Enabling 3D also turns on OpenGL and local-only listen on the console Spice display, and enables shared memory. Open Advanced for Venus, DRM native context, and related options. OpenGL stays editable on each Display page.</property>
+        <property name="label" translatable="yes">_3D acceleration:</property>
+        <property name="use-underline">True</property>
+        <property name="mnemonic-widget">video-3d</property>
+      </object>
+      <packing>
+        <property name="left-attach">0</property>
+        <property name="top-attach">1</property>
+      </packing>
+    </child>
+    <child>
+      <object class="GtkCheckButton" id="video-3d">
+        <property name="visible">True</property>
+        <property name="can-focus">True</property>
+        <property name="receives-default">False</property>
+        <property name="tooltip-text" translatable="yes">VirGL is the default 3D path. Enabling 3D also turns on OpenGL and local-only listen on the console Spice display, and enables shared memory. Open Advanced for Venus, DRM native context, and related options. OpenGL stays editable on each Display page.</property>
+        <property name="draw-indicator">True</property>
+        <signal name="toggled" handler="on_video_3d_toggled" swapped="no"/>
+      </object>
+      <packing>
+        <property name="left-attach">1</property>
+        <property name="top-attach">1</property>
+      </packing>
+    </child>
+    <child>
+      <object class="GtkExpander" id="video-advanced-expander">
+        <property name="visible">True</property>
+        <property name="can-focus">True</property>
+        <property name="hexpand">True</property>
+        <property name="expanded">False</property>
+        <property name="tooltip-text" translatable="yes">These options change how the guest uses the host GPU. VirGL is the stable default. Venus and DRM native context are experimental, and a missing host or guest piece can leave the VM running with a black screen.</property>
+        <property name="label" translatable="yes">Advanced</property>
+        <child>
+          <object class="GtkBox" id="video-advanced-placeholder">
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+          </object>
+        </child>
+      </object>
+      <packing>
+        <property name="left-attach">0</property>
+        <property name="top-attach">2</property>
+        <property name="width">2</property>
+      </packing>
+    </child>
+    <child>
+      <object class="GtkLabel" id="video-driver-label">
+        <property name="visible">False</property>
+        <property name="can-focus">False</property>
+        <property name="halign">end</property>
+        <property name="label" translatable="yes">_Graphics driver:</property>
+        <property name="use-underline">True</property>
+        <property name="mnemonic-widget">video-driver</property>
+      </object>
+      <packing>
+        <property name="left-attach">0</property>
+        <property name="top-attach">3</property>
+      </packing>
+    </child>
+    <child>
+      <object class="GtkComboBox" id="video-driver">
+        <property name="visible">False</property>
+        <property name="can-focus">False</property>
+        <property name="hexpand">True</property>
+        <property name="has-entry">True</property>
+        <signal name="changed" handler="on_video_driver_changed" swapped="no"/>
+        <child internal-child="entry">
+          <object class="GtkEntry" id="video-driver-text">
+            <property name="can-focus">False</property>
+          </object>
+        </child>
+      </object>
+      <packing>
+        <property name="left-attach">1</property>
+        <property name="top-attach">3</property>
+      </packing>
+    </child>
+    <child>
+      <object class="GtkLabel" id="video-gpu-label">
+        <property name="visible">False</property>
+        <property name="can-focus">False</property>
+        <property name="halign">end</property>
+        <property name="tooltip-text" translatable="yes">Leave this on Auto unless the host has more than one GPU and this VM should use a specific render node.</property>
+        <property name="label" translatable="yes">_Host GPU:</property>
+        <property name="use-underline">True</property>
+        <property name="mnemonic-widget">video-gpu</property>
+      </object>
+      <packing>
+        <property name="left-attach">0</property>
+        <property name="top-attach">4</property>
+      </packing>
+    </child>
+    <child>
+      <object class="GtkComboBox" id="video-gpu">
+        <property name="visible">False</property>
+        <property name="can-focus">False</property>
+        <property name="hexpand">True</property>
+        <property name="tooltip-text" translatable="yes">Leave this on Auto unless the host has more than one GPU and this VM should use a specific render node.</property>
+        <property name="has-entry">True</property>
+        <signal name="changed" handler="on_video_gpu_changed" swapped="no"/>
+        <child internal-child="entry">
+          <object class="GtkEntry" id="video-gpu-text">
+            <property name="can-focus">False</property>
+            <property name="tooltip-text" translatable="yes">Leave this on Auto unless the host has more than one GPU and this VM should use a specific render node.</property>
+          </object>
+        </child>
+      </object>
+      <packing>
+        <property name="left-attach">1</property>
+        <property name="top-attach">4</property>
+      </packing>
+    </child>
+    <child>
+      <object class="GtkLabel" id="video-blob-label">
+        <property name="visible">False</property>
+        <property name="can-focus">False</property>
+        <property name="halign">end</property>
+        <property name="tooltip-text" translatable="yes">Blob resources let the guest share host-visible GPU buffers. Venus and DRM native context require them. VirGL can use them for OpenGL 4.6; without blob, VirGL is limited to OpenGL 4.3.</property>
+        <property name="label" translatable="yes">_Blob resources:</property>
+        <property name="use-underline">True</property>
+        <property name="mnemonic-widget">video-blob</property>
+      </object>
+      <packing>
+        <property name="left-attach">0</property>
+        <property name="top-attach">5</property>
+      </packing>
+    </child>
+    <child>
+      <object class="GtkCheckButton" id="video-blob">
+        <property name="visible">False</property>
+        <property name="can-focus">True</property>
+        <property name="receives-default">False</property>
+        <property name="tooltip-text" translatable="yes">Blob resources let the guest share host-visible GPU buffers. Venus and DRM native context require them. VirGL can use them for OpenGL 4.6; without blob, VirGL is limited to OpenGL 4.3.</property>
+        <property name="draw-indicator">True</property>
+        <signal name="toggled" handler="on_video_blob_toggled" swapped="no"/>
+      </object>
+      <packing>
+        <property name="left-attach">1</property>
+        <property name="top-attach">5</property>
+      </packing>
+    </child>
+    <child>
+      <object class="GtkLabel" id="video-hostmem-label">
+        <property name="visible">False</property>
+        <property name="can-focus">False</property>
+        <property name="halign">end</property>
+        <property name="tooltip-text" translatable="yes">Shared memory window for blob resources. VirGL with blob can use 256 MiB. Venus and DRM native context should use 4096 MiB or more. Too small a window can make guest GPU allocations fail.</property>
+        <property name="label" translatable="yes">Host _memory window:</property>
+        <property name="use-underline">True</property>
+        <property name="mnemonic-widget">video-hostmem</property>
+      </object>
+      <packing>
+        <property name="left-attach">0</property>
+        <property name="top-attach">6</property>
+      </packing>
+    </child>
+    <child>
+      <object class="GtkBox" id="video-hostmem-box">
+        <property name="visible">False</property>
+        <property name="can-focus">False</property>
+        <property name="halign">start</property>
+        <property name="spacing">6</property>
+        <child>
+          <object class="GtkSpinButton" id="video-hostmem">
+            <property name="visible">True</property>
+            <property name="can-focus">True</property>
+            <property name="tooltip-text" translatable="yes">Shared memory window for blob resources. VirGL with blob can use 256 MiB. Venus and DRM native context should use 4096 MiB or more. Too small a window can make guest GPU allocations fail.</property>
+            <property name="adjustment">video-hostmem-adjustment</property>
+            <property name="climb-rate">1</property>
+            <signal name="value-changed" handler="on_video_hostmem_changed" swapped="no"/>
+          </object>
+          <packing>
+            <property name="expand">False</property>
+            <property name="fill">False</property>
+            <property name="position">0</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkLabel" id="video-hostmem-units">
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+            <property name="tooltip-text" translatable="yes">Shared memory window for blob resources. VirGL with blob can use 256 MiB. Venus and DRM native context should use 4096 MiB or more. Too small a window can make guest GPU allocations fail.</property>
+            <property name="label" translatable="yes">MiB</property>
+          </object>
+          <packing>
+            <property name="expand">False</property>
+            <property name="fill">True</property>
+            <property name="position">1</property>
+          </packing>
+        </child>
+      </object>
+      <packing>
+        <property name="left-attach">1</property>
+        <property name="top-attach">6</property>
+      </packing>
+    </child>
+    <child>
+      <object class="GtkLabel" id="video-restart-label">
+        <property name="visible">False</property>
+        <property name="can-focus">False</property>
+        <property name="hexpand">True</property>
+        <property name="wrap">True</property>
+        <property name="width-chars">1</property>
+        <property name="xalign">0</property>
+        <property name="label" translatable="yes">Venus, DRM native context, and host memory settings take effect the next time the VM starts.</property>
+      </object>
+      <packing>
+        <property name="left-attach">0</property>
+        <property name="top-attach">7</property>
+        <property name="width">2</property>
+      </packing>
+    </child>
+    <child>
+      <object class="GtkLabel" id="video-caps-label">
+        <property name="visible">False</property>
+        <property name="can-focus">False</property>
+        <property name="hexpand">True</property>
+        <property name="valign">start</property>
+        <property name="wrap">True</property>
+        <property name="width-chars">1</property>
+        <property name="xalign">0</property>
+        <property name="label">caps</property>
+      </object>
+      <packing>
+        <property name="left-attach">0</property>
+        <property name="top-attach">8</property>
+        <property name="width">2</property>
+      </packing>
+    </child>
+    <child>
+      <object class="GtkLabel" id="video-warn-label">
+        <property name="visible">False</property>
+        <property name="can-focus">False</property>
+        <property name="hexpand">True</property>
+        <property name="wrap">True</property>
+        <property name="width-chars">1</property>
+        <property name="xalign">0</property>
+        <property name="label">warn</property>
+      </object>
+      <packing>
+        <property name="left-attach">0</property>
+        <property name="top-attach">9</property>
+        <property name="width">2</property>
+      </packing>
+    </child>
+    <child>
+      <object class="GtkLabel" id="video-spice-warn">
+        <property name="visible">False</property>
+        <property name="can-focus">False</property>
+        <property name="hexpand">True</property>
+        <property name="wrap">True</property>
+        <property name="width-chars">1</property>
+        <property name="xalign">0</property>
+        <property name="label" translatable="yes">3D acceleration needs a Spice display with OpenGL. Add or edit a Display device if this VM has none.</property>
+      </object>
+      <packing>
+        <property name="left-attach">0</property>
+        <property name="top-attach">10</property>
+        <property name="width">2</property>
+      </packing>
+    </child>
+    <child>
+      <object class="GtkLabel" id="video-recover-help">
+        <property name="visible">False</property>
+        <property name="can-focus">False</property>
+        <property name="hexpand">True</property>
+        <property name="wrap">True</property>
+        <property name="width-chars">1</property>
+        <property name="xalign">0</property>
+        <property name="label" translatable="yes">If the guest shows firmware or early boot and then a black screen, the VM is still running. Shut it off and switch back to VirGL, or turn 3D off. Rebooting only the VM can also clear a stuck display. virt-manager cannot reliably detect that black screen after the VM has started.</property>
+      </object>
+      <packing>
+        <property name="left-attach">0</property>
+        <property name="top-attach">11</property>
+        <property name="width">2</property>
+      </packing>
+    </child>
+  </object>
+</interface>

@@ -155,6 +155,7 @@ class vmmGraphicsDetails(vmmGObjectUI):
             "graphics-port-box",
             "graphics-opengl",
             "graphics-opengl-subopts-box",
+            "graphics-3d-status",
         ]
 
         is_auto = (
@@ -168,6 +169,7 @@ class vmmGraphicsDetails(vmmGObjectUI):
             rows.extend(["graphics-port-box", "graphics-address"])
         if is_spice:
             rows.append("graphics-opengl")
+            rows.append("graphics-3d-status")
             if glval:
                 rows.append("graphics-opengl-subopts-box")
 
