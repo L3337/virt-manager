@@ -551,7 +551,9 @@ def probe_graphics(vm, rendernode=None):
         lines.append(_("Guest OS family: %s") % guest_family)
     else:
         lines.append(_("Guest OS family: unknown"))
-    lines.append(_("Guest Mesa and kernel versions stay unknown until the guest agent reports them"))
+    lines.append(
+        _("Guest Mesa and kernel versions stay unknown until the guest agent reports them")
+    )
 
     lines.append(_status_line(_("VirGL"), result["virgl"], _("Stable OpenGL path")))
     lines.append(

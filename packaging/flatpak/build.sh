@@ -30,8 +30,12 @@ tar -C "$ROOT" \
   --exclude='./packaging/flatpak/.flatpak-builder' \
   -cf - . | tar -C "$SOURCE_DIR" -xf -
 
+# CI containers can set FLATPAK_BUILDER_ARGS, for example
+# --disable-rofiles-fuse when FUSE or D-Bus is unavailable.
+# shellcheck disable=SC2086
 flatpak-builder \
   --force-clean \
+  ${FLATPAK_BUILDER_ARGS:-} \
   --state-dir="$STATE_DIR" \
   --repo="$REPO_DIR" \
   "$BUILD_DIR" \
