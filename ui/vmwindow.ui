@@ -2,6 +2,48 @@
 <!-- Generated with glade 3.38.2 -->
 <interface>
   <requires lib="gtk+" version="3.22"/>
+  <object class="GtkImage" id="control-vm-console-image">
+    <property name="visible">True</property>
+    <property name="can-focus">False</property>
+    <property name="icon-name">vm_console-symbolic</property>
+    <property name="pixel-size">16</property>
+  </object>
+  <object class="GtkImage" id="control-vm-details-image">
+    <property name="visible">True</property>
+    <property name="can-focus">False</property>
+    <property name="icon-name">vm_details-symbolic</property>
+    <property name="pixel-size">16</property>
+  </object>
+  <object class="GtkImage" id="control-snapshots-image">
+    <property name="visible">True</property>
+    <property name="can-focus">False</property>
+    <property name="icon-name">vm_snapshots-symbolic</property>
+    <property name="pixel-size">16</property>
+  </object>
+  <object class="GtkImage" id="control-run-image">
+    <property name="visible">True</property>
+    <property name="can-focus">False</property>
+    <property name="icon-name">vm_run-symbolic</property>
+    <property name="pixel-size">16</property>
+  </object>
+  <object class="GtkImage" id="control-shutdown-image">
+    <property name="visible">True</property>
+    <property name="can-focus">False</property>
+    <property name="icon-name">vm_shutdown-symbolic</property>
+    <property name="pixel-size">16</property>
+  </object>
+  <object class="GtkImage" id="control-send-key-image">
+    <property name="visible">True</property>
+    <property name="can-focus">False</property>
+    <property name="icon-name">vm_send_key-symbolic</property>
+    <property name="pixel-size">16</property>
+  </object>
+  <object class="GtkImage" id="control-capture-mouse-image">
+    <property name="visible">True</property>
+    <property name="can-focus">False</property>
+    <property name="icon-name">vm_input_mouse-symbolic</property>
+    <property name="pixel-size">16</property>
+  </object>
   <object class="GtkWindow" id="vmm-vmwindow">
     <property name="can-focus">False</property>
     <property name="title" translatable="yes">Virtual Machine</property>
@@ -285,6 +327,11 @@
           <object class="GtkBox" id="toolbar-box">
             <property name="visible">True</property>
             <property name="can-focus">False</property>
+            <property name="spacing">4</property>
+            <style>
+              <class name="vmm-actionbar"/>
+              <class name="vmm-vm-actionbar"/>
+            </style>
             <child>
               <object class="GtkMenuButton" id="control-window-menu">
                 <property name="visible">True</property>
@@ -311,140 +358,182 @@
               </packing>
             </child>
             <child>
-              <object class="GtkToolbar" id="details-toolbar">
+              <object class="GtkBox" id="details-toolbar">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
-                <property name="toolbar-style">both-horiz</property>
+                <property name="spacing">4</property>
                 <child>
-                  <object class="GtkRadioToolButton" id="control-vm-console">
+                  <object class="GtkBox" id="view-switcher">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="tooltip-text" translatable="yes">Show the graphical console</property>
-                    <property name="is-important">True</property>
-                    <property name="label" translatable="yes">Console</property>
-                    <property name="icon-name">icon_console</property>
-                    <property name="active">True</property>
-                    <signal name="toggled" handler="on_control_vm_console_toggled" swapped="no"/>
+                    <style>
+                      <class name="linked"/>
+                      <class name="vmm-view-switcher"/>
+                    </style>
+                    <child>
+                      <object class="GtkRadioButton" id="control-vm-console">
+                        <property name="visible">True</property>
+                        <property name="can-focus">True</property>
+                        <property name="receives-default">False</property>
+                        <property name="tooltip-text" translatable="yes">Show the graphical console</property>
+                        <property name="label" translatable="yes">Console</property>
+                        <property name="draw-indicator">False</property>
+                        <property name="always-show-image">True</property>
+                        <property name="image">control-vm-console-image</property>
+                        <property name="image-position">left</property>
+                        <property name="active">True</property>
+                        <signal name="toggled" handler="on_control_vm_console_toggled" swapped="no"/>
+                      </object>
+                      <packing>
+                        <property name="expand">False</property>
+                        <property name="fill">False</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkRadioButton" id="control-vm-details">
+                        <property name="visible">True</property>
+                        <property name="can-focus">True</property>
+                        <property name="receives-default">False</property>
+                        <property name="tooltip-text" translatable="yes">Show virtual hardware details</property>
+                        <property name="label" translatable="yes">Details</property>
+                        <property name="draw-indicator">False</property>
+                        <property name="always-show-image">True</property>
+                        <property name="image">control-vm-details-image</property>
+                        <property name="image-position">left</property>
+                        <property name="group">control-vm-console</property>
+                        <signal name="toggled" handler="on_control_vm_details_toggled" swapped="no"/>
+                      </object>
+                      <packing>
+                        <property name="expand">False</property>
+                        <property name="fill">False</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkRadioButton" id="control-snapshots">
+                        <property name="visible">True</property>
+                        <property name="can-focus">True</property>
+                        <property name="receives-default">False</property>
+                        <property name="tooltip-text" translatable="yes">Manage VM snapshots</property>
+                        <property name="label" translatable="yes">Snapshots</property>
+                        <property name="draw-indicator">False</property>
+                        <property name="always-show-image">True</property>
+                        <property name="image">control-snapshots-image</property>
+                        <property name="image-position">left</property>
+                        <property name="group">control-vm-console</property>
+                        <signal name="toggled" handler="on_control_snapshots_toggled" swapped="no"/>
+                      </object>
+                      <packing>
+                        <property name="expand">False</property>
+                        <property name="fill">False</property>
+                      </packing>
+                    </child>
                   </object>
                   <packing>
                     <property name="expand">False</property>
-                    <property name="homogeneous">True</property>
+                    <property name="fill">False</property>
                   </packing>
                 </child>
                 <child>
-                  <object class="GtkRadioToolButton" id="control-vm-details">
+                  <object class="GtkBox" id="details-toolbar-spacer">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="tooltip-text" translatable="yes">Show virtual hardware details</property>
-                    <property name="is-important">True</property>
-                    <property name="label" translatable="yes">Details</property>
-                    <property name="icon-name">dialog-information</property>
-                    <property name="group">control-vm-console</property>
-                    <signal name="toggled" handler="on_control_vm_details_toggled" swapped="no"/>
                   </object>
                   <packing>
-                    <property name="expand">False</property>
-                    <property name="homogeneous">True</property>
+                    <property name="expand">True</property>
+                    <property name="fill">True</property>
                   </packing>
                 </child>
                 <child>
-                  <object class="GtkRadioToolButton" id="control-snapshots">
+                  <object class="GtkBox" id="power-actions">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="tooltip-text" translatable="yes">Manage VM snapshots</property>
-                    <property name="is-important">True</property>
-                    <property name="label" translatable="yes">Snapshots</property>
-                    <property name="icon-name">vm_clone_wizard</property>
-                    <property name="group">control-vm-console</property>
-                    <signal name="toggled" handler="on_control_snapshots_toggled" swapped="no"/>
+                    <property name="spacing">4</property>
+                    <child>
+                      <object class="GtkButton" id="control-run">
+                        <property name="visible">True</property>
+                        <property name="can-focus">True</property>
+                        <property name="receives-default">False</property>
+                        <property name="tooltip-text" translatable="yes">Power on the virtual machine</property>
+                        <property name="label" translatable="yes">Run</property>
+                        <property name="use-underline">True</property>
+                        <property name="always-show-image">True</property>
+                        <property name="image">control-run-image</property>
+                        <property name="image-position">left</property>
+                        <signal name="clicked" handler="on_control_run_clicked" swapped="no"/>
+                      </object>
+                      <packing>
+                        <property name="expand">False</property>
+                        <property name="fill">False</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkButton" id="control-shutdown">
+                        <property name="visible">True</property>
+                        <property name="can-focus">True</property>
+                        <property name="receives-default">False</property>
+                        <property name="tooltip-text" translatable="yes">Power actions for the virtual machine</property>
+                        <property name="label" translatable="yes">_Power</property>
+                        <property name="use-underline">True</property>
+                        <property name="always-show-image">True</property>
+                        <property name="image">control-shutdown-image</property>
+                        <property name="image-position">left</property>
+                        <signal name="clicked" handler="on_control_shutdown_clicked" swapped="no"/>
+                      </object>
+                      <packing>
+                        <property name="expand">False</property>
+                        <property name="fill">False</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkButton" id="control-send-key">
+                        <property name="visible">True</property>
+                        <property name="can-focus">True</property>
+                        <property name="receives-default">False</property>
+                        <property name="tooltip-text" translatable="yes">Send key combination</property>
+                        <property name="label" translatable="yes">_Keys</property>
+                        <property name="use-underline">True</property>
+                        <property name="always-show-image">True</property>
+                        <property name="image">control-send-key-image</property>
+                        <property name="image-position">left</property>
+                        <signal name="clicked" handler="on_control_send_key_clicked" swapped="no"/>
+                        <child internal-child="accessible">
+                          <object class="AtkObject" id="control-send-key-accessible">
+                            <property name="AtkObject::accessible-name">Send Key</property>
+                          </object>
+                        </child>
+                      </object>
+                      <packing>
+                        <property name="expand">False</property>
+                        <property name="fill">False</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkButton" id="control-capture-mouse">
+                        <property name="visible">True</property>
+                        <property name="can-focus">True</property>
+                        <property name="receives-default">False</property>
+                        <property name="tooltip-text" translatable="yes">Capture the mouse for games. Press left-CTRL+left-ALT to release.</property>
+                        <property name="label" translatable="yes">_Capture</property>
+                        <property name="use-underline">True</property>
+                        <property name="always-show-image">True</property>
+                        <property name="image">control-capture-mouse-image</property>
+                        <property name="image-position">left</property>
+                        <signal name="clicked" handler="on_control_capture_mouse_clicked" swapped="no"/>
+                        <child internal-child="accessible">
+                          <object class="AtkObject" id="control-capture-mouse-accessible">
+                            <property name="AtkObject::accessible-name">Capture Mouse</property>
+                          </object>
+                        </child>
+                      </object>
+                      <packing>
+                        <property name="expand">False</property>
+                        <property name="fill">False</property>
+                      </packing>
+                    </child>
                   </object>
                   <packing>
                     <property name="expand">False</property>
-                    <property name="homogeneous">True</property>
-                  </packing>
-                </child>
-                <child>
-                  <object class="GtkSeparatorToolItem" id="toolbutton3">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                  </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="homogeneous">True</property>
-                  </packing>
-                </child>
-                <child>
-                  <object class="GtkToolButton" id="control-run">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                    <property name="tooltip-text" translatable="yes">Power on the virtual machine</property>
-                    <property name="is-important">True</property>
-                    <property name="label" translatable="yes">Run</property>
-                    <property name="use-underline">True</property>
-                    <property name="icon-name">media-playback-start</property>
-                    <signal name="clicked" handler="on_control_run_clicked" swapped="no"/>
-                  </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="homogeneous">True</property>
-                  </packing>
-                </child>
-                <child>
-                  <object class="GtkSeparatorToolItem" id="toolbutton7">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                  </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="homogeneous">True</property>
-                  </packing>
-                </child>
-                <child>
-                  <object class="GtkToolButton" id="control-shutdown">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                    <property name="tooltip-text" translatable="yes">Power actions for the virtual machine</property>
-                    <property name="is-important">True</property>
-                    <property name="label" translatable="yes">_Power</property>
-                    <property name="use-underline">True</property>
-                    <property name="icon-name">system-shutdown</property>
-                    <signal name="clicked" handler="on_control_shutdown_clicked" swapped="no"/>
-                  </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="homogeneous">True</property>
-                  </packing>
-                </child>
-                <child>
-                  <object class="GtkToolButton" id="control-send-key">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                    <property name="tooltip-text" translatable="yes">Send key combination</property>
-                    <property name="is-important">True</property>
-                    <property name="label" translatable="yes">Send _Key</property>
-                    <property name="use-underline">True</property>
-                    <property name="icon-name">preferences-desktop-keyboard-shortcuts</property>
-                    <signal name="clicked" handler="on_control_send_key_clicked" swapped="no"/>
-                  </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="homogeneous">True</property>
-                  </packing>
-                </child>
-                <child>
-                  <object class="GtkToolButton" id="control-capture-mouse">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                    <property name="tooltip-text" translatable="yes">Capture the mouse for games. Press left-CTRL+left-ALT to release.</property>
-                    <property name="is-important">True</property>
-                    <property name="label" translatable="yes">Capture _Mouse</property>
-                    <property name="use-underline">True</property>
-                    <property name="icon-name">vm_input_mouse-symbolic</property>
-                    <signal name="clicked" handler="on_control_capture_mouse_clicked" swapped="no"/>
-                  </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="homogeneous">True</property>
+                    <property name="fill">False</property>
                   </packing>
                 </child>
               </object>
@@ -455,36 +544,39 @@
               </packing>
             </child>
             <child>
-              <object class="GtkToolbar" id="customize-toolbar">
+              <object class="GtkBox" id="customize-toolbar">
                 <property name="can-focus">False</property>
-                <property name="toolbar-style">both-horiz</property>
+                <property name="spacing">8</property>
                 <child>
-                  <object class="GtkToolButton" id="details-finish-customize">
+                  <object class="GtkButton" id="details-finish-customize">
                     <property name="visible">True</property>
-                    <property name="can-focus">False</property>
+                    <property name="can-focus">True</property>
+                    <property name="receives-default">False</property>
                     <property name="tooltip-text" translatable="yes">Begin Installation</property>
-                    <property name="is-important">True</property>
                     <property name="label" translatable="yes">_Begin Installation</property>
                     <property name="use-underline">True</property>
                     <signal name="clicked" handler="on_details_customize_finish_clicked" swapped="no"/>
+                    <style>
+                      <class name="suggested-action"/>
+                    </style>
                   </object>
                   <packing>
                     <property name="expand">False</property>
-                    <property name="homogeneous">True</property>
+                    <property name="fill">False</property>
                   </packing>
                 </child>
                 <child>
-                  <object class="GtkToolButton" id="details-cancel-customize">
+                  <object class="GtkButton" id="details-cancel-customize">
                     <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                    <property name="is-important">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="receives-default">False</property>
                     <property name="label" translatable="yes">_Cancel Installation</property>
                     <property name="use-underline">True</property>
                     <signal name="clicked" handler="on_details_cancel_customize_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="expand">False</property>
-                    <property name="homogeneous">True</property>
+                    <property name="fill">False</property>
                   </packing>
                 </child>
               </object>
@@ -526,6 +618,9 @@
                 <property name="can-focus">True</property>
                 <property name="receives-default">False</property>
                 <property name="tooltip-text" translatable="yes">Keep toolbar visible</property>
+                <style>
+                  <class name="vmm-toolbar-pin"/>
+                </style>
                 <signal name="toggled" handler="on_control_fullscreen_pin_toggled" swapped="no"/>
                 <child internal-child="accessible">
                   <object class="AtkObject" id="control-fullscreen-pin-accessible">

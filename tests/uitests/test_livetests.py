@@ -138,12 +138,12 @@ def _checkConsoleStandard(app, dom):
 
     # Wait for toolbar to hide, then reveal it again
     lib.utils.check(lambda: not sendkey.showing, timeout=5)
-    app.rawinput.point(win.position[0] + win.size[0] / 2, win.position[1])
+    app.rawinput.point(win.position[0], win.position[1] + win.size[1] / 2)
     lib.utils.check(lambda: sendkey.showing)
     # Move it off and have it hide again
     win.point()
     lib.utils.check(lambda: not sendkey.showing, timeout=5)
-    app.rawinput.point(win.position[0] + win.size[0] / 2, win.position[1])
+    app.rawinput.point(win.position[0], win.position[1] + win.size[1] / 2)
     lib.utils.check(lambda: sendkey.showing)
 
     # Click stuff and exit fullscreen

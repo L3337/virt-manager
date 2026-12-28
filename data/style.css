@@ -1,0 +1,114 @@
+/* Theme-adaptive chrome. Colors come from the system GTK theme. */
+
+.vmm-lighter {
+    color: @insensitive_fg_color;
+}
+
+.vmm-header {
+    background-color: @theme_selected_bg_color;
+    color: @theme_selected_fg_color;
+}
+
+.vmm-header-text {
+    color: @theme_selected_fg_color;
+}
+
+.vmm-header-subtext {
+    color: alpha(@theme_selected_fg_color, 0.75);
+}
+
+.vmm-actionbar {
+    background-color: @theme_bg_color;
+    padding: 8px;
+    border-bottom: 1px solid alpha(@theme_fg_color, 0.12);
+}
+
+.vmm-actionbar.vmm-actionbar-side {
+    border-bottom: none;
+    border-right: 1px solid alpha(@theme_fg_color, 0.12);
+}
+
+.vmm-vm-actionbar,
+.vmm-vm-actionbar.vmm-actionbar-side {
+    padding: 2px 4px;
+    border: none;
+}
+
+.vmm-vm-actionbar button {
+    min-height: 28px;
+    padding: 2px 8px;
+}
+
+.vmm-vm-actionbar.vmm-actionbar-side {
+    padding: 4px;
+    border: none;
+}
+
+.vmm-vm-actionbar.vmm-actionbar-side button {
+    padding: 6px 2px;
+}
+
+.vmm-vm-actionbar.vmm-actionbar-side.vmm-actionbar-labels {
+    min-width: 76px;
+}
+
+.vmm-vm-actionbar.vmm-actionbar-side:not(.vmm-actionbar-labels) {
+    min-width: 40px;
+}
+
+/* The active view keeps the theme focus outline, including on first open.
+ * GTK matches these indicator-free radio buttons with the button node. */
+.vmm-view-switcher button:checked,
+.vmm-view-switcher button:checked:hover,
+.vmm-view-switcher button:checked:focus,
+.vmm-view-switcher button:checked:active,
+.vmm-view-switcher .radio:checked,
+.vmm-view-switcher .radio:checked:hover,
+.vmm-view-switcher .radio:checked:focus,
+.vmm-view-switcher .radio:checked:active {
+    border-color: @theme_selected_bg_color;
+}
+
+/* Linked buttons hide the shared edge, so the next button draws that side. */
+.vmm-view-switcher.vertical > button:checked + button,
+.vmm-view-switcher.vertical > button:checked + button:hover,
+.vmm-view-switcher.vertical > button:checked + button:focus,
+.vmm-view-switcher.vertical > .radio:checked + button,
+.vmm-view-switcher.vertical > .radio:checked + button:hover,
+.vmm-view-switcher.vertical > .radio:checked + button:focus {
+    border-top-color: @theme_selected_bg_color;
+}
+
+.vmm-view-switcher.horizontal > button:checked + button,
+.vmm-view-switcher.horizontal > button:checked + button:hover,
+.vmm-view-switcher.horizontal > button:checked + button:focus,
+.vmm-view-switcher.horizontal > .radio:checked + button,
+.vmm-view-switcher.horizontal > .radio:checked + button:hover,
+.vmm-view-switcher.horizontal > .radio:checked + button:focus {
+    border-left-color: @theme_selected_bg_color;
+}
+
+/* Pin and mouse capture stay marked while that mode is on. */
+.vmm-vm-actionbar button.vmm-toolbar-pin:checked,
+.vmm-vm-actionbar button.vmm-toolbar-pin:checked:hover,
+.vmm-vm-actionbar button.vmm-toolbar-pin:checked:focus,
+.vmm-vm-actionbar button.vmm-toolbar-pin:checked:active,
+.vmm-vm-actionbar button.vmm-latched,
+.vmm-vm-actionbar button.vmm-latched:hover,
+.vmm-vm-actionbar button.vmm-latched:focus,
+.vmm-vm-actionbar button.vmm-latched:active {
+    border-color: @theme_selected_bg_color;
+}
+
+.vmm-card {
+    background-color: alpha(@theme_fg_color, 0.04);
+    border: 1px solid alpha(@theme_fg_color, 0.12);
+    border-radius: 8px;
+    padding: 12px;
+}
+
+/* Keep combo arrows pointing down inside expanders.
+ * Some themes style every descendant arrow as an expander arrow. */
+expander combobox arrow {
+    -gtk-icon-source: -gtk-icontheme("go-down-symbolic");
+}

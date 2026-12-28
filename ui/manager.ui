@@ -2,6 +2,36 @@
 <!-- Generated with glade 3.38.2 -->
 <interface>
   <requires lib="gtk+" version="3.22"/>
+  <object class="GtkImage" id="vm-new-image">
+    <property name="visible">True</property>
+    <property name="can-focus">False</property>
+    <property name="icon-name">vm_new-symbolic</property>
+    <property name="pixel-size">16</property>
+  </object>
+  <object class="GtkImage" id="vm-open-image">
+    <property name="visible">True</property>
+    <property name="can-focus">False</property>
+    <property name="icon-name">vm_open-symbolic</property>
+    <property name="pixel-size">16</property>
+  </object>
+  <object class="GtkImage" id="vm-run-image">
+    <property name="visible">True</property>
+    <property name="can-focus">False</property>
+    <property name="icon-name">vm_run-symbolic</property>
+    <property name="pixel-size">16</property>
+  </object>
+  <object class="GtkImage" id="vm-pause-image">
+    <property name="visible">True</property>
+    <property name="can-focus">False</property>
+    <property name="icon-name">vm_pause-symbolic</property>
+    <property name="pixel-size">16</property>
+  </object>
+  <object class="GtkImage" id="vm-shutdown-image">
+    <property name="visible">True</property>
+    <property name="can-focus">False</property>
+    <property name="icon-name">vm_shutdown-symbolic</property>
+    <property name="pixel-size">16</property>
+  </object>
   <object class="GtkWindow" id="vmm-manager">
     <property name="can-focus">False</property>
     <property name="title" translatable="yes">L3337 virt-manager</property>
@@ -241,98 +271,152 @@
             <property name="can-focus">False</property>
             <property name="orientation">vertical</property>
             <child>
-              <object class="GtkToolbar" id="vm-toolbar">
+              <object class="GtkBox" id="vm-toolbar">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
-                <property name="show-arrow">False</property>
+                <property name="spacing">8</property>
+                <style>
+                  <class name="vmm-actionbar"/>
+                </style>
                 <child>
-                  <object class="GtkToolButton" id="vm-new">
+                  <object class="GtkButton" id="vm-new">
                     <property name="visible">True</property>
-                    <property name="can-focus">False</property>
+                    <property name="can-focus">True</property>
+                    <property name="receives-default">False</property>
                     <property name="has-tooltip">True</property>
                     <property name="tooltip-text" translatable="yes">Create a new virtual machine</property>
                     <property name="label" translatable="yes">New</property>
                     <property name="use-underline">True</property>
-                    <property name="icon-name">vm_new_large</property>
+                    <property name="always-show-image">True</property>
+                    <property name="image">vm-new-image</property>
+                    <property name="image-position">left</property>
                     <signal name="clicked" handler="on_vm_new_clicked" swapped="no"/>
+                    <style>
+                      <class name="suggested-action"/>
+                    </style>
                   </object>
                   <packing>
                     <property name="expand">False</property>
-                    <property name="homogeneous">True</property>
+                    <property name="fill">False</property>
                   </packing>
                 </child>
                 <child>
-                  <object class="GtkSeparatorToolItem" id="toolbutton1">
+                  <object class="GtkButton" id="vm-open">
                     <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                  </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="homogeneous">True</property>
-                  </packing>
-                </child>
-                <child>
-                  <object class="GtkToolButton" id="vm-open">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
+                    <property name="can-focus">True</property>
+                    <property name="receives-default">False</property>
                     <property name="has-tooltip">True</property>
                     <property name="tooltip-text" translatable="yes">Show the virtual machine console and details</property>
-                    <property name="is-important">True</property>
                     <property name="label" translatable="yes">_Open</property>
                     <property name="use-underline">True</property>
-                    <property name="icon-name">icon_console</property>
+                    <property name="always-show-image">True</property>
+                    <property name="image">vm-open-image</property>
+                    <property name="image-position">left</property>
                     <signal name="clicked" handler="on_vm_open_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="expand">False</property>
-                    <property name="homogeneous">True</property>
+                    <property name="fill">False</property>
                   </packing>
                 </child>
                 <child>
-                  <object class="GtkToolButton" id="vm-run">
+                  <object class="GtkSeparator" id="vm-toolbar-separator">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
+                    <property name="orientation">vertical</property>
+                    <property name="margin-top">4</property>
+                    <property name="margin-bottom">4</property>
+                  </object>
+                  <packing>
+                    <property name="expand">False</property>
+                    <property name="fill">True</property>
+                  </packing>
+                </child>
+                <child>
+                  <object class="GtkButton" id="vm-run">
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="receives-default">False</property>
                     <property name="has-tooltip">True</property>
                     <property name="tooltip-text" translatable="yes">Power on the virtual machine</property>
                     <property name="label" translatable="yes">_Run</property>
                     <property name="use-underline">True</property>
-                    <property name="icon-name">media-playback-start</property>
+                    <property name="always-show-image">True</property>
+                    <property name="image">vm-run-image</property>
+                    <property name="image-position">left</property>
                     <signal name="clicked" handler="on_vm_run_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="expand">False</property>
-                    <property name="homogeneous">True</property>
+                    <property name="fill">False</property>
                   </packing>
                 </child>
                 <child>
-                  <object class="GtkToggleToolButton" id="vm-pause">
+                  <object class="GtkToggleButton" id="vm-pause">
                     <property name="visible">True</property>
-                    <property name="can-focus">False</property>
+                    <property name="can-focus">True</property>
+                    <property name="receives-default">False</property>
                     <property name="has-tooltip">True</property>
                     <property name="tooltip-text" translatable="yes">Pause the virtual machine</property>
                     <property name="label" translatable="yes">_Pause</property>
                     <property name="use-underline">True</property>
-                    <property name="icon-name">media-playback-pause</property>
+                    <property name="always-show-image">True</property>
+                    <property name="image">vm-pause-image</property>
+                    <property name="image-position">left</property>
                     <signal name="clicked" handler="on_vm_pause_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="expand">False</property>
-                    <property name="homogeneous">True</property>
+                    <property name="fill">False</property>
                   </packing>
                 </child>
                 <child>
-                  <object class="GtkMenuToolButton" id="vm-shutdown">
+                  <object class="GtkBox" id="vm-shutdown-box">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="has-tooltip">True</property>
-                    <property name="tooltip-text" translatable="yes">Shut down the virtual machine</property>
-                    <property name="label" translatable="yes">_Shut Down</property>
-                    <property name="use-underline">True</property>
-                    <signal name="clicked" handler="on_vm_shutdown_clicked" swapped="no"/>
+                    <style>
+                      <class name="linked"/>
+                    </style>
+                    <child>
+                      <object class="GtkButton" id="vm-shutdown">
+                        <property name="visible">True</property>
+                        <property name="can-focus">True</property>
+                        <property name="receives-default">False</property>
+                        <property name="has-tooltip">True</property>
+                        <property name="tooltip-text" translatable="yes">Shut down the virtual machine</property>
+                        <property name="label" translatable="yes">_Shut Down</property>
+                        <property name="use-underline">True</property>
+                        <property name="always-show-image">True</property>
+                        <property name="image">vm-shutdown-image</property>
+                        <property name="image-position">left</property>
+                        <signal name="clicked" handler="on_vm_shutdown_clicked" swapped="no"/>
+                      </object>
+                      <packing>
+                        <property name="expand">False</property>
+                        <property name="fill">False</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkMenuButton" id="vm-shutdown-menu">
+                        <property name="visible">True</property>
+                        <property name="can-focus">True</property>
+                        <property name="receives-default">False</property>
+                        <property name="tooltip-text" translatable="yes">More power options</property>
+                        <child internal-child="accessible">
+                          <object class="AtkObject" id="vm-shutdown-menu-accessible">
+                            <property name="AtkObject::accessible-name">Shut Down Menu</property>
+                          </object>
+                        </child>
+                      </object>
+                      <packing>
+                        <property name="expand">False</property>
+                        <property name="fill">False</property>
+                      </packing>
+                    </child>
                   </object>
                   <packing>
                     <property name="expand">False</property>
-                    <property name="homogeneous">False</property>
+                    <property name="fill">False</property>
                   </packing>
                 </child>
               </object>

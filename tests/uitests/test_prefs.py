@@ -54,6 +54,8 @@ def testPrefsAll(app):
     tab.combo_select("Graphical console scaling", "Never")
     tab.find("Console autoconnect", "check box").click()
     win.find("vmwindow-controls").combo_select("Toolbar position", "Left")
+    win.find("Show words on the side toolbar", "check box").click()
+    win.find("vmwindow-controls").combo_select("Toolbar position", "Top")
     win.find("vmwindow-controls").combo_select("Menu style", "Classic menu bar")
 
     tab.find("Change...", "push button").click()

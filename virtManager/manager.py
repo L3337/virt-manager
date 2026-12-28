@@ -265,16 +265,7 @@ class vmmManager(vmmGObjectUI):
         self.toggle_network_traffic_visible_widget()
 
     def init_toolbar(self):
-        self.widget("vm-new").set_icon_name("vm_new")
-        self.widget("vm-open").set_icon_name("icon_console")
-
-        self.widget("vm-shutdown").set_icon_name("system-shutdown")
-        self.widget("vm-shutdown").set_menu(self.shutdownmenu)
-
-        tool = self.widget("vm-toolbar")
-        tool.set_property("icon-size", Gtk.IconSize.LARGE_TOOLBAR)
-        for c in tool.get_children():
-            c.set_homogeneous(False)
+        self.widget("vm-shutdown-menu").set_popup(self.shutdownmenu)
 
     def init_context_menus(self):
         def add_to_menu(idx, text, cb):
@@ -327,7 +318,9 @@ class vmmManager(vmmGObjectUI):
         vmlist.append_column(nameCol)
 
         status_icon = Gtk.CellRendererPixbuf()
-        status_icon.set_property("stock-size", Gtk.IconSize.DND)
+        status_icon.set_property("stock-size", Gtk.IconSize.BUTTON)
+        status_icon.set_property("xpad", 8)
+        status_icon.set_property("ypad", 8)
         nameCol.pack_start(status_icon, False)
         nameCol.add_attribute(status_icon, "icon-name", ROW_STATUS_ICON)
         nameCol.add_attribute(status_icon, "visible", ROW_IS_VM)
@@ -338,6 +331,8 @@ class vmmManager(vmmGObjectUI):
         nameCol.add_attribute(inspection_os_icon, "visible", ROW_IS_VM)
 
         name_txt = Gtk.CellRendererText()
+        name_txt.set_property("xpad", 4)
+        name_txt.set_property("ypad", 8)
         nameCol.pack_start(name_txt, True)
         nameCol.add_attribute(name_txt, "markup", ROW_MARKUP)
         nameCol.add_attribute(name_txt, "foreground", ROW_COLOR)
@@ -778,7 +773,8 @@ class vmmManager(vmmGObjectUI):
         self.widget("vm-open").set_sensitive(show_open)
         self.widget("vm-run").set_sensitive(show_run)
         self.widget("vm-shutdown").set_sensitive(show_shutdown)
-        self.widget("vm-shutdown").get_menu().update_widget_states(vm)
+        self.widget("vm-shutdown-menu").set_sensitive(show_shutdown)
+        self.shutdownmenu.update_widget_states(vm)
 
         self.set_pause_state(is_paused)
         self.widget("vm-pause").set_sensitive(show_pause)

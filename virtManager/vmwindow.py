@@ -7,6 +7,7 @@
 from gi.repository import Gdk
 from gi.repository import GLib
 from gi.repository import Gtk
+from gi.repository import Pango
 
 from virtinst import log
 
@@ -113,6 +114,8 @@ class vmmVMWindow(vmmGObjectUI):
         self._capture_release_rearm_id = None
         self._capture_release_armed = True
         self._syncing_fullscreen_state = False
+        self._toolbar_label_mode = "all"
+        self._fitting_toolbar = False
         self._init_fullscreen_overlay()
         self.init_menus()
 
@@ -159,6 +162,8 @@ class vmmVMWindow(vmmGObjectUI):
         self.vm.connect("resources-sampled", self._resources_sampled_cb)
 
         self._set_toolbar_icon_size("control-capture-mouse", "vm_input_mouse-symbolic")
+        self._disable_toolbar_click_focus()
+        self._bind_toolbar_hover_release()
         self.topwin.connect("key-press-event", self._window_key_press_cb)
         self.topwin.connect("key-release-event", self._window_key_release_cb)
         self.topwin.connect("window-state-event", self._window_state_event_cb)
@@ -221,8 +226,12 @@ class vmmVMWindow(vmmGObjectUI):
         if not vis:
             self.topwin.maximize()
         self.topwin.present()
+        self._fit_toolbar_labels()
         if vis:
             return
+        # Default focus can land on the window menu and draw the same outline
+        # used for the active view. Leave the toolbar unfocused on first show.
+        GLib.idle_add(self._drop_initial_toolbar_focus)
 
         vmmEngine.get_instance().increment_window_counter()
         self._refresh_vm_state()
@@ -303,7 +312,6 @@ class vmmVMWindow(vmmGObjectUI):
     def init_menus(self):
         # Virtual Machine menu
         self._shutdownmenu = vmmenu.VMShutdownMenu(self, lambda: self.vm)
-        self.widget("control-shutdown").set_icon_name("system-shutdown")
 
         topmenu = self.widget("details-vm-menu")
         submenu = topmenu.get_submenu()
@@ -332,11 +340,258 @@ class vmmVMWindow(vmmGObjectUI):
             self._console.vmwindow_get_console_list_menu()
         )
 
-    def _set_toolbar_icon_size(self, widget_id, icon_name, pixel_size=24):
-        image = Gtk.Image.new_from_icon_name(icon_name, Gtk.IconSize.LARGE_TOOLBAR)
+    def _set_button_icon(self, button, icon_name, pixel_size=16):
+        image = button.get_image()
+        if image is None:
+            image = Gtk.Image.new_from_icon_name(icon_name, Gtk.IconSize.BUTTON)
+            image.show()
+            button.set_always_show_image(True)
+            button.set_image(image)
+        else:
+            image.set_from_icon_name(icon_name, Gtk.IconSize.BUTTON)
         image.set_pixel_size(pixel_size)
-        self.widget(widget_id).set_icon_widget(image)
-        image.show()
+
+    def _set_toolbar_icon_size(self, widget_id, icon_name, pixel_size=16):
+        self._set_button_icon(self.widget(widget_id), icon_name, pixel_size)
+
+    def _toolbar_position(self):
+        return self.config.get_details_toolbar_position()
+
+    def _toolbar_is_side(self):
+        return self._toolbar_position() in ("left", "right")
+
+    def _toolbar_buttons(self):
+        return (
+            "control-vm-console",
+            "control-vm-details",
+            "control-snapshots",
+            "control-run",
+            "control-shutdown",
+            "control-send-key",
+            "control-capture-mouse",
+        )
+
+    def _disable_toolbar_click_focus(self):
+        # Mouse clicks leave keyboard focus where it was, so the theme focus ring
+        # goes away. Tab can still focus these controls for keyboard use.
+        for widget_id in self._toolbar_focus_widgets():
+            widget = self.widget(widget_id)
+            if widget is not None:
+                widget.set_focus_on_click(False)
+
+    def _toolbar_focus_widgets(self):
+        return self._toolbar_buttons() + (
+            "control-window-menu",
+            "control-fullscreen",
+            "control-fullscreen-pin",
+            "control-minimize",
+            "details-finish-customize",
+            "details-cancel-customize",
+        )
+
+    def _drop_initial_toolbar_focus(self):
+        if not self.is_visible():
+            return False
+        focus = self.topwin.get_focus()
+        if focus is None:
+            return False
+        for widget_id in self._toolbar_focus_widgets():
+            if focus is self.widget(widget_id):
+                self.topwin.set_focus(None)
+                break
+        return False
+
+    def _bind_toolbar_hover_release(self):
+        # Menus and clicks can leave a toolbar button in the hover state after
+        # the pointer has moved away. Clear that state once the pointer is gone.
+        for widget_id in self._toolbar_focus_widgets():
+            widget = self.widget(widget_id)
+            if widget is None:
+                continue
+            widget.connect("button-release-event", self._toolbar_button_released)
+            widget.connect("leave-notify-event", self._toolbar_button_left)
+        for menu, button_id in (
+            (self._shutdownmenu, "control-shutdown"),
+            (self._sendkeymenu, "control-send-key"),
+            (self._hamburger_menu, "control-window-menu"),
+        ):
+            if menu is not None:
+                menu.connect("deactivate", self._toolbar_menu_deactivated, button_id)
+
+    def _toolbar_button_released(self, widget, event):
+        ignore = event
+        GLib.idle_add(self._release_toolbar_hover, widget)
+        return False
+
+    def _toolbar_button_left(self, widget, event):
+        ignore = event
+        widget.unset_state_flags(Gtk.StateFlags.PRELIGHT)
+        return False
+
+    def _toolbar_menu_deactivated(self, menu, button_id):
+        ignore = menu
+        widget = self.widget(button_id)
+        GLib.idle_add(self._release_toolbar_hover, widget)
+
+    def _release_toolbar_hover(self, widget):
+        if self.vm is None or widget is None:
+            return False
+        if self._pointer_inside_widget(widget):
+            return False
+        widget.unset_state_flags(Gtk.StateFlags.PRELIGHT)
+        if self.topwin.get_focus() is widget:
+            self.topwin.set_focus(None)
+        return False
+
+    def _pointer_inside_widget(self, widget):
+        if widget is None or not widget.get_mapped():
+            return False
+        toplevel = widget.get_toplevel()
+        if toplevel is None or toplevel.get_window() is None:
+            return False
+        root = self._pointer_root_position()
+        coords = widget.translate_coordinates(toplevel, 0, 0)
+        if root is None or coords is None:
+            return False
+        origin_x, origin_y = self._window_origin(toplevel.get_window())
+        widget_x, widget_y = coords
+        pointer_x, pointer_y = root
+        alloc = widget.get_allocation()
+        left = origin_x + widget_x
+        top = origin_y + widget_y
+        return left <= pointer_x < left + alloc.width and top <= pointer_y < top + alloc.height
+
+    def _button_label(self, button):
+        label = getattr(button, "_vmm_label", None)
+        if label is None:
+            label = button.get_label() or ""
+            button._vmm_label = label
+        return label
+
+    def _set_action_label(self, button, text):
+        button._vmm_label = text
+        button.set_always_show_image(True)
+        self._sync_action_labels()
+
+    def _sync_capture_button(self):
+        button = self.widget("control-capture-mouse")
+        button._vmm_label = _("_Capture")
+        style = button.get_style_context()
+        if self._mouse_capture_active():
+            style.add_class("vmm-latched")
+            button.set_tooltip_text(_("Mouse captured. Press left-CTRL+left-ALT to release."))
+        else:
+            style.remove_class("vmm-latched")
+            button.set_tooltip_text(
+                _("Capture the mouse for games. Press left-CTRL+left-ALT to release.")
+            )
+
+    def _label_visible(self, widget_id, mode):
+        if mode == "all":
+            return True
+        if mode == "views":
+            return widget_id in (
+                "control-vm-console",
+                "control-vm-details",
+                "control-snapshots",
+            )
+        return False
+
+    def _button_label_widget(self, button):
+        found = []
+
+        def walk(widget):
+            if isinstance(widget, Gtk.Label):
+                found.append(widget)
+            if isinstance(widget, Gtk.Container):
+                for child in widget.get_children():
+                    walk(child)
+
+        walk(button)
+        return found[0] if found else None
+
+    def _set_label_shrink(self, button, shrink):
+        # Horizontal bars must be allowed to become narrower than their labels,
+        # otherwise the window minimum width never drops and labels never hide.
+        label = self._button_label_widget(button)
+        if label is None:
+            return
+        if shrink:
+            label.set_ellipsize(Pango.EllipsizeMode.END)
+            label.set_width_chars(1)
+        else:
+            label.set_ellipsize(Pango.EllipsizeMode.NONE)
+            label.set_width_chars(-1)
+
+    def _set_label_mode(self, mode):
+        self._toolbar_label_mode = mode
+        side = self._toolbar_is_side()
+        show_any = mode != "none"
+        image_pos = Gtk.PositionType.TOP if side and show_any else Gtk.PositionType.LEFT
+        for widget_id in self._toolbar_buttons():
+            button = self.widget(widget_id)
+            label = self._button_label(button)
+            show = self._label_visible(widget_id, mode)
+            button.set_always_show_image(True)
+            button.set_image_position(image_pos)
+            button.set_label(label if show else "")
+            self._set_label_shrink(button, (not side) and show)
+        send_key = self.widget("control-send-key")
+        send_key.get_accessible().set_name(_("Send Key"))
+        capture = self.widget("control-capture-mouse")
+        capture.get_accessible().set_name(_("Capture Mouse"))
+
+        style = self.widget("toolbar-box").get_style_context()
+        if side and show_any:
+            style.add_class("vmm-actionbar-labels")
+        else:
+            style.remove_class("vmm-actionbar-labels")
+
+    def _sync_action_labels(self):
+        self._sync_capture_button()
+        if self._toolbar_is_side():
+            mode = "all" if self.config.get_details_toolbar_side_labels() else "none"
+        else:
+            mode = "all"
+        self._set_label_mode(mode)
+        self._fit_toolbar_labels()
+
+    def _fit_toolbar_labels(self):
+        if self._fitting_toolbar or self.is_customize_dialog or not self.vm:
+            return
+        if not self.is_visible():
+            return
+        toolbar = self.widget("details-toolbar")
+        if not toolbar.get_visible():
+            return
+
+        self._fitting_toolbar = True
+        try:
+            toolbar_box = self.widget("toolbar-box")
+            if self._toolbar_is_side():
+                if not self.config.get_details_toolbar_side_labels():
+                    self._set_label_mode("none")
+                    return
+                self._set_label_mode("all")
+                avail = self.widget("chrome-box").get_allocated_height()
+                if avail <= 1:
+                    avail = self.topwin.get_allocated_height()
+                needed = toolbar_box.get_preferred_height()[1]
+                if avail > 1 and needed > avail:
+                    self._set_label_mode("none")
+                return
+
+            avail = self.topwin.get_allocated_width()
+            if avail <= 1:
+                self._set_label_mode("all")
+                return
+            for mode in ("all", "views", "none"):
+                self._set_label_mode(mode)
+                needed = toolbar_box.get_preferred_width()[1]
+                if needed <= avail:
+                    return
+        finally:
+            self._fitting_toolbar = False
 
     ##########################
     # Window state listeners #
@@ -346,6 +601,7 @@ class vmmVMWindow(vmmGObjectUI):
         if not self.is_visible():
             return  # pragma: no cover
         self._window_size = self.topwin.get_size()
+        self._fit_toolbar_labels()
 
     def control_fullscreen(self, src):
         menu = self.widget("details-menu-view-fullscreen")
@@ -387,7 +643,8 @@ class vmmVMWindow(vmmGObjectUI):
             return
 
         classic = self.config.get_details_menu_style() == "classic"
-        left = self.config.get_details_toolbar_position() == "left"
+        position = self._toolbar_position()
+        side = position in ("left", "right")
         fsactive = self.widget("details-menu-view-fullscreen").get_active()
         show_toolbar = self.config.get_details_show_toolbar() and not fsactive
 
@@ -396,18 +653,21 @@ class vmmVMWindow(vmmGObjectUI):
         chrome = self.widget("chrome-box")
         toolbar_box = self.widget("toolbar-box")
         toolbar = self.widget("details-toolbar")
-        if left:
-            chrome.set_orientation(Gtk.Orientation.HORIZONTAL)
-            toolbar_box.set_orientation(Gtk.Orientation.VERTICAL)
-            toolbar.set_orientation(Gtk.Orientation.VERTICAL)
-            toolbar.set_style(Gtk.ToolbarStyle.ICONS)
+        side_class = "vmm-actionbar-side"
+        orient = Gtk.Orientation.VERTICAL if side else Gtk.Orientation.HORIZONTAL
+        chrome.set_orientation(Gtk.Orientation.HORIZONTAL if side else Gtk.Orientation.VERTICAL)
+        toolbar_box.set_orientation(orient)
+        toolbar.set_orientation(orient)
+        self.widget("view-switcher").set_orientation(orient)
+        self.widget("power-actions").set_orientation(orient)
+        if side:
+            toolbar_box.get_style_context().add_class(side_class)
         else:
-            chrome.set_orientation(Gtk.Orientation.VERTICAL)
-            toolbar_box.set_orientation(Gtk.Orientation.HORIZONTAL)
-            toolbar.set_orientation(Gtk.Orientation.HORIZONTAL)
-            toolbar.set_style(Gtk.ToolbarStyle.BOTH_HORIZ)
+            toolbar_box.get_style_context().remove_class(side_class)
+        self._place_toolbar_box(position)
+        self._sync_action_labels()
 
-        self._place_chrome_controls(left, fsactive)
+        self._place_chrome_controls(side, fsactive)
 
         pin = self.widget("control-fullscreen-pin")
         minimize = self.widget("control-minimize")
@@ -428,7 +688,7 @@ class vmmVMWindow(vmmGObjectUI):
             fullscreen.set_visible(True)
             toolbar.set_visible(self.config.get_details_show_toolbar())
             toolbar_box.set_visible(True)
-            self._sync_fullscreen_overlay(classic, left)
+            self._sync_fullscreen_overlay(classic, position)
             self._sync_pause_presentation()
             return
 
@@ -447,9 +707,20 @@ class vmmVMWindow(vmmGObjectUI):
         toolbar.set_visible(show_toolbar)
         # Keep the hamburger reachable when the action toolbar is hidden.
         toolbar_box.set_visible(show_toolbar or not classic)
+        self._place_toolbar_box(position)
         self._sync_pause_presentation()
 
-    def _place_chrome_controls(self, left, fsactive=False):
+    def _place_toolbar_box(self, position):
+        chrome = self.widget("chrome-box")
+        toolbar_box = self.widget("toolbar-box")
+        if toolbar_box.get_parent() != chrome:
+            return
+        # Left and top keep the toolbar on the leading edge. Right and bottom
+        # put it after the console.
+        index = 0 if position in ("left", "top") else 1
+        chrome.reorder_child(toolbar_box, index)
+
+    def _place_chrome_controls(self, side, fsactive=False):
         toolbar_box = self.widget("toolbar-box")
         fullscreen = self.widget("control-fullscreen")
         hamburger = self.widget("control-window-menu")
@@ -458,13 +729,10 @@ class vmmVMWindow(vmmGObjectUI):
         spacer = self._fs_toolbar_spacer
         pin = self.widget("control-fullscreen-pin")
         minimize = self.widget("control-minimize")
-        if left:
-            order = [fullscreen, hamburger, toolbar, customize, spacer, pin, minimize]
-        else:
-            order = [hamburger, toolbar, customize, spacer, pin, minimize, fullscreen]
+        order = [hamburger, toolbar, customize, spacer, pin, minimize, fullscreen]
         for index, widget in enumerate(order):
             toolbar_box.reorder_child(widget, index)
-        spacer.set_visible(bool(left and fsactive))
+        spacer.set_visible(bool(side and fsactive))
 
     def _init_fullscreen_overlay(self):
         vbox = self.widget("vbox2")
@@ -477,15 +745,25 @@ class vmmVMWindow(vmmGObjectUI):
 
         self._fs_top_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         self._fs_left_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self._fs_right_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self._fs_bottom_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
         self._fs_top_ebox = self._make_fullscreen_chrome_ebox(self._fs_top_box)
         self._fs_left_ebox = self._make_fullscreen_chrome_ebox(self._fs_left_box)
+        self._fs_right_ebox = self._make_fullscreen_chrome_ebox(self._fs_right_box)
+        self._fs_bottom_ebox = self._make_fullscreen_chrome_ebox(self._fs_bottom_box)
         self._fs_top_ebox.set_halign(Gtk.Align.FILL)
         self._fs_top_ebox.set_valign(Gtk.Align.START)
         self._fs_left_ebox.set_halign(Gtk.Align.START)
         self._fs_left_ebox.set_valign(Gtk.Align.FILL)
+        self._fs_right_ebox.set_halign(Gtk.Align.END)
+        self._fs_right_ebox.set_valign(Gtk.Align.FILL)
+        self._fs_bottom_ebox.set_halign(Gtk.Align.FILL)
+        self._fs_bottom_ebox.set_valign(Gtk.Align.END)
 
-        self._fs_hover_top = self._make_fullscreen_hover_strip(True)
-        self._fs_hover_left = self._make_fullscreen_hover_strip(False)
+        self._fs_hover_top = self._make_fullscreen_hover_strip("top")
+        self._fs_hover_left = self._make_fullscreen_hover_strip("left")
+        self._fs_hover_right = self._make_fullscreen_hover_strip("right")
+        self._fs_hover_bottom = self._make_fullscreen_hover_strip("bottom")
 
         self._fs_toolbar_spacer = Gtk.Box()
         self._fs_toolbar_spacer.set_no_show_all(True)
@@ -502,17 +780,17 @@ class vmmVMWindow(vmmGObjectUI):
         ebox.hide()
         return ebox
 
-    def _make_fullscreen_hover_strip(self, top):
+    def _make_fullscreen_hover_strip(self, edge):
         ebox = Gtk.EventBox()
         ebox.set_visible_window(True)
         ebox.override_background_color(Gtk.StateFlags.NORMAL, Gdk.RGBA(0, 0, 0, 0))
-        if top:
+        if edge in ("top", "bottom"):
             ebox.set_size_request(-1, 16)
             ebox.set_halign(Gtk.Align.FILL)
-            ebox.set_valign(Gtk.Align.START)
+            ebox.set_valign(Gtk.Align.START if edge == "top" else Gtk.Align.END)
         else:
             ebox.set_size_request(16, -1)
-            ebox.set_halign(Gtk.Align.START)
+            ebox.set_halign(Gtk.Align.START if edge == "left" else Gtk.Align.END)
             ebox.set_valign(Gtk.Align.FILL)
         ebox.add_events(
             Gdk.EventMask.ENTER_NOTIFY_MASK
@@ -526,8 +804,24 @@ class vmmVMWindow(vmmGObjectUI):
         ebox.hide()
         return ebox
 
-    def _sync_fullscreen_overlay(self, classic, left):
-        mode = (classic, left)
+    def _fs_edge_box(self, position):
+        return {
+            "top": self._fs_top_box,
+            "left": self._fs_left_box,
+            "right": self._fs_right_box,
+            "bottom": self._fs_bottom_box,
+        }[position]
+
+    def _fs_edge_boxes(self):
+        return (
+            self._fs_top_box,
+            self._fs_left_box,
+            self._fs_right_box,
+            self._fs_bottom_box,
+        )
+
+    def _sync_fullscreen_overlay(self, classic, position):
+        mode = (classic, position)
         if self._fs_overlay_active and self._fs_overlay_mode == mode:
             self._update_fullscreen_hover_strips()
             self._start_fullscreen_hover_poll()
@@ -544,17 +838,15 @@ class vmmVMWindow(vmmGObjectUI):
             menubar.show()
 
         toolbar_box.get_parent().remove(toolbar_box)
-        if left:
-            self._fs_left_box.pack_start(toolbar_box, True, True, 0)
-        else:
-            self._fs_top_box.pack_start(toolbar_box, False, True, 0)
+        side = position in ("left", "right")
+        self._fs_edge_box(position).pack_start(toolbar_box, side, True, 0)
         toolbar_box.show_all()
         self.widget("customize-toolbar").hide()
         self.widget("details-toolbar").set_visible(self.config.get_details_show_toolbar())
         self.widget("control-fullscreen-pin").set_visible(True)
         self.widget("control-minimize").set_visible(True)
         self.widget("control-fullscreen").set_visible(True)
-        self._fs_toolbar_spacer.set_visible(left)
+        self._fs_toolbar_spacer.set_visible(side)
 
         self._fs_overlay_active = True
         self._fs_overlay_mode = mode
@@ -570,7 +862,7 @@ class vmmVMWindow(vmmGObjectUI):
             vbox = self.widget("vbox2")
             vbox.pack_start(menubar, False, False, 0)
             vbox.reorder_child(menubar, 0)
-        if toolbar_box.get_parent() in (self._fs_top_box, self._fs_left_box):
+        if toolbar_box.get_parent() in self._fs_edge_boxes():
             toolbar_box.get_parent().remove(toolbar_box)
             chrome = self.widget("chrome-box")
             chrome.pack_start(toolbar_box, False, True, 0)
@@ -593,10 +885,17 @@ class vmmVMWindow(vmmGObjectUI):
         self._set_fullscreen_pin_button(False)
 
     def _hide_fullscreen_overlay_widgets(self):
-        self._fs_top_ebox.hide()
-        self._fs_left_ebox.hide()
-        self._fs_hover_top.hide()
-        self._fs_hover_left.hide()
+        for ebox in (
+            self._fs_top_ebox,
+            self._fs_left_ebox,
+            self._fs_right_ebox,
+            self._fs_bottom_ebox,
+            self._fs_hover_top,
+            self._fs_hover_left,
+            self._fs_hover_right,
+            self._fs_hover_bottom,
+        ):
+            ebox.hide()
 
     def _restore_windowed_toolbar_parent(self):
         toolbar_box = self.widget("toolbar-box")
@@ -656,11 +955,23 @@ class vmmVMWindow(vmmGObjectUI):
             self._leave_fullscreen_from_window()
         return False
 
+    def _show_fullscreen_toolbar_widgets(self, classic, side):
+        self.widget("toolbar-box").set_visible(True)
+        self.widget("customize-toolbar").hide()
+        self.widget("details-toolbar").set_visible(self.config.get_details_show_toolbar())
+        self.widget("control-window-menu").set_visible(not classic)
+        self.widget("control-fullscreen-pin").set_visible(True)
+        self.widget("control-minimize").set_visible(True)
+        self.widget("control-fullscreen").set_visible(True)
+        self._fs_toolbar_spacer.set_visible(side)
+
     def _set_fullscreen_chrome_revealed(self, revealed):
         self._fs_chrome_revealed = revealed
-        classic, left = self._fs_overlay_mode or (False, False)
-        show_top = revealed and (classic or not left)
-        show_left = revealed and left
+        classic, position = self._fs_overlay_mode or (False, "left")
+        show_top = revealed and (classic or position == "top")
+        show_left = revealed and position == "left"
+        show_right = revealed and position == "right"
+        show_bottom = revealed and position == "bottom"
         if show_top:
             self._fs_top_ebox.show_all()
             self.widget("details-menubar").set_visible(classic)
@@ -668,24 +979,21 @@ class vmmVMWindow(vmmGObjectUI):
             self._fs_top_ebox.hide()
         if show_left:
             self._fs_left_ebox.show_all()
-            self.widget("toolbar-box").set_visible(True)
-            self.widget("customize-toolbar").hide()
-            self.widget("details-toolbar").set_visible(self.config.get_details_show_toolbar())
-            self.widget("control-fullscreen-pin").set_visible(True)
-            self.widget("control-minimize").set_visible(True)
-            self.widget("control-fullscreen").set_visible(True)
-            self._fs_toolbar_spacer.set_visible(True)
+            self._show_fullscreen_toolbar_widgets(classic, True)
         else:
             self._fs_left_ebox.hide()
-        if show_top and not left:
-            self.widget("toolbar-box").set_visible(True)
-            self.widget("customize-toolbar").hide()
-            self.widget("details-toolbar").set_visible(self.config.get_details_show_toolbar())
-            self.widget("control-window-menu").set_visible(not classic)
-            self.widget("control-fullscreen-pin").set_visible(True)
-            self.widget("control-minimize").set_visible(True)
-            self.widget("control-fullscreen").set_visible(True)
-            self._fs_toolbar_spacer.hide()
+        if show_right:
+            self._fs_right_ebox.show_all()
+            self._show_fullscreen_toolbar_widgets(classic, True)
+        else:
+            self._fs_right_ebox.hide()
+        if show_bottom:
+            self._fs_bottom_ebox.show_all()
+            self._show_fullscreen_toolbar_widgets(classic, False)
+        else:
+            self._fs_bottom_ebox.hide()
+        if show_top and position == "top":
+            self._show_fullscreen_toolbar_widgets(classic, False)
         self._update_fullscreen_hover_strips()
         if self.vm and self.vm.is_paused():
             self._sync_paused_console()
@@ -696,15 +1004,17 @@ class vmmVMWindow(vmmGObjectUI):
     def _update_fullscreen_hover_strips(self):
         fsactive = self.widget("details-menu-view-fullscreen").get_active()
         classic = self.config.get_details_menu_style() == "classic"
-        left = self.config.get_details_toolbar_position() == "left"
+        position = self._toolbar_position()
         show = (
             fsactive
             and not self._fs_chrome_revealed
             and not self._fullscreen_pinned
             and not self._console_pointer_grabbed()
         )
-        self._fs_hover_top.set_visible(show and (classic or not left))
-        self._fs_hover_left.set_visible(show and left)
+        self._fs_hover_top.set_visible(show and (classic or position == "top"))
+        self._fs_hover_left.set_visible(show and position == "left")
+        self._fs_hover_right.set_visible(show and position == "right")
+        self._fs_hover_bottom.set_visible(show and position == "bottom")
 
     def _reveal_fullscreen_chrome_from_hover(self):
         if not self.widget("details-menu-view-fullscreen").get_active():
@@ -785,14 +1095,17 @@ class vmmVMWindow(vmmGObjectUI):
             self._sync_paused_console()
 
     def _fullscreen_chrome_insets(self):
-        left = 0
-        top = 0
+        left = top = right = bottom = 0
         if self._fs_overlay_active and self._fs_chrome_revealed:
             if self._fs_left_ebox.get_visible():
                 left = self._fs_left_ebox.get_allocation().width
+            if self._fs_right_ebox.get_visible():
+                right = self._fs_right_ebox.get_allocation().width
             if self._fs_top_ebox.get_visible():
                 top = self._fs_top_ebox.get_allocation().height
-        return left, top
+            if self._fs_bottom_ebox.get_visible():
+                bottom = self._fs_bottom_ebox.get_allocation().height
+        return left, top, right, bottom
 
     def _set_fullscreen_pin_button(self, active):
         pin = self.widget("control-fullscreen-pin")
@@ -818,8 +1131,8 @@ class vmmVMWindow(vmmGObjectUI):
     def _sync_paused_console(self):
         if not self._console or not self.vm:
             return
-        left, top = self._fullscreen_chrome_insets()
-        self._console.vmwindow_sync_paused_display(self.vm.is_paused(), left, top)
+        left, top, right, bottom = self._fullscreen_chrome_insets()
+        self._console.vmwindow_sync_paused_display(self.vm.is_paused(), left, top, right, bottom)
 
     def _sync_pause_presentation(self):
         if not self.vm or self.is_customize_dialog:
@@ -888,13 +1201,23 @@ class vmmVMWindow(vmmGObjectUI):
         return origin_x <= x < origin_x + alloc.width and origin_y <= y < origin_y + alloc.height
 
     def _pointer_over_fullscreen_chrome(self):
-        for ebox in (self._fs_top_ebox, self._fs_left_ebox):
+        for ebox in (
+            self._fs_top_ebox,
+            self._fs_left_ebox,
+            self._fs_right_ebox,
+            self._fs_bottom_ebox,
+        ):
             if self._pointer_over_widget(ebox):
                 return True
         return False
 
     def _pointer_over_fullscreen_hover_strip(self):
-        for ebox in (self._fs_hover_top, self._fs_hover_left):
+        for ebox in (
+            self._fs_hover_top,
+            self._fs_hover_left,
+            self._fs_hover_right,
+            self._fs_hover_bottom,
+        ):
             if self._pointer_over_widget(ebox):
                 return True
         return self._pointer_on_fullscreen_hover_edge()
@@ -909,12 +1232,16 @@ class vmmVMWindow(vmmGObjectUI):
         x, y = root
         if not (origin_x <= x < origin_x + alloc.width and origin_y <= y < origin_y + alloc.height):
             return False
-        left = self.config.get_details_toolbar_position() == "left"
+        position = self._toolbar_position()
         classic = self.config.get_details_menu_style() == "classic"
         margin = 16
-        if left and origin_x <= x < origin_x + margin:
+        if position == "left" and origin_x <= x < origin_x + margin:
             return True
-        if (classic or not left) and origin_y <= y < origin_y + margin:
+        if position == "right" and x >= origin_x + alloc.width - margin:
+            return True
+        if (classic or position == "top") and origin_y <= y < origin_y + margin:
+            return True
+        if position == "bottom" and y >= origin_y + alloc.height - margin:
             return True
         return False
 
@@ -1125,34 +1452,39 @@ class vmmVMWindow(vmmGObjectUI):
         vm = self.vm
         btn = self.widget("control-run")
 
+        context = btn.get_style_context()
         if vm.is_runable():
             restore = vm.managedsave_supported and vm.has_managed_save()
             self._runpause_action = "run"
-            btn.set_label(_("_Restore") if restore else _("_Run"))
-            btn.set_icon_name("media-playback-start")
+            self._set_action_label(btn, _("_Restore") if restore else _("_Run"))
+            self._set_button_icon(btn, "vm_run-symbolic")
             if restore:
                 btn.set_tooltip_text(_("Restore the virtual machine"))
             else:
                 btn.set_tooltip_text(_("Power on the virtual machine"))
             btn.set_sensitive(True)
+            context.add_class("suggested-action")
         elif vm.is_paused():
             self._runpause_action = "resume"
-            btn.set_label(_("_Run"))
-            btn.set_icon_name("media-playback-start")
+            self._set_action_label(btn, _("_Run"))
+            self._set_button_icon(btn, "vm_run-symbolic")
             btn.set_tooltip_text(_("Resume the virtual machine"))
             btn.set_sensitive(True)
+            context.add_class("suggested-action")
         elif vm.is_pauseable():
             self._runpause_action = "pause"
-            btn.set_label(_("_Pause"))
-            btn.set_icon_name("media-playback-pause")
+            self._set_action_label(btn, _("_Pause"))
+            self._set_button_icon(btn, "vm_pause-symbolic")
             btn.set_tooltip_text(_("Pause the virtual machine"))
             btn.set_sensitive(True)
+            context.remove_class("suggested-action")
         else:
             self._runpause_action = None
-            btn.set_label(_("_Pause"))
-            btn.set_icon_name("media-playback-pause")
+            self._set_action_label(btn, _("_Pause"))
+            self._set_button_icon(btn, "vm_pause-symbolic")
             btn.set_tooltip_text(_("Pause the virtual machine"))
             btn.set_sensitive(False)
+            context.remove_class("suggested-action")
 
     def _on_menu_virtual_machine_activate_cb(self, src):
         self._console_refresh_can_usbredir()
@@ -1178,9 +1510,13 @@ class vmmVMWindow(vmmGObjectUI):
             return
 
         alloc = button.get_allocation()
-        left = self.config.get_details_toolbar_position() == "left"
-        if left:
+        position = self._toolbar_position()
+        if position == "left":
             coords = button.translate_coordinates(toplevel, alloc.width, 0)
+        elif position == "right":
+            coords = button.translate_coordinates(toplevel, 0, 0)
+        elif position == "bottom":
+            coords = button.translate_coordinates(toplevel, 0, 0)
         else:
             coords = button.translate_coordinates(toplevel, 0, alloc.height)
         if coords is None:
@@ -1193,11 +1529,21 @@ class vmmVMWindow(vmmGObjectUI):
         rect = Gdk.Rectangle()
         rect.x = x
         rect.y = y
-        if left:
+        if position == "left":
             rect.width = 1
             rect.height = max(alloc.height, 1)
             menu_gravity = Gdk.Gravity.NORTH_WEST
             rect_gravity = Gdk.Gravity.NORTH_EAST
+        elif position == "right":
+            rect.width = 1
+            rect.height = max(alloc.height, 1)
+            menu_gravity = Gdk.Gravity.NORTH_EAST
+            rect_gravity = Gdk.Gravity.NORTH_WEST
+        elif position == "bottom":
+            rect.width = max(alloc.width, 1)
+            rect.height = 1
+            menu_gravity = Gdk.Gravity.SOUTH_WEST
+            rect_gravity = Gdk.Gravity.NORTH_WEST
         else:
             rect.width = max(alloc.width, 1)
             rect.height = 1
@@ -1282,6 +1628,11 @@ class vmmVMWindow(vmmGObjectUI):
         return False
 
     def _sync_capture_release_watch(self):
+        button = self.widget("control-capture-mouse")
+        previous = getattr(button, "_vmm_label", None)
+        self._sync_capture_button()
+        if getattr(button, "_vmm_label", None) != previous:
+            self._set_label_mode(self._toolbar_label_mode)
         if self._mouse_capture_active():
             self._cancel_capture_release_rearm()
             if self._capture_release_poll_id is None:

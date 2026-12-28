@@ -44,6 +44,7 @@ class vmmPreferences(vmmGObjectUI):
         self.refresh_console_autoredir()
         self.refresh_console_autoconnect()
         self.refresh_details_toolbar_position()
+        self.refresh_details_toolbar_side_labels()
         self.refresh_details_menu_style()
         self.refresh_graphics_type()
         self.refresh_storage_format()
@@ -74,6 +75,7 @@ class vmmPreferences(vmmGObjectUI):
                 "on_prefs_console_autoredir_changed": self.change_console_autoredir,
                 "on_prefs_console_autoconnect_toggled": self.change_console_autoconnect,
                 "on_prefs_details_toolbar_position_changed": self.change_details_toolbar_position,
+                "on_prefs_details_toolbar_labels_toggled": self.change_details_toolbar_side_labels,
                 "on_prefs_details_menu_style_changed": self.change_details_menu_style,
                 "on_prefs_graphics_type_changed": self.change_graphics_type,
                 "on_prefs_storage_format_changed": self.change_storage_format,
@@ -135,7 +137,12 @@ class vmmPreferences(vmmGObjectUI):
         combo = self.widget("prefs-details-toolbar-position")
         # [gsettings value, string]
         model = Gtk.ListStore(str, str)
-        for row in [["top", _("Top")], ["left", _("Left")]]:
+        for row in [
+            ["top", _("Top")],
+            ["left", _("Left")],
+            ["right", _("Right")],
+            ["bottom", _("Bottom")],
+        ]:
             model.append(row)
         combo.set_model(model)
         uiutil.init_combo_text_column(combo, 1)
@@ -270,6 +277,17 @@ class vmmPreferences(vmmGObjectUI):
         combo = self.widget("prefs-details-toolbar-position")
         val = self.config.get_details_toolbar_position()
         uiutil.set_list_selection(combo, val)
+        self._sync_toolbar_labels_pref()
+
+    def refresh_details_toolbar_side_labels(self):
+        active = self.config.get_details_toolbar_side_labels()
+        self.widget("prefs-details-toolbar-labels").set_active(active)
+        self._sync_toolbar_labels_pref()
+
+    def _sync_toolbar_labels_pref(self):
+        side = self.config.get_details_toolbar_position() in ["left", "right"]
+        self.widget("label-toolbar-labels").set_visible(side)
+        self.widget("prefs-details-toolbar-labels").set_visible(side)
 
     def refresh_details_menu_style(self):
         combo = self.widget("prefs-details-menu-style")
@@ -437,6 +455,10 @@ class vmmPreferences(vmmGObjectUI):
         val = uiutil.get_list_selection(box)
         if val:
             self.config.set_details_toolbar_position(val)
+            self._sync_toolbar_labels_pref()
+
+    def change_details_toolbar_side_labels(self, src):
+        self.config.set_details_toolbar_side_labels(src.get_active())
 
     def change_details_menu_style(self, box):
         val = uiutil.get_list_selection(box)

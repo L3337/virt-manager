@@ -4,6 +4,8 @@
 # This work is licensed under the GNU GPLv2 or later.
 # See the COPYING file in the top-level directory.
 
+import os
+
 from gi.repository import Gio
 from gi.repository import GLib
 from gi.repository import Gtk
@@ -12,35 +14,6 @@ from virtinst import DomainCpu
 from virtinst import log
 
 from .lib.inspection import vmmInspection
-
-
-CSSDATA = """
-/* Lighter colored text in some wizard summary fields */
-.vmm-lighter {
-    color: @insensitive_fg_color
-}
-
-/* Text on the blue header in our wizards */
-.vmm-header-text {
-    color: white
-}
-
-/* Subtext on the blue header in our wizards */
-.vmm-header-subtext {
-    color: #59B0E2
-}
-
-/* The blue header */
-.vmm-header {
-    background-color: #0072A8
-}
-
-/* Keep combo arrows pointing down inside expanders.
- * Some themes style every descendant arrow as an expander arrow. */
-expander combobox arrow {
-    -gtk-icon-source: -gtk-icontheme("go-down-symbolic");
-}
-"""
 
 
 class _SettingsWrapper:
@@ -185,15 +158,26 @@ class vmmConfig:
 
         self._objects = []
         self.color_insensitive = None
-        self._init_css()
+        self._init_css(BuildConfig)
 
-    def _init_css(self):
+    def _style_css_path(self, BuildConfig):
+        if BuildConfig.running_from_srcdir:
+            return os.path.join(BuildConfig.icon_dir, "style.css")
+        # Installed icon_dir is <pkgdatadir>/icons; style.css sits beside it.
+        return os.path.join(os.path.dirname(BuildConfig.icon_dir), "style.css")
+
+    def _init_css(self, BuildConfig):
         from gi.repository import Gdk
 
         screen = Gdk.Screen.get_default()
 
         css_provider = Gtk.CssProvider()
-        css_provider.load_from_data(CSSDATA.encode("utf-8"))
+        css_path = self._style_css_path(BuildConfig)
+        try:
+            css_provider.load_from_path(css_path)
+        except Exception as exc:  # pragma: no cover
+            log.debug("Failed to load %s: %s", css_path, exc)
+            return
 
         context = Gtk.StyleContext()
         context.add_provider_for_screen(screen, css_provider, Gtk.STYLE_PROVIDER_PRIORITY_USER)
@@ -502,12 +486,18 @@ class vmmConfig:
 
     def get_details_toolbar_position(self):
         ret = self.conf.get("/details/toolbar-position")
-        if ret not in ["top", "left"]:
-            ret = "top"  # pragma: no cover
+        if ret not in ["top", "left", "right", "bottom"]:
+            ret = "left"  # pragma: no cover
         return ret
 
     def set_details_toolbar_position(self, val):
         self.conf.set("/details/toolbar-position", val)
+
+    def get_details_toolbar_side_labels(self):
+        return bool(self.conf.get("/details/toolbar-side-labels"))
+
+    def set_details_toolbar_side_labels(self, val):
+        self.conf.set("/details/toolbar-side-labels", bool(val))
 
     def get_details_menu_style(self):
         ret = self.conf.get("/details/menu-style")
@@ -523,6 +513,7 @@ class vmmConfig:
         for key in [
             "/details/show-toolbar",
             "/details/toolbar-position",
+            "/details/toolbar-side-labels",
             "/details/menu-style",
         ]:
             handles.append(self.conf.notify_add(key, cb))
