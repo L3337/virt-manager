@@ -92,7 +92,7 @@ class _LibvirtEnumMap:
                 key("RUNNING_MIGRATED", 2): _("Migrated"),
                 key("RUNNING_RESTORED", 3): _("Restored"),
                 key("RUNNING_FROM_SNAPSHOT", 4): _("From snapshot"),
-                key("RUNNING_UNPAUSED", 5): _("Unpaused"),
+                key("RUNNING_UNPAUSED", 5): _("Resumed"),
                 key("RUNNING_MIGRATION_CANCELED", 6): _("Migration canceled"),
                 key("RUNNING_SAVE_CANCELED", 7): _("Save canceled"),
                 key("RUNNING_WAKEUP", 8): _("Event wakeup"),

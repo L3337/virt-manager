@@ -82,7 +82,7 @@ def _destroy(app, win):
     win.find("Power", "push button").click()
     win.find("Force Off", "menu item").click()
     app.click_alert_button("you sure", "Yes")
-    run = win.find("Run", "push button")
+    run = win.find("^Start$", "push button")
     lib.utils.check(lambda: run.sensitive)
 
 
@@ -249,7 +249,7 @@ def _checkPassword(app):
 
     # Restart VM to retrigger console connect
     _destroy(app, win)
-    win.find("Run", "push button").click()
+    win.find("^Start$", "push button").click()
     lib.utils.check(lambda: passwd.showing)
     # Password should be filled in
     lib.utils.check(lambda: bool(passwd.text))
@@ -260,7 +260,7 @@ def _checkPassword(app):
 
     # Restart VM to retrigger console connect
     _destroy(app, win)
-    win.find("Run", "push button").click()
+    win.find("^Start$", "push button").click()
     lib.utils.check(lambda: passwd.showing)
     # Password should be empty now
     lib.utils.check(lambda: not bool(passwd.text))
@@ -383,7 +383,7 @@ def testConsoleLXCSerial(app, dom):
     _destroy(app, win)
 
     # Restart the guest to trigger reconnect code
-    win.find("Run", "push button").click()
+    win.find("^Start$", "push button").click()
     term = win.find("Serial Terminal")
     lib.utils.check(lambda: term.showing)
 
@@ -581,7 +581,7 @@ def testLiveExternalSnapshots(fname, app, dom):
     _make_snapshot("testnewsnap2", auto=False)
 
     # Poweroff VM and create an offline one
-    run = win.find("Run", "push button")
+    run = win.find("^Start$", "push button")
     dom.destroy()
     lib.utils.check(lambda: run.sensitive)
 

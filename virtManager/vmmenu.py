@@ -86,7 +86,7 @@ class VMActionMenu(_VMMenu):
     """
 
     def _init_state(self):
-        self._add_action(_("_Run"), "run", VMActionUI.run)
+        self._add_action(_("S_tart"), "run", VMActionUI.run)
         self._add_action(_("_Pause"), "suspend", VMActionUI.suspend)
         self._add_action(_("R_esume"), "resume", VMActionUI.resume)
         s = self._add_action(_("_Shut Down"), "shutdown", None)
@@ -105,6 +105,9 @@ class VMActionMenu(_VMMenu):
         self.show_all()
 
     def update_widget_states(self, vm):
+        can_restore = bool(vm and vm.managedsave_supported and vm.has_managed_save())
+        self.change_run_text(_("_Restore") if can_restore else _("S_tart"))
+
         statemap = {
             "run": bool(vm and vm.is_runable()),
             "shutdown": bool(vm and vm.is_stoppable()),
@@ -218,7 +221,7 @@ class VMActionUI:
     @staticmethod
     def resume(src, vm):
         log.debug("Unpausing vm '%s'", vm.get_name())
-        vmmAsyncJob.simple_async_noshow(vm.resume, [], src, _("Error unpausing domain"))
+        vmmAsyncJob.simple_async_noshow(vm.resume, [], src, _("Error resuming domain"))
 
     @staticmethod
     def run(src, vm):

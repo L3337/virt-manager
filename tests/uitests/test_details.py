@@ -10,12 +10,12 @@ from . import lib
 def _stop_vm(win):
     win.find("Power", "push button").click()
     win.find("Shut Down", "menu item").click()
-    run = win.find("Run", "push button")
+    run = win.find("^Start$", "push button")
     lib.utils.check(lambda: run.sensitive)
 
 
 def _start_vm(win):
-    win.find("Run", "push button").click()
+    win.find("^Start$", "push button").click()
     pause = win.find("Pause", "push button")
     lib.utils.check(lambda: pause.sensitive)
 
@@ -149,7 +149,7 @@ def testDetailsStateMisc(app):
     tab = _select_hw(app, win, "Overview", "overview-tab")
     tab.find("Name:", "text").set_text("")
     lib.utils.check(lambda: appl.sensitive)
-    run = win.find("Run", "push button")
+    run = win.find("^Start$", "push button")
     run.click()
     # Trigger apply error to hit some code paths
     app.click_alert_button("unapplied changes", "Yes")
@@ -161,15 +161,15 @@ def testDetailsStateMisc(app):
     app.click_alert_button("name must be specified", "Close")
     lib.utils.check(lambda: not consolebtn.checked)
 
-    # Test the combined Run/Pause button
+    # Test the combined Start/Pause/Resume button
     win.find("config-cancel").click()
     run.click()
     pause = win.find("Pause", "push button")
     lib.utils.check(lambda: pause.sensitive)
     pause.click()
-    run = win.find("Run", "push button")
-    lib.utils.check(lambda: run.sensitive)
-    run.click()
+    resume = win.find("Resume", "push button")
+    lib.utils.check(lambda: resume.sensitive)
+    resume.click()
     pause = win.find("Pause", "push button")
     lib.utils.check(lambda: pause.sensitive)
     lib.utils.check(lambda: win.active)
@@ -828,7 +828,7 @@ def testDetailsConsoleChecksSSH(app):
 
     def _run():
         win.click_title()
-        win.find("Run", "push button").click()
+        win.find("^Start$", "push button").click()
         lib.utils.check(lambda: win.find("Pause", "push button").sensitive)
 
     def _stop():
@@ -928,7 +928,7 @@ def _testDetailsConsoleChecksTCP(app, fakeuri, msg):
 
     def _run():
         win.click_title()
-        win.find("Run", "push button").click()
+        win.find("^Start$", "push button").click()
         lib.utils.check(lambda: win.find("Pause", "push button").sensitive)
 
     def _stop():
@@ -993,7 +993,7 @@ def testDetailsConsoleSerialSwitch(app):
 
     def _run():
         win.click_title()
-        win.find("Run", "push button").click()
+        win.find("^Start$", "push button").click()
         lib.utils.check(lambda: win.find("Pause", "push button").sensitive)
 
     def _stop():

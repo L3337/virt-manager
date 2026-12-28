@@ -1593,17 +1593,17 @@ class vmmVMWindow(vmmGObjectUI):
         if vm.is_runable():
             restore = vm.managedsave_supported and vm.has_managed_save()
             self._runpause_action = "run"
-            self._set_action_label(btn, _("_Restore") if restore else _("_Run"))
+            self._set_action_label(btn, _("_Restore") if restore else _("S_tart"))
             self._set_button_icon(btn, "vm_run-symbolic")
             if restore:
                 btn.set_tooltip_text(_("Restore the virtual machine"))
             else:
-                btn.set_tooltip_text(_("Power on the virtual machine"))
+                btn.set_tooltip_text(_("Start the virtual machine"))
             btn.set_sensitive(True)
             context.add_class("suggested-action")
         elif vm.is_paused():
             self._runpause_action = "resume"
-            self._set_action_label(btn, _("_Run"))
+            self._set_action_label(btn, _("_Resume"))
             self._set_button_icon(btn, "vm_run-symbolic")
             btn.set_tooltip_text(_("Resume the virtual machine"))
             btn.set_sensitive(True)

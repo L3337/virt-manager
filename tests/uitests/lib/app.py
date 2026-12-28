@@ -87,7 +87,7 @@ class VMMDogtailApp:
     def details_shutdown(self, win):
         win.find("Power", "push button").click()
         win.find("Shut Down", "menu item").click()
-        run = win.find("Run", "push button")
+        run = win.find("^Start$", "push button")
         utils.check(lambda: run.sensitive)
 
     def click_alert_button(self, label_text, button_text):
@@ -175,7 +175,7 @@ class VMMDogtailApp:
         vmcell = manager.find(vmname + "\n", "table cell")
 
         if run:
-            action = "Run"
+            action = "Start"
         if shutdown:
             action = "Shut Down"
         if reboot:

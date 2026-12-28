@@ -529,25 +529,14 @@ class vmmManager(vmmGObjectUI):
 
         vmmConnectionManager.get_instance().remove_conn(conn.get_uri())
 
-    def set_pause_state(self, state):
-        src = self.widget("vm-pause")
-        try:
-            src.handler_block_by_func(self.pause_vm_button)
-            src.set_active(state)
-        finally:
-            src.handler_unblock_by_func(self.pause_vm_button)
-
-    def pause_vm_button(self, src):
-        do_pause = src.get_active()
-
-        # Set button state back to original value: just let the status
-        # update function fix things for us
-        self.set_pause_state(not do_pause)
-
-        if do_pause:
-            vmmenu.VMActionUI.suspend(self, self.current_vm())
+    def pause_vm_button(self, _src):
+        vm = self.current_vm()
+        if vm is None:
+            return  # pragma: no cover
+        if vm.is_paused():
+            vmmenu.VMActionUI.resume(self, vm)
         else:
-            vmmenu.VMActionUI.resume(self, self.current_vm())
+            vmmenu.VMActionUI.suspend(self, vm)
 
     def start_vm(self, ignore):
         vmmenu.VMActionUI.run(self, self.current_vm())
@@ -778,14 +767,13 @@ class vmmManager(vmmGObjectUI):
         self.model.row_changed(row.path, row.iter)
 
     def change_run_text(self, can_restore):
+        button = self.widget("vm-run")
         if can_restore:
-            text = _("_Restore")
+            button.set_label(_("Restore"))
+            button.set_tooltip_text(_("Restore the virtual machine"))
         else:
-            text = _("_Run")
-        strip_text = text.replace("_", "")
-
-        self.vmmenu.change_run_text(text)
-        self.widget("vm-run").set_label(strip_text)
+            button.set_label(_("Start"))
+            button.set_tooltip_text(_("Start the virtual machine"))
 
     def update_current_selection(self, ignore=None):
         vm = self.current_vm()
@@ -803,8 +791,7 @@ class vmmManager(vmmGObjectUI):
             show_pause = bool(vm and vm.is_pauseable())
         show_shutdown = bool(vm and vm.is_stoppable())
 
-        if vm and vm.managedsave_supported:
-            self.change_run_text(vm.has_managed_save())
+        self.change_run_text(bool(vm and vm.managedsave_supported and vm.has_managed_save()))
 
         self.widget("vm-open").set_sensitive(show_open)
         self.widget("vm-run").set_sensitive(show_run)
@@ -812,14 +799,17 @@ class vmmManager(vmmGObjectUI):
         self.widget("vm-shutdown-menu").set_sensitive(show_shutdown)
         self.shutdownmenu.update_widget_states(vm)
 
-        self.set_pause_state(is_paused)
-        self.widget("vm-pause").set_sensitive(show_pause)
-
+        pause = self.widget("vm-pause")
+        pause.set_sensitive(show_pause)
         if is_paused:
-            pauseTooltip = _("Resume the virtual machine")
+            pause.set_label(_("_Resume"))
+            pause.set_tooltip_text(_("Resume the virtual machine"))
+            icon = "vm_run-symbolic"
         else:
-            pauseTooltip = _("Pause the virtual machine")
-        self.widget("vm-pause").set_tooltip_text(pauseTooltip)
+            pause.set_label(_("_Pause"))
+            pause.set_tooltip_text(_("Pause the virtual machine"))
+            icon = "vm_pause-symbolic"
+        self.widget("vm-pause-image").set_from_icon_name(icon, Gtk.IconSize.BUTTON)
 
         self.widget("menu_edit_delete").set_sensitive(can_delete)
         self.widget("menu_host_details").set_sensitive(host_details)
