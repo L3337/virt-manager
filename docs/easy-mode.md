@@ -1,12 +1,12 @@
 # Easy Mode: create a virtual machine
 
-Easy Mode is the short path for creating a Linux virtual machine, or a Windows 10 or Windows 11 virtual machine, from an ISO file. Linux Easy Mode asks how you will use the VM, then chooses memory, processors, disk size, and a few display choices. Windows Easy Mode uses a shorter path with Virtio 2D, a desktop mouse, and a screen that can follow the window.
+Easy Mode is the short path for creating a Linux virtual machine, or a Windows 10 or Windows 11 virtual machine, from an ISO file. Linux Easy Mode asks how you will use the VM, then chooses memory, processors, disk size, and a few display choices. Linux Easy Mode has three steps: **System**, **Setup**, and **Review**. Windows Easy Mode adds a **Windows install** step and uses Virtio 2D, a desktop mouse, and a screen that can follow the window.
 
 For a full Linux gaming setup, follow [gaming.md](gaming.md). For Windows, follow [windows-easy-mode.md](windows-easy-mode.md).
 
-Easy Mode and Advanced Mode split on the first page. Use **Advanced Mode** when you need network install, an existing disk, a container, a remote host, Windows 7, Windows 8.1, Windows Server, or custom hardware. Later Easy Mode pages stay on the Easy Mode path.
+Easy Mode and Advanced Mode split on the first step. Use **Advanced Mode** when you need network install, an existing disk, a container, a remote host, Windows 7, Windows 8.1, Windows Server, or custom hardware. Later Easy Mode steps stay on the Easy Mode path.
 
-On the last Easy Mode page, you can turn on **Customize configuration before install**. That opens the same hardware window as Advanced Mode, so you can change extra devices before the install starts.
+On the **Review** step, you can turn on **Customize configuration before install**. That opens the same hardware window as Advanced Mode, so you can change extra devices before the install starts.
 
 ## Which systems Easy Mode supports
 
@@ -32,7 +32,7 @@ Linux Easy Mode asks how you will use the VM.
 
 **Server or text install** is for a VM with no graphical desktop.
 
-This choice sets the starting memory, processor count, graphics, mouse, and window behavior. You can still change those later in the wizard.
+This choice sets the starting memory, processor count, graphics, mouse, and window behavior. You can still change those on the same **Setup** step. Expand **Display and input** to change graphics, mouse, or window behavior.
 
 Windows Easy Mode skips that question. Windows 10 and Windows 11 use Virtio 2D, a desktop mouse, and a screen that can follow the window after the guest tools are installed.
 
@@ -122,7 +122,7 @@ If Easy Mode says this computer is not ready:
 
 ## Windows installs
 
-Windows 10 and Windows 11 can stay in Easy Mode. After the name and ISO page, Easy Mode asks for the Windows install options, then memory, processors, disk, and folder. It does not ask whether the VM is for a desktop, games, or a server. The Windows page can install Windows automatically, create a local account, and load the virtio drivers.
+Windows 10 and Windows 11 can stay in Easy Mode. After the **System** step, Easy Mode asks for the Windows install options, then memory, processors, disk, and folder. It does not ask whether the VM is for a desktop, games, or a server. The **Windows install** step can install Windows automatically, create a local account, and load the virtio drivers.
 
 A generic install key lets Setup continue. It does not activate Windows.
 
