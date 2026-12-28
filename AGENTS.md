@@ -31,3 +31,8 @@ What you will do:
 * Implement the features in the repository, without committing the code,
   for me to test and approve
 
+AI agents are intended to do all of the coding, although I may occasionally
+intervene.
+
+I will create one session per feature and provide direction, provide feedback,
+and test the resulting code.
