@@ -17,6 +17,7 @@ from .lib import uiutil
 from .baseclass import vmmGObjectUI
 from .connmanager import vmmConnectionManager
 from .engine import vmmEngine
+from .lib.graphwidgets import CellRendererMeter
 from .lib.graphwidgets import CellRendererSparkline
 
 # Number of data points for performance graphs
@@ -106,18 +107,14 @@ class vmmManager(vmmGObjectUI):
                 "on_menu_view_network_traffic_activate": self.toggle_stats_visible_network,
                 "on_vm_manager_delete_event": self.close,
                 "on_vmm_manager_configure_event": self.window_resized,
-                "on_menu_file_add_connection_activate": self.open_newconn,
-                "on_menu_new_vm_activate": self.new_vm,
-                "on_menu_file_quit_activate": self.exit_app,
-                "on_menu_file_close_activate": self.close,
+                "on_menu_host_add_connection_activate": self.open_newconn,
                 "on_vmm_close_clicked": self.close,
                 "on_vm_open_clicked": self.show_vm,
                 "on_vm_run_clicked": self.start_vm,
                 "on_vm_new_clicked": self.new_vm,
                 "on_vm_shutdown_clicked": self.poweroff_vm,
                 "on_vm_pause_clicked": self.pause_vm_button,
-                "on_menu_edit_details_activate": self.show_vm,
-                "on_menu_edit_delete_activate": self.do_delete,
+                "on_menu_vm_delete_activate": self.do_delete,
                 "on_menu_host_details_activate": self.show_host,
                 "on_vm_list_row_activated": self.row_activated,
                 "on_vm_list_button_press_event": self.popup_vm_menu_button,
@@ -171,6 +168,7 @@ class vmmManager(vmmGObjectUI):
             return
 
         log.debug("Showing manager")
+        self._focus_vmlist()
         if self.prev_position:
             self.topwin.move(*self.prev_position)
             self.prev_position = None
@@ -265,16 +263,41 @@ class vmmManager(vmmGObjectUI):
         self.toggle_network_traffic_visible_widget()
 
     def init_toolbar(self):
-        self.widget("vm-new").set_icon_name("vm_new")
-        self.widget("vm-open").set_icon_name("icon_console")
+        self.widget("vm-shutdown-menu").set_popup(self.shutdownmenu)
 
-        self.widget("vm-shutdown").set_icon_name("system-shutdown")
-        self.widget("vm-shutdown").set_menu(self.shutdownmenu)
+        # Keep keyboard focus on the VM list after toolbar buttons are used.
+        for widget_id in ("vm-new", "vm-open", "vm-run", "vm-pause", "vm-shutdown"):
+            button = self.widget(widget_id)
+            button.set_focus_on_click(False)
+            button.connect_after("clicked", self._toolbar_button_clicked)
+        self.widget("vm-shutdown-menu").set_focus_on_click(False)
+        self.shutdownmenu.connect_after("deactivate", self._toolbar_button_clicked)
 
-        tool = self.widget("vm-toolbar")
-        tool.set_property("icon-size", Gtk.IconSize.LARGE_TOOLBAR)
-        for c in tool.get_children():
-            c.set_homogeneous(False)
+        self.topwin.connect("key-press-event", self._window_key_press)
+
+    def _focus_vmlist(self):
+        if self.widget("vm-notebook").get_current_page() == 0:
+            self.widget("vm-list").grab_focus()
+
+    def _toolbar_button_clicked(self, _src):
+        focus = self.topwin.get_focus()
+        if focus is None or focus.is_ancestor(self.widget("vm-toolbar")):
+            self._focus_vmlist()
+
+    def _window_key_press(self, _src, event):
+        if event.keyval not in (Gdk.KEY_Return, Gdk.KEY_KP_Enter, Gdk.KEY_ISO_Enter):
+            return False
+        if event.state & Gtk.accelerator_get_default_mod_mask():
+            return False
+        if Gtk.grab_get_current() is not None:
+            return False
+        if self.widget("vm-notebook").get_current_page() != 0:
+            return False
+
+        # Enter always activates the selected row, whichever control has focus.
+        if self.current_row() is not None:
+            self.row_activated(self.widget("vm-list"))
+        return True
 
     def init_context_menus(self):
         def add_to_menu(idx, text, cb):
@@ -327,7 +350,9 @@ class vmmManager(vmmGObjectUI):
         vmlist.append_column(nameCol)
 
         status_icon = Gtk.CellRendererPixbuf()
-        status_icon.set_property("stock-size", Gtk.IconSize.DND)
+        status_icon.set_property("stock-size", Gtk.IconSize.BUTTON)
+        status_icon.set_property("xpad", 8)
+        status_icon.set_property("ypad", 10)
         nameCol.pack_start(status_icon, False)
         nameCol.add_attribute(status_icon, "icon-name", ROW_STATUS_ICON)
         nameCol.add_attribute(status_icon, "visible", ROW_IS_VM)
@@ -338,6 +363,8 @@ class vmmManager(vmmGObjectUI):
         nameCol.add_attribute(inspection_os_icon, "visible", ROW_IS_VM)
 
         name_txt = Gtk.CellRendererText()
+        name_txt.set_property("xpad", 4)
+        name_txt.set_property("ypad", 10)
         nameCol.pack_start(name_txt, True)
         nameCol.add_attribute(name_txt, "markup", ROW_MARKUP)
         nameCol.add_attribute(name_txt, "foreground", ROW_COLOR)
@@ -347,31 +374,39 @@ class vmmManager(vmmGObjectUI):
         self.spacer_txt.set_property("visible", False)
         nameCol.pack_end(self.spacer_txt, False)
 
-        def make_stats_column(title, colnum):
+        def make_stats_column(title, colnum, renderer, running_only=False):
             col = Gtk.TreeViewColumn(title)
             col.set_min_width(140)
 
             txt = Gtk.CellRendererText()
-            txt.set_property("ypad", 4)
+            txt.set_property("ypad", 8)
             col.pack_start(txt, True)
             col.add_attribute(txt, "visible", ROW_IS_CONN)
 
-            img = CellRendererSparkline()
+            img = renderer()
             img.set_property("xpad", 6)
-            img.set_property("ypad", 12)
-            img.set_property("reversed", True)
+            img.set_property("ypad", 10)
+            if isinstance(img, CellRendererSparkline):
+                img.set_property("reversed", True)
             col.pack_start(img, True)
-            col.add_attribute(img, "visible", ROW_IS_VM)
+            visible_row = ROW_IS_VM_RUNNING if running_only else ROW_IS_VM
+            col.add_attribute(img, "visible", visible_row)
 
             col.set_sort_column_id(colnum)
             vmlist.append_column(col)
             return col
 
-        self.guestcpucol = make_stats_column(_("CPU usage"), COL_GUEST_CPU)
-        self.hostcpucol = make_stats_column(_("Host CPU usage"), COL_HOST_CPU)
-        self.memcol = make_stats_column(_("Memory usage"), COL_MEM)
-        self.diskcol = make_stats_column(_("Disk I/O"), COL_DISK)
-        self.netcol = make_stats_column(_("Network I/O"), COL_NETWORK)
+        self.guestcpucol = make_stats_column(
+            _("CPU usage"), COL_GUEST_CPU, CellRendererMeter, running_only=True
+        )
+        self.hostcpucol = make_stats_column(
+            _("Host CPU usage"), COL_HOST_CPU, CellRendererMeter, running_only=True
+        )
+        self.memcol = make_stats_column(
+            _("Memory usage"), COL_MEM, CellRendererMeter, running_only=True
+        )
+        self.diskcol = make_stats_column(_("Disk I/O"), COL_DISK, CellRendererSparkline)
+        self.netcol = make_stats_column(_("Network I/O"), COL_NETWORK, CellRendererSparkline)
 
         model.set_sort_func(COL_NAME, self.vmlist_name_sorter)
         model.set_sort_func(COL_GUEST_CPU, self.vmlist_guest_cpu_usage_sorter)
@@ -432,9 +467,6 @@ class vmmManager(vmmGObjectUI):
         if not self.is_visible():
             return
         self._window_size = self.topwin.get_size()
-
-    def exit_app(self, src_ignore=None, src2_ignore=None):
-        vmmEngine.get_instance().exit_app()
 
     def open_newconn(self, _src):
         from .createconn import vmmCreateConn
@@ -497,25 +529,14 @@ class vmmManager(vmmGObjectUI):
 
         vmmConnectionManager.get_instance().remove_conn(conn.get_uri())
 
-    def set_pause_state(self, state):
-        src = self.widget("vm-pause")
-        try:
-            src.handler_block_by_func(self.pause_vm_button)
-            src.set_active(state)
-        finally:
-            src.handler_unblock_by_func(self.pause_vm_button)
-
-    def pause_vm_button(self, src):
-        do_pause = src.get_active()
-
-        # Set button state back to original value: just let the status
-        # update function fix things for us
-        self.set_pause_state(not do_pause)
-
-        if do_pause:
-            vmmenu.VMActionUI.suspend(self, self.current_vm())
+    def pause_vm_button(self, _src):
+        vm = self.current_vm()
+        if vm is None:
+            return  # pragma: no cover
+        if vm.is_paused():
+            vmmenu.VMActionUI.resume(self, vm)
         else:
-            vmmenu.VMActionUI.resume(self, self.current_vm())
+            vmmenu.VMActionUI.suspend(self, vm)
 
     def start_vm(self, ignore):
         vmmenu.VMActionUI.run(self, self.current_vm())
@@ -746,23 +767,21 @@ class vmmManager(vmmGObjectUI):
         self.model.row_changed(row.path, row.iter)
 
     def change_run_text(self, can_restore):
+        button = self.widget("vm-run")
         if can_restore:
-            text = _("_Restore")
+            button.set_label(_("Restore"))
+            button.set_tooltip_text(_("Restore the virtual machine"))
         else:
-            text = _("_Run")
-        strip_text = text.replace("_", "")
-
-        self.vmmenu.change_run_text(text)
-        self.widget("vm-run").set_label(strip_text)
+            button.set_label(_("Start"))
+            button.set_tooltip_text(_("Start the virtual machine"))
 
     def update_current_selection(self, ignore=None):
         vm = self.current_vm()
         conn = self.current_conn()
 
         show_open = bool(vm)
-        show_details = bool(vm)
         host_details = bool(vm or conn)
-        can_delete = bool(vm or conn)
+        can_delete = bool(vm)
 
         show_run = bool(vm and vm.is_runable())
         is_paused = bool(vm and vm.is_paused())
@@ -772,25 +791,27 @@ class vmmManager(vmmGObjectUI):
             show_pause = bool(vm and vm.is_pauseable())
         show_shutdown = bool(vm and vm.is_stoppable())
 
-        if vm and vm.managedsave_supported:
-            self.change_run_text(vm.has_managed_save())
+        self.change_run_text(bool(vm and vm.managedsave_supported and vm.has_managed_save()))
 
         self.widget("vm-open").set_sensitive(show_open)
         self.widget("vm-run").set_sensitive(show_run)
         self.widget("vm-shutdown").set_sensitive(show_shutdown)
-        self.widget("vm-shutdown").get_menu().update_widget_states(vm)
+        self.widget("vm-shutdown-menu").set_sensitive(show_shutdown)
+        self.shutdownmenu.update_widget_states(vm)
 
-        self.set_pause_state(is_paused)
-        self.widget("vm-pause").set_sensitive(show_pause)
-
+        pause = self.widget("vm-pause")
+        pause.set_sensitive(show_pause)
         if is_paused:
-            pauseTooltip = _("Resume the virtual machine")
+            pause.set_label(_("_Resume"))
+            pause.set_tooltip_text(_("Resume the virtual machine"))
+            icon = "vm_run-symbolic"
         else:
-            pauseTooltip = _("Pause the virtual machine")
-        self.widget("vm-pause").set_tooltip_text(pauseTooltip)
+            pause.set_label(_("_Pause"))
+            pause.set_tooltip_text(_("Pause the virtual machine"))
+            icon = "vm_pause-symbolic"
+        self.widget("vm-pause-image").set_from_icon_name(icon, Gtk.IconSize.BUTTON)
 
         self.widget("menu_edit_delete").set_sensitive(can_delete)
-        self.widget("menu_edit_details").set_sensitive(show_details)
         self.widget("menu_host_details").set_sensitive(host_details)
 
     def popup_vm_menu_key(self, widget_ignore, event):
@@ -901,7 +922,7 @@ class vmmManager(vmmGObjectUI):
     def _toggle_graph_helper(self, do_show, col, datafunc, menu):
         img = -1
         for child in col.get_cells():
-            if isinstance(child, CellRendererSparkline):
+            if isinstance(child, (CellRendererSparkline, CellRendererMeter)):
                 img = child
         datafunc = do_show and datafunc or None
 

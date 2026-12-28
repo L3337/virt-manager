@@ -23,8 +23,8 @@ EDIT_NET_IDS = (
 ) = list(range(3))
 
 
-ICON_RUNNING = "state_running"
-ICON_SHUTOFF = "state_shutoff"
+ICON_RUNNING = "vm_state_running-symbolic"
+ICON_SHUTOFF = "vm_state_shutoff-symbolic"
 
 
 class vmmHostNets(vmmGObjectUI):

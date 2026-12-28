@@ -224,6 +224,6 @@ def setup_first_uri(_config, detected_uri):
 
     if msg:
         msg += "\n\n"
-        msg += _("A virtualization connection can be manually added via File->Add Connection")
+        msg += _("A virtualization connection can be manually added via Host->Add Connection")
 
     return msg or None

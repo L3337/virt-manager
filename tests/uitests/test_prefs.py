@@ -54,7 +54,8 @@ def testPrefsAll(app):
     tab.combo_select("Graphical console scaling", "Never")
     tab.find("Console autoconnect", "check box").click()
     win.find("vmwindow-controls").combo_select("Toolbar position", "Left")
-    win.find("vmwindow-controls").combo_select("Menu style", "Classic menu bar")
+    win.find("Show words on the side toolbar", "check box").click()
+    win.find("vmwindow-controls").combo_select("Toolbar position", "Top")
 
     tab.find("Change...", "push button").click()
     keyframe = app.find_window("Configure grab")

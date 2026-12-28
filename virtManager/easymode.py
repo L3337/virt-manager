@@ -220,6 +220,23 @@ class vmmEasyMode(vmmGObjectUI):
                 "on_easy_win_account_later_toggled": self._win_account_later_toggled,
             }
         )
+        for widget_id in (
+            "easy-use-desktop",
+            "easy-use-gaming",
+            "easy-use-server",
+            "easy-gfx-virgl",
+            "easy-gfx-venus",
+            "easy-gfx-2d",
+            "easy-mouse-desktop",
+            "easy-mouse-game",
+            "easy-win-follow",
+            "easy-win-scale",
+        ):
+            # Long option text should wrap on smaller displays.
+            label = self.widget(widget_id).get_child()
+            label.set_line_wrap(True)
+            label.set_xalign(0)
+
         self.widget("easy-pages").connect("switch-page", self._page_changed)
         self.widget("easy-mem").connect("value-changed", self._mem_changed)
         self.widget("easy-cpus").connect("value-changed", self._cpu_changed)
