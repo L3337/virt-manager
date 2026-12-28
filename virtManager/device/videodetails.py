@@ -80,14 +80,8 @@ class vmmVideoDetails(vmmGObjectUI):
         combo.set_model(model)
         uiutil.init_combo_text_column(combo, 1)
         model.append([None, _("Auto")])
-        try:
-            for nodedev in self.conn.filter_nodedevs("drm"):
-                drm = nodedev.xmlobj
-                if drm.is_drm_render():
-                    rendernode = drm.get_devnode().path
-                    model.append([rendernode, nodedev.pretty_name()])
-        except Exception:
-            pass
+        for rendernode, pretty, _aliases in gfxdriver.drm_render_nodes(self.conn):
+            model.append([rendernode, pretty])
 
         self._reserve_label_column()
 
@@ -297,7 +291,10 @@ class vmmVideoDetails(vmmGObjectUI):
         )
         spice = gfxdriver.console_spice_graphics(guest)
         if spice and spice.rendernode:
-            uiutil.set_list_selection(self.widget("video-gpu"), spice.rendernode)
+            rendernode = (
+                gfxdriver.match_drm_render_path(self.conn, spice.rendernode) or spice.rendernode
+            )
+            uiutil.set_list_selection(self.widget("video-gpu"), rendernode)
         self.widget("video-blob").set_active(bool(vid.blob))
         hostmem = gfxdriver.video_hostmem_mib(guest, vid)
         if hostmem:

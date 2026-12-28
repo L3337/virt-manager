@@ -15,7 +15,7 @@ from virtinst import log
 
 from .serialcon import vmmSerialConsole
 from .sshtunnels import ConnectionInfo
-from .viewers import SpiceViewer, VNCViewer, SPICE_GTK_IMPORT_ERROR
+from .viewers import SpiceViewer, VNCViewer, SPICE_GTK_IMPORT_ERROR, grab_modifiers_held
 from ..baseclass import vmmGObject, vmmGObjectUI
 from ..lib.keyring import vmmKeyring
 
@@ -447,6 +447,25 @@ class vmmConsolePages(vmmGObjectUI):
         self.widget("console-overlay").add_overlay(self._paused_area)
         self._paused_area.hide()
 
+        self._cursor_area = Gtk.DrawingArea()
+        self._cursor_area.set_halign(Gtk.Align.FILL)
+        self._cursor_area.set_valign(Gtk.Align.FILL)
+        self._cursor_area.set_app_paintable(True)
+        visual = self._cursor_area.get_screen().get_rgba_visual()
+        if visual is not None:
+            self._cursor_area.set_visual(visual)
+        self._cursor_area.get_accessible().set_name("Captured mouse pointer")
+        self._cursor_area.connect("draw", self._draw_cursor_overlay_cb)
+        overlay = self.widget("console-overlay")
+        overlay.add_overlay(self._cursor_area)
+        overlay.set_overlay_pass_through(self._cursor_area, True)
+        self._cursor_area.hide()
+        self._scaled_cursor_pixbuf = None
+        self._scaled_cursor_key = None
+        self._fallback_cursor = None
+
+        self._mouse_capture_pending = False
+
         self._consolemenu = _ConsoleMenu(
             self._on_console_menu_show_cb, self._on_console_menu_toggled_cb
         )
@@ -477,6 +496,9 @@ class vmmConsolePages(vmmGObjectUI):
         self._paused_pixbuf = None
         self._last_console_pixbuf = None
         self._paused_area.hide()
+        self._cursor_area.hide()
+        self._scaled_cursor_pixbuf = None
+        self._scaled_cursor_key = None
 
         self._overlay_toolbar_fullscreen.cleanup()
 
@@ -610,6 +632,12 @@ class vmmConsolePages(vmmGObjectUI):
     def _safe_get_pixbuf(self):
         if not self._viewer or not self._viewer.console_is_open():
             return None
+        display = self._viewer.console_get_display()
+        if display is None or not display.get_mapped():
+            return None
+        alloc = display.get_allocation()
+        if alloc.width <= 1 or alloc.height <= 1:
+            return None
         try:
             return self._viewer.console_get_pixbuf()
         except Exception:
@@ -742,6 +770,125 @@ class vmmConsolePages(vmmGObjectUI):
         cr.show_text(label)
         return False
 
+    def _fallback_cursor_pixbuf(self):
+        if self._fallback_cursor is not None:
+            return self._fallback_cursor
+        # Simple left-pointer shape used only when the guest cursor image is missing.
+        surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, 12, 19)
+        cr = cairo.Context(surface)
+        cr.set_source_rgba(0, 0, 0, 0)
+        cr.paint()
+        cr.move_to(0, 0)
+        cr.line_to(0, 16)
+        cr.line_to(4, 12)
+        cr.line_to(7, 18)
+        cr.line_to(9, 17)
+        cr.line_to(6, 11)
+        cr.line_to(11, 11)
+        cr.close_path()
+        cr.set_source_rgb(1, 1, 1)
+        cr.fill_preserve()
+        cr.set_source_rgb(0, 0, 0)
+        cr.set_line_width(1)
+        cr.stroke()
+        self._fallback_cursor = Gdk.pixbuf_get_from_surface(surface, 0, 0, 12, 19)
+        return self._fallback_cursor
+
+    def _map_guest_cursor_to_overlay(self, guest_x, guest_y, hot_x, hot_y):
+        if not self._viewer:
+            return None
+        display = self._viewer.console_get_display()
+        overlay = self.widget("console-overlay")
+        if display is None or not display.get_mapped() or not overlay.get_mapped():
+            return None
+        alloc = display.get_allocation()
+        gw, gh = self._viewer.console_get_desktop_resolution()
+        if gw <= 0 or gh <= 0:
+            gw, gh = alloc.width, alloc.height
+        if gw <= 0 or gh <= 0 or alloc.width <= 1 or alloc.height <= 1:
+            return None
+        scaling = True
+        try:
+            scaling = bool(display.get_property("scaling"))
+        except Exception:
+            scaling = True
+        if scaling:
+            scale = min(float(alloc.width) / gw, float(alloc.height) / gh)
+            off_x = (alloc.width - gw * scale) / 2.0
+            off_y = (alloc.height - gh * scale) / 2.0
+        else:
+            scale = 1.0
+            off_x = max((alloc.width - gw) / 2.0, 0.0)
+            off_y = max((alloc.height - gh) / 2.0, 0.0)
+        dx = off_x + (guest_x - hot_x) * scale
+        dy = off_y + (guest_y - hot_y) * scale
+        translated = display.translate_coordinates(overlay, int(round(dx)), int(round(dy)))
+        if not translated:
+            return None
+        return translated[0], translated[1], scale
+
+    def _scaled_cursor(self, pixbuf, scale):
+        key = (id(pixbuf), round(scale, 3), pixbuf.get_width(), pixbuf.get_height())
+        if self._scaled_cursor_key == key and self._scaled_cursor_pixbuf is not None:
+            return self._scaled_cursor_pixbuf
+        width = max(1, int(round(pixbuf.get_width() * scale)))
+        height = max(1, int(round(pixbuf.get_height() * scale)))
+        if width == pixbuf.get_width() and height == pixbuf.get_height():
+            scaled = pixbuf
+        else:
+            scaled = pixbuf.scale_simple(width, height, GdkPixbuf.InterpType.BILINEAR)
+        self._scaled_cursor_key = key
+        self._scaled_cursor_pixbuf = scaled
+        return scaled
+
+    def _draw_cursor_overlay_cb(self, widget, cr):
+        ignore = widget
+        cr.save()
+        cr.set_operator(cairo.OPERATOR_SOURCE)
+        cr.set_source_rgba(0, 0, 0, 0)
+        cr.paint()
+        cr.restore()
+        if self.vm and self.vm.is_paused():
+            return False
+        if not self._viewer:
+            return False
+        info = self._viewer.console_get_cursor_overlay()
+        if not info:
+            return False
+        pixbuf = info.get("pixbuf") or self._fallback_cursor_pixbuf()
+        mapped = self._map_guest_cursor_to_overlay(
+            info["x"], info["y"], info.get("hot_x", 0), info.get("hot_y", 0)
+        )
+        if mapped is None or pixbuf is None:
+            return False
+        x, y, scale = mapped
+        scaled = self._scaled_cursor(pixbuf, scale if scale > 0 else 1.0)
+        if scaled is None:
+            return False
+        Gdk.cairo_set_source_pixbuf(cr, scaled, x, y)
+        cr.paint()
+        return False
+
+    def _sync_cursor_overlay(self):
+        show = False
+        rgba = self._cursor_area.get_screen().get_rgba_visual()
+        if (
+            rgba is not None
+            and self._viewer
+            and self._pointer_is_grabbed
+            and not (self.vm and self.vm.is_paused())
+            and self._viewer.console_get_cursor_overlay()
+        ):
+            show = True
+        if show:
+            self._cursor_area.show()
+            self._cursor_area.queue_draw()
+        else:
+            self._cursor_area.hide()
+
+    def _viewer_cursor_updated_cb(self, _src):
+        self._sync_cursor_overlay()
+
     def _cancel_paused_capture_retry(self):
         if self._paused_capture_id:
             self.remove_gobject_timeout(self._paused_capture_id)
@@ -762,6 +909,7 @@ class vmmConsolePages(vmmGObjectUI):
             self._cancel_paused_capture_retry()
             self._paused_pixbuf = None
             self._paused_area.hide()
+            self._sync_cursor_overlay()
             if self._viewer and self._viewer.console_is_open():
                 self._start_console_frame_cache()
             return
@@ -772,6 +920,7 @@ class vmmConsolePages(vmmGObjectUI):
 
         self._paused_area.show()
         self._paused_area.queue_draw()
+        self._sync_cursor_overlay()
         if self._paused_pixbuf is None and self._paused_capture_tries < 10:
             if not self._paused_capture_id:
                 self._paused_capture_tries += 1
@@ -836,6 +985,9 @@ class vmmConsolePages(vmmGObjectUI):
         self._paused_pixbuf = None
         self._last_console_pixbuf = None
         self._paused_area.hide()
+        self._cursor_area.hide()
+        self._scaled_cursor_pixbuf = None
+        self._scaled_cursor_key = None
         self._viewer.console_remove_display_from_widget(self.widget("console-gfx-viewport"))
         self._viewer.cleanup()
         self._viewer = None
@@ -985,11 +1137,35 @@ class vmmConsolePages(vmmGObjectUI):
 
     def _pointer_grabbed_cb(self, _src):
         self._pointer_is_grabbed = True
+        self._mouse_capture_pending = False
+        self._sync_cursor_overlay()
         self.emit("change-title")
 
     def _pointer_ungrabbed_cb(self, _src):
         self._pointer_is_grabbed = False
+        if self._viewer and self._viewer.console_mouse_capture_pending():
+            self._mouse_capture_pending = True
+        else:
+            self._mouse_capture_pending = False
+        self._sync_cursor_overlay()
         self.emit("change-title")
+
+    def _format_grab_keys(self, keystr):
+        labels = {
+            "Control_L": "left-CTRL",
+            "Control_R": "right-CTRL",
+            "Alt_L": "left-ALT",
+            "Alt_R": "right-ALT",
+            "Shift_L": "left-SHIFT",
+            "Shift_R": "right-SHIFT",
+            "Super_L": "left-Super",
+            "Super_R": "right-Super",
+            "Meta_L": "left-Meta",
+            "Meta_R": "right-Meta",
+        }
+        if not keystr:
+            return "left-CTRL+left-ALT"
+        return "+".join(labels.get(part, part) for part in keystr.split("+"))
 
     def _viewer_keyboard_grab_cb(self, src):
         self._viewer_sync_modifiers()
@@ -1078,6 +1254,7 @@ class vmmConsolePages(vmmGObjectUI):
         self._viewer.connect("add-display-widget", self._viewer_add_display_cb)
         self._viewer.connect("pointer-grab", self._pointer_grabbed_cb)
         self._viewer.connect("pointer-ungrab", self._pointer_ungrabbed_cb)
+        self._viewer.connect("cursor-updated", self._viewer_cursor_updated_cb)
         self._viewer.connect("keyboard-grab", self._viewer_keyboard_grab_cb)
         self._viewer.connect("keyboard-ungrab", self._viewer_keyboard_grab_cb)
         self._viewer.connect("connected", self._viewer_connected_cb)
@@ -1202,8 +1379,46 @@ class vmmConsolePages(vmmGObjectUI):
 
     def vmwindow_get_title_message(self):
         if self._pointer_is_grabbed and self._viewer:
-            keystr = self._viewer.console_get_grab_keys()
-            return _("Press %s to release pointer.") % keystr
+            keystr = self._format_grab_keys(self._viewer.console_get_grab_keys())
+            return _("Mouse captured. Press %s to release.") % keystr
+
+    def vmwindow_pointer_is_grabbed(self):
+        return bool(self._pointer_is_grabbed)
+
+    def vmwindow_mouse_capture_pending(self):
+        return bool(self._mouse_capture_pending)
+
+    def vmwindow_capture_mouse(self):
+        if not self._viewer or not self._viewer.console_capture_mouse():
+            return False
+        self._mouse_capture_pending = True
+        self.emit("change-title")
+        return True
+
+    def vmwindow_release_mouse(self):
+        if self._viewer:
+            self._viewer.console_release_mouse()
+        self._mouse_capture_pending = False
+        self._pointer_is_grabbed = False
+        self._sync_cursor_overlay()
+        self.emit("change-title")
+        return True
+
+    def vmwindow_handle_grab_key(self, event, pressed):
+        if not self._viewer:
+            return False
+        handled = self._viewer.console_handle_grab_key(event, pressed)
+        if handled:
+            self._mouse_capture_pending = False
+            self._pointer_is_grabbed = False
+            self._sync_cursor_overlay()
+            self.emit("change-title")
+        return handled
+
+    def vmwindow_grab_modifiers_held(self):
+        if self._viewer:
+            return self._viewer.console_grab_modifiers_held()
+        return grab_modifiers_held(self.config)
 
     def vmwindow_activate_default_console_page(self):
         return self._activate_default_console_page()

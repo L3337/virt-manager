@@ -1801,6 +1801,12 @@ class vmmDomain(vmmLibvirtObject):
     def set_console_username(self, username):
         return self.config.set_pervm(self.get_uuid(), "/console-username", username)
 
+    def set_easy_game_mouse(self, value):
+        self.config.set_pervm(self.get_uuid(), "/easy-game-mouse", bool(value))
+
+    def get_easy_game_mouse(self):
+        return bool(self.config.get_pervm(self.get_uuid(), "/easy-game-mouse"))
+
     def del_console_username(self):
         return self.config.set_pervm(self.get_uuid(), "/console-username", "")
 

@@ -13,6 +13,7 @@ ui_files = files(
   'createvol.ui',
   'delete.ui',
   'details.ui',
+  'easymode.ui',
   'fsdetails.ui',
   'gfxdetails.ui',
   'hostnets.ui',

@@ -383,12 +383,72 @@ def _kernel_version():
 def _drm_driver_for_node(rendernode):
     if not rendernode:
         return None
-    node = os.path.basename(rendernode)
+    node = os.path.basename(os.path.realpath(rendernode))
     path = "/sys/class/drm/%s/device/driver" % node
     try:
         return os.path.basename(os.path.realpath(path))
     except Exception:
         return None
+
+
+def _drm_path_aliases(path):
+    aliases = set()
+    if not path:
+        return aliases
+    aliases.add(path)
+    aliases.add(os.path.basename(path))
+    try:
+        if os.path.exists(path):
+            real = os.path.realpath(path)
+            aliases.add(real)
+            aliases.add(os.path.basename(real))
+    except Exception:
+        pass
+    return aliases
+
+
+def drm_render_nodes(conn):
+    """
+    Return host DRM render nodes as (combo key, pretty name, alias paths).
+    """
+    rows = []
+    try:
+        nodedevs = conn.filter_nodedevs("drm")
+    except Exception:
+        log.debug("Could not list DRM render nodes", exc_info=True)
+        return rows
+
+    for nodedev in nodedevs:
+        try:
+            drm = nodedev.xmlobj
+            if not drm.is_drm_render():
+                continue
+            devnode = drm.get_devnode()
+            if not devnode or not devnode.path:
+                continue
+            aliases = set()
+            for node in drm.devnodes:
+                aliases.update(_drm_path_aliases(node.path))
+            aliases.update(_drm_path_aliases(devnode.path))
+            rows.append((devnode.path, nodedev.pretty_name(), aliases))
+        except Exception:
+            log.debug("Could not read DRM render node", exc_info=True)
+    return rows
+
+
+def match_drm_render_path(conn, rendernode):
+    """
+    Map a stored rendernode path onto the combo key for the same GPU.
+    libvirt XML often stores /dev/dri/renderD128 while the combo key is
+    the matching /dev/dri/by-path name.
+    """
+    if not rendernode:
+        return None
+    wanted = _drm_path_aliases(rendernode)
+    for key, _pretty, aliases in drm_render_nodes(conn):
+        if wanted & aliases:
+            return key
+    return None
 
 
 def _qemu_device_help(emulator):

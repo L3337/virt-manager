@@ -19,6 +19,11 @@ subdir('scripts')
 subdir('man')
 subdir('data')
 subdir('ui')
+
+install_data(
+  ['docs/easy-mode.md', 'docs/games-folder.md', 'docs/gaming.md'],
+  install_dir: pkgdir / 'docs',
+)
 subdir('virtinst')
 subdir('virtManager')
 subdir('po')

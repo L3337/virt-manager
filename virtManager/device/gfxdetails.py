@@ -9,8 +9,9 @@ from gi.repository import Gtk
 
 import virtinst
 
-from ..lib import uiutil
+from .. import gfxdriver
 from ..baseclass import vmmGObjectUI
+from ..lib import uiutil
 
 _EDIT_GFX_ENUM = range(1, 6)
 (
@@ -112,12 +113,8 @@ class vmmGraphicsDetails(vmmGObjectUI):
         combo.set_model(model)
         uiutil.init_combo_text_column(combo, 1)
         model.append([None, _("Auto")])
-        devs = self.conn.filter_nodedevs("drm")
-        for i in devs:
-            drm = i.xmlobj
-            if drm.is_drm_render():
-                rendernode = drm.get_devnode().path
-                model.append([rendernode, i.pretty_name()])
+        for rendernode, pretty, _aliases in gfxdriver.drm_render_nodes(self.conn):
+            model.append([rendernode, pretty])
 
     ##############
     # UI syncing #
@@ -240,7 +237,8 @@ class vmmGraphicsDetails(vmmGObjectUI):
             # Only sync rendernode UI with XML, if gl=on, otherwise
             # we want to preserve the suggested rendernode already
             # selected in the UI
-            uiutil.set_list_selection(self.widget("graphics-rendernode"), renderval)
+            matched = gfxdriver.match_drm_render_path(self.conn, renderval) or renderval
+            uiutil.set_list_selection(self.widget("graphics-rendernode"), matched)
 
         # This comes last
         self._active_edits = []

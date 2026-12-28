@@ -154,10 +154,10 @@ def _checkConsoleStandard(app, dom):
 
     # Trigger pointer grab, verify title was updated
     win.click()
-    lib.utils.check(lambda: "Control_L" in win.name)
+    lib.utils.check(lambda: "left-CTRL" in win.name)
     # Ungrab
     win.keyCombo("<ctrl><alt>")
-    lib.utils.check(lambda: "Control_L" not in win.name)
+    lib.utils.check(lambda: "left-CTRL" not in win.name)
 
     # Tweak scaling
     win.window_maximize()

@@ -431,6 +431,22 @@
                     <property name="homogeneous">True</property>
                   </packing>
                 </child>
+                <child>
+                  <object class="GtkToolButton" id="control-capture-mouse">
+                    <property name="visible">True</property>
+                    <property name="can-focus">False</property>
+                    <property name="tooltip-text" translatable="yes">Capture the mouse for games. Press left-CTRL+left-ALT to release.</property>
+                    <property name="is-important">True</property>
+                    <property name="label" translatable="yes">Capture _Mouse</property>
+                    <property name="use-underline">True</property>
+                    <property name="icon-name">vm_input_mouse-symbolic</property>
+                    <signal name="clicked" handler="on_control_capture_mouse_clicked" swapped="no"/>
+                  </object>
+                  <packing>
+                    <property name="expand">False</property>
+                    <property name="homogeneous">True</property>
+                  </packing>
+                </child>
               </object>
               <packing>
                 <property name="expand">True</property>

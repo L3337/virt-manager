@@ -615,6 +615,18 @@ class vmmConfig:
     def get_perms_fix_ignore(self):
         return self.conf.get("/paths/perms-fix-ignore")
 
+    def get_easy_mode_disk_folder(self):
+        return self.conf.get("/paths/easy-mode-disk-folder")
+
+    def set_easy_mode_disk_folder(self, folder):
+        self.conf.set("/paths/easy-mode-disk-folder", folder or "")
+
+    def get_easy_mode_games_folder(self):
+        return self.conf.get("/paths/easy-mode-games-folder")
+
+    def set_easy_mode_games_folder(self, folder):
+        self.conf.set("/paths/easy-mode-games-folder", folder or "")
+
     # Manager view connection list
     def get_conn_uris(self):
         return self.conf.get("/connections/uris") or []

@@ -14,6 +14,7 @@ ui/createvm.ui
 ui/createvol.ui
 ui/delete.ui
 ui/details.ui
+ui/easymode.ui
 ui/fsdetails.ui
 ui/gfxdetails.ui
 ui/hostnets.ui
@@ -140,6 +141,7 @@ virtManager/device/mediacombo.py
 virtManager/device/netlist.py
 virtManager/device/tpmdetails.py
 virtManager/device/vsockdetails.py
+virtManager/easymode.py
 virtManager/engine.py
 virtManager/error.py
 virtManager/hostnets.py

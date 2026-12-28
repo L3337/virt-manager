@@ -111,7 +111,7 @@ class vmmAddStorage(vmmGObjectUI):
     ##############
 
     @staticmethod
-    def check_path_search(src, conn, path):
+    def check_path_search(src, conn, path, beginner=False):
         skip_paths = src.config.get_perms_fix_ignore()
         searchdata = virtinst.DeviceDisk.check_path_search(conn.get_backend(), path)
 
@@ -124,9 +124,15 @@ class vmmAddStorage(vmmGObjectUI):
             return
 
         log.debug("No search access for dirs: %s", broken_paths)
+        if beginner:
+            text1 = _("The virtual machine may not be allowed to open this file.")
+            text2 = _("Allow access?")
+        else:
+            text1 = _("The emulator may not have search permissions for the path '%s'.") % path
+            text2 = _("Do you want to correct this now?")
         resp, chkres = src.err.warn_chkbox(
-            _("The emulator may not have search permissions for the path '%s'.") % path,
-            _("Do you want to correct this now?"),
+            text1,
+            text2,
             _("Don't ask about these directories again."),
             buttons=Gtk.ButtonsType.YES_NO,
         )
