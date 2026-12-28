@@ -61,6 +61,7 @@ def _finish(app, delete, paths, expect_fail=False, click_no=False):
     if paths:
         alert = app.root.find(None, "alert")
         alert.find_fuzzy("Are you sure")
+        alert.find_fuzzy("The following paths will be deleted")
         for path in paths:
             alert.find_fuzzy(path)
         if click_no:
