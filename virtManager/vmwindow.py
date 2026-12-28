@@ -24,6 +24,53 @@ from .details.viewers import grab_modifiers_held
 (DETAILS_PAGE_DETAILS, DETAILS_PAGE_CONSOLE, DETAILS_PAGE_SNAPSHOTS) = range(3)
 
 
+class _ToolbarHolder(Gtk.Bin):
+    """
+    Holds the VM toolbar and can report a smaller minimum height than its
+    contents. This lets the window shrink below the height of a labeled side
+    toolbar, so the labels can be dropped once they no longer fit.
+    """
+
+    def __init__(self):
+        Gtk.Bin.__init__(self)
+        self.set_has_window(False)
+        self._min_height = None
+
+    def set_min_height(self, value):
+        if value != self._min_height:
+            self._min_height = value
+            self.queue_resize()
+
+    def _relax(self, minimum, natural):
+        if self._min_height is not None and self._min_height < minimum:
+            minimum = self._min_height
+        return minimum, natural
+
+    def do_get_preferred_height(self):
+        child = self.get_child()
+        if child is None:
+            return 0, 0  # pragma: no cover
+        return self._relax(*child.get_preferred_height())
+
+    def do_get_preferred_height_for_width(self, width):
+        child = self.get_child()
+        if child is None:
+            return 0, 0  # pragma: no cover
+        return self._relax(*child.get_preferred_height_for_width(width))
+
+    def do_size_allocate(self, allocation):
+        self.set_allocation(allocation)
+        child = self.get_child()
+        if child is None:
+            return  # pragma: no cover
+        child_alloc = Gdk.Rectangle()
+        child_alloc.x = allocation.x
+        child_alloc.y = allocation.y
+        child_alloc.width = allocation.width
+        child_alloc.height = max(allocation.height, child.get_preferred_height()[0])
+        child.size_allocate(child_alloc)
+
+
 class vmmVMWindow(vmmGObjectUI):
     __gsignals__ = {
         "customize-finished": (vmmGObjectUI.RUN_FIRST, None, [object]),
@@ -118,6 +165,9 @@ class vmmVMWindow(vmmGObjectUI):
         self._syncing_fullscreen_state = False
         self._toolbar_label_mode = "all"
         self._fitting_toolbar = False
+        self._toolbar_fit_id = None
+        self._toolbar_fit_size = None
+        self._init_toolbar_holder()
         self._init_fullscreen_overlay()
         self.init_menus()
 
@@ -202,6 +252,9 @@ class vmmVMWindow(vmmGObjectUI):
         if self._hamburger_menu:
             self._hamburger_menu.destroy()
             self._hamburger_menu = None
+        if self._toolbar_fit_id is not None:
+            GLib.source_remove(self._toolbar_fit_id)
+            self._toolbar_fit_id = None
         self._cancel_fullscreen_hide()
         self._cancel_fullscreen_hover_rearm()
         self._cancel_fullscreen_hover_hold()
@@ -222,6 +275,7 @@ class vmmVMWindow(vmmGObjectUI):
             self.topwin.maximize()
         self.topwin.present()
         self._fit_toolbar_labels()
+        self._queue_toolbar_fit()
         if vis:
             return
         # Default focus can land on the window menu and draw the same outline
@@ -543,6 +597,35 @@ class vmmVMWindow(vmmGObjectUI):
         self._set_label_mode(mode)
         self._fit_toolbar_labels()
 
+    def _init_toolbar_holder(self):
+        chrome = self.widget("chrome-box")
+        toolbar_box = self.widget("toolbar-box")
+        chrome.remove(toolbar_box)
+        self._toolbar_holder = _ToolbarHolder()
+        self._toolbar_holder.add(toolbar_box)
+        chrome.pack_start(self._toolbar_holder, False, True, 0)
+        chrome.reorder_child(self._toolbar_holder, 0)
+        self._toolbar_holder.show()
+        # configure-event arrives before the new allocation, so refit the
+        # labels once the chrome area has its updated size.
+        chrome.connect("size-allocate", self._chrome_size_allocate_cb)
+
+    def _chrome_size_allocate_cb(self, _widget, allocation):
+        size = (allocation.width, allocation.height)
+        if size == self._toolbar_fit_size:
+            return
+        self._toolbar_fit_size = size
+        self._queue_toolbar_fit()
+
+    def _queue_toolbar_fit(self):
+        if self._toolbar_fit_id is None:
+            self._toolbar_fit_id = GLib.idle_add(self._idle_fit_toolbar)
+
+    def _idle_fit_toolbar(self):
+        self._toolbar_fit_id = None
+        self._fit_toolbar_labels()
+        return False
+
     def _fit_toolbar_labels(self):
         if self._fitting_toolbar or self.is_customize_dialog or not self.vm:
             return
@@ -555,20 +638,23 @@ class vmmVMWindow(vmmGObjectUI):
         self._fitting_toolbar = True
         try:
             toolbar_box = self.widget("toolbar-box")
+            chrome = self.widget("chrome-box")
             if self._toolbar_is_side():
                 if not self.config.get_details_toolbar_side_labels():
+                    self._toolbar_holder.set_min_height(None)
                     self._set_label_mode("none")
                     return
+                self._set_label_mode("none")
+                self._toolbar_holder.set_min_height(toolbar_box.get_preferred_height()[0])
                 self._set_label_mode("all")
-                avail = self.widget("chrome-box").get_allocated_height()
-                if avail <= 1:
-                    avail = self.topwin.get_allocated_height()
+                avail = chrome.get_allocated_height()
                 needed = toolbar_box.get_preferred_height()[1]
                 if avail > 1 and needed > avail:
                     self._set_label_mode("none")
                 return
 
-            avail = self.topwin.get_allocated_width()
+            self._toolbar_holder.set_min_height(None)
+            avail = chrome.get_allocated_width()
             if avail <= 1:
                 self._set_label_mode("all")
                 return
@@ -588,7 +674,6 @@ class vmmVMWindow(vmmGObjectUI):
         if not self.is_visible():
             return  # pragma: no cover
         self._window_size = self.topwin.get_size()
-        self._fit_toolbar_labels()
 
     def _fullscreen_active(self):
         return bool(self.widget("control-fullscreen").get_active())
@@ -649,8 +734,6 @@ class vmmVMWindow(vmmGObjectUI):
         else:
             toolbar_box.get_style_context().remove_class(side_class)
         self._place_toolbar_box(position)
-        self._sync_action_labels()
-
         self._place_chrome_controls(side, fsactive)
 
         pin = self.widget("control-fullscreen-pin")
@@ -673,6 +756,7 @@ class vmmVMWindow(vmmGObjectUI):
             toolbar.set_visible(True)
             toolbar_box.set_visible(True)
             self._sync_fullscreen_overlay(position)
+            self._sync_action_labels()
             self._sync_pause_presentation()
             return
 
@@ -691,17 +775,18 @@ class vmmVMWindow(vmmGObjectUI):
         toolbar.set_visible(show_toolbar)
         toolbar_box.set_visible(True)
         self._place_toolbar_box(position)
+        self._sync_action_labels()
         self._sync_pause_presentation()
 
     def _place_toolbar_box(self, position):
         chrome = self.widget("chrome-box")
-        toolbar_box = self.widget("toolbar-box")
-        if toolbar_box.get_parent() != chrome:
+        holder = self._toolbar_holder
+        if holder.get_parent() != chrome:
             return
         # Left and top keep the toolbar on the leading edge. Right and bottom
         # put it after the console.
         index = 0 if position in ("left", "top") else 1
-        chrome.reorder_child(toolbar_box, index)
+        chrome.reorder_child(holder, index)
 
     def _place_chrome_controls(self, side, fsactive=False):
         toolbar_box = self.widget("toolbar-box")
@@ -729,7 +814,7 @@ class vmmVMWindow(vmmGObjectUI):
         self._fs_top_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         self._fs_left_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         self._fs_right_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        self._fs_bottom_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
+        self._fs_bottom_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         self._fs_top_ebox = self._make_fullscreen_chrome_ebox(self._fs_top_box)
         self._fs_left_ebox = self._make_fullscreen_chrome_ebox(self._fs_left_box)
         self._fs_right_ebox = self._make_fullscreen_chrome_ebox(self._fs_right_box)
@@ -815,9 +900,10 @@ class vmmVMWindow(vmmGObjectUI):
             self._detach_fullscreen_chrome()
 
         toolbar_box = self.widget("toolbar-box")
-        toolbar_box.get_parent().remove(toolbar_box)
+        holder = self._toolbar_holder
+        holder.get_parent().remove(holder)
         side = position in ("left", "right")
-        self._fs_edge_box(position).pack_start(toolbar_box, side, True, 0)
+        self._fs_edge_box(position).pack_start(holder, side, True, 0)
         toolbar_box.show_all()
         self.widget("customize-toolbar").hide()
         self.widget("details-toolbar").set_visible(True)
@@ -833,14 +919,15 @@ class vmmVMWindow(vmmGObjectUI):
         self._start_fullscreen_hover_poll()
 
     def _detach_fullscreen_chrome(self):
-        toolbar_box = self.widget("toolbar-box")
+        holder = self._toolbar_holder
         self.widget("details-menubar").hide()
-        if toolbar_box.get_parent() in self._fs_edge_boxes():
-            toolbar_box.get_parent().remove(toolbar_box)
+        if holder.get_parent() in self._fs_edge_boxes():
+            holder.get_parent().remove(holder)
             chrome = self.widget("chrome-box")
-            chrome.pack_start(toolbar_box, False, True, 0)
-            chrome.reorder_child(toolbar_box, 0)
-            toolbar_box.show()
+            chrome.pack_start(holder, False, True, 0)
+            chrome.reorder_child(holder, 0)
+            holder.show()
+            self.widget("toolbar-box").show()
         self._hide_fullscreen_overlay_widgets()
         self._fs_toolbar_spacer.hide()
         self._fs_overlay_active = False
@@ -872,17 +959,16 @@ class vmmVMWindow(vmmGObjectUI):
             ebox.hide()
 
     def _restore_windowed_toolbar_parent(self):
-        toolbar_box = self.widget("toolbar-box")
+        holder = self._toolbar_holder
         chrome = self.widget("chrome-box")
-        parent = toolbar_box.get_parent()
-        if parent is chrome:
-            toolbar_box.show()
-            return
-        if parent is not None:
-            parent.remove(toolbar_box)
-        chrome.pack_start(toolbar_box, False, True, 0)
-        chrome.reorder_child(toolbar_box, 0)
-        toolbar_box.show()
+        parent = holder.get_parent()
+        if parent is not chrome:
+            if parent is not None:
+                parent.remove(holder)
+            chrome.pack_start(holder, False, True, 0)
+            chrome.reorder_child(holder, 0)
+        holder.show()
+        self.widget("toolbar-box").show()
 
     def _window_is_fullscreen(self):
         gdkwin = self.topwin.get_window()
@@ -1389,14 +1475,6 @@ class vmmVMWindow(vmmGObjectUI):
         self._sync_toolbar_page_buttons(newpage)
         self._sync_console_page_menu_state()
 
-    def change_run_text(self, can_restore):
-        if can_restore:
-            text = _("_Restore")
-        else:
-            text = _("_Run")
-
-        self._refresh_runpause_button()
-
     def _refresh_title(self):
         title = _("%(vm-name)s on %(connection-name)s") % {
             "vm-name": self.vm.get_name_or_title(),
@@ -1417,10 +1495,7 @@ class vmmVMWindow(vmmGObjectUI):
 
         stop = vm.is_stoppable()
 
-        if vm.managedsave_supported:
-            self.change_run_text(vm.has_managed_save())
-        else:
-            self._refresh_runpause_button()
+        self._refresh_runpause_button()
 
         self.widget("control-shutdown").set_sensitive(stop)
         self._shutdownmenu.update_widget_states(vm)
