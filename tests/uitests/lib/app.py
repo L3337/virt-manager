@@ -67,7 +67,7 @@ class VMMDogtailApp:
 
     def details_open_window_menu(self, win):
         """
-        Reveal File/Virtual Machine/View when the VM window uses the
+        Reveal the VM window commands when the window uses the
         default hamburger menu.
         """
         try:

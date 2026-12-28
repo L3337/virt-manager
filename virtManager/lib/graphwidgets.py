@@ -3,6 +3,9 @@
 # This work is licensed under the GNU GPLv2 or later.
 # See the COPYING file in the top-level directory.
 
+import math
+
+from gi.repository import Gdk
 from gi.repository import GObject
 from gi.repository import Gtk
 
@@ -10,6 +13,26 @@ from gi.repository import Gtk
 # Newer pylint can detect, but warns that overridden arguments are wrong
 
 BASECOLOR = Gtk.StyleContext().lookup_color("theme_base_color")[1]
+
+
+def _theme_rgba(widget, name, fallback):
+    found, color = widget.get_style_context().lookup_color(name)
+    if found:
+        return color
+    return fallback
+
+
+def _rounded_rectangle(cr, x, y, width, height, radius):
+    radius = min(radius, width / 2.0, height / 2.0)
+    if radius <= 0 or width <= 0 or height <= 0:
+        cr.rectangle(x, y, max(width, 0), max(height, 0))
+        return
+    cr.new_sub_path()
+    cr.arc(x + width - radius, y + radius, radius, -math.pi / 2, 0)
+    cr.arc(x + width - radius, y + height - radius, radius, 0, math.pi / 2)
+    cr.arc(x + radius, y + height - radius, radius, math.pi / 2, math.pi)
+    cr.arc(x + radius, y + radius, radius, math.pi, 3 * math.pi / 2)
+    cr.close_path()
 
 
 def rect_print(name, rect):  # pragma: no cover
@@ -121,15 +144,10 @@ class CellRendererSparkline(Gtk.CellRenderer):
         # flags             : flags that affect rendering
         # flags = Gtk.CELL_RENDERER_SELECTED, Gtk.CELL_RENDERER_PRELIT,
         #         Gtk.CELL_RENDERER_INSENSITIVE or Gtk.CELL_RENDERER_SORTED
-        ignore = widget
         ignore = background_area
         ignore = flags
 
-        # Indent of the gray border around the graph
-        BORDER_PADDING = 2
-        # Indent of graph from border
-        GRAPH_INDENT = 2
-        GRAPH_PAD = BORDER_PADDING + GRAPH_INDENT
+        GRAPH_PAD = 4
 
         # We don't use yalign, since we expand to the entire height
         ignore = self.get_property("yalign")
@@ -147,38 +165,26 @@ class CellRendererSparkline(Gtk.CellRenderer):
         # we have
         graph_width = pixels_per_point * max(1, len(self.data_array) - 1)
 
-        # Recalculate border width based on the amount we are graphing
-        border_width = graph_width + (GRAPH_INDENT * 2)
-
         # Align the widget
-        empty_space = cell_area.width - border_width - (BORDER_PADDING * 2)
+        empty_space = cell_area.width - graph_width - (GRAPH_PAD * 2)
         if empty_space:
             xalign_space = int(empty_space * xalign)
             cell_area.x += xalign_space
             graph_x += xalign_space
 
-        cr.set_line_width(3)
-        # 1 == LINE_CAP_ROUND
+        cr.set_line_width(1)
         cr.set_line_cap(1)
 
-        # Draw gray graph border
-        cr.set_source_rgb(0.8828125, 0.8671875, 0.8671875)
-        cr.rectangle(
-            cell_area.x + BORDER_PADDING,
-            cell_area.y + BORDER_PADDING,
-            border_width,
-            cell_area.height - (BORDER_PADDING * 2),
-        )
-        cr.stroke()
+        base = _theme_rgba(widget, "theme_base_color", BASECOLOR)
+        fg = _theme_rgba(widget, "theme_fg_color", Gdk.RGBA(0.5, 0.5, 0.5, 1))
+        accent = _theme_rgba(widget, "theme_selected_bg_color", Gdk.RGBA(0.2, 0.5, 0.8, 1))
 
-        # Fill in basecolor box inside graph outline
-        cr.set_source_rgb(BASECOLOR.red, BASECOLOR.green, BASECOLOR.blue)
-        cr.rectangle(
-            cell_area.x + BORDER_PADDING,
-            cell_area.y + BORDER_PADDING,
-            border_width,
-            cell_area.height - (BORDER_PADDING * 2),
-        )
+        cr.set_source_rgb(base.red, base.green, base.blue)
+        cr.rectangle(graph_x, graph_y, graph_width, graph_height)
+        cr.fill()
+
+        cr.set_source_rgba(fg.red, fg.green, fg.blue, 0.08)
+        cr.rectangle(graph_x, graph_y, graph_width, graph_height)
         cr.fill()
 
         def get_y(index):
@@ -207,14 +213,11 @@ class CellRendererSparkline(Gtk.CellRenderer):
         cell_area.width = graph_width
         cell_area.height = graph_height
 
-        # Set color to dark blue for the actual sparkline
         cr.set_line_width(2)
-        cr.set_source_rgb(0.421875, 0.640625, 0.73046875)
+        cr.set_source_rgb(accent.red, accent.green, accent.blue)
         draw_line(cr, cell_area.y, cell_area.height, points)
 
-        # Set color to light blue for the fill
-        cr.set_source_rgba(0.71484375, 0.84765625, 0.89453125, 0.5)
-
+        cr.set_source_rgba(accent.red, accent.green, accent.blue, 0.35)
         draw_fill(cr, cell_area.x, cell_area.y, cell_area.width, cell_area.height, points)
         return
 
@@ -249,6 +252,75 @@ class CellRendererSparkline(Gtk.CellRenderer):
 
     def set_property(self, *args, **kwargs):
         # Make pylint happy
+        return Gtk.CellRenderer.set_property(self, *args, **kwargs)
+
+
+class CellRendererMeter(Gtk.CellRenderer):
+    __gproperties__ = {
+        "data_array": (
+            GObject.TYPE_PYOBJECT,
+            "Data Array",
+            "Array of data points for the meter",
+            GObject.PARAM_READWRITE,
+        ),
+    }
+
+    def __init__(self):
+        Gtk.CellRenderer.__init__(self)
+        self.data_array = []
+
+    def do_render(self, cr, widget, background_area, cell_area, flags):
+        ignore = background_area
+        ignore = flags
+
+        pad_x = 6
+        meter_h = 8
+        x = cell_area.x + pad_x
+        width = max(cell_area.width - (pad_x * 2), 0)
+        y = cell_area.y + max((cell_area.height - meter_h) / 2.0, 0)
+        if width <= 0:
+            return
+
+        value = 0.0
+        if self.data_array:
+            value = float(self.data_array[0] or 0)
+        value = max(0.0, min(1.0, value))
+
+        fg = _theme_rgba(widget, "theme_fg_color", Gdk.RGBA(0.5, 0.5, 0.5, 1))
+        accent = _theme_rgba(widget, "theme_selected_bg_color", Gdk.RGBA(0.2, 0.5, 0.8, 1))
+
+        _rounded_rectangle(cr, x, y, width, meter_h, meter_h / 2.0)
+        cr.set_source_rgba(fg.red, fg.green, fg.blue, 0.12)
+        cr.fill()
+
+        fill_w = width * value
+        if fill_w > 0:
+            _rounded_rectangle(cr, x, y, fill_w, meter_h, meter_h / 2.0)
+            cr.set_source_rgb(accent.red, accent.green, accent.blue)
+            cr.fill()
+
+    def do_get_size(self, widget, cell_area=None):
+        ignore = widget
+        ignore = cell_area
+
+        xpad = self.get_property("xpad")
+        ypad = self.get_property("ypad")
+        width = (xpad * 2) + 80
+        height = (ypad * 2) + 8
+        return (0, 0, width, height)
+
+    def _sanitize_param_spec_name(self, name):
+        return name.replace("-", "_")
+
+    def do_get_property(self, param_spec):  # pragma: no cover
+        name = self._sanitize_param_spec_name(param_spec.name)
+        return getattr(self, name)
+
+    def do_set_property(self, param_spec, value):
+        name = self._sanitize_param_spec_name(param_spec.name)
+        setattr(self, name, value)
+
+    def set_property(self, *args, **kwargs):
         return Gtk.CellRenderer.set_property(self, *args, **kwargs)
 
 

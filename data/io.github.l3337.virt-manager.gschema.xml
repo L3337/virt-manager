@@ -311,7 +311,7 @@
     <key name="screenshot-default" type="s">
       <default>''</default>
       <summary>Default screenshot path</summary>
-      <description>Default path for saving screenshots from VMs</description>
+      <description>Folder used when saving VM screenshots. Empty uses Pictures/Screenshots. This folder is remembered separately from other file dialogs.</description>
     </key>
 
     <key name="perms-fix-ignore" type="as">

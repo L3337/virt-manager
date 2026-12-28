@@ -95,8 +95,8 @@ class vmmVMWindow(vmmGObjectUI):
 
         self._shutdownmenu = None
         self._sendkeymenu = None
-        self._vmmenu = None
         self._hamburger_menu = None
+        self._syncing_global_menu = False
         self._runpause_action = None
         self._fullscreen_pinned = False
         self._fullscreen_pause_pinned = False
@@ -110,6 +110,8 @@ class vmmVMWindow(vmmGObjectUI):
         self._fs_chrome_revealed = False
         self._fs_hover_armed = True
         self._fs_hover_poll_id = None
+        self._fs_hover_hold_id = None
+        self._fs_hover_holding = False
         self._capture_release_poll_id = None
         self._capture_release_rearm_id = None
         self._capture_release_armed = True
@@ -122,10 +124,8 @@ class vmmVMWindow(vmmGObjectUI):
         self.builder.connect_signals(
             {
                 "on_close_details_clicked": self.close,
-                "on_details_menu_close_activate": self.close,
                 "on_vmm_details_delete_event": self._window_delete_event,
                 "on_vmm_details_configure_event": self.window_resized,
-                "on_details_menu_quit_activate": self.exit_app,
                 "on_control_vm_details_toggled": self.details_console_changed,
                 "on_control_vm_console_toggled": self.details_console_changed,
                 "on_control_snapshots_toggled": self.details_console_changed,
@@ -140,20 +140,23 @@ class vmmVMWindow(vmmGObjectUI):
                 "on_details_cancel_customize_clicked": self._customize_cancel_clicked,
                 "on_details_menu_virtual_manager_activate": self._on_menu_virtual_machine_activate_cb,  # noqa: E501
                 "on_details_menu_screenshot_activate": self.control_vm_screenshot,
+                "on_details_menu_clone_activate": self.control_vm_clone,
+                "on_details_menu_migrate_activate": self.control_vm_migrate,
                 "on_details_menu_usb_redirection": self.control_vm_usb_redirection,
-                "on_details_menu_view_toolbar_activate": self.toggle_toolbar,
                 "on_details_menu_view_manager_activate": self.view_manager,
-                "on_details_menu_view_details_toggled": self.details_console_changed,
-                "on_details_menu_view_console_toggled": self.details_console_changed,
-                "on_details_menu_view_snapshots_toggled": self.details_console_changed,
                 "on_details_pages_switch_page": self._details_page_switch_cb,
-                "on_details_menu_view_fullscreen_activate": self._fullscreen_changed_cb,
                 "on_details_menu_view_size_to_vm_activate": self._size_to_vm_cb,
                 "on_details_menu_view_scale_always_toggled": self._scaling_ui_changed_cb,
                 "on_details_menu_view_scale_fullscreen_toggled": self._scaling_ui_changed_cb,
                 "on_details_menu_view_scale_never_toggled": self._scaling_ui_changed_cb,
                 "on_details_menu_view_resizeguest_toggled": self._resizeguest_ui_changed_cb,
-                "on_details_menu_view_autoconnect_activate": self._autoconnect_ui_changed_cb,
+                "on_details_menu_global_toolbar_top_toggled": self._global_toolbar_position_cb,
+                "on_details_menu_global_toolbar_left_toggled": self._global_toolbar_position_cb,
+                "on_details_menu_global_toolbar_right_toggled": self._global_toolbar_position_cb,
+                "on_details_menu_global_toolbar_bottom_toggled": self._global_toolbar_position_cb,
+                "on_details_menu_global_side_labels_toggled": self._global_side_labels_cb,
+                "on_details_menu_global_menu_hamburger_toggled": self._global_menu_style_cb,
+                "on_details_menu_global_menu_classic_toggled": self._global_menu_style_cb,
             }
         )
 
@@ -179,11 +182,6 @@ class vmmVMWindow(vmmGObjectUI):
             self.vm.on_console_resizeguest_changed(self._console_refresh_resizeguest_from_settings)
         )
 
-        self._console_refresh_autoconnect_from_settings()
-        self.add_gsettings_handle(
-            self.vm.on_console_autoconnect_changed(self._console_refresh_autoconnect_from_settings)
-        )
-
         for handle in self.config.on_details_layout_changed(self._apply_chrome_layout):
             self.add_gsettings_handle(handle)
 
@@ -203,13 +201,12 @@ class vmmVMWindow(vmmGObjectUI):
         self._details = None
         self._shutdownmenu.destroy()
         self._shutdownmenu = None
-        self._vmmenu.destroy()
-        self._vmmenu = None
         if self._hamburger_menu:
             self._hamburger_menu.destroy()
             self._hamburger_menu = None
         self._cancel_fullscreen_hide()
         self._cancel_fullscreen_hover_rearm()
+        self._cancel_fullscreen_hover_hold()
         self._stop_fullscreen_hover_poll()
         self._cancel_capture_release_poll()
         self._cancel_capture_release_rearm()
@@ -290,7 +287,7 @@ class vmmVMWindow(vmmGObjectUI):
         return self._close()
 
     def _close(self):
-        fs = self.widget("details-menu-view-fullscreen")
+        fs = self.widget("control-fullscreen")
         if fs.get_active():
             fs.set_active(False)  # pragma: no cover
 
@@ -310,20 +307,12 @@ class vmmVMWindow(vmmGObjectUI):
     ##########################
 
     def init_menus(self):
-        # Virtual Machine menu
+        # Power menu stays on the toolbar. The Virtual Machine menu keeps
+        # clone, migrate, and USB redirection.
         self._shutdownmenu = vmmenu.VMShutdownMenu(self, lambda: self.vm)
 
-        topmenu = self.widget("details-vm-menu")
-        submenu = topmenu.get_submenu()
-        self._vmmenu = vmmenu.VMActionMenu(self, lambda: self.vm, show_open=False)
-        for child in submenu.get_children():
-            submenu.remove(child)
-            self._vmmenu.add(child)
-        topmenu.set_submenu(self._vmmenu)
-        topmenu.show_all()
-
         self.widget("details-pages").set_show_tabs(False)
-        self.widget("details-menu-view-toolbar").set_active(self.config.get_details_show_toolbar())
+        self._sync_global_menu()
 
         # Keycombo menu (ctrl+alt+del etc.)
         keymenu = self._console.vmwindow_get_keycombo_menu()
@@ -603,24 +592,21 @@ class vmmVMWindow(vmmGObjectUI):
         self._window_size = self.topwin.get_size()
         self._fit_toolbar_labels()
 
+    def _fullscreen_active(self):
+        return bool(self.widget("control-fullscreen").get_active())
+
     def control_fullscreen(self, src):
-        menu = self.widget("details-menu-view-fullscreen")
-        if src.get_active() != menu.get_active():
-            menu.set_active(src.get_active())
-
-    def toggle_toolbar(self, src):
-        if self.is_customize_dialog:
+        if self._syncing_fullscreen_state:
             return
-
-        active = src.get_active()
-        self.config.set_details_show_toolbar(active)
-        self._apply_chrome_layout()
+        self._fullscreen_changed_cb(src)
 
     def _window_menu_items(self):
         return [
-            self.widget("file1"),
+            self.widget("view_manager"),
+            self.widget("details-menu-vm-screenshot"),
             self.widget("details-vm-menu"),
             self.widget("view2"),
+            self.widget("details-menu-global"),
         ]
 
     def _place_window_menus(self, classic):
@@ -645,10 +631,11 @@ class vmmVMWindow(vmmGObjectUI):
         classic = self.config.get_details_menu_style() == "classic"
         position = self._toolbar_position()
         side = position in ("left", "right")
-        fsactive = self.widget("details-menu-view-fullscreen").get_active()
-        show_toolbar = self.config.get_details_show_toolbar() and not fsactive
+        fsactive = self._fullscreen_active()
+        show_toolbar = not fsactive
 
         self._place_window_menus(classic)
+        self._sync_global_menu()
 
         chrome = self.widget("chrome-box")
         toolbar_box = self.widget("toolbar-box")
@@ -686,7 +673,7 @@ class vmmVMWindow(vmmGObjectUI):
             self.widget("details-menubar").set_visible(classic)
             self.widget("control-window-menu").set_visible(not classic)
             fullscreen.set_visible(True)
-            toolbar.set_visible(self.config.get_details_show_toolbar())
+            toolbar.set_visible(True)
             toolbar_box.set_visible(True)
             self._sync_fullscreen_overlay(classic, position)
             self._sync_pause_presentation()
@@ -705,8 +692,7 @@ class vmmVMWindow(vmmGObjectUI):
         self.widget("control-window-menu").set_visible(not classic)
         fullscreen.set_visible(show_toolbar)
         toolbar.set_visible(show_toolbar)
-        # Keep the hamburger reachable when the action toolbar is hidden.
-        toolbar_box.set_visible(show_toolbar or not classic)
+        toolbar_box.set_visible(True)
         self._place_toolbar_box(position)
         self._sync_pause_presentation()
 
@@ -784,12 +770,13 @@ class vmmVMWindow(vmmGObjectUI):
         ebox = Gtk.EventBox()
         ebox.set_visible_window(True)
         ebox.override_background_color(Gtk.StateFlags.NORMAL, Gdk.RGBA(0, 0, 0, 0))
+        ebox.vmm_hover_edge = edge
         if edge in ("top", "bottom"):
-            ebox.set_size_request(-1, 16)
+            ebox.set_size_request(-1, 3)
             ebox.set_halign(Gtk.Align.FILL)
             ebox.set_valign(Gtk.Align.START if edge == "top" else Gtk.Align.END)
         else:
-            ebox.set_size_request(16, -1)
+            ebox.set_size_request(3, -1)
             ebox.set_halign(Gtk.Align.START if edge == "left" else Gtk.Align.END)
             ebox.set_valign(Gtk.Align.FILL)
         ebox.add_events(
@@ -800,6 +787,7 @@ class vmmVMWindow(vmmGObjectUI):
         ebox.connect("enter-notify-event", self._fs_hover_enter_cb)
         ebox.connect("leave-notify-event", self._fs_hover_leave_cb)
         ebox.connect("motion-notify-event", self._fs_hover_enter_cb)
+        ebox.connect("draw", self._fs_hover_draw_cb)
         self._window_overlay.add_overlay(ebox)
         ebox.hide()
         return ebox
@@ -842,7 +830,7 @@ class vmmVMWindow(vmmGObjectUI):
         self._fs_edge_box(position).pack_start(toolbar_box, side, True, 0)
         toolbar_box.show_all()
         self.widget("customize-toolbar").hide()
-        self.widget("details-toolbar").set_visible(self.config.get_details_show_toolbar())
+        self.widget("details-toolbar").set_visible(True)
         self.widget("control-fullscreen-pin").set_visible(True)
         self.widget("control-minimize").set_visible(True)
         self.widget("control-fullscreen").set_visible(True)
@@ -874,6 +862,7 @@ class vmmVMWindow(vmmGObjectUI):
         self._fs_overlay_mode = None
         self._fs_chrome_revealed = False
         self._fs_hover_armed = True
+        self._cancel_fullscreen_hover_hold()
         self._cancel_fullscreen_hover_rearm()
 
     def _leave_fullscreen_overlay(self):
@@ -921,10 +910,7 @@ class vmmVMWindow(vmmGObjectUI):
             return
         self._syncing_fullscreen_state = True
         try:
-            menu = self.widget("details-menu-view-fullscreen")
             button = self.widget("control-fullscreen")
-            if menu.get_active():
-                menu.set_active(False)
             if button.get_active():
                 button.set_active(False)
             if self._console:
@@ -936,7 +922,7 @@ class vmmVMWindow(vmmGObjectUI):
     def _sync_fullscreen_window_state(self):
         if self.is_customize_dialog or not self.vm:
             return
-        menu_fs = self.widget("details-menu-view-fullscreen").get_active()
+        menu_fs = self._fullscreen_active()
         if (menu_fs or self._fs_overlay_active) and not self._window_is_fullscreen():
             self._leave_fullscreen_from_window()
 
@@ -951,14 +937,14 @@ class vmmVMWindow(vmmGObjectUI):
             return False
         if event.new_window_state & Gdk.WindowState.FULLSCREEN:
             return False
-        if self.widget("details-menu-view-fullscreen").get_active() or self._fs_overlay_active:
+        if self._fullscreen_active() or self._fs_overlay_active:
             self._leave_fullscreen_from_window()
         return False
 
     def _show_fullscreen_toolbar_widgets(self, classic, side):
         self.widget("toolbar-box").set_visible(True)
         self.widget("customize-toolbar").hide()
-        self.widget("details-toolbar").set_visible(self.config.get_details_show_toolbar())
+        self.widget("details-toolbar").set_visible(True)
         self.widget("control-window-menu").set_visible(not classic)
         self.widget("control-fullscreen-pin").set_visible(True)
         self.widget("control-minimize").set_visible(True)
@@ -1002,7 +988,7 @@ class vmmVMWindow(vmmGObjectUI):
         return bool(self._console and self._console.vmwindow_pointer_is_grabbed())
 
     def _update_fullscreen_hover_strips(self):
-        fsactive = self.widget("details-menu-view-fullscreen").get_active()
+        fsactive = self._fullscreen_active()
         classic = self.config.get_details_menu_style() == "classic"
         position = self._toolbar_position()
         show = (
@@ -1016,8 +1002,8 @@ class vmmVMWindow(vmmGObjectUI):
         self._fs_hover_right.set_visible(show and position == "right")
         self._fs_hover_bottom.set_visible(show and position == "bottom")
 
-    def _reveal_fullscreen_chrome_from_hover(self):
-        if not self.widget("details-menu-view-fullscreen").get_active():
+    def _fullscreen_hover_ready(self):
+        if not self._fullscreen_active():
             return False
         if self._fullscreen_pinned or self._fs_chrome_revealed:
             return False
@@ -1025,19 +1011,84 @@ class vmmVMWindow(vmmGObjectUI):
             return False
         if GLib.get_monotonic_time() < self._fs_hover_ignore_until:
             return False
+        return True
+
+    def _reveal_fullscreen_chrome_from_hover(self):
+        if not self._fullscreen_hover_ready():
+            return False
+        self._cancel_fullscreen_hover_hold()
         self._set_fullscreen_chrome_revealed(True)
         self._schedule_fullscreen_hide(1000)
         return True
 
+    def _begin_fullscreen_hover_hold(self):
+        if not self._fullscreen_hover_ready():
+            return False
+        if self._fs_hover_hold_id is not None:
+            return True
+        self._fs_hover_holding = True
+        self._queue_fullscreen_hover_draw()
+        self._fs_hover_hold_id = self.timeout_add(300, self._fullscreen_hover_hold_cb)
+        return True
+
+    def _fullscreen_hover_hold_cb(self):
+        self._fs_hover_hold_id = None
+        self._fs_hover_holding = False
+        self._queue_fullscreen_hover_draw()
+        if self._pointer_on_fullscreen_hover_edge():
+            self._reveal_fullscreen_chrome_from_hover()
+        return False
+
+    def _cancel_fullscreen_hover_hold(self):
+        if self._fs_hover_hold_id:
+            self.remove_gobject_timeout(self._fs_hover_hold_id)
+            self._fs_hover_hold_id = None
+        if self._fs_hover_holding:
+            self._fs_hover_holding = False
+            self._queue_fullscreen_hover_draw()
+
+    def _queue_fullscreen_hover_draw(self):
+        for ebox in (
+            self._fs_hover_top,
+            self._fs_hover_left,
+            self._fs_hover_right,
+            self._fs_hover_bottom,
+        ):
+            ebox.queue_draw()
+
+    def _fs_hover_draw_cb(self, src, cr):
+        if not self._fs_hover_holding:
+            return False
+        found, color = src.get_style_context().lookup_color("theme_selected_bg_color")
+        if not found:
+            return False
+        alloc = src.get_allocation()
+        edge = getattr(src, "vmm_hover_edge", None)
+        cr.set_source_rgba(color.red, color.green, color.blue, 0.95)
+        if edge == "top":
+            cr.rectangle(0, 0, alloc.width, 2)
+        elif edge == "bottom":
+            cr.rectangle(0, max(alloc.height - 2, 0), alloc.width, 2)
+        elif edge == "left":
+            cr.rectangle(0, 0, 2, alloc.height)
+        elif edge == "right":
+            cr.rectangle(max(alloc.width - 2, 0), 0, 2, alloc.height)
+        else:
+            return False
+        cr.fill()
+        return False
+
     def _fs_hover_enter_cb(self, src, event):
         ignore = src
         ignore = event
-        self._reveal_fullscreen_chrome_from_hover()
+        self._begin_fullscreen_hover_hold()
         return False
 
     def _fs_hover_leave_cb(self, src, event):
         ignore = src
         ignore = event
+        if not self._pointer_on_fullscreen_hover_edge():
+            self._cancel_fullscreen_hover_hold()
         self._fs_hover_armed = True
 
     def _fs_chrome_enter_cb(self, src, event):
@@ -1069,7 +1120,7 @@ class vmmVMWindow(vmmGObjectUI):
     def _hide_fullscreen_chrome_cb(self):
         self._fullscreen_hide_id = None
         self._sync_fullscreen_window_state()
-        if not self.widget("details-menu-view-fullscreen").get_active():
+        if not self._fullscreen_active():
             return False
         if (
             self._fullscreen_pinned
@@ -1084,6 +1135,7 @@ class vmmVMWindow(vmmGObjectUI):
         # too early and make the toolbar flash.
         self._fs_hover_armed = False
         self._fs_hover_ignore_until = GLib.get_monotonic_time() + 180000
+        self._cancel_fullscreen_hover_hold()
         self._set_fullscreen_chrome_revealed(False)
         self._schedule_fullscreen_hover_rearm()
         return False
@@ -1120,7 +1172,7 @@ class vmmVMWindow(vmmGObjectUI):
     def _set_fullscreen_pinned(self, pinned):
         self._fullscreen_pinned = bool(pinned)
         self._set_fullscreen_pin_button(self._fullscreen_pinned)
-        if not self.widget("details-menu-view-fullscreen").get_active():
+        if not self._fullscreen_active():
             return
         if self._fullscreen_pinned:
             self._cancel_fullscreen_hide()
@@ -1139,7 +1191,7 @@ class vmmVMWindow(vmmGObjectUI):
             return
 
         paused = self.vm.is_paused()
-        fsactive = self.widget("details-menu-view-fullscreen").get_active()
+        fsactive = self._fullscreen_active()
         if not paused:
             self._fullscreen_pause_pin_dismissed = False
             if self._fullscreen_pause_pinned:
@@ -1234,7 +1286,7 @@ class vmmVMWindow(vmmGObjectUI):
             return False
         position = self._toolbar_position()
         classic = self.config.get_details_menu_style() == "classic"
-        margin = 16
+        margin = 3
         if position == "left" and origin_x <= x < origin_x + margin:
             return True
         if position == "right" and x >= origin_x + alloc.width - margin:
@@ -1255,7 +1307,7 @@ class vmmVMWindow(vmmGObjectUI):
             self._fs_hover_poll_id = None
 
     def _fullscreen_hover_poll_cb(self):
-        if not self.widget("details-menu-view-fullscreen").get_active():
+        if not self._fullscreen_active():
             self._fs_hover_poll_id = None
             return False
         if self._fullscreen_pinned or self._console_pointer_grabbed() or self._fs_chrome_revealed:
@@ -1265,9 +1317,10 @@ class vmmVMWindow(vmmGObjectUI):
         # brings the toolbar back, without revealing it while the pointer
         # stays parked on the edge after the toolbar hides.
         if not self._pointer_on_fullscreen_hover_edge():
+            self._cancel_fullscreen_hover_hold()
             self._fs_hover_armed = True
             return True
-        self._reveal_fullscreen_chrome_from_hover()
+        self._begin_fullscreen_hover_hold()
         return True
 
     def _cancel_fullscreen_hover_rearm(self):
@@ -1281,7 +1334,7 @@ class vmmVMWindow(vmmGObjectUI):
 
     def _rearm_fullscreen_hover_cb(self):
         self._fs_hover_rearm_id = None
-        if not self.widget("details-menu-view-fullscreen").get_active():
+        if not self._fullscreen_active():
             return False
         if self._fs_chrome_revealed or self._fullscreen_pinned or self._console_pointer_grabbed():
             self._fs_hover_rearm_id = self.timeout_add(120, self._rearm_fullscreen_hover_cb)
@@ -1309,12 +1362,8 @@ class vmmVMWindow(vmmGObjectUI):
         if not src.get_active():
             return
 
-        is_details = src == self.widget("control-vm-details") or src == self.widget(
-            "details-menu-view-details"
-        )
-        is_snapshot = src == self.widget("control-snapshots") or src == self.widget(
-            "details-menu-view-snapshots"
-        )
+        is_details = src == self.widget("control-vm-details")
+        is_snapshot = src == self.widget("control-snapshots")
 
         pages = self.widget("details-pages")
         if pages.get_current_page() == DETAILS_PAGE_DETAILS:
@@ -1331,11 +1380,8 @@ class vmmVMWindow(vmmGObjectUI):
 
     def _sync_toolbar_page_buttons(self, newpage):
         details = self.widget("control-vm-details")
-        details_menu = self.widget("details-menu-view-details")
         console = self.widget("control-vm-console")
-        console_menu = self.widget("details-menu-view-console")
         snapshot = self.widget("control-snapshots")
-        snapshot_menu = self.widget("details-menu-view-snapshots")
 
         is_details = newpage == DETAILS_PAGE_DETAILS
         is_snapshot = newpage == DETAILS_PAGE_SNAPSHOTS
@@ -1345,11 +1391,8 @@ class vmmVMWindow(vmmGObjectUI):
             self.ignoreDetails = True
 
             details.set_active(is_details)
-            details_menu.set_active(is_details)
             snapshot.set_active(is_snapshot)
-            snapshot_menu.set_active(is_snapshot)
             console.set_active(is_console)
-            console_menu.set_active(is_console)
         finally:
             self.ignoreDetails = False
 
@@ -1368,7 +1411,6 @@ class vmmVMWindow(vmmGObjectUI):
         else:
             text = _("_Run")
 
-        self.widget("details-vm-menu").get_submenu().change_run_text(text)
         self._refresh_runpause_button()
 
     def _refresh_title(self):
@@ -1387,7 +1429,6 @@ class vmmVMWindow(vmmGObjectUI):
         vm = self.vm
         self._refresh_title()
 
-        self.widget("details-menu-view-toolbar").set_active(self.config.get_details_show_toolbar())
         self._apply_chrome_layout()
 
         stop = vm.is_stoppable()
@@ -1401,12 +1442,12 @@ class vmmVMWindow(vmmGObjectUI):
         self._shutdownmenu.update_widget_states(vm)
         self._sync_pause_presentation()
 
-        self.widget("details-vm-menu").get_submenu().update_widget_states(vm)
+        self.widget("details-menu-vm-clone").set_sensitive(bool(vm and vm.is_cloneable()))
+        self.widget("details-menu-vm-migrate").set_sensitive(bool(vm and vm.is_stoppable()))
 
         errmsg = self.vm.snapshots_supported()
         cansnap = not bool(errmsg)
         self.widget("control-snapshots").set_sensitive(cansnap)
-        self.widget("details-menu-view-snapshots").set_sensitive(cansnap)
         tooltip = _("Manage VM snapshots")
         if not cansnap:
             tooltip += "\n" + errmsg
@@ -1423,8 +1464,56 @@ class vmmVMWindow(vmmGObjectUI):
 
         vmmManager.get_instance(self).show()
 
-    def exit_app(self, _src):
-        vmmEngine.get_instance().exit_app()
+    def control_vm_clone(self, _src):
+        vmmenu.VMActionUI.clone(self, self.vm)
+
+    def control_vm_migrate(self, _src):
+        vmmenu.VMActionUI.migrate(self, self.vm)
+
+    def _sync_global_menu(self):
+        self._syncing_global_menu = True
+        try:
+            position = self.config.get_details_toolbar_position()
+            self.widget("details-menu-global-toolbar-top").set_active(position == "top")
+            self.widget("details-menu-global-toolbar-left").set_active(position == "left")
+            self.widget("details-menu-global-toolbar-right").set_active(position == "right")
+            self.widget("details-menu-global-toolbar-bottom").set_active(position == "bottom")
+            labels = self.widget("details-menu-global-side-labels")
+            labels.set_visible(True)
+            labels.set_active(self.config.get_details_toolbar_side_labels())
+            self.widget("details-menu-global-labels-separator").set_visible(True)
+            classic = self.config.get_details_menu_style() == "classic"
+            self.widget("details-menu-global-menu-hamburger").set_active(not classic)
+            self.widget("details-menu-global-menu-classic").set_active(classic)
+        finally:
+            self._syncing_global_menu = False
+
+    def _global_toolbar_position_cb(self, src):
+        if self._syncing_global_menu or not src.get_active():
+            return
+        positions = {
+            "details-menu-global-toolbar-top": "top",
+            "details-menu-global-toolbar-left": "left",
+            "details-menu-global-toolbar-right": "right",
+            "details-menu-global-toolbar-bottom": "bottom",
+        }
+        for widget_id, position in positions.items():
+            if src == self.widget(widget_id):
+                self.config.set_details_toolbar_position(position)
+                return
+
+    def _global_side_labels_cb(self, src):
+        if self._syncing_global_menu:
+            return
+        self.config.set_details_toolbar_side_labels(src.get_active())
+
+    def _global_menu_style_cb(self, src):
+        if self._syncing_global_menu or not src.get_active():
+            return
+        if src == self.widget("details-menu-global-menu-classic"):
+            self.config.set_details_menu_style("classic")
+        else:
+            self.config.set_details_menu_style("hamburger")
 
     def activate_default_console_page(self):
         self._console.vmwindow_activate_default_console_page()
@@ -1648,7 +1737,7 @@ class vmmVMWindow(vmmGObjectUI):
                 )
 
     def _reveal_fullscreen_chrome_after_release(self):
-        if not self.widget("details-menu-view-fullscreen").get_active():
+        if not self._fullscreen_active():
             return
         if self._console_pointer_grabbed():
             return
@@ -1736,7 +1825,7 @@ class vmmVMWindow(vmmGObjectUI):
         now = str(datetime.datetime.now()).split(".")[0].replace(" ", "_")
         default = "Screenshot_%s_%s.png" % (self.vm.get_name(), now)
 
-        start_folder = self.config.get_default_directory("screenshot")
+        start_folder = self.config.get_screenshot_directory()
 
         filename = self.err.browse_local(
             _("Save Virtual Machine Screenshot"),
@@ -1813,7 +1902,6 @@ class vmmVMWindow(vmmGObjectUI):
         allow_fullscreen = self._console.vmwindow_get_viewer_is_visible()
 
         self.widget("control-fullscreen").set_sensitive(allow_fullscreen)
-        self.widget("details-menu-view-fullscreen").set_sensitive(allow_fullscreen)
         self.widget("detains-menu-view-size-to-vm").set_sensitive(allow_fullscreen)
 
     def _console_refresh_scaling_from_settings(self):
@@ -1847,7 +1935,6 @@ class vmmVMWindow(vmmGObjectUI):
 
     def _fullscreen_changed_cb(self, src):
         do_fullscreen = src.get_active()
-        self.widget("control-fullscreen").set_active(do_fullscreen)
         self._console.vmwindow_set_fullscreen(do_fullscreen)
 
         self._apply_chrome_layout()
@@ -1875,14 +1962,6 @@ class vmmVMWindow(vmmGObjectUI):
 
         self._console.vmwindow_sync_resizeguest_with_display()
 
-    def _autoconnect_ui_changed_cb(self, src):
-        val = int(self.widget("details-menu-view-autoconnect").get_active())
-        self.vm.set_console_autoconnect(val)
-
-    def _console_refresh_autoconnect_from_settings(self):
-        val = self.vm.get_console_autoconnect()
-        self.widget("details-menu-view-autoconnect").set_active(val)
-
     def _size_to_vm_cb(self, src):
         self._console.vmwindow_set_size_to_vm()
 
@@ -1893,7 +1972,7 @@ class vmmVMWindow(vmmGObjectUI):
     def _console_change_title_cb(self, src):
         self._refresh_title()
         self._sync_capture_release_watch()
-        if not self.widget("details-menu-view-fullscreen").get_active():
+        if not self._fullscreen_active():
             return
         if self._console_pointer_grabbed():
             if not self._fullscreen_pinned:

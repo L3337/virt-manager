@@ -674,3 +674,23 @@ class vmmConfig:
             return  # pragma: no cover
         log.debug("saving directory for gsettings_key=%s to %s", gsettings_key, folder)
         self.conf.set("/paths/%s-default" % gsettings_key, folder)
+
+    def get_screenshot_directory(self):
+        path = self.get_default_directory("screenshot")
+        if path and os.path.isdir(path) and os.access(path, os.R_OK):
+            return path
+        return self._default_screenshot_directory()
+
+    def _default_screenshot_directory(self):
+        pictures = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_PICTURES)
+        if not pictures:
+            pictures = os.path.expanduser("~/Pictures")
+        folder = os.path.join(pictures, "Screenshots")
+        try:
+            os.makedirs(folder, exist_ok=True)
+        except OSError as exc:  # pragma: no cover
+            log.debug("Could not create screenshot folder %s: %s", folder, exc)
+            if os.path.isdir(pictures) and os.access(pictures, os.R_OK):
+                return pictures
+            return os.path.expanduser("~")
+        return folder

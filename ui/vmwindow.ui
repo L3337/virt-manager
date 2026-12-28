@@ -61,51 +61,21 @@
             <property name="visible">False</property>
             <property name="can-focus">False</property>
             <child>
-              <object class="GtkMenuItem" id="file1">
+              <object class="GtkMenuItem" id="view_manager">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
-                <property name="label" translatable="yes">_File</property>
+                <property name="label" translatable="yes">_View Manager</property>
                 <property name="use-underline">True</property>
-                <child type="submenu">
-                  <object class="GtkMenu" id="file1_menu">
-                    <property name="can-focus">False</property>
-                    <child>
-                      <object class="GtkMenuItem" id="view_manager">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="label" translatable="yes">_View Manager</property>
-                        <property name="use-underline">True</property>
-                        <signal name="activate" handler="on_details_menu_view_manager_activate" swapped="no"/>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkSeparatorMenuItem" id="separator15">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkMenuItem" id="close4">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="label" translatable="yes">_Close</property>
-                        <property name="use-underline">True</property>
-                        <signal name="activate" handler="on_details_menu_close_activate" swapped="no"/>
-                        <accelerator key="w" signal="activate" modifiers="GDK_SHIFT_MASK | GDK_CONTROL_MASK"/>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkMenuItem" id="quit3">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="label" translatable="yes">_Quit</property>
-                        <property name="use-underline">True</property>
-                        <signal name="activate" handler="on_details_menu_quit_activate" swapped="no"/>
-                        <accelerator key="q" signal="activate" modifiers="GDK_SHIFT_MASK | GDK_CONTROL_MASK"/>
-                      </object>
-                    </child>
-                  </object>
-                </child>
+                <signal name="activate" handler="on_details_menu_view_manager_activate" swapped="no"/>
+              </object>
+            </child>
+            <child>
+              <object class="GtkMenuItem" id="details-menu-vm-screenshot">
+                <property name="visible">True</property>
+                <property name="can-focus">False</property>
+                <property name="label" translatable="yes">_Take Screenshot</property>
+                <property name="use-underline">True</property>
+                <signal name="activate" handler="on_details_menu_screenshot_activate" swapped="no"/>
               </object>
             </child>
             <child>
@@ -119,18 +89,25 @@
                   <object class="GtkMenu" id="virtual_machine1_menu">
                     <property name="can-focus">False</property>
                     <child>
-                      <object class="GtkSeparatorMenuItem" id="separator2">
+                      <object class="GtkMenuItem" id="details-menu-vm-clone">
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
+                        <property name="label" translatable="yes">Clone...</property>
+                        <signal name="activate" handler="on_details_menu_clone_activate" swapped="no"/>
                       </object>
                     </child>
                     <child>
-                      <object class="GtkMenuItem" id="details-menu-vm-screenshot">
+                      <object class="GtkMenuItem" id="details-menu-vm-migrate">
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
-                        <property name="label" translatable="yes">_Take Screenshot</property>
-                        <property name="use-underline">True</property>
-                        <signal name="activate" handler="on_details_menu_screenshot_activate" swapped="no"/>
+                        <property name="label" translatable="yes">Migrate...</property>
+                        <signal name="activate" handler="on_details_menu_migrate_activate" swapped="no"/>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkSeparatorMenuItem" id="separator2">
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
                       </object>
                     </child>
                     <child>
@@ -156,54 +133,6 @@
                 <child type="submenu">
                   <object class="GtkMenu" id="view2_menu">
                     <property name="can-focus">False</property>
-                    <child>
-                      <object class="GtkRadioMenuItem" id="details-menu-view-console">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="label" translatable="yes">_Console</property>
-                        <property name="use-underline">True</property>
-                        <property name="active">True</property>
-                        <property name="draw-as-radio">True</property>
-                        <signal name="toggled" handler="on_details_menu_view_console_toggled" swapped="no"/>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkRadioMenuItem" id="details-menu-view-details">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="label" translatable="yes">_Details</property>
-                        <property name="use-underline">True</property>
-                        <property name="draw-as-radio">True</property>
-                        <property name="group">details-menu-view-console</property>
-                        <signal name="toggled" handler="on_details_menu_view_details_toggled" swapped="no"/>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkRadioMenuItem" id="details-menu-view-snapshots">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="label" translatable="yes">Sna_pshots</property>
-                        <property name="use-underline">True</property>
-                        <property name="draw-as-radio">True</property>
-                        <property name="group">details-menu-view-console</property>
-                        <signal name="toggled" handler="on_details_menu_view_snapshots_toggled" swapped="no"/>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkSeparatorMenuItem" id="menuitem2">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkCheckMenuItem" id="details-menu-view-fullscreen">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="label" translatable="yes">_Fullscreen</property>
-                        <property name="use-underline">True</property>
-                        <signal name="activate" handler="on_details_menu_view_fullscreen_activate" swapped="no"/>
-                      </object>
-                    </child>
                     <child>
                       <object class="GtkMenuItem" id="detains-menu-view-size-to-vm">
                         <property name="visible">True</property>
@@ -282,29 +211,105 @@
                         <property name="use-underline">True</property>
                       </object>
                     </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkMenuItem" id="details-menu-global">
+                <property name="visible">True</property>
+                <property name="can-focus">False</property>
+                <property name="label" translatable="yes">_Global</property>
+                <property name="use-underline">True</property>
+                <child type="submenu">
+                  <object class="GtkMenu" id="details-menu-global-menu">
+                    <property name="can-focus">False</property>
                     <child>
-                      <object class="GtkCheckMenuItem" id="details-menu-view-autoconnect">
+                      <object class="GtkRadioMenuItem" id="details-menu-global-toolbar-top">
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
-                        <property name="label" translatable="yes">_Autoconnect</property>
+                        <property name="label" translatable="yes">Toolbar on _Top</property>
                         <property name="use-underline">True</property>
-                        <signal name="activate" handler="on_details_menu_view_autoconnect_activate" swapped="no"/>
+                        <property name="draw-as-radio">True</property>
+                        <signal name="toggled" handler="on_details_menu_global_toolbar_top_toggled" swapped="no"/>
                       </object>
                     </child>
                     <child>
-                      <object class="GtkSeparatorMenuItem" id="separator7">
+                      <object class="GtkRadioMenuItem" id="details-menu-global-toolbar-left">
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkCheckMenuItem" id="details-menu-view-toolbar">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="label" translatable="yes">T_oolbar</property>
+                        <property name="label" translatable="yes">Toolbar on _Left</property>
                         <property name="use-underline">True</property>
                         <property name="active">True</property>
-                        <signal name="activate" handler="on_details_menu_view_toolbar_activate" swapped="no"/>
+                        <property name="draw-as-radio">True</property>
+                        <property name="group">details-menu-global-toolbar-top</property>
+                        <signal name="toggled" handler="on_details_menu_global_toolbar_left_toggled" swapped="no"/>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkRadioMenuItem" id="details-menu-global-toolbar-right">
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
+                        <property name="label" translatable="yes">Toolbar on _Right</property>
+                        <property name="use-underline">True</property>
+                        <property name="draw-as-radio">True</property>
+                        <property name="group">details-menu-global-toolbar-top</property>
+                        <signal name="toggled" handler="on_details_menu_global_toolbar_right_toggled" swapped="no"/>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkRadioMenuItem" id="details-menu-global-toolbar-bottom">
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
+                        <property name="label" translatable="yes">Toolbar on _Bottom</property>
+                        <property name="use-underline">True</property>
+                        <property name="draw-as-radio">True</property>
+                        <property name="group">details-menu-global-toolbar-top</property>
+                        <signal name="toggled" handler="on_details_menu_global_toolbar_bottom_toggled" swapped="no"/>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkSeparatorMenuItem" id="details-menu-global-labels-separator">
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkCheckMenuItem" id="details-menu-global-side-labels">
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
+                        <property name="label" translatable="yes">Show _text on the side toolbar buttons</property>
+                        <property name="use-underline">True</property>
+                        <property name="active">True</property>
+                        <signal name="toggled" handler="on_details_menu_global_side_labels_toggled" swapped="no"/>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkSeparatorMenuItem" id="details-menu-global-style-separator">
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkRadioMenuItem" id="details-menu-global-menu-hamburger">
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
+                        <property name="label" translatable="yes">_Hamburger menu</property>
+                        <property name="use-underline">True</property>
+                        <property name="active">True</property>
+                        <property name="draw-as-radio">True</property>
+                        <signal name="toggled" handler="on_details_menu_global_menu_hamburger_toggled" swapped="no"/>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkRadioMenuItem" id="details-menu-global-menu-classic">
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
+                        <property name="label" translatable="yes">_Classic menu bar</property>
+                        <property name="use-underline">True</property>
+                        <property name="draw-as-radio">True</property>
+                        <property name="group">details-menu-global-menu-hamburger</property>
+                        <signal name="toggled" handler="on_details_menu_global_menu_classic_toggled" swapped="no"/>
                       </object>
                     </child>
                   </object>

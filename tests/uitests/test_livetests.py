@@ -100,7 +100,7 @@ def _checkConsoleStandard(app, dom):
     con = win.find("console-gfx-viewport")
     lib.utils.check(lambda: con.showing)
 
-    app.details_open_menu(win, "Virtual Machine")
+    app.details_open_window_menu(win)
     win.find("Take Screenshot", "menu item").click()
     chooser = app.root.find(None, "file chooser")
     fname = chooser.find("Name", "text").text
@@ -128,8 +128,7 @@ def _checkConsoleStandard(app, dom):
     lib.utils.check(lambda: oldsize != newsize)
 
     # Fullscreen testing
-    app.details_open_menu(win, "^View$")
-    win.find("Fullscreen", "check menu item").click()
+    win.find("Fullscreen", "toggle button").click()
     sendkey = win.find("Send Key", "push button")
     lib.utils.check(lambda: sendkey.showing)
     lib.utils.check(lambda: win.find("Fullscreen Pin").showing)
@@ -325,9 +324,17 @@ def _testConsoleAutoconnect(app, dom, wname):
     con = win.find(wname)
     lib.utils.check(lambda: con.showing)
 
-    # Disable autoconnect
-    vmenu = app.details_open_menu(win, "^View$")
-    vmenu.find("Autoconnect").click()
+    # Disable autoconnect from the global console preference
+    app.details_open_window_menu(win)
+    win.find("View Manager", "menu item").click()
+    manager = app.get_manager()
+    manager.find("Edit", "menu").click()
+    manager.find("Preferences", "menu item").click()
+    prefswin = app.find_window("Preferences")
+    prefswin.find("Console", "page tab").click()
+    prefswin.find("Console autoconnect", "check box").click()
+    prefswin.find_fuzzy("Close", "push button").click()
+    win.click()
     dom.destroy()
     label = win.find("Guest is not running.")
     label.check_onscreen()

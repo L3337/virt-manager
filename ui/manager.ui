@@ -439,6 +439,9 @@
                       <object class="GtkTreeView" id="vm-list">
                         <property name="visible">True</property>
                         <property name="can-focus">True</property>
+                        <style>
+                          <class name="vmm-vm-list"/>
+                        </style>
                         <signal name="button-press-event" handler="on_vm_list_button_press_event" swapped="no"/>
                         <signal name="key-press-event" handler="on_vm_list_key_press_event" swapped="no"/>
                         <signal name="row-activated" handler="on_vm_list_row_activated" swapped="no"/>

@@ -106,6 +106,9 @@ class vmmPreferences(vmmGObjectUI):
 
     def show(self, parent):
         log.debug("Showing preferences")
+        self.refresh_details_toolbar_position()
+        self.refresh_details_toolbar_side_labels()
+        self.refresh_details_menu_style()
         self.topwin.set_transient_for(parent)
         self.topwin.present()
 

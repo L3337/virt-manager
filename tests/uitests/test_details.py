@@ -132,15 +132,15 @@ def testDetailsStateMisc(app):
     """
     app.uri = tests.utils.URIs.kvm_x86
     win = app.manager_open_details("test", shutdown=True)
-    fmenu = app.details_open_menu(win, "File")
-    fmenu.find("View Manager").click()
+    app.details_open_window_menu(win)
+    win.find("View Manager", "menu item").click()
     # Double run to hit a show() codepath
     win = app.manager_open_details("test")
     lib.utils.check(lambda: win.active)
     appl = win.find("config-apply", "push button")
 
     # View Manager option
-    app.details_open_menu(win, "File")
+    app.details_open_window_menu(win)
     win.find("View Manager", "menu item").click()
     app.topwin.window_close()
     lib.utils.check(lambda: win.active)

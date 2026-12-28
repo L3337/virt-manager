@@ -17,6 +17,7 @@ from .lib import uiutil
 from .baseclass import vmmGObjectUI
 from .connmanager import vmmConnectionManager
 from .engine import vmmEngine
+from .lib.graphwidgets import CellRendererMeter
 from .lib.graphwidgets import CellRendererSparkline
 
 # Number of data points for performance graphs
@@ -320,7 +321,7 @@ class vmmManager(vmmGObjectUI):
         status_icon = Gtk.CellRendererPixbuf()
         status_icon.set_property("stock-size", Gtk.IconSize.BUTTON)
         status_icon.set_property("xpad", 8)
-        status_icon.set_property("ypad", 8)
+        status_icon.set_property("ypad", 10)
         nameCol.pack_start(status_icon, False)
         nameCol.add_attribute(status_icon, "icon-name", ROW_STATUS_ICON)
         nameCol.add_attribute(status_icon, "visible", ROW_IS_VM)
@@ -332,7 +333,7 @@ class vmmManager(vmmGObjectUI):
 
         name_txt = Gtk.CellRendererText()
         name_txt.set_property("xpad", 4)
-        name_txt.set_property("ypad", 8)
+        name_txt.set_property("ypad", 10)
         nameCol.pack_start(name_txt, True)
         nameCol.add_attribute(name_txt, "markup", ROW_MARKUP)
         nameCol.add_attribute(name_txt, "foreground", ROW_COLOR)
@@ -342,31 +343,39 @@ class vmmManager(vmmGObjectUI):
         self.spacer_txt.set_property("visible", False)
         nameCol.pack_end(self.spacer_txt, False)
 
-        def make_stats_column(title, colnum):
+        def make_stats_column(title, colnum, renderer, running_only=False):
             col = Gtk.TreeViewColumn(title)
             col.set_min_width(140)
 
             txt = Gtk.CellRendererText()
-            txt.set_property("ypad", 4)
+            txt.set_property("ypad", 8)
             col.pack_start(txt, True)
             col.add_attribute(txt, "visible", ROW_IS_CONN)
 
-            img = CellRendererSparkline()
+            img = renderer()
             img.set_property("xpad", 6)
-            img.set_property("ypad", 12)
-            img.set_property("reversed", True)
+            img.set_property("ypad", 10)
+            if isinstance(img, CellRendererSparkline):
+                img.set_property("reversed", True)
             col.pack_start(img, True)
-            col.add_attribute(img, "visible", ROW_IS_VM)
+            visible_row = ROW_IS_VM_RUNNING if running_only else ROW_IS_VM
+            col.add_attribute(img, "visible", visible_row)
 
             col.set_sort_column_id(colnum)
             vmlist.append_column(col)
             return col
 
-        self.guestcpucol = make_stats_column(_("CPU usage"), COL_GUEST_CPU)
-        self.hostcpucol = make_stats_column(_("Host CPU usage"), COL_HOST_CPU)
-        self.memcol = make_stats_column(_("Memory usage"), COL_MEM)
-        self.diskcol = make_stats_column(_("Disk I/O"), COL_DISK)
-        self.netcol = make_stats_column(_("Network I/O"), COL_NETWORK)
+        self.guestcpucol = make_stats_column(
+            _("CPU usage"), COL_GUEST_CPU, CellRendererMeter, running_only=True
+        )
+        self.hostcpucol = make_stats_column(
+            _("Host CPU usage"), COL_HOST_CPU, CellRendererMeter, running_only=True
+        )
+        self.memcol = make_stats_column(
+            _("Memory usage"), COL_MEM, CellRendererMeter, running_only=True
+        )
+        self.diskcol = make_stats_column(_("Disk I/O"), COL_DISK, CellRendererSparkline)
+        self.netcol = make_stats_column(_("Network I/O"), COL_NETWORK, CellRendererSparkline)
 
         model.set_sort_func(COL_NAME, self.vmlist_name_sorter)
         model.set_sort_func(COL_GUEST_CPU, self.vmlist_guest_cpu_usage_sorter)
@@ -897,7 +906,7 @@ class vmmManager(vmmGObjectUI):
     def _toggle_graph_helper(self, do_show, col, datafunc, menu):
         img = -1
         for child in col.get_cells():
-            if isinstance(child, CellRendererSparkline):
+            if isinstance(child, (CellRendererSparkline, CellRendererMeter)):
                 img = child
         datafunc = do_show and datafunc or None
 
