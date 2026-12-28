@@ -155,8 +155,6 @@ class vmmVMWindow(vmmGObjectUI):
                 "on_details_menu_global_toolbar_right_toggled": self._global_toolbar_position_cb,
                 "on_details_menu_global_toolbar_bottom_toggled": self._global_toolbar_position_cb,
                 "on_details_menu_global_side_labels_toggled": self._global_side_labels_cb,
-                "on_details_menu_global_menu_hamburger_toggled": self._global_menu_style_cb,
-                "on_details_menu_global_menu_classic_toggled": self._global_menu_style_cb,
             }
         )
 
@@ -609,9 +607,8 @@ class vmmVMWindow(vmmGObjectUI):
             self.widget("details-menu-global"),
         ]
 
-    def _place_window_menus(self, classic):
-        menubar = self.widget("details-menubar")
-        target = menubar if classic else self._hamburger_menu
+    def _place_window_menus(self):
+        target = self._hamburger_menu
         for item in self._window_menu_items():
             parent = item.get_parent()
             if parent is target:
@@ -621,6 +618,7 @@ class vmmVMWindow(vmmGObjectUI):
             target.append(item)
             item.show()
         target.show_all()
+        self.widget("details-menubar").hide()
 
     def _apply_chrome_layout(self, *args, **kwargs):
         ignore = args
@@ -628,13 +626,12 @@ class vmmVMWindow(vmmGObjectUI):
         if self.is_customize_dialog or not self.vm:
             return
 
-        classic = self.config.get_details_menu_style() == "classic"
         position = self._toolbar_position()
         side = position in ("left", "right")
         fsactive = self._fullscreen_active()
         show_toolbar = not fsactive
 
-        self._place_window_menus(classic)
+        self._place_window_menus()
         self._sync_global_menu()
 
         chrome = self.widget("chrome-box")
@@ -670,12 +667,12 @@ class vmmVMWindow(vmmGObjectUI):
         )
 
         if fsactive:
-            self.widget("details-menubar").set_visible(classic)
-            self.widget("control-window-menu").set_visible(not classic)
+            self.widget("details-menubar").hide()
+            self.widget("control-window-menu").set_visible(True)
             fullscreen.set_visible(True)
             toolbar.set_visible(True)
             toolbar_box.set_visible(True)
-            self._sync_fullscreen_overlay(classic, position)
+            self._sync_fullscreen_overlay(position)
             self._sync_pause_presentation()
             return
 
@@ -688,8 +685,8 @@ class vmmVMWindow(vmmGObjectUI):
         self._fullscreen_pause_pin_dismissed = False
         self._fullscreen_pinned = False
 
-        self.widget("details-menubar").set_visible(classic)
-        self.widget("control-window-menu").set_visible(not classic)
+        self.widget("details-menubar").hide()
+        self.widget("control-window-menu").set_visible(True)
         fullscreen.set_visible(show_toolbar)
         toolbar.set_visible(show_toolbar)
         toolbar_box.set_visible(True)
@@ -808,9 +805,8 @@ class vmmVMWindow(vmmGObjectUI):
             self._fs_bottom_box,
         )
 
-    def _sync_fullscreen_overlay(self, classic, position):
-        mode = (classic, position)
-        if self._fs_overlay_active and self._fs_overlay_mode == mode:
+    def _sync_fullscreen_overlay(self, position):
+        if self._fs_overlay_active and self._fs_overlay_mode == position:
             self._update_fullscreen_hover_strips()
             self._start_fullscreen_hover_poll()
             return
@@ -818,13 +814,7 @@ class vmmVMWindow(vmmGObjectUI):
         if self._fs_overlay_active:
             self._detach_fullscreen_chrome()
 
-        menubar = self.widget("details-menubar")
         toolbar_box = self.widget("toolbar-box")
-        if classic:
-            menubar.get_parent().remove(menubar)
-            self._fs_top_box.pack_start(menubar, False, True, 0)
-            menubar.show()
-
         toolbar_box.get_parent().remove(toolbar_box)
         side = position in ("left", "right")
         self._fs_edge_box(position).pack_start(toolbar_box, side, True, 0)
@@ -837,19 +827,14 @@ class vmmVMWindow(vmmGObjectUI):
         self._fs_toolbar_spacer.set_visible(side)
 
         self._fs_overlay_active = True
-        self._fs_overlay_mode = mode
+        self._fs_overlay_mode = position
         self._set_fullscreen_chrome_revealed(True)
         self._schedule_fullscreen_hide(2000)
         self._start_fullscreen_hover_poll()
 
     def _detach_fullscreen_chrome(self):
-        menubar = self.widget("details-menubar")
         toolbar_box = self.widget("toolbar-box")
-        if menubar.get_parent() == self._fs_top_box:
-            self._fs_top_box.remove(menubar)
-            vbox = self.widget("vbox2")
-            vbox.pack_start(menubar, False, False, 0)
-            vbox.reorder_child(menubar, 0)
+        self.widget("details-menubar").hide()
         if toolbar_box.get_parent() in self._fs_edge_boxes():
             toolbar_box.get_parent().remove(toolbar_box)
             chrome = self.widget("chrome-box")
@@ -941,11 +926,11 @@ class vmmVMWindow(vmmGObjectUI):
             self._leave_fullscreen_from_window()
         return False
 
-    def _show_fullscreen_toolbar_widgets(self, classic, side):
+    def _show_fullscreen_toolbar_widgets(self, side):
         self.widget("toolbar-box").set_visible(True)
         self.widget("customize-toolbar").hide()
         self.widget("details-toolbar").set_visible(True)
-        self.widget("control-window-menu").set_visible(not classic)
+        self.widget("control-window-menu").set_visible(True)
         self.widget("control-fullscreen-pin").set_visible(True)
         self.widget("control-minimize").set_visible(True)
         self.widget("control-fullscreen").set_visible(True)
@@ -953,33 +938,32 @@ class vmmVMWindow(vmmGObjectUI):
 
     def _set_fullscreen_chrome_revealed(self, revealed):
         self._fs_chrome_revealed = revealed
-        classic, position = self._fs_overlay_mode or (False, "left")
-        show_top = revealed and (classic or position == "top")
+        position = self._fs_overlay_mode or "left"
+        show_top = revealed and position == "top"
         show_left = revealed and position == "left"
         show_right = revealed and position == "right"
         show_bottom = revealed and position == "bottom"
         if show_top:
             self._fs_top_ebox.show_all()
-            self.widget("details-menubar").set_visible(classic)
         else:
             self._fs_top_ebox.hide()
         if show_left:
             self._fs_left_ebox.show_all()
-            self._show_fullscreen_toolbar_widgets(classic, True)
+            self._show_fullscreen_toolbar_widgets(True)
         else:
             self._fs_left_ebox.hide()
         if show_right:
             self._fs_right_ebox.show_all()
-            self._show_fullscreen_toolbar_widgets(classic, True)
+            self._show_fullscreen_toolbar_widgets(True)
         else:
             self._fs_right_ebox.hide()
         if show_bottom:
             self._fs_bottom_ebox.show_all()
-            self._show_fullscreen_toolbar_widgets(classic, False)
+            self._show_fullscreen_toolbar_widgets(False)
         else:
             self._fs_bottom_ebox.hide()
-        if show_top and position == "top":
-            self._show_fullscreen_toolbar_widgets(classic, False)
+        if show_top:
+            self._show_fullscreen_toolbar_widgets(False)
         self._update_fullscreen_hover_strips()
         if self.vm and self.vm.is_paused():
             self._sync_paused_console()
@@ -989,7 +973,6 @@ class vmmVMWindow(vmmGObjectUI):
 
     def _update_fullscreen_hover_strips(self):
         fsactive = self._fullscreen_active()
-        classic = self.config.get_details_menu_style() == "classic"
         position = self._toolbar_position()
         show = (
             fsactive
@@ -997,7 +980,7 @@ class vmmVMWindow(vmmGObjectUI):
             and not self._fullscreen_pinned
             and not self._console_pointer_grabbed()
         )
-        self._fs_hover_top.set_visible(show and (classic or position == "top"))
+        self._fs_hover_top.set_visible(show and position == "top")
         self._fs_hover_left.set_visible(show and position == "left")
         self._fs_hover_right.set_visible(show and position == "right")
         self._fs_hover_bottom.set_visible(show and position == "bottom")
@@ -1214,7 +1197,9 @@ class vmmVMWindow(vmmGObjectUI):
         for menu in menus:
             if menu is not None and menu.get_mapped():
                 return True
-        for item in self.widget("details-menubar").get_children():
+        if self._hamburger_menu is None:
+            return False
+        for item in self._hamburger_menu.get_children():
             submenu = item.get_submenu() if hasattr(item, "get_submenu") else None
             if submenu is not None and submenu.get_mapped():
                 return True
@@ -1285,13 +1270,12 @@ class vmmVMWindow(vmmGObjectUI):
         if not (origin_x <= x < origin_x + alloc.width and origin_y <= y < origin_y + alloc.height):
             return False
         position = self._toolbar_position()
-        classic = self.config.get_details_menu_style() == "classic"
         margin = 3
         if position == "left" and origin_x <= x < origin_x + margin:
             return True
         if position == "right" and x >= origin_x + alloc.width - margin:
             return True
-        if (classic or position == "top") and origin_y <= y < origin_y + margin:
+        if position == "top" and origin_y <= y < origin_y + margin:
             return True
         if position == "bottom" and y >= origin_y + alloc.height - margin:
             return True
@@ -1482,9 +1466,6 @@ class vmmVMWindow(vmmGObjectUI):
             labels.set_visible(True)
             labels.set_active(self.config.get_details_toolbar_side_labels())
             self.widget("details-menu-global-labels-separator").set_visible(True)
-            classic = self.config.get_details_menu_style() == "classic"
-            self.widget("details-menu-global-menu-hamburger").set_active(not classic)
-            self.widget("details-menu-global-menu-classic").set_active(classic)
         finally:
             self._syncing_global_menu = False
 
@@ -1506,14 +1487,6 @@ class vmmVMWindow(vmmGObjectUI):
         if self._syncing_global_menu:
             return
         self.config.set_details_toolbar_side_labels(src.get_active())
-
-    def _global_menu_style_cb(self, src):
-        if self._syncing_global_menu or not src.get_active():
-            return
-        if src == self.widget("details-menu-global-menu-classic"):
-            self.config.set_details_menu_style("classic")
-        else:
-            self.config.set_details_menu_style("hamburger")
 
     def activate_default_console_page(self):
         self._console.vmwindow_activate_default_console_page()

@@ -582,7 +582,9 @@ class vmmConsolePages(vmmGObjectUI):
         valh = h + (top_h - viewer_alloc.height)
 
         log.debug("_set_size_to_vm vm=(%s, %s) window=(%s, %s)", w, h, valw, valh)
-        self.topwin.unmaximize()
+        # Unmaximizing an already restored window can drop the resize on Wayland.
+        if self.topwin.is_maximized():
+            self.topwin.unmaximize()
         self.topwin.resize(valw, valh)
 
     ################

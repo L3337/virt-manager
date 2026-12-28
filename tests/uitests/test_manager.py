@@ -198,10 +198,8 @@ def testManagerColumns(app):
         col.click()
 
     def _click_column_menu(name):
-        manager.find("View", "menu").click()
-        menu = manager.find("Graph", "menu")
-        menu.point()
-        menu.find_fuzzy(name, "check menu item").click()
+        manager.find("Meters", "menu").click()
+        manager.find_fuzzy(name, "check menu item").click()
 
     def _test_column(name):
         _click_column_menu(name)
@@ -255,7 +253,7 @@ def testManagerWindowCleanup(app):
 
     # Open delete window hitting a special code path, then close it
     manager.find("test-many-devices", "table cell").click()
-    manager.find("Edit", "menu").click()
+    manager.find("Virtual Machine", "menu").click()
     manager.find("Delete", "menu item").click()
     delete = app.root.find_fuzzy("Delete", "frame")
     delete.find("storage-list").grab_focus()
@@ -296,11 +294,10 @@ def testManagerDefaultStartup(app):
     app.open(use_uri=False)
     manager = app.topwin
     errlabel = manager.find("error-label")
-    lib.utils.check(lambda: "File->Add Connection" in errlabel.text, timeout=5)
+    lib.utils.check(lambda: "Host->Add Connection" in errlabel.text, timeout=5)
     lib.utils.check(lambda: "appropriate QEMU/KVM" in errlabel.text)
 
-    manager.find("File", "menu").click()
-    manager.find("Quit", "menu item").click()
+    manager.window_close()
 
 
 def testManagerConnOpenFail(app):

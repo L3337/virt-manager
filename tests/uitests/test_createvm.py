@@ -178,7 +178,7 @@ def testNewVMManualDefault(app):
     vmwindow.window_close()
     manager = app.get_manager()
     manager.find("vm-list").find("vm1", "table cell").click()
-    manager.find("Edit", "menu").click()
+    manager.find("Virtual Machine", "menu").click()
     manager.find("Delete", "menu item").click()
 
     delete = app.find_window("Delete")

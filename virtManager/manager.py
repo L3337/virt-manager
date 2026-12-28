@@ -107,18 +107,14 @@ class vmmManager(vmmGObjectUI):
                 "on_menu_view_network_traffic_activate": self.toggle_stats_visible_network,
                 "on_vm_manager_delete_event": self.close,
                 "on_vmm_manager_configure_event": self.window_resized,
-                "on_menu_file_add_connection_activate": self.open_newconn,
-                "on_menu_new_vm_activate": self.new_vm,
-                "on_menu_file_quit_activate": self.exit_app,
-                "on_menu_file_close_activate": self.close,
+                "on_menu_host_add_connection_activate": self.open_newconn,
                 "on_vmm_close_clicked": self.close,
                 "on_vm_open_clicked": self.show_vm,
                 "on_vm_run_clicked": self.start_vm,
                 "on_vm_new_clicked": self.new_vm,
                 "on_vm_shutdown_clicked": self.poweroff_vm,
                 "on_vm_pause_clicked": self.pause_vm_button,
-                "on_menu_edit_details_activate": self.show_vm,
-                "on_menu_edit_delete_activate": self.do_delete,
+                "on_menu_vm_delete_activate": self.do_delete,
                 "on_menu_host_details_activate": self.show_host,
                 "on_vm_list_row_activated": self.row_activated,
                 "on_vm_list_button_press_event": self.popup_vm_menu_button,
@@ -436,9 +432,6 @@ class vmmManager(vmmGObjectUI):
         if not self.is_visible():
             return
         self._window_size = self.topwin.get_size()
-
-    def exit_app(self, src_ignore=None, src2_ignore=None):
-        vmmEngine.get_instance().exit_app()
 
     def open_newconn(self, _src):
         from .createconn import vmmCreateConn
@@ -764,9 +757,8 @@ class vmmManager(vmmGObjectUI):
         conn = self.current_conn()
 
         show_open = bool(vm)
-        show_details = bool(vm)
         host_details = bool(vm or conn)
-        can_delete = bool(vm or conn)
+        can_delete = bool(vm)
 
         show_run = bool(vm and vm.is_runable())
         is_paused = bool(vm and vm.is_paused())
@@ -795,7 +787,6 @@ class vmmManager(vmmGObjectUI):
         self.widget("vm-pause").set_tooltip_text(pauseTooltip)
 
         self.widget("menu_edit_delete").set_sensitive(can_delete)
-        self.widget("menu_edit_details").set_sensitive(show_details)
         self.widget("menu_host_details").set_sensitive(host_details)
 
     def popup_vm_menu_key(self, widget_ignore, event):

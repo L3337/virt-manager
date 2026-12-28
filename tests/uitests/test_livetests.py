@@ -116,14 +116,14 @@ def _checkConsoleStandard(app, dom):
     win.find("Send Key", "push button").click()
     win.find(r"Ctrl\+Alt\+Delete", "menu item").click()
 
-    # 'Resize to VM' testing
+    # 'Fit window to VM' testing
     oldsize = win.size
     app.details_open_menu(win, "^View$")
     scalemenu = win.find("Scale Display", "menu")
     scalemenu.point()
     scalemenu.find("Never", "radio menu item").click()
     app.details_open_menu(win, "^View$")
-    win.find("Resize to VM", "menu item").click()
+    win.find("Fit window to VM", "menu item").click()
     newsize = win.size
     lib.utils.check(lambda: oldsize != newsize)
 
@@ -169,10 +169,10 @@ def _checkConsoleStandard(app, dom):
     scalemenu.point()
     scalemenu.find("Always", "radio menu item").click()
 
-    # 'Resize to VM' again, to hit the scaling->always case
+    # 'Fit window to VM' again, to hit the scaling->always case
     oldsize = win.size
     app.details_open_menu(win, "^View$")
-    win.find("Resize to VM", "menu item").click()
+    win.find("Fit window to VM", "menu item").click()
     newsize = win.size
     lib.utils.check(lambda: oldsize != newsize)
 
@@ -431,9 +431,7 @@ def testConsoleSpiceSpecific(app, dom):
     # Test fake guest resize behavior
     def _click_auto():
         vmenu = app.details_open_menu(win, "^View$")
-        smenu = vmenu.find("Scale Display", "menu")
-        smenu.point()
-        smenu.find("Auto resize VM", "check menu item").click()
+        vmenu.find("Auto resize VM", "check menu item").click()
 
     _click_auto()
     win.click_title()
@@ -458,9 +456,7 @@ def testVNCSpecific(app, dom):
     # Test guest resize behavior
     def _click_auto():
         vmenu = app.details_open_menu(win, "^View$")
-        smenu = vmenu.find("Scale Display", "menu")
-        smenu.point()
-        smenu.find("Auto resize VM", "check menu item").click()
+        vmenu.find("Auto resize VM", "check menu item").click()
 
     _click_auto()
     win.click_title()

@@ -145,7 +145,6 @@ class CellRendererSparkline(Gtk.CellRenderer):
         # flags = Gtk.CELL_RENDERER_SELECTED, Gtk.CELL_RENDERER_PRELIT,
         #         Gtk.CELL_RENDERER_INSENSITIVE or Gtk.CELL_RENDERER_SORTED
         ignore = background_area
-        ignore = flags
 
         GRAPH_PAD = 4
 
@@ -175,15 +174,19 @@ class CellRendererSparkline(Gtk.CellRenderer):
         cr.set_line_width(1)
         cr.set_line_cap(1)
 
-        base = _theme_rgba(widget, "theme_base_color", BASECOLOR)
-        fg = _theme_rgba(widget, "theme_fg_color", Gdk.RGBA(0.5, 0.5, 0.5, 1))
-        accent = _theme_rgba(widget, "theme_selected_bg_color", Gdk.RGBA(0.2, 0.5, 0.8, 1))
+        selected = bool(flags & Gtk.CellRendererState.SELECTED)
+        if selected:
+            ink = _theme_rgba(widget, "theme_selected_fg_color", Gdk.RGBA(1, 1, 1, 1))
+            wash = ink
+        else:
+            base = _theme_rgba(widget, "theme_base_color", BASECOLOR)
+            wash = _theme_rgba(widget, "theme_fg_color", Gdk.RGBA(0.5, 0.5, 0.5, 1))
+            ink = _theme_rgba(widget, "theme_selected_bg_color", Gdk.RGBA(0.2, 0.5, 0.8, 1))
+            cr.set_source_rgb(base.red, base.green, base.blue)
+            cr.rectangle(graph_x, graph_y, graph_width, graph_height)
+            cr.fill()
 
-        cr.set_source_rgb(base.red, base.green, base.blue)
-        cr.rectangle(graph_x, graph_y, graph_width, graph_height)
-        cr.fill()
-
-        cr.set_source_rgba(fg.red, fg.green, fg.blue, 0.08)
+        cr.set_source_rgba(wash.red, wash.green, wash.blue, 0.08)
         cr.rectangle(graph_x, graph_y, graph_width, graph_height)
         cr.fill()
 
@@ -214,10 +217,10 @@ class CellRendererSparkline(Gtk.CellRenderer):
         cell_area.height = graph_height
 
         cr.set_line_width(2)
-        cr.set_source_rgb(accent.red, accent.green, accent.blue)
+        cr.set_source_rgb(ink.red, ink.green, ink.blue)
         draw_line(cr, cell_area.y, cell_area.height, points)
 
-        cr.set_source_rgba(accent.red, accent.green, accent.blue, 0.35)
+        cr.set_source_rgba(ink.red, ink.green, ink.blue, 0.35)
         draw_fill(cr, cell_area.x, cell_area.y, cell_area.width, cell_area.height, points)
         return
 
@@ -271,7 +274,6 @@ class CellRendererMeter(Gtk.CellRenderer):
 
     def do_render(self, cr, widget, background_area, cell_area, flags):
         ignore = background_area
-        ignore = flags
 
         pad_x = 6
         meter_h = 8
@@ -286,17 +288,24 @@ class CellRendererMeter(Gtk.CellRenderer):
             value = float(self.data_array[0] or 0)
         value = max(0.0, min(1.0, value))
 
-        fg = _theme_rgba(widget, "theme_fg_color", Gdk.RGBA(0.5, 0.5, 0.5, 1))
-        accent = _theme_rgba(widget, "theme_selected_bg_color", Gdk.RGBA(0.2, 0.5, 0.8, 1))
+        selected = bool(flags & Gtk.CellRendererState.SELECTED)
+        if selected:
+            ink = _theme_rgba(widget, "theme_selected_fg_color", Gdk.RGBA(1, 1, 1, 1))
+        else:
+            ink = _theme_rgba(widget, "theme_selected_bg_color", Gdk.RGBA(0.2, 0.5, 0.8, 1))
+        if selected:
+            track = ink
+        else:
+            track = _theme_rgba(widget, "theme_fg_color", Gdk.RGBA(0.5, 0.5, 0.5, 1))
 
         _rounded_rectangle(cr, x, y, width, meter_h, meter_h / 2.0)
-        cr.set_source_rgba(fg.red, fg.green, fg.blue, 0.12)
+        cr.set_source_rgba(track.red, track.green, track.blue, 0.12)
         cr.fill()
 
         fill_w = width * value
         if fill_w > 0:
             _rounded_rectangle(cr, x, y, fill_w, meter_h, meter_h / 2.0)
-            cr.set_source_rgb(accent.red, accent.green, accent.blue)
+            cr.set_source_rgb(ink.red, ink.green, ink.blue)
             cr.fill()
 
     def do_get_size(self, widget, cell_area=None):

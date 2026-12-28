@@ -5,6 +5,7 @@
 # See the COPYING file in the top-level directory.
 
 import os
+import re
 
 from gi.repository import Gio
 from gi.repository import GLib
@@ -110,6 +111,72 @@ class _SettingsWrapper:
         return settings.set_value(key, GLib.Variant(fmt, value), *args, **kwargs)
 
 
+_THEME_VARIANT_RE = re.compile(r"^(?P<base>.+)(?P<sep>[-_ ])(?P<kind>dark|light)$", re.IGNORECASE)
+
+
+def _gtk_theme_exists(name, variant=None):
+    """Return whether GTK 3 can load this theme or theme variant."""
+    filename = "gtk-%s.css" % variant if variant else "gtk.css"
+    resource = "/org/gtk/libgtk/theme/%s/%s" % (name, filename)
+    try:
+        Gio.resources_get_info(resource, Gio.ResourceLookupFlags.NONE)
+        return True
+    except GLib.Error:
+        pass
+
+    dirs = [
+        os.path.join(GLib.get_user_data_dir(), "themes"),
+        os.path.join(GLib.get_home_dir(), ".themes"),
+    ]
+    dirs += [os.path.join(d, "themes") for d in GLib.get_system_data_dirs()]
+    minor = Gtk.get_minor_version()
+    minor += minor % 2
+    versions = ["gtk-3.%d" % v for v in range(minor, 12, -2)] + ["gtk-3.0"]
+    for d in dirs:
+        for version in versions:
+            if os.path.exists(os.path.join(d, name, version, filename)):
+                return True
+    return False
+
+
+def _gtk_theme_for_scheme(name, prefer_dark):
+    """
+    Pick the light or dark member of a GTK theme family. Themes named like
+    Adwaita-dark or adw-gtk3-dark stay dark whatever prefer-dark is set to,
+    so the theme name itself has to change.
+    """
+    if not name:
+        return name
+
+    if name in ("HighContrast", "HighContrastInverse"):
+        return "HighContrastInverse" if prefer_dark else "HighContrast"
+
+    match = _THEME_VARIANT_RE.match(name)
+    if match:
+        base, sep = match.group("base"), match.group("sep")
+        is_dark = match.group("kind").lower() == "dark"
+    else:
+        base, sep, is_dark = name, "-", False
+
+    def find(kind):
+        for suffix in (kind, kind.capitalize(), kind.upper()):
+            candidate = base + sep + suffix
+            if _gtk_theme_exists(candidate):
+                return candidate
+        return None
+
+    if prefer_dark:
+        if is_dark or _gtk_theme_exists(name, "dark"):
+            return name
+        return find("dark") or name
+
+    if not is_dark:
+        return name
+    if _gtk_theme_exists(base):
+        return base
+    return find("light") or name
+
+
 class vmmConfig:
     CONSOLE_SCALE_NEVER = 0
     CONSOLE_SCALE_FULLSCREEN = 1
@@ -158,6 +225,14 @@ class vmmConfig:
 
         self._objects = []
         self.color_insensitive = None
+        self._color_scheme_proxy = None
+        self._color_scheme_settings = None
+        self._color_scheme = None
+        self._desktop_theme = None
+        self._desktop_prefer_dark = False
+        self._applying_theme = False
+        self._theme_pinned = False
+        self._init_color_scheme()
         self._init_css(BuildConfig)
 
     def _style_css_path(self, BuildConfig):
@@ -187,6 +262,155 @@ class vmmConfig:
             log.debug("Didn't find insensitive_fg_color in theme")
             return
         self.color_insensitive = color.to_string()
+
+    def _init_color_scheme(self):
+        # GTK 3 does not follow the desktop color-scheme by itself. A stale
+        # gtk-application-prefer-dark-theme in settings.ini or a dark GTK
+        # theme name can also keep the app dark after the desktop switches
+        # to the light style.
+        if self.CLITestOptions.gsettings_keyfile or os.environ.get("GTK_THEME"):
+            return
+        settings = Gtk.Settings.get_default()
+        if settings is None:
+            return
+        self._desktop_theme = settings.get_property("gtk-theme-name")
+        self._desktop_prefer_dark = settings.get_property("gtk-application-prefer-dark-theme")
+
+        try:
+            self._color_scheme_proxy = Gio.DBusProxy.new_for_bus_sync(
+                Gio.BusType.SESSION,
+                Gio.DBusProxyFlags.DO_NOT_LOAD_PROPERTIES,
+                None,
+                "org.freedesktop.portal.Desktop",
+                "/org/freedesktop/portal/desktop",
+                "org.freedesktop.portal.Settings",
+                None,
+            )
+            self._color_scheme_proxy.connect("g-signal", self._color_scheme_signal_cb)
+        except Exception:
+            log.debug("Could not watch the desktop color scheme", exc_info=True)
+
+        source = Gio.SettingsSchemaSource.get_default()
+        schema = source.lookup("org.gnome.desktop.interface", True) if source else None
+        if schema and schema.has_key("color-scheme"):
+            self._color_scheme_settings = Gio.Settings.new("org.gnome.desktop.interface")
+            self._color_scheme_settings.connect(
+                "changed::color-scheme", self._gsettings_color_scheme_cb
+            )
+            if schema.has_key("gtk-theme"):
+                self._color_scheme_settings.connect(
+                    "changed::gtk-theme", self._gsettings_gtk_theme_cb
+                )
+
+        settings.connect("notify::gtk-theme-name", self._gtk_theme_name_changed_cb)
+        self._apply_color_scheme(self._read_color_scheme())
+
+    def _read_color_scheme(self):
+        if self._color_scheme_proxy:
+            try:
+                value = self._color_scheme_proxy.call_sync(
+                    "Read",
+                    GLib.Variant("(ss)", ("org.freedesktop.appearance", "color-scheme")),
+                    Gio.DBusCallFlags.NONE,
+                    2000,
+                    None,
+                )
+                return self._unwrap_color_scheme(value)
+            except Exception:
+                log.debug("Could not read the portal color scheme", exc_info=True)
+        if self._color_scheme_settings:
+            return self._color_scheme_settings.get_string("color-scheme")
+        return None
+
+    def _unwrap_color_scheme(self, value):
+        while isinstance(value, GLib.Variant):
+            value = value.unpack()
+        if isinstance(value, (list, tuple)) and len(value) == 1:
+            return self._unwrap_color_scheme(value[0])
+        return value
+
+    def _desktop_default_is_light(self):
+        # GNOME's Default style is reported as "no preference" and is light.
+        desktop = os.environ.get("XDG_CURRENT_DESKTOP", "")
+        desktop += ":" + os.environ.get("XDG_SESSION_DESKTOP", "")
+        names = [name.lower() for name in desktop.split(":")]
+        return any(name in ("gnome", "gnome-classic", "gnome-flashback", "unity") for name in names)
+
+    def _apply_color_scheme(self, scheme):
+        scheme = self._unwrap_color_scheme(scheme)
+        self._color_scheme = scheme
+        settings = Gtk.Settings.get_default()
+        if settings is None or self._desktop_theme is None:
+            return
+
+        if scheme in (1, "prefer-dark"):
+            prefer_dark = True
+        elif scheme in (2, "prefer-light"):
+            prefer_dark = False
+        elif scheme in (0, "default") and self._desktop_default_is_light():
+            prefer_dark = False
+        else:
+            self._set_gtk_theme(settings, self._desktop_theme, self._desktop_prefer_dark)
+            return
+
+        theme = _gtk_theme_for_scheme(self._desktop_theme, prefer_dark)
+        self._set_gtk_theme(settings, theme, prefer_dark)
+        log.debug("Applied color scheme %s, theme=%s, prefer-dark=%s", scheme, theme, prefer_dark)
+
+    def _set_gtk_theme(self, settings, theme, prefer_dark):
+        self._applying_theme = True
+        try:
+            if settings.get_property("gtk-theme-name") != theme:
+                settings.set_property("gtk-theme-name", theme)
+                self._theme_pinned = True
+            if settings.get_property("gtk-application-prefer-dark-theme") != prefer_dark:
+                settings.set_property("gtk-application-prefer-dark-theme", prefer_dark)
+        finally:
+            self._applying_theme = False
+
+        if self.color_insensitive is not None:
+            found, color = Gtk.StyleContext().lookup_color("insensitive_fg_color")
+            if found:
+                self.color_insensitive = color.to_string()
+
+    def _desktop_theme_changed(self, theme):
+        if not theme or theme == self._desktop_theme:
+            return
+        self._desktop_theme = theme
+        self._apply_color_scheme(self._color_scheme)
+
+    def _gtk_theme_name_changed_cb(self, settings, pspec):
+        ignore = pspec
+        if not self._applying_theme:
+            self._desktop_theme_changed(settings.get_property("gtk-theme-name"))
+
+    def _color_scheme_signal_cb(self, proxy, sender, signal, params):
+        ignore = proxy
+        ignore = sender
+        if signal != "SettingChanged":
+            return
+        namespace, key, value = params.unpack()
+        if namespace == "org.freedesktop.appearance" and key == "color-scheme":
+            self._apply_color_scheme(value)
+        elif namespace == "org.gnome.desktop.interface" and key == "gtk-theme":
+            self._external_gtk_theme_changed(self._unwrap_color_scheme(value))
+
+    def _gsettings_color_scheme_cb(self, settings, key):
+        ignore = key
+        self._apply_color_scheme(settings.get_string("color-scheme"))
+
+    def _gsettings_gtk_theme_cb(self, settings, key):
+        ignore = key
+        self._external_gtk_theme_changed(settings.get_string("gtk-theme"))
+
+    def _external_gtk_theme_changed(self, theme):
+        # Once this app sets gtk-theme-name, GTK stops forwarding desktop
+        # changes, so follow the desktop setting directly from then on.
+        if not self._theme_pinned:
+            return
+        if self._desktop_theme in ("HighContrast", "HighContrastInverse"):
+            return
+        self._desktop_theme_changed(theme)
 
     # General app wide helpers (gsettings agnostic)
 
