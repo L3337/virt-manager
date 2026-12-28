@@ -2,12 +2,12 @@
 
 Easy Mode can create a Windows 10 or Windows 11 virtual machine from an ISO file. It can also install Windows automatically, load the virtio disk drivers, and install the guest tools after the first sign-in.
 
-Windows Easy Mode uses a shorter path than Linux Easy Mode:
+Windows Easy Mode has four steps:
 
-1. Choose a name and the Windows ISO.
-2. Choose the Windows install options.
-3. Choose memory, processors, disk size, and the VM folder.
-4. Review the summary and create the VM.
+1. **System**: choose the Windows ISO and a name.
+2. **Windows install**: choose the Windows install options.
+3. **Setup**: choose memory, processors, disk size, and the VM folder.
+4. **Review**: check the summary and create the VM.
 
 Windows Easy Mode does not ask whether the VM is for a desktop, games, or a server. It uses Virtio 2D, a desktop mouse, and a screen that can follow the window after the guest tools are installed.
 
@@ -15,7 +15,7 @@ Windows 7, Windows 8.1, and Windows Server stay on Advanced Mode.
 
 ## Automatic install
 
-On the Windows page, **Install Windows automatically** is on by default.
+On the **Windows install** step, **Install Windows automatically** is on by default.
 
 Easy Mode then needs:
 

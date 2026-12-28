@@ -122,6 +122,121 @@ treeview.vmm-vm-list:hover:not(:selected):not(.expander) {
     padding: 12px;
 }
 
+/* Easy Mode wizard */
+.vmm-easy-header {
+    padding: 10px 20px;
+}
+
+.vmm-easy-steps {
+    border-bottom: 1px solid alpha(@theme_fg_color, 0.12);
+}
+
+.vmm-easy-step {
+    color: alpha(@theme_fg_color, 0.6);
+}
+
+.vmm-easy-step-num {
+    min-width: 22px;
+    min-height: 22px;
+    border-radius: 11px;
+    border: 1px solid alpha(@theme_fg_color, 0.3);
+    font-weight: bold;
+}
+
+.vmm-easy-step-done {
+    color: @theme_fg_color;
+}
+
+.vmm-easy-step-done .vmm-easy-step-num {
+    border-color: @theme_selected_bg_color;
+    background-color: alpha(@theme_selected_bg_color, 0.2);
+}
+
+.vmm-easy-step-current {
+    color: @theme_fg_color;
+    font-weight: bold;
+}
+
+.vmm-easy-step-current .vmm-easy-step-num {
+    border-color: @theme_selected_bg_color;
+    background-color: @theme_selected_bg_color;
+    color: @theme_selected_fg_color;
+}
+
+.vmm-easy-step-line {
+    min-width: 24px;
+    min-height: 1px;
+    background-color: alpha(@theme_fg_color, 0.2);
+}
+
+.vmm-easy-footer {
+    border-top: 1px solid alpha(@theme_fg_color, 0.12);
+}
+
+.vmm-easy-card {
+    padding: 16px;
+}
+
+.vmm-easy-title {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.vmm-easy-subtitle,
+.vmm-easy-option {
+    font-weight: bold;
+}
+
+.vmm-easy-note {
+    color: alpha(@theme_fg_color, 0.72);
+}
+
+.vmm-easy-note:disabled {
+    color: alpha(@theme_fg_color, 0.4);
+}
+
+.vmm-easy-choice {
+    padding: 4px 0;
+}
+
+button.vmm-easy-learn {
+    min-height: 22px;
+    padding: 2px 10px;
+    border: 1px solid alpha(@theme_fg_color, 0.25);
+    border-radius: 6px;
+    background-image: none;
+    background-color: transparent;
+    box-shadow: none;
+    color: @theme_fg_color;
+}
+
+button.vmm-easy-learn:hover {
+    border-color: @theme_selected_bg_color;
+    background-color: alpha(@theme_selected_bg_color, 0.12);
+}
+
+button.vmm-easy-learn:active {
+    background-color: alpha(@theme_selected_bg_color, 0.22);
+}
+
+.vmm-easy-warning {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid alpha(#e5a50a, 0.45);
+    background-color: alpha(#e5a50a, 0.12);
+}
+
+.vmm-easy-warning image {
+    color: #e5a50a;
+}
+
+.vmm-easy-code {
+    font-family: monospace;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background-color: alpha(@theme_fg_color, 0.07);
+}
+
 /* Keep combo arrows pointing down inside expanders.
  * Some themes style every descendant arrow as an expander arrow. */
 expander combobox arrow {

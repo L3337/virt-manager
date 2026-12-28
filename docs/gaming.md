@@ -12,17 +12,17 @@ This walkthrough uses L3337 virt-manager Easy Mode to create a Linux virtual mac
 
 1. Start L3337 virt-manager.
 2. Click **New VM**. Easy Mode opens.
-3. Give the VM a name.
-4. Click **Browse** and choose the Linux ISO. The ISO can stay in Downloads. Easy Mode does not copy it.
-5. Continue to the hardware page.
-6. Choose a disk folder with enough free space. The VM disk holds Linux. Large game downloads can go in the shared games folder instead.
-7. Continue to the use page.
-8. Choose **Gaming or 3D apps**.
+3. Click **Browse** and choose the Linux ISO. The ISO can stay in Downloads. Easy Mode does not copy it.
+4. Give the VM a name, or leave the name empty to have Easy Mode choose one.
+5. Continue to the **Setup** step.
+6. Choose **Gaming or 3D apps**.
+7. If you want the shared games folder, leave that option on in **Games folder** and choose the host folder.
+8. **Display and input** shows the graphics, mouse, and window choices. Expand it if you want to change them.
 9. Leave **VirGL** selected unless you specifically want Venus. VirGL is the usual choice for a Linux gaming VM. Venus can help some games, and it is experimental.
 10. Leave **Game mouse** selected. The desktop pointer stays smooth. Games that need to look around use **Capture Mouse** on the VM window.
-11. If you want the shared games folder, turn that option on and choose the host folder.
-12. Leave **Make the VM screen follow the window size** selected if the guest desktop can resize. GNOME, KDE, and Cinnamon usually can. If the picture stays small, scale the VM screen instead.
-13. Finish creating the VM. Leave **Customize configuration before install** off unless you need extra hardware changes. The VM window opens and starts maximized.
+11. Leave **Make the VM screen follow the window size** selected if the guest desktop can resize. GNOME, KDE, and Cinnamon usually can. If the picture stays small, scale the VM screen instead.
+12. In **Storage location**, choose a disk folder with enough free space. The VM disk holds Linux. Large game downloads can go in the shared games folder instead.
+13. Continue to the **Review** step and finish creating the VM. Leave **Customize configuration before install** off unless you need extra hardware changes. The VM window opens and starts maximized.
 
 ## Install Linux
 
