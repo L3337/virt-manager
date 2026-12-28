@@ -1,31 +1,17 @@
-# Virtual Machine Manager
+# L3337 Virtual Machine Manager
 
-`virt-manager` is a graphical tool for managing virtual machines
-via [libvirt](https://libvirt.org). Most usage is with QEMU/KVM
-virtual machines, but Xen and libvirt LXC containers are well
-supported. Common operations for any libvirt driver should work.
+A fork of virt-man to modernize and make more user friendly.
 
-Several command line tools are also provided:
+Key differences between the original:
 
- - `virt-install`: Create new libvirt virtual machines
- - `virt-clone`: Duplicate existing libvirt virtual machines
- - `virt-xml`: Edit existing libvirt virtual machines/manipulate libvirt XML
+* A more modern UI
+* Easy Mode for VM creation
+* Gaming options for Linux VMs to use the Venus driver and a gaming mouse
+  configuration
+* Improved control ergonomics in the VM window
+* Unattended install of Windows that pre-installs the required SPICE, VirtIO
+  and Qemu drivers and agents for an optimal experience.  (No 3D by default
+  yet, the drivers are highly experimental and only available in unsigned
+  form at the time of this writing)
 
-For dependency info and installation instructions, see the
-[INSTALL.md](INSTALL.md) file. If you just want to quickly test the
-code from a git checkout, install the dependencies listed there,
-then launch any of the commands like:
 
-```sh
-./virt-manager --debug ...
-```
-
-## Contact
-
- - For IRC we use #virt on OFTC.
- - For bug reporting info, see
-   [virt-manager bug reporting](https://virt-manager.org/bugs).
- - There are further project details on the
-   [virt-manager](https://virt-manager.org/) website.
- - See the [CONTRIBUTING.md](CONTRIBUTING.md) file for info about submitting patches or
-   contributing translations.
