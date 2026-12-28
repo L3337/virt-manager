@@ -8,6 +8,7 @@ import sys
 import textwrap
 import traceback
 
+from gi.repository import Gdk
 from gi.repository import Gtk
 
 from virtinst import log
@@ -302,6 +303,8 @@ class _errorDialog(Gtk.MessageDialog):
         for child in self.get_message_area().get_children():
             if hasattr(child, "set_max_width_chars"):
                 child.set_max_width_chars(40)
+            if hasattr(child, "set_selectable"):
+                child.set_selectable(True)
 
         self.get_accessible().set_name("vmm dialog")
 
@@ -310,6 +313,8 @@ class _errorDialog(Gtk.MessageDialog):
 
         self.buffer = None
         self.buf_expander = None
+        self._details_text = ""
+        self._copy_button = None
         self.init_details()
 
     def init_chkbox(self):
@@ -331,13 +336,27 @@ class _errorDialog(Gtk.MessageDialog):
         details = Gtk.TextView.new_with_buffer(self.buffer)
         details.set_editable(False)
         details.set_overwrite(False)
-        details.set_cursor_visible(False)
+        details.set_cursor_visible(True)
         details.set_wrap_mode(Gtk.WrapMode.WORD)
         details.set_border_width(6)
         sw.add(details)
         self.buf_expander.add(sw)
         self.vbox.pack_start(self.buf_expander, False, False, 0)  # pylint: disable=no-member
         self.buf_expander.show_all()
+
+        self._copy_button = Gtk.Button.new_with_mnemonic(_("_Copy details"))
+        self._copy_button.connect("clicked", self._copy_details)
+        self._copy_button.set_no_show_all(True)
+        self.get_action_area().pack_start(self._copy_button, False, False, 0)
+
+    def _copy_details(self, src_ignore):
+        text = self._details_text or ""
+        if not text and self.buffer:
+            start, end = self.buffer.get_bounds()
+            text = self.buffer.get_text(start, end, True)
+        clipboard = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
+        clipboard.set_text(text, -1)
+        clipboard.store()
 
     def show_dialog(
         self, primary_text, secondary_text="", title="", details="", chktext="", modal=True
@@ -348,13 +367,19 @@ class _errorDialog(Gtk.MessageDialog):
         # Hide starting widgets
         self.hide()
         self.buf_expander.hide()
+        if self._copy_button:
+            self._copy_button.hide()
         for c in self.chk_vbox.get_children():
             self.chk_vbox.remove(c)  # pragma: no cover
 
+        self._details_text = details or ""
         if details:
             self.buffer.set_text(details)
             title = title or ""
             self.buf_expander.show()
+            self.buf_expander.set_expanded(True)
+            if self._copy_button:
+                self._copy_button.show()
 
         if chktext:
             chkbox = Gtk.CheckButton(chktext)

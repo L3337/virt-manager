@@ -30,6 +30,7 @@ virtmanager_sources = files(
   'virtmanager.py',
   'vmmenu.py',
   'vmwindow.py',
+  'winunattend.py',
   'xmleditor.py',
 )
 

@@ -183,6 +183,15 @@ class vmmVideoDetails(vmmGObjectUI):
         has_spice = bool(gfxdriver.console_spice_graphics(self.vm.xmlobj))
         self.widget("video-spice-warn").set_visible(expanded and not has_spice)
 
+    def _sync_windows_note(self):
+        windows = False
+        try:
+            osinfo = self.vm.xmlobj.osinfo
+            windows = bool(osinfo and osinfo.is_windows())
+        except Exception:
+            windows = False
+        self.widget("video-windows-note").set_visible(windows)
+
     def _warning_text(self):
         warnings = list(self._caps.get("warnings") or [])
         driver = self._current_driver()
@@ -263,6 +272,7 @@ class vmmVideoDetails(vmmGObjectUI):
 
         self._set_driver_tooltip(driver)
         self._sync_advanced_visible()
+        self._sync_windows_note()
 
     def reset_state(self):
         self.widget("video-model").set_active(0)

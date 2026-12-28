@@ -269,7 +269,7 @@
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
                     <property name="halign">start</property>
-                    <property name="label" translatable="yes">Easy Mode currently creates Linux virtual machines.</property>
+                    <property name="label" translatable="yes">Easy Mode can create Linux virtual machines, and Windows 10 or Windows 11 virtual machines.</property>
                     <property name="wrap">True</property>
                   </object>
                   <packing>
@@ -304,7 +304,7 @@
                         <property name="can-focus">False</property>
                         <property name="halign">start</property>
                         <property name="wrap">True</property>
-                        <property name="label" translatable="yes">This shortcut currently supports Linux. Continue in Advanced Mode to install this operating system.</property>
+                        <property name="label" translatable="yes">This shortcut supports Linux, Windows 10, and Windows 11. Continue in Advanced Mode to install this operating system.</property>
                       </object>
                       <packing>
                         <property name="expand">False</property>
@@ -337,7 +337,7 @@
                     <property name="can-focus">False</property>
                     <property name="halign">start</property>
                     <property name="wrap">True</property>
-                    <property name="label" translatable="yes">Use Advanced Mode for a network install, an existing disk, Windows, or other custom hardware. Easy Mode keeps the name and ISO you already chose.</property>
+                    <property name="label" translatable="yes">Use Advanced Mode for a network install, an existing disk, older Windows, or other custom hardware. Easy Mode keeps the name and ISO you already chose.</property>
                   </object>
                   <packing>
                     <property name="expand">False</property>
@@ -366,6 +366,290 @@
                 <property name="can-focus">False</property>
                 <property name="label">Name</property>
               </object>
+            </child>
+            <child>
+              <object class="GtkScrolledWindow" id="easy-page-win-scroll">
+                <property name="visible">True</property>
+                <property name="can-focus">True</property>
+                <property name="hscrollbar-policy">never</property>
+                <child>
+                  <object class="GtkBox" id="easy-page-win">
+                    <property name="visible">True</property>
+                    <property name="can-focus">False</property>
+                    <property name="border-width">12</property>
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">8</property>
+                    <child>
+                      <object class="GtkLabel" id="easy-win-install-caption">
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
+                        <property name="halign">start</property>
+                        <property name="label" translatable="yes">Windows install</property>
+                      </object>
+                      <packing>
+                        <property name="expand">False</property>
+                        <property name="fill">True</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkCheckButton" id="easy-win-unattended">
+                        <property name="label" translatable="yes">Install Windows automatically</property>
+                        <property name="visible">True</property>
+                        <property name="can-focus">True</property>
+                        <property name="receives-default">False</property>
+                        <property name="draw-indicator">True</property>
+                        <property name="active">True</property>
+                        <signal name="toggled" handler="on_easy_win_unattended_toggled" swapped="no"/>
+                      </object>
+                      <packing>
+                        <property name="expand">False</property>
+                        <property name="fill">True</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkLabel" id="easy-win-unattended-note">
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
+                        <property name="halign">start</property>
+                        <property name="wrap">True</property>
+                        <property name="label" translatable="yes">Easy Mode can answer the Windows installer for you, load the virtio disk drivers, and install the guest tools after the first sign-in. Leave this on unless you want to click through Windows Setup yourself.</property>
+                      </object>
+                      <packing>
+                        <property name="expand">False</property>
+                        <property name="fill">True</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkBox" id="easy-win-auto-box">
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
+                        <property name="orientation">vertical</property>
+                        <property name="spacing">8</property>
+                        <child>
+                          <object class="GtkGrid" id="easy-win-grid">
+                            <property name="visible">True</property>
+                            <property name="can-focus">False</property>
+                            <property name="row-spacing">8</property>
+                            <property name="column-spacing">8</property>
+                            <child>
+                              <object class="GtkLabel" id="easy-win-edition-label">
+                                <property name="visible">True</property>
+                                <property name="can-focus">False</property>
+                                <property name="halign">end</property>
+                                <property name="label" translatable="yes">Edition:</property>
+                              </object>
+                              <packing>
+                                <property name="left-attach">0</property>
+                                <property name="top-attach">0</property>
+                              </packing>
+                            </child>
+                            <child>
+                              <object class="GtkComboBoxText" id="easy-win-edition">
+                                <property name="visible">True</property>
+                                <property name="can-focus">False</property>
+                                <signal name="changed" handler="on_easy_win_edition_changed" swapped="no"/>
+                                <items>
+                                  <item translatable="yes" id="home">Home</item>
+                                  <item translatable="yes" id="pro">Pro</item>
+                                </items>
+                              </object>
+                              <packing>
+                                <property name="left-attach">1</property>
+                                <property name="top-attach">0</property>
+                              </packing>
+                            </child>
+                            <child>
+                              <object class="GtkLabel" id="easy-win-key-label">
+                                <property name="visible">True</property>
+                                <property name="can-focus">False</property>
+                                <property name="halign">end</property>
+                                <property name="label" translatable="yes">Product key:</property>
+                              </object>
+                              <packing>
+                                <property name="left-attach">0</property>
+                                <property name="top-attach">1</property>
+                              </packing>
+                            </child>
+                            <child>
+                              <object class="GtkBox" id="easy-win-key-box">
+                                <property name="visible">True</property>
+                                <property name="can-focus">False</property>
+                                <property name="spacing">6</property>
+                                <child>
+                                  <object class="GtkEntry" id="easy-win-key">
+                                    <property name="visible">True</property>
+                                    <property name="can-focus">True</property>
+                                    <property name="hexpand">True</property>
+                                    <property name="placeholder-text" translatable="yes">XXXXX-XXXXX-XXXXX-XXXXX-XXXXX</property>
+                                  </object>
+                                  <packing>
+                                    <property name="expand">True</property>
+                                    <property name="fill">True</property>
+                                  </packing>
+                                </child>
+                                <child>
+                                  <object class="GtkButton" id="easy-win-generic-key">
+                                    <property name="label" translatable="yes">Use a generic install key</property>
+                                    <property name="visible">True</property>
+                                    <property name="can-focus">True</property>
+                                    <property name="receives-default">True</property>
+                                    <signal name="clicked" handler="on_easy_win_generic_key_clicked" swapped="no"/>
+                                  </object>
+                                  <packing>
+                                    <property name="expand">False</property>
+                                    <property name="fill">False</property>
+                                  </packing>
+                                </child>
+                              </object>
+                              <packing>
+                                <property name="left-attach">1</property>
+                                <property name="top-attach">1</property>
+                              </packing>
+                            </child>
+                            <child>
+                              <object class="GtkLabel" id="easy-win-user-label">
+                                <property name="visible">True</property>
+                                <property name="can-focus">False</property>
+                                <property name="halign">end</property>
+                                <property name="label" translatable="yes">Username:</property>
+                              </object>
+                              <packing>
+                                <property name="left-attach">0</property>
+                                <property name="top-attach">2</property>
+                              </packing>
+                            </child>
+                            <child>
+                              <object class="GtkEntry" id="easy-win-user">
+                                <property name="visible">True</property>
+                                <property name="can-focus">True</property>
+                                <property name="hexpand">True</property>
+                              </object>
+                              <packing>
+                                <property name="left-attach">1</property>
+                                <property name="top-attach">2</property>
+                              </packing>
+                            </child>
+                            <child>
+                              <object class="GtkLabel" id="easy-win-password-label">
+                                <property name="visible">True</property>
+                                <property name="can-focus">False</property>
+                                <property name="halign">end</property>
+                                <property name="label" translatable="yes">Password:</property>
+                              </object>
+                              <packing>
+                                <property name="left-attach">0</property>
+                                <property name="top-attach">3</property>
+                              </packing>
+                            </child>
+                            <child>
+                              <object class="GtkEntry" id="easy-win-password">
+                                <property name="visible">True</property>
+                                <property name="can-focus">True</property>
+                                <property name="hexpand">True</property>
+                                <property name="visibility">False</property>
+                                <property name="placeholder-text" translatable="yes">Optional</property>
+                              </object>
+                              <packing>
+                                <property name="left-attach">1</property>
+                                <property name="top-attach">3</property>
+                              </packing>
+                            </child>
+                          </object>
+                          <packing>
+                            <property name="expand">False</property>
+                            <property name="fill">True</property>
+                          </packing>
+                        </child>
+                        <child>
+                          <object class="GtkLabel" id="easy-win-key-note">
+                            <property name="visible">True</property>
+                            <property name="can-focus">False</property>
+                            <property name="halign">start</property>
+                            <property name="wrap">True</property>
+                            <property name="label" translatable="yes">A generic install key lets Windows Setup continue. It does not activate Windows. You still need a real license to activate.</property>
+                          </object>
+                          <packing>
+                            <property name="expand">False</property>
+                            <property name="fill">True</property>
+                          </packing>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="easy-win-account-later">
+                            <property name="label" translatable="yes">I will create the account during Windows setup</property>
+                            <property name="visible">True</property>
+                            <property name="can-focus">True</property>
+                            <property name="receives-default">False</property>
+                            <property name="draw-indicator">True</property>
+                            <signal name="toggled" handler="on_easy_win_account_later_toggled" swapped="no"/>
+                          </object>
+                          <packing>
+                            <property name="expand">False</property>
+                            <property name="fill">True</property>
+                          </packing>
+                        </child>
+                        <child>
+                          <object class="GtkLabel" id="easy-win-account-note">
+                            <property name="visible">True</property>
+                            <property name="can-focus">False</property>
+                            <property name="halign">start</property>
+                            <property name="wrap">True</property>
+                            <property name="label" translatable="yes">By default Easy Mode creates a local administrator account. The password can be empty. Turn on the checkbox above if you want to create the account yourself during Windows setup.</property>
+                          </object>
+                          <packing>
+                            <property name="expand">False</property>
+                            <property name="fill">True</property>
+                          </packing>
+                        </child>
+                      </object>
+                      <packing>
+                        <property name="expand">False</property>
+                        <property name="fill">True</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkLabel" id="easy-win-manual-note">
+                        <property name="visible">False</property>
+                        <property name="can-focus">False</property>
+                        <property name="halign">start</property>
+                        <property name="wrap">True</property>
+                        <property name="label" translatable="yes">Windows Setup will still get the virtio disk drivers, so the installer can see the virtual disk. You will click through the rest of Setup yourself.</property>
+                      </object>
+                      <packing>
+                        <property name="expand">False</property>
+                        <property name="fill">True</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkButton" id="easy-learn-windows">
+                        <property name="label" translatable="yes">Learn more</property>
+                        <property name="visible">True</property>
+                        <property name="can-focus">True</property>
+                        <property name="receives-default">True</property>
+                        <property name="halign">start</property>
+                        <property name="relief">none</property>
+                        <signal name="clicked" handler="on_easy_learn_windows_clicked" swapped="no"/>
+                      </object>
+                      <packing>
+                        <property name="expand">False</property>
+                        <property name="fill">False</property>
+                      </packing>
+                    </child>
+                  </object>
+                </child>
+              </object>
+              <packing>
+                <property name="position">1</property>
+              </packing>
+            </child>
+            <child type="tab">
+              <object class="GtkLabel" id="easy-tab-win">
+                <property name="visible">True</property>
+                <property name="can-focus">False</property>
+                <property name="label">Windows</property>
+              </object>
+              <packing>
+                <property name="position">1</property>
+              </packing>
             </child>
             <child>
               <object class="GtkScrolledWindow" id="easy-page-hw-scroll">
@@ -740,6 +1024,19 @@
                   </packing>
                 </child>
                 <child>
+                  <object class="GtkLabel" id="easy-win-hw-note">
+                    <property name="visible">False</property>
+                    <property name="can-focus">False</property>
+                    <property name="halign">start</property>
+                    <property name="wrap">True</property>
+                    <property name="label" translatable="yes">Windows Easy Mode uses Virtio 2D, a desktop mouse, and a screen that can follow the window after the guest tools are installed. You can change memory, processors, and disk size. Graphics can be changed later in the VM details.</property>
+                  </object>
+                  <packing>
+                    <property name="expand">False</property>
+                    <property name="fill">True</property>
+                  </packing>
+                </child>
+                <child>
                   <object class="GtkLabel" id="easy-disk-note">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
@@ -859,7 +1156,7 @@
                 </child>
               </object>
               <packing>
-                <property name="position">1</property>
+                <property name="position">2</property>
               </packing>
             </child>
             <child type="tab">
@@ -869,7 +1166,7 @@
                 <property name="label">Hardware</property>
               </object>
               <packing>
-                <property name="position">1</property>
+                <property name="position">2</property>
               </packing>
             </child>
             <child>
@@ -890,6 +1187,19 @@
                         <property name="can-focus">False</property>
                         <property name="halign">start</property>
                         <property name="label" translatable="yes">Graphics</property>
+                      </object>
+                      <packing>
+                        <property name="expand">False</property>
+                        <property name="fill">True</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkLabel" id="easy-win-gfx-note">
+                        <property name="visible">False</property>
+                        <property name="can-focus">False</property>
+                        <property name="halign">start</property>
+                        <property name="wrap">True</property>
+                        <property name="label" translatable="yes">Windows Easy Mode uses Virtio 2D. After the VM is created, the Video settings can try VirGL or Venus. Those modes need experimental Windows drivers. Learn more in the Windows Easy Mode help.</property>
                       </object>
                       <packing>
                         <property name="expand">False</property>
@@ -1092,6 +1402,19 @@
                       </packing>
                     </child>
                     <child>
+                      <object class="GtkLabel" id="easy-win-resize-note">
+                        <property name="visible">False</property>
+                        <property name="can-focus">False</property>
+                        <property name="halign">start</property>
+                        <property name="wrap">True</property>
+                        <property name="label" translatable="yes">After Windows and the guest tools are installed, the VM screen can follow the window size. If the picture stays small, keep the VM screen size and scale it instead.</property>
+                      </object>
+                      <packing>
+                        <property name="expand">False</property>
+                        <property name="fill">True</property>
+                      </packing>
+                    </child>
+                    <child>
                       <object class="GtkButton" id="easy-learn-window">
                         <property name="label" translatable="yes">Learn more</property>
                         <property name="visible">True</property>
@@ -1110,7 +1433,7 @@
                 </child>
               </object>
               <packing>
-                <property name="position">2</property>
+                <property name="position">3</property>
               </packing>
             </child>
             <child type="tab">
@@ -1120,7 +1443,7 @@
                 <property name="label">Use</property>
               </object>
               <packing>
-                <property name="position">2</property>
+                <property name="position">3</property>
               </packing>
             </child>
             <child>
@@ -1189,7 +1512,7 @@
                 </child>
               </object>
               <packing>
-                <property name="position">3</property>
+                <property name="position">4</property>
               </packing>
             </child>
             <child type="tab">
@@ -1199,7 +1522,7 @@
                 <property name="label">Finish</property>
               </object>
               <packing>
-                <property name="position">3</property>
+                <property name="position">4</property>
               </packing>
             </child>
           </object>
