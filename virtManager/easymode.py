@@ -8,9 +8,11 @@ import shutil
 import threading
 import time
 
+from gi.repository import Gdk
 from gi.repository import Gio
 from gi.repository import GLib
 from gi.repository import Gtk
+from gi.repository import Pango
 
 import virtinst
 from virtinst import log
@@ -29,7 +31,8 @@ from .oslist import vmmOSList
 from .vmwindow import vmmVMWindow
 
 
-PAGE_NAME, PAGE_WINDOWS, PAGE_HW, PAGE_USE, PAGE_FINISH = range(5)
+PAGE_NAME, PAGE_WINDOWS, PAGE_HW, PAGE_FINISH = range(4)
+COLUMN_WIDTH = 800
 DETECT_TIMEOUT = 20
 
 USE_DESKTOP = "desktop"
@@ -145,6 +148,62 @@ def find_virtiofsd():
     return None
 
 
+class _Column(Gtk.Bin):
+    """
+    Centers its child and caps its width, so the wizard stays readable
+    when the window is maximized.
+    """
+
+    def __init__(self, max_width=COLUMN_WIDTH):
+        Gtk.Bin.__init__(self)
+        self.set_has_window(False)
+        self._max_width = max_width
+
+    def _width_for(self, child, width):
+        minimum = child.get_preferred_width()[0]
+        return max(minimum, min(width, self._max_width))
+
+    def do_get_request_mode(self):
+        return Gtk.SizeRequestMode.HEIGHT_FOR_WIDTH
+
+    def do_get_preferred_width(self):
+        child = self.get_child()
+        if child is None:
+            return 0, 0  # pragma: no cover
+        minimum, natural = child.get_preferred_width()
+        return minimum, max(minimum, min(natural, self._max_width))
+
+    def do_get_preferred_height(self):
+        child = self.get_child()
+        if child is None:
+            return 0, 0  # pragma: no cover
+        return child.get_preferred_height_for_width(self._width_for(child, self._max_width))
+
+    def do_get_preferred_height_for_width(self, width):
+        child = self.get_child()
+        if child is None:
+            return 0, 0  # pragma: no cover
+        return child.get_preferred_height_for_width(self._width_for(child, width))
+
+    def do_size_allocate(self, allocation):
+        self.set_allocation(allocation)
+        child = self.get_child()
+        if child is None:
+            return  # pragma: no cover
+        width = self._width_for(child, allocation.width)
+        child_alloc = Gdk.Rectangle()
+        child_alloc.x = allocation.x + max((allocation.width - width) // 2, 0)
+        child_alloc.y = allocation.y
+        child_alloc.width = width
+        child_alloc.height = allocation.height
+        child.size_allocate(child_alloc)
+
+
+def _add_class(widget, name):
+    widget.get_style_context().add_class(name)
+    return widget
+
+
 class vmmEasyMode(vmmGObjectUI):
     @classmethod
     def show_instance(cls, parentobj, uri=None):
@@ -232,11 +291,61 @@ class vmmEasyMode(vmmGObjectUI):
             "easy-win-follow",
             "easy-win-scale",
         ):
+            accessible = self.widget(widget_id).get_accessible()
+            accessible.set_name(self.widget(widget_id + "-title").get_text())
+            accessible.set_description(self.widget(widget_id + "-desc").get_text())
+
+        for name in ("linux", "storage", "gfx", "window", "finish", "games", "mouse", "windows"):
+            button = self.widget("easy-learn-" + name)
+            button.set_focus_on_click(False)
+            button.get_accessible().set_name(self.widget("easy-learn-%s-label" % name).get_text())
+
+        for widget_id in (
+            "easy-gfx-virgl",
+            "easy-gfx-venus",
+            "easy-gfx-2d",
+            "easy-mouse-desktop",
+            "easy-mouse-game",
+            "easy-win-follow",
+            "easy-win-scale",
+        ):
+            self.widget(widget_id).connect("toggled", self._refresh_display_summary)
+        self.widget("easy-display-expander").connect(
+            "notify::expanded", self._refresh_display_summary
+        )
+
+        for widget_id in (
+            "easy-install-later",
+            "easy-games-share",
+            "easy-win-unattended",
+            "easy-win-account-later",
+            "easy-customize",
+        ):
             # Long option text should wrap on smaller displays.
             label = self.widget(widget_id).get_child()
             label.set_line_wrap(True)
             label.set_xalign(0)
 
+        for page in ("name", "win", "hw", "finish"):
+            scroll = self.widget("easy-page-%s-scroll" % page)
+            content = self.widget("easy-page-%s" % page)
+            content.get_parent().remove(content)
+            scroll.remove(scroll.get_child())
+            column = _Column()
+            column.add(content)
+            column.show()
+            scroll.add(column)
+
+        footer = self.widget("easy-footer")
+        buttons = self.widget("easy-buttons")
+        footer.remove(buttons)
+        column = _Column()
+        column.add(buttons)
+        column.show()
+        footer.add(column)
+
+        self._steps_shown = None
+        self._current_page = PAGE_NAME
         self.widget("easy-pages").connect("switch-page", self._page_changed)
         self.widget("easy-mem").connect("value-changed", self._mem_changed)
         self.widget("easy-cpus").connect("value-changed", self._cpu_changed)
@@ -279,6 +388,7 @@ class vmmEasyMode(vmmGObjectUI):
         self.widget("easy-install-later").set_active(False)
         self.widget("easy-customize").set_active(False)
         self.widget("easy-nonlinux-box").hide()
+        self.widget("easy-display-expander").set_expanded(False)
         self._reset_windows_fields()
         self._cleanup_customize_window()
         self._customize_installer = None
@@ -378,8 +488,12 @@ class vmmEasyMode(vmmGObjectUI):
         cores, _threads = self._host_cpu_counts()
         chosen = int(self.widget("easy-cpus").get_value())
         over = chosen > cores
-        self.widget("easy-cpu-warn").set_visible(over)
+        self.widget("easy-cpu-warn-icon").set_visible(over)
+        box_style = self.widget("easy-cpu-warn-box").get_style_context()
+        note_style = self.widget("easy-cpu-warn").get_style_context()
         if over:
+            box_style.add_class("vmm-easy-warning")
+            note_style.remove_class("vmm-easy-note")
             self.widget("easy-cpu-warn").set_text(
                 _(
                     "Using more than %(cores)d processors can slow down "
@@ -388,10 +502,11 @@ class vmmEasyMode(vmmGObjectUI):
                 % {"cores": cores}
             )
         else:
+            box_style.remove_class("vmm-easy-warning")
+            note_style.add_class("vmm-easy-note")
             self.widget("easy-cpu-warn").set_text(
                 _("Prefer at most %(cores)d processors, one for each core.") % {"cores": cores}
             )
-            self.widget("easy-cpu-warn").set_visible(True)
 
     def _windows_ram_floor(self):
         osobj = self._os_list.get_selected_os()
@@ -528,7 +643,7 @@ class vmmEasyMode(vmmGObjectUI):
         disk = self.widget("easy-disk").get_value()
         if free is not None and free < max(disk, 20):
             warn = True
-        self.widget("easy-folder-warn").set_visible(warn)
+        self.widget("easy-folder-warn-box").set_visible(warn)
         self._refresh_disk_path()
 
     def _planned_disk_path(self):
@@ -570,6 +685,10 @@ class vmmEasyMode(vmmGObjectUI):
             )
 
     def _refresh_graphics_status(self):
+        self._update_graphics_status()
+        self._refresh_display_summary()
+
+    def _update_graphics_status(self):
         if self._windows_selected():
             self.widget("easy-gfx-2d").set_active(True)
             self.widget("easy-gfx-status").set_text(_("Windows Easy Mode uses Virtio 2D."))
@@ -674,7 +793,47 @@ class vmmEasyMode(vmmGObjectUI):
     def _page_sequence(self):
         if self._windows_selected():
             return [PAGE_NAME, PAGE_WINDOWS, PAGE_HW, PAGE_FINISH]
-        return [PAGE_NAME, PAGE_HW, PAGE_USE, PAGE_FINISH]
+        return [PAGE_NAME, PAGE_HW, PAGE_FINISH]
+
+    def _refresh_steps(self, pagenum):
+        seq = self._page_sequence()
+        shown = (tuple(seq), pagenum)
+        if shown == self._steps_shown:
+            return
+        self._steps_shown = shown
+
+        names = {
+            PAGE_NAME: _("System"),
+            PAGE_WINDOWS: _("Windows install"),
+            PAGE_HW: _("Setup"),
+            PAGE_FINISH: _("Review"),
+        }
+        steps = self.widget("easy-steps")
+        for child in steps.get_children():
+            steps.remove(child)
+            child.destroy()
+
+        current = seq.index(pagenum) if pagenum in seq else 0
+        for idx, page in enumerate(seq):
+            if idx:
+                line = _add_class(Gtk.Box(), "vmm-easy-step-line")
+                line.set_valign(Gtk.Align.CENTER)
+                steps.pack_start(line, False, False, 0)
+            step = _add_class(Gtk.Box(spacing=6), "vmm-easy-step")
+            if idx < current:
+                _add_class(step, "vmm-easy-step-done")
+            elif idx == current:
+                _add_class(step, "vmm-easy-step-current")
+            num = _add_class(Gtk.Label(label=str(idx + 1)), "vmm-easy-step-num")
+            num.set_valign(Gtk.Align.CENTER)
+            step.pack_start(num, False, False, 0)
+            step.pack_start(Gtk.Label(label=names[page]), False, False, 0)
+            steps.pack_start(step, False, False, 0)
+        steps.show_all()
+        steps.get_accessible().set_name(
+            _("Step %(current)d of %(total)d: %(name)s")
+            % {"current": current + 1, "total": len(seq), "name": names[seq[current]]}
+        )
 
     def _next_page(self, page):
         seq = self._page_sequence()
@@ -697,11 +856,10 @@ class vmmEasyMode(vmmGObjectUI):
     def _page_changed(self, ignore1, ignore2, pagenum):
         if isinstance(pagenum, Gtk.Notebook):
             pagenum = self.widget("easy-pages").get_current_page()
-        seq = self._page_sequence()
-        current = seq.index(pagenum) + 1 if pagenum in seq else 1
-        self.widget("easy-pagenum").set_text(
-            _("Step %(current)d of %(total)d") % {"current": current, "total": len(seq)}
-        )
+        self._current_page = pagenum
+        self._refresh_steps(pagenum)
+        page = self.widget("easy-pages").get_nth_page(pagenum)
+        page.get_vadjustment().set_value(0)
         self.widget("easy-back").set_sensitive(pagenum != PAGE_NAME)
         self.widget("easy-forward").set_visible(pagenum != PAGE_FINISH)
         self.widget("easy-create").set_visible(pagenum == PAGE_FINISH)
@@ -712,10 +870,22 @@ class vmmEasyMode(vmmGObjectUI):
             self._apply_resource_defaults()
             self._refresh_games_share()
             self._refresh_disk_path()
-        if pagenum == PAGE_USE:
-            self._refresh_os_mode()
+            self._refresh_display_summary()
         if pagenum == PAGE_FINISH:
             self._populate_summary()
+        GLib.idle_add(self._settle_focus, pagenum)
+
+    def _settle_focus(self, pagenum):
+        # Avoid leaving keyboard focus on a Learn more button after a page change.
+        if self.topwin is None or pagenum != self._current_page:
+            return False
+        focused = self.topwin.get_focus()
+        if focused is None or focused.get_style_context().has_class("vmm-easy-learn"):
+            target = "easy-create" if pagenum == PAGE_FINISH else "easy-forward"
+            if pagenum == PAGE_NAME and self.widget("easy-iso").get_sensitive():
+                target = "easy-iso"
+            self.widget(target).grab_focus()
+        return False
 
     def _back_clicked(self, src_ignore):
         page = self.widget("easy-pages").get_current_page()
@@ -737,9 +907,7 @@ class vmmEasyMode(vmmGObjectUI):
         if page == PAGE_WINDOWS:
             return self._validate_windows_page()
         if page == PAGE_HW:
-            return self._validate_hw_page()
-        if page == PAGE_USE:
-            return self._validate_use_page()
+            return self._validate_hw_page() and self._validate_use_page()
         return True
 
     def _validate_name_page(self):
@@ -1061,6 +1229,26 @@ class vmmEasyMode(vmmGObjectUI):
             return GFX_2D
         return GFX_VIRGL
 
+    def _refresh_display_summary(self, *ignore):
+        gfx = {
+            GFX_VIRGL: _("VirGL"),
+            GFX_VENUS: _("Venus"),
+            GFX_2D: _("Virtio 2D"),
+        }[self._selected_gfx()]
+        mouse = _("Desktop mouse")
+        if self.widget("easy-mouse-game").get_active():
+            mouse = _("Game mouse")
+        window = _("Follows the window")
+        if self.widget("easy-win-scale").get_active():
+            window = _("Scaled to fit")
+        self.widget("easy-display-summary").set_text(f"{gfx} · {mouse} · {window}")
+
+        self.widget("easy-venus-note-box").set_visible(self.widget("easy-gfx-venus").get_active())
+        expanded = self.widget("easy-display-expander").get_expanded()
+        fallback = not self.widget("easy-gfx-virgl").get_sensitive()
+        self.widget("easy-display-fallback").set_text(self.widget("easy-gfx-status").get_text())
+        self.widget("easy-display-fallback-box").set_visible(fallback and not expanded)
+
     def _populate_summary(self):
         osobj = self._os_list.get_selected_os()
         gfx = {
@@ -1075,10 +1263,10 @@ class vmmEasyMode(vmmGObjectUI):
         if not self._windows_selected() and self.widget("easy-win-scale").get_active():
             window = _("Screen is scaled to fit")
         iso = self.widget("easy-iso").get_text().strip() or _("Install later")
-        lines = [
-            _("Name: %s") % (self.widget("easy-name").get_text().strip() or "-"),
-            _("ISO: %s") % iso,
-            _("OS: %s") % (osobj.label if osobj else "-"),
+        rows = [
+            (_("Name"), self.widget("easy-name").get_text().strip() or "-"),
+            (_("ISO"), iso),
+            (_("OS"), osobj.label if osobj else "-"),
         ]
         if not self._windows_selected():
             use = {
@@ -1086,61 +1274,71 @@ class vmmEasyMode(vmmGObjectUI):
                 USE_GAMING: _("Gaming or 3D apps"),
                 USE_SERVER: _("Server or text install"),
             }[self._selected_use()]
-            lines.append(_("Use: %s") % use)
-        lines.extend(
+            rows.append((_("Use"), use))
+        rows.extend(
             [
-                _("Memory: %d MiB") % int(self.widget("easy-mem").get_value()),
-                _("CPUs: %d") % int(self.widget("easy-cpus").get_value()),
-                _("Disk: %.1f GiB") % float(self.widget("easy-disk").get_value()),
-                _("Disk file: %s") % (self._planned_disk_path() or "-"),
+                (_("Memory"), _("%d MiB") % int(self.widget("easy-mem").get_value())),
+                (_("CPUs"), str(int(self.widget("easy-cpus").get_value()))),
+                (_("Disk"), _("%.1f GiB") % float(self.widget("easy-disk").get_value())),
+                (_("Disk file"), self._planned_disk_path() or "-"),
             ]
         )
         if self._windows_selected():
             if self.widget("easy-install-later").get_active():
-                lines.append(_("Windows install: later"))
+                rows.append((_("Windows install"), _("Later")))
             elif self.widget("easy-win-unattended").get_active():
                 edition = self._windows_edition()
-                lines.append(
-                    _("Windows install: automatic, %(edition)s")
-                    % {"edition": _("Home") if edition == "home" else _("Pro")}
+                rows.append(
+                    (
+                        _("Windows install"),
+                        _("Automatic, %(edition)s")
+                        % {"edition": _("Home") if edition == "home" else _("Pro")},
+                    )
                 )
                 if self.widget("easy-win-account-later").get_active():
-                    lines.append(_("Windows account: create during setup"))
+                    account = _("Create during setup")
                 else:
-                    lines.append(
-                        _("Windows account: local user %s")
-                        % (self.widget("easy-win-user").get_text().strip() or "-")
+                    account = _("Local user %s") % (
+                        self.widget("easy-win-user").get_text().strip() or "-"
                     )
+                rows.append((_("Windows account"), account))
             else:
-                lines.append(_("Windows install: click through Setup"))
-            lines.append(_("Windows drivers: virtio-win guest tools after first sign-in"))
-        if self._games_share_wanted():
-            lines.append(
-                _("Games folder on this computer: %s")
-                % self.widget("easy-games-folder").get_text().strip()
+                rows.append((_("Windows install"), _("Click through Setup")))
+            rows.append((_("Windows drivers"), _("virtio-win guest tools after first sign-in")))
+        games = self._games_share_wanted()
+        if games:
+            rows.append(
+                (
+                    _("Games folder on this computer"),
+                    self.widget("easy-games-folder").get_text().strip(),
+                )
             )
-            lines.extend(
-                [
-                    "",
-                    _(
-                        "After Linux is installed, mount that host folder "
-                        "inside the VM at /mnt/games:"
-                    ),
-                    "sudo mkdir -p /mnt/games",
-                    "sudo mount -t virtiofs games /mnt/games",
-                    "",
-                    _("To mount it at every VM start, add this line to /etc/fstab in the VM:"),
-                    "games  /mnt/games  virtiofs  defaults,nofail  0  0",
-                ]
-            )
-        lines.extend(
+        rows.extend(
             [
-                _("Graphics: %s") % gfx,
-                _("Mouse: %s") % mouse,
-                _("Window: %s") % window,
+                (_("Graphics"), gfx),
+                (_("Mouse"), mouse),
+                (_("Window"), window),
             ]
         )
-        self.widget("easy-summary").set_text("\n".join(lines))
+
+        grid = self.widget("easy-summary")
+        for child in grid.get_children():
+            grid.remove(child)
+            child.destroy()
+        for idx, (key, value) in enumerate(rows):
+            key_label = _add_class(Gtk.Label(label=key, xalign=0), "vmm-easy-note")
+            key_label.set_valign(Gtk.Align.START)
+            value_label = Gtk.Label(label=value, xalign=0)
+            value_label.set_line_wrap(True)
+            value_label.set_line_wrap_mode(Pango.WrapMode.WORD_CHAR)
+            value_label.set_selectable(True)
+            value_label.set_can_focus(False)
+            value_label.set_hexpand(True)
+            value_label.set_valign(Gtk.Align.START)
+            grid.attach(key_label, 0, idx, 1, 1)
+            grid.attach(value_label, 1, idx, 1, 1)
+        grid.show_all()
+        self.widget("easy-after-card").set_visible(games)
 
     def _open_docs(self, path):
         uri = Gio.File.new_for_path(path).get_uri()
@@ -1198,23 +1396,9 @@ class vmmEasyMode(vmmGObjectUI):
         windows = os_is_easy_windows(osobj)
         supported = os_supports_easy_mode(osobj) if osobj else True
         self.widget("easy-nonlinux-box").set_visible(bool(osobj) and not supported)
-        linux_gfx = (
-            "easy-gfx-virgl",
-            "easy-gfx-venus",
-            "easy-gfx-2d",
-            "easy-venus-note",
-            "easy-gfx-status",
-        )
-        for name in linux_gfx:
-            self.widget(name).set_visible(not windows)
-        self.widget("easy-win-gfx-note").set_visible(windows)
-        self.widget("easy-win-note").set_visible(not windows)
-        self.widget("easy-win-resize-note").set_visible(windows)
         linux_use = (
-            "easy-use-caption",
-            "easy-use-desktop",
-            "easy-use-gaming",
-            "easy-use-server",
+            "easy-use-card",
+            "easy-display-card",
             "easy-hw-note",
         )
         for name in linux_use:
@@ -1228,6 +1412,8 @@ class vmmEasyMode(vmmGObjectUI):
             self.widget("easy-games-box").hide()
         if not self._gfx_edited:
             self._apply_purpose_defaults()
+        self._refresh_display_summary()
+        self._refresh_steps(self._current_page)
 
     def _validate_windows_page(self):
         if not self._windows_selected():
