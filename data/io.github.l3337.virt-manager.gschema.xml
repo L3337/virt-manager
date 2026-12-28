@@ -247,12 +247,17 @@
     <key name="show-toolbar" type="b">
       <default>true</default>
       <summary>Whether to show VM button toolbar in Details display</summary>
-      <description>Whether to show toolbar containing Virtual Machine action buttons (such as Run, Pause, Power) in the details display</description>
+      <description>Whether to show toolbar containing Virtual Machine action buttons (such as Start, Pause, Power) in the details display</description>
     </key>
     <key name="toolbar-position" type="s">
-      <default>'top'</default>
+      <default>'left'</default>
       <summary>VM window toolbar position</summary>
-      <description>Where to place the VM window toolbar. top or left.</description>
+      <description>Where to place the VM window toolbar. top, left, right, or bottom.</description>
+    </key>
+    <key name="toolbar-side-labels" type="b">
+      <default>true</default>
+      <summary>Show words on the side toolbar</summary>
+      <description>Whether the left and right VM window toolbars show a word under each icon.</description>
     </key>
     <key name="menu-style" type="s">
       <default>'hamburger'</default>
@@ -306,7 +311,7 @@
     <key name="screenshot-default" type="s">
       <default>''</default>
       <summary>Default screenshot path</summary>
-      <description>Default path for saving screenshots from VMs</description>
+      <description>Folder used when saving VM screenshots. Empty uses Pictures/Screenshots. This folder is remembered separately from other file dialogs.</description>
     </key>
 
     <key name="perms-fix-ignore" type="as">

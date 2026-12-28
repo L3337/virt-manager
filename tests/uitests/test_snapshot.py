@@ -51,14 +51,14 @@ def testSnapshotLifecycle(app):
     lib.utils.check(lambda: win.find("Pause", "push button").sensitive)
     snaprun.click()
     app.click_alert_button("run the snapshot '%s'" % snapname, "Yes")
-    lib.utils.check(lambda: win.find("Run", "push button").sensitive)
+    lib.utils.check(lambda: win.find("^Start$", "push button").sensitive)
 
     # Start paused snapshot
     snapname = "snap-paused"
     win.find(snapname, "table cell").click()
     snaprun.click()
     app.click_alert_button("run the snapshot '%s'" % snapname, "Yes")
-    lib.utils.check(lambda: win.find("Run", "push button").sensitive)
+    lib.utils.check(lambda: win.find("Resume", "push button").sensitive)
     lib.utils.check(lambda: win.find("Power", "push button").sensitive)
 
     # Edit snapshot
