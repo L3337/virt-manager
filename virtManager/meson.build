@@ -14,6 +14,7 @@ virtmanager_sources = files(
   'createvm.py',
   'createvol.py',
   'delete.py',
+  'easymode.py',
   'engine.py',
   'gfxdriver.py',
   'error.py',

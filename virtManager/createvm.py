@@ -170,14 +170,20 @@ class _GuestData:
 class vmmCreateVM(vmmGObjectUI):
     @classmethod
     def show_instance(cls, parentobj, uri=None):
+        from .easymode import vmmEasyMode
+
+        vmmEasyMode.show_instance(parentobj, uri)
+
+    @classmethod
+    def show_advanced(cls, parent, uri=None, prefill=None):
         try:
             if not cls._instance:
                 cls._instance = vmmCreateVM()
-            cls._instance.show(parentobj and parentobj.topwin or None, uri=uri)
+            cls._instance.show(parent, uri=uri)
+            if prefill:
+                cls._instance.apply_easy_prefill(prefill)
         except Exception as e:  # pragma: no cover
-            if not parentobj:
-                raise
-            parentobj.err.show_err(_("Error launching create dialog: %s") % str(e))
+            raise RuntimeError(_("Error launching create dialog: %s") % str(e)) from e
 
     def __init__(self):
         vmmGObjectUI.__init__(self, "createvm.ui", "vmm-create")
@@ -253,8 +259,22 @@ class vmmCreateVM(vmmGObjectUI):
             self._reset_state(uri)
             self.topwin.set_transient_for(parent)
             vmmEngine.get_instance().increment_window_counter()
+            self.topwin.maximize()
 
         self.topwin.present()
+
+    def apply_easy_prefill(self, prefill):
+        name = (prefill or {}).get("name") or ""
+        iso = (prefill or {}).get("iso") or ""
+        osobj = (prefill or {}).get("osobj")
+        if name:
+            self.widget("create-vm-name").set_text(name)
+        if iso:
+            self.widget("method-local").set_active(True)
+            self._mediacombo.set_path(iso)
+        if osobj:
+            self.widget("install-detect-os").set_active(False)
+            self._os_list.select_os(osobj)
 
     def _close(self, ignore1=None, ignore2=None):
         if self.is_visible():

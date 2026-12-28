@@ -18,6 +18,8 @@ def _open_newvm(app):
     # point() call, not sure why
     button.point()
     button.click()
+    easy = app.find_window("New VM")
+    easy.find("Advanced Mode", "push button").click()
     return app.find_window("New VM")
 
 

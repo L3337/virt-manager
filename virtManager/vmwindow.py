@@ -5,6 +5,7 @@
 # See the COPYING file in the top-level directory.
 
 from gi.repository import Gdk
+from gi.repository import GLib
 from gi.repository import Gtk
 
 from virtinst import log
@@ -15,6 +16,7 @@ from .engine import vmmEngine
 from .details.console import vmmConsolePages
 from .details.details import vmmDetails
 from .details.snapshots import vmmSnapshotPage
+from .details.viewers import grab_modifiers_held
 
 
 # Main tab pages
@@ -100,9 +102,17 @@ class vmmVMWindow(vmmGObjectUI):
         self._fullscreen_pause_pin_dismissed = False
         self._ignore_pin_toggle = False
         self._fullscreen_hide_id = None
+        self._fs_hover_rearm_id = None
+        self._fs_hover_ignore_until = 0
         self._fs_overlay_active = False
         self._fs_overlay_mode = None
         self._fs_chrome_revealed = False
+        self._fs_hover_armed = True
+        self._fs_hover_poll_id = None
+        self._capture_release_poll_id = None
+        self._capture_release_rearm_id = None
+        self._capture_release_armed = True
+        self._syncing_fullscreen_state = False
         self._init_fullscreen_overlay()
         self.init_menus()
 
@@ -119,6 +129,7 @@ class vmmVMWindow(vmmGObjectUI):
                 "on_control_run_clicked": self.control_vm_runpause,
                 "on_control_shutdown_clicked": self.control_vm_power_menu,
                 "on_control_send_key_clicked": self.control_vm_send_key,
+                "on_control_capture_mouse_clicked": self.control_vm_capture_mouse,
                 "on_control_fullscreen_toggled": self.control_fullscreen,
                 "on_control_fullscreen_pin_toggled": self.control_fullscreen_pin,
                 "on_control_minimize_clicked": self.control_minimize,
@@ -147,6 +158,10 @@ class vmmVMWindow(vmmGObjectUI):
         self.vm.connect("state-changed", self._vm_state_changed_cb)
         self.vm.connect("resources-sampled", self._resources_sampled_cb)
 
+        self._set_toolbar_icon_size("control-capture-mouse", "vm_input_mouse-symbolic")
+        self.topwin.connect("key-press-event", self._window_key_press_cb)
+        self.topwin.connect("key-release-event", self._window_key_release_cb)
+        self.topwin.connect("window-state-event", self._window_state_event_cb)
         self._sync_console_page_menu_state()
         self._console_refresh_scaling_from_settings()
 
@@ -189,6 +204,10 @@ class vmmVMWindow(vmmGObjectUI):
             self._hamburger_menu.destroy()
             self._hamburger_menu = None
         self._cancel_fullscreen_hide()
+        self._cancel_fullscreen_hover_rearm()
+        self._stop_fullscreen_hover_poll()
+        self._cancel_capture_release_poll()
+        self._cancel_capture_release_rearm()
 
         if self._window_size:
             self.vm.set_details_window_size(*self._window_size)
@@ -199,6 +218,8 @@ class vmmVMWindow(vmmGObjectUI):
     def show(self):
         log.debug("Showing VM details: %s", self.vm)
         vis = self.is_visible()
+        if not vis:
+            self.topwin.maximize()
         self.topwin.present()
         if vis:
             return
@@ -311,6 +332,12 @@ class vmmVMWindow(vmmGObjectUI):
             self._console.vmwindow_get_console_list_menu()
         )
 
+    def _set_toolbar_icon_size(self, widget_id, icon_name, pixel_size=24):
+        image = Gtk.Image.new_from_icon_name(icon_name, Gtk.IconSize.LARGE_TOOLBAR)
+        image.set_pixel_size(pixel_size)
+        self.widget(widget_id).set_icon_widget(image)
+        image.show()
+
     ##########################
     # Window state listeners #
     ##########################
@@ -407,6 +434,9 @@ class vmmVMWindow(vmmGObjectUI):
 
         if self._fs_overlay_active:
             self._leave_fullscreen_overlay()
+        else:
+            self._restore_windowed_toolbar_parent()
+        self._hide_fullscreen_overlay_widgets()
         self._fullscreen_pause_pinned = False
         self._fullscreen_pause_pin_dismissed = False
         self._fullscreen_pinned = False
@@ -477,16 +507,21 @@ class vmmVMWindow(vmmGObjectUI):
         ebox.set_visible_window(True)
         ebox.override_background_color(Gtk.StateFlags.NORMAL, Gdk.RGBA(0, 0, 0, 0))
         if top:
-            ebox.set_size_request(-1, 12)
+            ebox.set_size_request(-1, 16)
             ebox.set_halign(Gtk.Align.FILL)
             ebox.set_valign(Gtk.Align.START)
         else:
-            ebox.set_size_request(12, -1)
+            ebox.set_size_request(16, -1)
             ebox.set_halign(Gtk.Align.START)
             ebox.set_valign(Gtk.Align.FILL)
+        ebox.add_events(
+            Gdk.EventMask.ENTER_NOTIFY_MASK
+            | Gdk.EventMask.LEAVE_NOTIFY_MASK
+            | Gdk.EventMask.POINTER_MOTION_MASK
+        )
         ebox.connect("enter-notify-event", self._fs_hover_enter_cb)
+        ebox.connect("leave-notify-event", self._fs_hover_leave_cb)
         ebox.connect("motion-notify-event", self._fs_hover_enter_cb)
-        ebox.add_events(Gdk.EventMask.POINTER_MOTION_MASK)
         self._window_overlay.add_overlay(ebox)
         ebox.hide()
         return ebox
@@ -495,6 +530,7 @@ class vmmVMWindow(vmmGObjectUI):
         mode = (classic, left)
         if self._fs_overlay_active and self._fs_overlay_mode == mode:
             self._update_fullscreen_hover_strips()
+            self._start_fullscreen_hover_poll()
             return
 
         if self._fs_overlay_active:
@@ -524,6 +560,7 @@ class vmmVMWindow(vmmGObjectUI):
         self._fs_overlay_mode = mode
         self._set_fullscreen_chrome_revealed(True)
         self._schedule_fullscreen_hide(2000)
+        self._start_fullscreen_hover_poll()
 
     def _detach_fullscreen_chrome(self):
         menubar = self.widget("details-menubar")
@@ -538,20 +575,86 @@ class vmmVMWindow(vmmGObjectUI):
             chrome = self.widget("chrome-box")
             chrome.pack_start(toolbar_box, False, True, 0)
             chrome.reorder_child(toolbar_box, 0)
-        self._fs_top_ebox.hide()
-        self._fs_left_ebox.hide()
-        self._fs_hover_top.hide()
-        self._fs_hover_left.hide()
+            toolbar_box.show()
+        self._hide_fullscreen_overlay_widgets()
         self._fs_toolbar_spacer.hide()
         self._fs_overlay_active = False
         self._fs_overlay_mode = None
         self._fs_chrome_revealed = False
+        self._fs_hover_armed = True
+        self._cancel_fullscreen_hover_rearm()
 
     def _leave_fullscreen_overlay(self):
         self._cancel_fullscreen_hide()
+        self._cancel_fullscreen_hover_rearm()
+        self._stop_fullscreen_hover_poll()
         self._detach_fullscreen_chrome()
         self._fullscreen_pinned = False
         self._set_fullscreen_pin_button(False)
+
+    def _hide_fullscreen_overlay_widgets(self):
+        self._fs_top_ebox.hide()
+        self._fs_left_ebox.hide()
+        self._fs_hover_top.hide()
+        self._fs_hover_left.hide()
+
+    def _restore_windowed_toolbar_parent(self):
+        toolbar_box = self.widget("toolbar-box")
+        chrome = self.widget("chrome-box")
+        parent = toolbar_box.get_parent()
+        if parent is chrome:
+            toolbar_box.show()
+            return
+        if parent is not None:
+            parent.remove(toolbar_box)
+        chrome.pack_start(toolbar_box, False, True, 0)
+        chrome.reorder_child(toolbar_box, 0)
+        toolbar_box.show()
+
+    def _window_is_fullscreen(self):
+        gdkwin = self.topwin.get_window()
+        if gdkwin is None:
+            return False
+        return bool(gdkwin.get_state() & Gdk.WindowState.FULLSCREEN)
+
+    def _leave_fullscreen_from_window(self):
+        if self._syncing_fullscreen_state or self.is_customize_dialog:
+            return
+        self._syncing_fullscreen_state = True
+        try:
+            menu = self.widget("details-menu-view-fullscreen")
+            button = self.widget("control-fullscreen")
+            if menu.get_active():
+                menu.set_active(False)
+            if button.get_active():
+                button.set_active(False)
+            if self._console:
+                self._console.vmwindow_set_fullscreen(False)
+            self._apply_chrome_layout()
+        finally:
+            self._syncing_fullscreen_state = False
+
+    def _sync_fullscreen_window_state(self):
+        if self.is_customize_dialog or not self.vm:
+            return
+        menu_fs = self.widget("details-menu-view-fullscreen").get_active()
+        if (menu_fs or self._fs_overlay_active) and not self._window_is_fullscreen():
+            self._leave_fullscreen_from_window()
+
+    def _window_state_event_cb(self, src, event):
+        ignore = src
+        if self.is_customize_dialog:
+            return False
+        # Only react when the window actually leaves fullscreen. Other state
+        # changes, including the moment before fullscreen is applied, must not
+        # tear down the overlay.
+        if not (event.changed_mask & Gdk.WindowState.FULLSCREEN):
+            return False
+        if event.new_window_state & Gdk.WindowState.FULLSCREEN:
+            return False
+        if self.widget("details-menu-view-fullscreen").get_active() or self._fs_overlay_active:
+            self._leave_fullscreen_from_window()
+        return False
 
     def _set_fullscreen_chrome_revealed(self, revealed):
         self._fs_chrome_revealed = revealed
@@ -587,21 +690,45 @@ class vmmVMWindow(vmmGObjectUI):
         if self.vm and self.vm.is_paused():
             self._sync_paused_console()
 
+    def _console_pointer_grabbed(self):
+        return bool(self._console and self._console.vmwindow_pointer_is_grabbed())
+
     def _update_fullscreen_hover_strips(self):
         fsactive = self.widget("details-menu-view-fullscreen").get_active()
         classic = self.config.get_details_menu_style() == "classic"
         left = self.config.get_details_toolbar_position() == "left"
-        show = fsactive and not self._fs_chrome_revealed and not self._fullscreen_pinned
+        show = (
+            fsactive
+            and not self._fs_chrome_revealed
+            and not self._fullscreen_pinned
+            and not self._console_pointer_grabbed()
+        )
         self._fs_hover_top.set_visible(show and (classic or not left))
         self._fs_hover_left.set_visible(show and left)
+
+    def _reveal_fullscreen_chrome_from_hover(self):
+        if not self.widget("details-menu-view-fullscreen").get_active():
+            return False
+        if self._fullscreen_pinned or self._fs_chrome_revealed:
+            return False
+        if self._console_pointer_grabbed() or not self._fs_hover_armed:
+            return False
+        if GLib.get_monotonic_time() < self._fs_hover_ignore_until:
+            return False
+        self._set_fullscreen_chrome_revealed(True)
+        self._schedule_fullscreen_hide(1000)
+        return True
 
     def _fs_hover_enter_cb(self, src, event):
         ignore = src
         ignore = event
-        if not self.widget("details-menu-view-fullscreen").get_active():
-            return
-        self._set_fullscreen_chrome_revealed(True)
-        self._schedule_fullscreen_hide(1000)
+        self._reveal_fullscreen_chrome_from_hover()
+        return False
+
+    def _fs_hover_leave_cb(self, src, event):
+        ignore = src
+        ignore = event
+        self._fs_hover_armed = True
 
     def _fs_chrome_enter_cb(self, src, event):
         ignore = src
@@ -631,6 +758,7 @@ class vmmVMWindow(vmmGObjectUI):
 
     def _hide_fullscreen_chrome_cb(self):
         self._fullscreen_hide_id = None
+        self._sync_fullscreen_window_state()
         if not self.widget("details-menu-view-fullscreen").get_active():
             return False
         if (
@@ -640,7 +768,14 @@ class vmmVMWindow(vmmGObjectUI):
         ):
             self._schedule_fullscreen_hide(1000)
             return False
+        # Disarm before the hover strip is shown again. Re-arm only after the
+        # pointer has left the edge, or after a delayed check shows it is not
+        # sitting on the strip. An immediate get_pointer() check can re-arm
+        # too early and make the toolbar flash.
+        self._fs_hover_armed = False
+        self._fs_hover_ignore_until = GLib.get_monotonic_time() + 180000
         self._set_fullscreen_chrome_revealed(False)
+        self._schedule_fullscreen_hover_rearm()
         return False
 
     def _fs_chrome_size_allocate_cb(self, src, allocation):
@@ -726,14 +861,106 @@ class vmmVMWindow(vmmGObjectUI):
                     return True
         return False
 
+    def _pointer_root_position(self):
+        seat = self.topwin.get_display().get_default_seat()
+        pointer = seat.get_pointer() if seat is not None else None
+        if pointer is None:
+            return None
+        _screen, x, y = pointer.get_position()
+        return x, y
+
+    def _window_origin(self, window):
+        origin = window.get_origin()
+        if len(origin) == 3:
+            return origin[1], origin[2]
+        return origin[0], origin[1]
+
+    def _pointer_over_widget(self, widget):
+        if widget is None or not widget.get_visible() or not widget.get_mapped():
+            return False
+        window = widget.get_window()
+        root = self._pointer_root_position()
+        if window is None or root is None:
+            return False
+        origin_x, origin_y = self._window_origin(window)
+        alloc = widget.get_allocation()
+        x, y = root
+        return origin_x <= x < origin_x + alloc.width and origin_y <= y < origin_y + alloc.height
+
     def _pointer_over_fullscreen_chrome(self):
         for ebox in (self._fs_top_ebox, self._fs_left_ebox):
-            if not ebox.get_visible():
-                continue
-            x, y = ebox.get_pointer()
-            alloc = ebox.get_allocation()
-            if x >= 0 and y >= 0 and x < alloc.width and y < alloc.height:
+            if self._pointer_over_widget(ebox):
                 return True
+        return False
+
+    def _pointer_over_fullscreen_hover_strip(self):
+        for ebox in (self._fs_hover_top, self._fs_hover_left):
+            if self._pointer_over_widget(ebox):
+                return True
+        return self._pointer_on_fullscreen_hover_edge()
+
+    def _pointer_on_fullscreen_hover_edge(self):
+        root = self._pointer_root_position()
+        gdkwin = self.topwin.get_window()
+        if root is None or gdkwin is None:
+            return False
+        origin_x, origin_y = self._window_origin(gdkwin)
+        alloc = self.topwin.get_allocation()
+        x, y = root
+        if not (origin_x <= x < origin_x + alloc.width and origin_y <= y < origin_y + alloc.height):
+            return False
+        left = self.config.get_details_toolbar_position() == "left"
+        classic = self.config.get_details_menu_style() == "classic"
+        margin = 16
+        if left and origin_x <= x < origin_x + margin:
+            return True
+        if (classic or not left) and origin_y <= y < origin_y + margin:
+            return True
+        return False
+
+    def _start_fullscreen_hover_poll(self):
+        if self._fs_hover_poll_id is None:
+            self._fs_hover_poll_id = self.timeout_add(50, self._fullscreen_hover_poll_cb)
+
+    def _stop_fullscreen_hover_poll(self):
+        if self._fs_hover_poll_id:
+            self.remove_gobject_timeout(self._fs_hover_poll_id)
+            self._fs_hover_poll_id = None
+
+    def _fullscreen_hover_poll_cb(self):
+        if not self.widget("details-menu-view-fullscreen").get_active():
+            self._fs_hover_poll_id = None
+            return False
+        if self._fullscreen_pinned or self._console_pointer_grabbed() or self._fs_chrome_revealed:
+            return True
+        # The edge strip can miss enter events after the guest releases the
+        # pointer. Use the pointer position so the left or top edge still
+        # brings the toolbar back, without revealing it while the pointer
+        # stays parked on the edge after the toolbar hides.
+        if not self._pointer_on_fullscreen_hover_edge():
+            self._fs_hover_armed = True
+            return True
+        self._reveal_fullscreen_chrome_from_hover()
+        return True
+
+    def _cancel_fullscreen_hover_rearm(self):
+        if self._fs_hover_rearm_id:
+            self.remove_gobject_timeout(self._fs_hover_rearm_id)
+            self._fs_hover_rearm_id = None
+
+    def _schedule_fullscreen_hover_rearm(self):
+        self._cancel_fullscreen_hover_rearm()
+        self._fs_hover_rearm_id = self.timeout_add(120, self._rearm_fullscreen_hover_cb)
+
+    def _rearm_fullscreen_hover_cb(self):
+        self._fs_hover_rearm_id = None
+        if not self.widget("details-menu-view-fullscreen").get_active():
+            return False
+        if self._fs_chrome_revealed or self._fullscreen_pinned or self._console_pointer_grabbed():
+            self._fs_hover_rearm_id = self.timeout_add(120, self._rearm_fullscreen_hover_cb)
+            return False
+        if not self._pointer_over_fullscreen_hover_strip():
+            self._fs_hover_armed = True
         return False
 
     def control_fullscreen_pin(self, src):
@@ -990,6 +1217,124 @@ class vmmVMWindow(vmmGObjectUI):
     def control_vm_send_key(self, src):
         self._popup_tool_menu(src, self._sendkeymenu)
 
+    def control_vm_capture_mouse(self, src):
+        ignore = src
+        if (
+            self._console.vmwindow_pointer_is_grabbed()
+            or self._console.vmwindow_mouse_capture_pending()
+        ):
+            self._console.vmwindow_release_mouse()
+            return
+        self._console.vmwindow_capture_mouse()
+        self._sync_capture_release_watch()
+
+    def _mouse_capture_active(self):
+        return bool(
+            self._console
+            and (
+                self._console.vmwindow_pointer_is_grabbed()
+                or self._console.vmwindow_mouse_capture_pending()
+            )
+        )
+
+    def _grab_modifiers_held(self):
+        if self._console:
+            return self._console.vmwindow_grab_modifiers_held()
+        return grab_modifiers_held(self.config)
+
+    def _restore_window_cursor(self):
+        try:
+            gdkwin = self.topwin.get_window()
+            if gdkwin:
+                gdkwin.set_cursor(None)
+        except Exception:
+            log.debug("Could not restore window cursor", exc_info=True)
+
+    def _release_mouse_capture_from_keys(self):
+        if not self._capture_release_armed or not self._mouse_capture_active():
+            return False
+        self._capture_release_armed = False
+        log.debug("Release keys pressed, leaving mouse capture")
+        self._console.vmwindow_release_mouse()
+        self._restore_window_cursor()
+        self._sync_capture_release_watch()
+        return True
+
+    def _rearm_capture_release_if_released(self):
+        if not self._grab_modifiers_held():
+            self._capture_release_armed = True
+
+    def _cancel_capture_release_poll(self):
+        if self._capture_release_poll_id:
+            self.remove_gobject_timeout(self._capture_release_poll_id)
+            self._capture_release_poll_id = None
+
+    def _cancel_capture_release_rearm(self):
+        if self._capture_release_rearm_id:
+            self.remove_gobject_timeout(self._capture_release_rearm_id)
+            self._capture_release_rearm_id = None
+
+    def _capture_release_rearm_cb(self):
+        if self._grab_modifiers_held():
+            return True
+        self._capture_release_rearm_id = None
+        self._capture_release_armed = True
+        return False
+
+    def _sync_capture_release_watch(self):
+        if self._mouse_capture_active():
+            self._cancel_capture_release_rearm()
+            if self._capture_release_poll_id is None:
+                self._capture_release_poll_id = self.timeout_add(50, self._capture_release_poll_cb)
+        else:
+            self._cancel_capture_release_poll()
+            self._rearm_capture_release_if_released()
+            # spice-gtk can consume the key release, so the window may never
+            # see it. Keep checking until the modifiers are up, then rearm.
+            if not self._capture_release_armed and self._capture_release_rearm_id is None:
+                self._capture_release_rearm_id = self.timeout_add(
+                    50, self._capture_release_rearm_cb
+                )
+
+    def _reveal_fullscreen_chrome_after_release(self):
+        if not self.widget("details-menu-view-fullscreen").get_active():
+            return
+        if self._console_pointer_grabbed():
+            return
+        self._fs_hover_armed = True
+        if not self._fullscreen_pinned:
+            self._set_fullscreen_chrome_revealed(True)
+            self._schedule_fullscreen_hide(2000)
+        else:
+            self._update_fullscreen_hover_strips()
+
+    def _capture_release_poll_cb(self):
+        if not self._mouse_capture_active():
+            self._capture_release_poll_id = None
+            return False
+        if self.topwin.is_active() and self._grab_modifiers_held():
+            self._release_mouse_capture_from_keys()
+        else:
+            self._rearm_capture_release_if_released()
+        return True
+
+    def _window_key_press_cb(self, src, event):
+        ignore = src
+        if self._console:
+            # Handle the combo even after capture ends. A later Ctrl+Alt is the
+            # GNOME prefix, and it must keep the pointer released and show the
+            # fullscreen toolbar so Leave Fullscreen stays reachable.
+            if self._console.vmwindow_handle_grab_key(event, True):
+                self._reveal_fullscreen_chrome_after_release()
+        return False
+
+    def _window_key_release_cb(self, src, event):
+        ignore = src
+        if self._console:
+            self._console.vmwindow_handle_grab_key(event, False)
+        self._rearm_capture_release_if_released()
+        return False
+
     def control_vm_screenshot(self, src):
         ignore = src
         try:
@@ -1101,6 +1446,7 @@ class vmmVMWindow(vmmGObjectUI):
 
         can_sendkey = is_viewer and not paused
         self.widget("control-send-key").set_sensitive(can_sendkey)
+        self.widget("control-capture-mouse").set_sensitive(can_sendkey)
         for c in keycombo_menu.get_children():
             c.set_sensitive(can_sendkey)
 
@@ -1157,6 +1503,9 @@ class vmmVMWindow(vmmGObjectUI):
         if do_fullscreen:
             self._set_fullscreen_chrome_revealed(True)
             self._schedule_fullscreen_hide(2000)
+            self._start_fullscreen_hover_poll()
+        else:
+            self._stop_fullscreen_hover_poll()
 
     def _resizeguest_ui_changed_cb(self, src):
         if not src.get_sensitive():
@@ -1192,6 +1541,23 @@ class vmmVMWindow(vmmGObjectUI):
 
     def _console_change_title_cb(self, src):
         self._refresh_title()
+        self._sync_capture_release_watch()
+        if not self.widget("details-menu-view-fullscreen").get_active():
+            return
+        if self._console_pointer_grabbed():
+            if not self._fullscreen_pinned:
+                self._cancel_fullscreen_hide()
+                self._set_fullscreen_chrome_revealed(False)
+            else:
+                self._update_fullscreen_hover_strips()
+        else:
+            self._fs_hover_armed = True
+            self._start_fullscreen_hover_poll()
+            if not self._fullscreen_pinned:
+                self._set_fullscreen_chrome_revealed(True)
+                self._schedule_fullscreen_hide(2000)
+            else:
+                self._update_fullscreen_hover_strips()
 
     def _vm_state_changed_cb(self, src):
         if self.is_visible():

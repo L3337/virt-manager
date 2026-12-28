@@ -365,6 +365,9 @@ class _OsVariant:
     def is_linux_generic(self):
         return re.match(r"linux\d\d\d\d", self.name)
 
+    def is_linux(self):
+        return self._family == "linux" or bool(self.is_linux_generic())
+
     def is_windows(self):
         return self._family in ["win9x", "winnt", "win16"]
 

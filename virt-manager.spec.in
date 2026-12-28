@@ -129,6 +129,7 @@ Common files used by L3337 virt-manager.
 
 %{_datadir}/%{pkgdatadir}/ui
 %{_datadir}/%{pkgdatadir}/virtManager
+%{_datadir}/%{pkgdatadir}/docs
 
 %{_datadir}/%{pkgdatadir}/icons
 %{_datadir}/icons/hicolor/*/apps/io.github.l3337.virt-manager.png
