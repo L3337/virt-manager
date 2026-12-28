@@ -17,8 +17,8 @@ def _testVMLifecycle(app):
     """
     manager = app.topwin
     shutdown = manager.find("Shut Down", "push button")
-    pause = manager.find("Pause", "toggle button")
-    run = manager.find("Run", "push button")
+    pause = manager.find("Pause", "push button")
+    run = manager.find("^Start$", "push button")
     force = manager.find("Force Off", "menu item")
     smenu = manager.find("Menu", "toggle button")
     save = manager.find("Save", "menu item")
@@ -33,9 +33,9 @@ def _testVMLifecycle(app):
     run.click()
     lib.utils.check(lambda: not run.sensitive, timeout=5)
     pause.click()
-    lib.utils.check(lambda: pause.checked, timeout=5)
+    lib.utils.check(lambda: pause.name == "Resume", timeout=5)
     pause.click()
-    lib.utils.check(lambda: not pause.checked, timeout=5)
+    lib.utils.check(lambda: pause.name == "Pause", timeout=5)
     smenu.click()
     save.click()
     lib.utils.check(lambda: run.sensitive, timeout=5)
@@ -61,9 +61,9 @@ def testVMLifecycleExtra(app):
     """
     app.open(keyfile="confirm-all.ini")
     manager = app.topwin
-    run = manager.find("Run", "push button")
+    run = manager.find("^Start$", "push button")
     shutdown = manager.find("Shut Down", "push button")
-    pause = manager.find("Pause", "toggle button")
+    pause = manager.find("Pause", "push button")
 
     def confirm_is_running():
         lib.utils.check(lambda: not run.sensitive)
@@ -72,10 +72,10 @@ def testVMLifecycleExtra(app):
         lib.utils.check(lambda: not shutdown.sensitive)
 
     def confirm_is_paused():
-        lib.utils.check(lambda: pause.checked)
+        lib.utils.check(lambda: pause.name == "Resume")
 
     def confirm_not_paused():
-        lib.utils.check(lambda: not pause.checked)
+        lib.utils.check(lambda: pause.name == "Pause")
 
     def test_action(**kwargs):
         app.manager_vm_action("test", confirm_click_no=True, **kwargs)
@@ -110,7 +110,7 @@ def testManagerSaveCancelError(app):
     app.open(extra_opts=["--test-options=test-managed-save"])
 
     manager = app.topwin
-    run = manager.find("Run", "push button")
+    run = manager.find("^Start$", "push button")
     smenu = manager.find("Menu", "toggle button")
     save = manager.find("Save", "menu item")
 
@@ -142,7 +142,7 @@ def testManagerQEMUSetTime(app):
     """
     app.uri = tests.utils.URIs.kvm_x86
     manager = app.topwin
-    run = manager.find("Run", "push button")
+    run = manager.find("^Start$", "push button")
     smenu = manager.find("Menu", "toggle button")
     save = manager.find("Save", "menu item")
 
@@ -171,7 +171,7 @@ def testManagerVMRunFail(app):
 
     c = manager.find("test-clone-simple", "table cell")
     c.click()
-    manager.find("Run", "push button").click()
+    manager.find("^Start$", "push button").click()
     app.click_alert_button("fake error", "Close")
 
 
@@ -198,10 +198,8 @@ def testManagerColumns(app):
         col.click()
 
     def _click_column_menu(name):
-        manager.find("View", "menu").click()
-        menu = manager.find("Graph", "menu")
-        menu.point()
-        menu.find_fuzzy(name, "check menu item").click()
+        manager.find("Meters", "menu").click()
+        manager.find_fuzzy(name, "check menu item").click()
 
     def _test_column(name):
         _click_column_menu(name)
@@ -255,7 +253,7 @@ def testManagerWindowCleanup(app):
 
     # Open delete window hitting a special code path, then close it
     manager.find("test-many-devices", "table cell").click()
-    manager.find("Edit", "menu").click()
+    manager.find("Virtual Machine", "menu").click()
     manager.find("Delete", "menu item").click()
     delete = app.root.find_fuzzy("Delete", "frame")
     delete.find("storage-list").grab_focus()
@@ -296,11 +294,10 @@ def testManagerDefaultStartup(app):
     app.open(use_uri=False)
     manager = app.topwin
     errlabel = manager.find("error-label")
-    lib.utils.check(lambda: "File->Add Connection" in errlabel.text, timeout=5)
+    lib.utils.check(lambda: "Host->Add Connection" in errlabel.text, timeout=5)
     lib.utils.check(lambda: "appropriate QEMU/KVM" in errlabel.text)
 
-    manager.find("File", "menu").click()
-    manager.find("Quit", "menu item").click()
+    manager.window_close()
 
 
 def testManagerConnOpenFail(app):

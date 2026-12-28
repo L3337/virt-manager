@@ -67,7 +67,7 @@ class VMMDogtailApp:
 
     def details_open_window_menu(self, win):
         """
-        Reveal File/Virtual Machine/View when the VM window uses the
+        Reveal the VM window commands when the window uses the
         default hamburger menu.
         """
         try:
@@ -87,7 +87,7 @@ class VMMDogtailApp:
     def details_shutdown(self, win):
         win.find("Power", "push button").click()
         win.find("Shut Down", "menu item").click()
-        run = win.find("Run", "push button")
+        run = win.find("^Start$", "push button")
         utils.check(lambda: run.sensitive)
 
     def click_alert_button(self, label_text, button_text):
@@ -113,7 +113,7 @@ class VMMDogtailApp:
 
     def manager_open_createconn(self):
         manager = self.get_manager()
-        manager.find("File", "menu").click()
+        manager.find("Host", "menu").click()
         manager.find("Add Connection...", "menu item").click()
         win = self.root.find("Add Connection", "dialog")
         return win
@@ -175,7 +175,7 @@ class VMMDogtailApp:
         vmcell = manager.find(vmname + "\n", "table cell")
 
         if run:
-            action = "Run"
+            action = "Start"
         if shutdown:
             action = "Shut Down"
         if reboot:
@@ -244,7 +244,7 @@ class VMMDogtailApp:
         Helper to open host connection window and switch to a tab
         """
         self.root.find_fuzzy(conn_label, "table cell").click()
-        self.root.find_fuzzy("Edit", "menu").click()
+        self.root.find_fuzzy("Host", "menu").click()
         self.root.find_fuzzy("Connection Details", "menu item").click()
         win = self.find_window("%s - Connection Details" % conn_label)
         tab = win.find_fuzzy(tab, "page tab")

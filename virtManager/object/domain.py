@@ -1742,6 +1742,8 @@ class vmmDomain(vmmLibvirtObject):
         if status not in LibvirtEnumMap.VM_STATUS_ICONS:  # pragma: no cover
             log.debug("Unknown status %s, using NOSTATE", status)
             status = libvirt.VIR_DOMAIN_NOSTATE
+        if status == libvirt.VIR_DOMAIN_SHUTOFF and self.has_managed_save():
+            return "vm_state_saved-symbolic"
         return LibvirtEnumMap.VM_STATUS_ICONS[status]
 
     def set_inspection_data(self, data):

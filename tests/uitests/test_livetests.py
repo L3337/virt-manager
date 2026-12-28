@@ -82,7 +82,7 @@ def _destroy(app, win):
     win.find("Power", "push button").click()
     win.find("Force Off", "menu item").click()
     app.click_alert_button("you sure", "Yes")
-    run = win.find("Run", "push button")
+    run = win.find("^Start$", "push button")
     lib.utils.check(lambda: run.sensitive)
 
 
@@ -100,7 +100,7 @@ def _checkConsoleStandard(app, dom):
     con = win.find("console-gfx-viewport")
     lib.utils.check(lambda: con.showing)
 
-    app.details_open_menu(win, "Virtual Machine")
+    app.details_open_window_menu(win)
     win.find("Take Screenshot", "menu item").click()
     chooser = app.root.find(None, "file chooser")
     fname = chooser.find("Name", "text").text
@@ -116,20 +116,19 @@ def _checkConsoleStandard(app, dom):
     win.find("Send Key", "push button").click()
     win.find(r"Ctrl\+Alt\+Delete", "menu item").click()
 
-    # 'Resize to VM' testing
+    # 'Fit window to VM' testing
     oldsize = win.size
     app.details_open_menu(win, "^View$")
     scalemenu = win.find("Scale Display", "menu")
     scalemenu.point()
     scalemenu.find("Never", "radio menu item").click()
     app.details_open_menu(win, "^View$")
-    win.find("Resize to VM", "menu item").click()
+    win.find("Fit window to VM", "menu item").click()
     newsize = win.size
     lib.utils.check(lambda: oldsize != newsize)
 
     # Fullscreen testing
-    app.details_open_menu(win, "^View$")
-    win.find("Fullscreen", "check menu item").click()
+    win.find("Fullscreen", "toggle button").click()
     sendkey = win.find("Send Key", "push button")
     lib.utils.check(lambda: sendkey.showing)
     lib.utils.check(lambda: win.find("Fullscreen Pin").showing)
@@ -138,12 +137,12 @@ def _checkConsoleStandard(app, dom):
 
     # Wait for toolbar to hide, then reveal it again
     lib.utils.check(lambda: not sendkey.showing, timeout=5)
-    app.rawinput.point(win.position[0] + win.size[0] / 2, win.position[1])
+    app.rawinput.point(win.position[0], win.position[1] + win.size[1] / 2)
     lib.utils.check(lambda: sendkey.showing)
     # Move it off and have it hide again
     win.point()
     lib.utils.check(lambda: not sendkey.showing, timeout=5)
-    app.rawinput.point(win.position[0] + win.size[0] / 2, win.position[1])
+    app.rawinput.point(win.position[0], win.position[1] + win.size[1] / 2)
     lib.utils.check(lambda: sendkey.showing)
 
     # Click stuff and exit fullscreen
@@ -170,10 +169,10 @@ def _checkConsoleStandard(app, dom):
     scalemenu.point()
     scalemenu.find("Always", "radio menu item").click()
 
-    # 'Resize to VM' again, to hit the scaling->always case
+    # 'Fit window to VM' again, to hit the scaling->always case
     oldsize = win.size
     app.details_open_menu(win, "^View$")
-    win.find("Resize to VM", "menu item").click()
+    win.find("Fit window to VM", "menu item").click()
     newsize = win.size
     lib.utils.check(lambda: oldsize != newsize)
 
@@ -250,7 +249,7 @@ def _checkPassword(app):
 
     # Restart VM to retrigger console connect
     _destroy(app, win)
-    win.find("Run", "push button").click()
+    win.find("^Start$", "push button").click()
     lib.utils.check(lambda: passwd.showing)
     # Password should be filled in
     lib.utils.check(lambda: bool(passwd.text))
@@ -261,7 +260,7 @@ def _checkPassword(app):
 
     # Restart VM to retrigger console connect
     _destroy(app, win)
-    win.find("Run", "push button").click()
+    win.find("^Start$", "push button").click()
     lib.utils.check(lambda: passwd.showing)
     # Password should be empty now
     lib.utils.check(lambda: not bool(passwd.text))
@@ -325,9 +324,17 @@ def _testConsoleAutoconnect(app, dom, wname):
     con = win.find(wname)
     lib.utils.check(lambda: con.showing)
 
-    # Disable autoconnect
-    vmenu = app.details_open_menu(win, "^View$")
-    vmenu.find("Autoconnect").click()
+    # Disable autoconnect from the global console preference
+    app.details_open_window_menu(win)
+    win.find("View Manager", "menu item").click()
+    manager = app.get_manager()
+    manager.find("Edit", "menu").click()
+    manager.find("Preferences", "menu item").click()
+    prefswin = app.find_window("Preferences")
+    prefswin.find("Console", "page tab").click()
+    prefswin.find("Console autoconnect", "check box").click()
+    prefswin.find_fuzzy("Close", "push button").click()
+    win.click()
     dom.destroy()
     label = win.find("Guest is not running.")
     label.check_onscreen()
@@ -376,7 +383,7 @@ def testConsoleLXCSerial(app, dom):
     _destroy(app, win)
 
     # Restart the guest to trigger reconnect code
-    win.find("Run", "push button").click()
+    win.find("^Start$", "push button").click()
     term = win.find("Serial Terminal")
     lib.utils.check(lambda: term.showing)
 
@@ -424,9 +431,7 @@ def testConsoleSpiceSpecific(app, dom):
     # Test fake guest resize behavior
     def _click_auto():
         vmenu = app.details_open_menu(win, "^View$")
-        smenu = vmenu.find("Scale Display", "menu")
-        smenu.point()
-        smenu.find("Auto resize VM", "check menu item").click()
+        vmenu.find("Auto resize VM", "check menu item").click()
 
     _click_auto()
     win.click_title()
@@ -451,9 +456,7 @@ def testVNCSpecific(app, dom):
     # Test guest resize behavior
     def _click_auto():
         vmenu = app.details_open_menu(win, "^View$")
-        smenu = vmenu.find("Scale Display", "menu")
-        smenu.point()
-        smenu.find("Auto resize VM", "check menu item").click()
+        vmenu.find("Auto resize VM", "check menu item").click()
 
     _click_auto()
     win.click_title()
@@ -578,7 +581,7 @@ def testLiveExternalSnapshots(fname, app, dom):
     _make_snapshot("testnewsnap2", auto=False)
 
     # Poweroff VM and create an offline one
-    run = win.find("Run", "push button")
+    run = win.find("^Start$", "push button")
     dom.destroy()
     lib.utils.check(lambda: run.sensitive)
 

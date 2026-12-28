@@ -30,4 +30,9 @@ if get_option('install-cli')
   endforeach
 endif
 
+install_data(
+  'style.css',
+  install_dir: pkgdir,
+)
+
 subdir('icons')

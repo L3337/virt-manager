@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>virt-manager design language</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #e8e6e3;
+    --ink: #241f31;
+    --muted: #5e5c64;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Cantarell, "Segoe UI", sans-serif;
+    background: var(--page);
+    color: var(--ink);
+  }
+  header.page {
+    padding: 28px 32px 8px;
+  }
+  header.page h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  header.page p {
+    margin: 0;
+    max-width: 720px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 24px 32px 8px;
+  }
+  figure {
+    margin: 0;
+  }
+  figcaption {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .window {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--fg);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+  }
+  .light {
+    --bg: #fafafa;
+    --fg: #241f31;
+    --muted: #77767b;
+    --line: rgba(36, 31, 49, 0.12);
+    --bar: #fafafa;
+    --menu: #f2f2f2;
+    --selected: #3584e4;
+    --selected-fg: #ffffff;
+    --row: rgba(36, 31, 49, 0.06);
+    --suggest: #3584e4;
+    --suggest-fg: #ffffff;
+    --screen: #1c1c1c;
+  }
+  .dark {
+    --bg: #242424;
+    --fg: #ffffff;
+    --muted: #c0bfbc;
+    --line: rgba(255, 255, 255, 0.12);
+    --bar: #242424;
+    --menu: #303030;
+    --selected: #62a0ea;
+    --selected-fg: #ffffff;
+    --row: rgba(255, 255, 255, 0.08);
+    --suggest: #3584e4;
+    --suggest-fg: #ffffff;
+    --screen: #0e0e0e;
+  }
+  .dark img.fg { filter: invert(1); }
+  .titlebar {
+    background: var(--menu);
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .menubar {
+    display: flex;
+    gap: 14px;
+    padding: 4px 10px;
+    background: var(--menu);
+    font-size: 13px;
+    border-bottom: 1px solid var(--line);
+  }
+  .actionbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    background: var(--bar);
+    border-bottom: 1px solid var(--line);
+  }
+  .actionbar .spacer { flex: 1; }
+  button.act, .seg button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font: inherit;
+    font-size: 13px;
+  }
+  button.suggest {
+    background: var(--suggest);
+    color: var(--suggest-fg);
+    border-color: transparent;
+  }
+  button.suggest img { filter: invert(1) brightness(2); }
+  .dark button.suggest img { filter: invert(1) brightness(2); }
+  button.act img, .seg img { width: 16px; height: 16px; }
+  .split {
+    display: inline-flex;
+  }
+  .split button:first-child { border-radius: 6px 0 0 6px; }
+  .split button:last-child {
+    border-radius: 0 6px 6px 0;
+    border-left: none;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .seg {
+    display: inline-flex;
+  }
+  .seg button { border-radius: 0; }
+  .seg button:first-child { border-radius: 6px 0 0 6px; }
+  .seg button:last-child { border-radius: 0 6px 6px 0; border-left: none; }
+  .seg button + button { border-left: none; }
+  .seg button.on {
+    background: var(--selected);
+    color: var(--selected-fg);
+    border-color: transparent;
+  }
+  .seg button.on img { filter: invert(1) brightness(2); }
+  .list { flex: 1; padding: 4px 0 8px; }
+  .row, .head {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 0.8fr;
+    gap: 8px;
+    align-items: center;
+    padding: 0 12px;
+    min-height: 36px;
+  }
+  .head {
+    min-height: 28px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .row { font-size: 13px; }
+  .row:hover { background: var(--row); }
+  .name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .conn {
+    font-weight: 700;
+    min-height: 32px;
+  }
+  .bar {
+    height: 8px;
+    border-radius: 99px;
+    background: var(--row);
+    overflow: hidden;
+  }
+  .bar span {
+    display: block;
+    height: 100%;
+    background: var(--selected);
+    border-radius: 99px;
+  }
+  .screen {
+    flex: 1;
+    margin: 12px;
+    border-radius: 8px;
+    background: var(--screen);
+    color: #d0d0d0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: ui-monospace, monospace;
+    min-height: 240px;
+  }
+  .sheet {
+    margin: 8px 32px 40px;
+    background: #fff;
+    color: #241f31;
+    border-radius: 10px;
+    padding: 16px 16px 8px;
+    border: 1px solid rgba(36, 31, 49, 0.12);
+  }
+  .sheet h2 { margin: 0 0 12px; font-size: 16px; }
+  .icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 4px;
+  }
+  .ico {
+    width: 92px;
+    text-align: center;
+    font-size: 11px;
+    color: #5e5c64;
+  }
+  .ico img {
+    width: 32px;
+    height: 32px;
+    display: block;
+    margin: 0 auto 4px;
+    background: #f6f5f4;
+    border-radius: 6px;
+    padding: 6px;
+  }
+  .caret { font-size: 10px; opacity: 0.8; }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Theme-adaptive chrome</h1>
+  <p>Review mockups for the manager and the virtual machine window. Color comes from the system theme. Icons are the symbolic set in data/hicolor/scalable.</p>
+</header>
+
+<div class="grid">
+  <figure>
+    <figcaption>Manager, light</figcaption>
+    <div class="window light">
+      <div class="titlebar">L3337 virt-manager</div>
+      <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div>
+      <div class="actionbar">
+        <button class="act suggest"><img alt="" src="../../data/hicolor/scalable/actions/vm_new-symbolic.svg">New</button>
+        <button class="act"><img class="fg" alt="" src="../../data/hicolor/scalable/actions/vm_open-symbolic.svg">Open</button>
+        <button class="act"><img class="fg" alt="" src="../../data/hicolor/scalable/actions/vm_run-symbolic.svg">Run</button>
+        <button class="act"><img class="fg" alt="" src="../../data/hicolor/scalable/actions/vm_pause-symbolic.svg">Pause</button>
+        <span class="split">
+          <button class="act"><img class="fg" alt="" src="../../data/hicolor/scalable/actions/vm_shutdown-symbolic.svg">Shut Down</button>
+          <button class="act" aria-label="Shut Down Menu"><span class="caret">▼</span></button>
+        </span>
+      </div>
+      <div class="list">
+        <div class="head"><span>Name</span><span>CPU usage</span><span>Memory usage</span></div>
+        <div class="row conn"><span class="name">QEMU/KVM</span><span></span><span></span></div>
+        <div class="row">
+          <span class="name"><img alt="" src="../../data/hicolor/scalable/status/vm_state_running-symbolic.svg" width="16" height="16">fedora</span>
+          <span class="bar"><span style="width:42%"></span></span>
+          <span class="bar"><span style="width:61%"></span></span>
+        </div>
+        <div class="row">
+          <span class="name"><img alt="" src="../../data/hicolor/scalable/status/vm_state_paused-symbolic.svg" width="16" height="16">debian</span>
+          <span class="bar"><span style="width:8%"></span></span>
+          <span class="bar"><span style="width:33%"></span></span>
+        </div>
+        <div class="row">
+          <span class="name"><img class="fg" alt="" src="../../data/hicolor/scalable/status/vm_state_shutoff-symbolic.svg" width="16" height="16">windows</span>
+          <span class="bar"></span><span class="bar"></span>
+        </div>
+        <div class="row">
+          <span class="name"><img class="fg" alt="" src="../../data/hicolor/scalable/status/vm_state_saved-symbolic.svg" width="16" height="16">saved-guest</span>
+          <span class="bar"></span><span class="bar"></span>
+        </div>
+        <div class="row">
+          <span class="name"><img alt="" src="../../data/hicolor/scalable/status/vm_state_crashed-symbolic.svg" width="16" height="16">crashed-guest</span>
+          <span class="bar"></span><span class="bar"></span>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <figure>
+    <figcaption>Manager, dark</figcaption>
+    <div class="window dark">
+      <div class="titlebar">L3337 virt-manager</div>
+      <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div>
+      <div class="actionbar">
+        <button class="act suggest"><img alt="" src="../../data/hicolor/scalable/actions/vm_new-symbolic.svg">New</button>
+        <button class="act"><img class="fg" alt="" src="../../data/hicolor/scalable/actions/vm_open-symbolic.svg">Open</button>
+        <button class="act"><img class="fg" alt="" src="../../data/hicolor/scalable/actions/vm_run-symbolic.svg">Run</button>
+        <button class="act"><img class="fg" alt="" src="../../data/hicolor/scalable/actions/vm_pause-symbolic.svg">Pause</button>
+        <span class="split">
+          <button class="act"><img class="fg" alt="" src="../../data/hicolor/scalable/actions/vm_shutdown-symbolic.svg">Shut Down</button>
+          <button class="act" aria-label="Shut Down Menu"><span class="caret">▼</span></button>
+        </span>
+      </div>
+      <div class="list">
+        <div class="head"><span>Name</span><span>CPU usage</span><span>Memory usage</span></div>
+        <div class="row conn"><span class="name">QEMU/KVM</span><span></span><span></span></div>
+        <div class="row">
+          <span class="name"><img alt="" src="../../data/hicolor/scalable/status/vm_state_running-symbolic.svg" width="16" height="16">fedora</span>
+          <span class="bar"><span style="width:42%"></span></span>
+          <span class="bar"><span style="width:61%"></span></span>
+        </div>
+        <div class="row">
+          <span class="name"><img alt="" src="../../data/hicolor/scalable/status/vm_state_paused-symbolic.svg" width="16" height="16">debian</span>
+          <span class="bar"><span style="width:8%"></span></span>
+          <span class="bar"><span style="width:33%"></span></span>
+        </div>
+        <div class="row">
+          <span class="name"><img class="fg" alt="" src="../../data/hicolor/scalable/status/vm_state_shutoff-symbolic.svg" width="16" height="16">windows</span>
+          <span class="bar"></span><span class="bar"></span>
+        </div>
+        <div class="row">
+          <span class="name"><img class="fg" alt="" src="../../data/hicolor/scalable/status/vm_state_saved-symbolic.svg" width="16" height="16">saved-guest</span>
+          <span class="bar"></span><span class="bar"></span>
+        </div>
+        <div class="row">
+          <span class="name"><img alt="" src="../../data/hicolor/scalable/status/vm_state_crashed-symbolic.svg" width="16" height="16">crashed-guest</span>
+          <span class="bar"></span><span class="bar"></span>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <figure>
+    <figcaption>Virtual machine window, light</figcaption>
+    <div class="window light">
+      <div class="titlebar">fedora on QEMU/KVM</div>
+      <div class="menubar"><span>File</span><span>Virtual Machine</span><span>View</span></div>
+      <div class="actionbar">
+        <span class="seg">
+          <button class="on"><img alt="" src="../../data/hicolor/scalable/actions/vm_console-symbolic.svg">Console</button>
+          <button><img class="fg" alt="" src="../../data/hicolor/scalable/actions/vm_details-symbolic.svg">Details</button>
+          <button><img class="fg" alt="" src="../../data/hicolor/scalable/actions/vm_snapshots-symbolic.svg">Snapshots</button>
+        </span>
+        <span class="spacer"></span>
+        <button class="act suggest"><img alt="" src="../../data/hicolor/scalable/actions/vm_run-symbolic.svg">Run</button>
+        <button class="act"><img class="fg" alt="" src="../../data/hicolor/scalable/actions/vm_shutdown-symbolic.svg">Power</button>
+        <button class="act"><img class="fg" alt="" src="../../data/hicolor/scalable/actions/vm_send_key-symbolic.svg">Send Key</button>
+        <button class="act"><img class="fg" alt="" src="../../data/hicolor/scalable/actions/vm_input_mouse-symbolic.svg">Capture Mouse</button>
+        <button class="act" aria-label="Fullscreen"><img class="fg" alt="" src="../../data/hicolor/scalable/actions/vm_view_fullscreen-symbolic.svg"></button>
+      </div>
+      <div class="screen">fedora login</div>
+    </div>
+  </figure>
+
+  <figure>
+    <figcaption>Virtual machine window, dark</figcaption>
+    <div class="window dark">
+      <div class="titlebar">fedora on QEMU/KVM</div>
+      <div class="menubar"><span>File</span><span>Virtual Machine</span><span>View</span></div>
+      <div class="actionbar">
+        <span class="seg">
+          <button class="on"><img alt="" src="../../data/hicolor/scalable/actions/vm_console-symbolic.svg">Console</button>
+          <button><img class="fg" alt="" src="../../data/hicolor/scalable/actions/vm_details-symbolic.svg">Details</button>
+          <button><img class="fg" alt="" src="../../data/hicolor/scalable/actions/vm_snapshots-symbolic.svg">Snapshots</button>
+        </span>
+        <span class="spacer"></span>
+        <button class="act suggest"><img alt="" src="../../data/hicolor/scalable/actions/vm_run-symbolic.svg">Run</button>
+        <button class="act"><img class="fg" alt="" src="../../data/hicolor/scalable/actions/vm_shutdown-symbolic.svg">Power</button>
+        <button class="act"><img class="fg" alt="" src="../../data/hicolor/scalable/actions/vm_send_key-symbolic.svg">Send Key</button>
+        <button class="act"><img class="fg" alt="" src="../../data/hicolor/scalable/actions/vm_input_mouse-symbolic.svg">Capture Mouse</button>
+        <button class="act" aria-label="Fullscreen"><img class="fg" alt="" src="../../data/hicolor/scalable/actions/vm_view_fullscreen-symbolic.svg"></button>
+      </div>
+      <div class="screen">fedora login</div>
+    </div>
+  </figure>
+</div>
+
+<section class="sheet">
+  <h2>Symbolic icons</h2>
+  <div class="icons" id="icons"></div>
+</section>
+<script>
+const icons = [
+  ["actions/vm_new-symbolic.svg", "new"],
+  ["actions/vm_open-symbolic.svg", "open"],
+  ["actions/vm_console-symbolic.svg", "console"],
+  ["actions/vm_details-symbolic.svg", "details"],
+  ["actions/vm_snapshots-symbolic.svg", "snapshots"],
+  ["actions/vm_run-symbolic.svg", "run"],
+  ["actions/vm_pause-symbolic.svg", "pause"],
+  ["actions/vm_shutdown-symbolic.svg", "shutdown"],
+  ["actions/vm_reboot-symbolic.svg", "reboot"],
+  ["actions/vm_force_off-symbolic.svg", "force off"],
+  ["actions/vm_clone-symbolic.svg", "clone"],
+  ["actions/vm_delete-symbolic.svg", "delete"],
+  ["actions/vm_add-symbolic.svg", "add"],
+  ["actions/vm_remove-symbolic.svg", "remove"],
+  ["actions/vm_refresh-symbolic.svg", "refresh"],
+  ["actions/vm_send_key-symbolic.svg", "send key"],
+  ["actions/vm_input_mouse-symbolic.svg", "mouse"],
+  ["actions/vm_view_fullscreen-symbolic.svg", "fullscreen"],
+  ["actions/vm_view_restore-symbolic.svg", "restore"],
+  ["actions/vm_window_pin-symbolic.svg", "pin"],
+  ["actions/vm_window_minimize-symbolic.svg", "minimize"],
+  ["status/vm_state_running-symbolic.svg", "running"],
+  ["status/vm_state_paused-symbolic.svg", "paused"],
+  ["status/vm_state_shutoff-symbolic.svg", "shutoff"],
+  ["status/vm_state_crashed-symbolic.svg", "crashed"],
+  ["status/vm_state_saved-symbolic.svg", "saved"]
+];
+const root = document.getElementById("icons");
+for (const [file, label] of icons) {
+  const cell = document.createElement("div");
+  cell.className = "ico";
+  cell.innerHTML = `<img alt="${label}" src="../../data/hicolor/scalable/${file}"><div>${label}</div>`;
+  root.appendChild(cell);
+}
+</script>
+</body>
+</html>

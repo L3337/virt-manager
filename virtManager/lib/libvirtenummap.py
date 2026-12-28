@@ -50,14 +50,14 @@ class _LibvirtEnumMap:
     }
 
     VM_STATUS_ICONS = {
-        libvirt.VIR_DOMAIN_BLOCKED: "state_running",
-        libvirt.VIR_DOMAIN_CRASHED: "state_shutoff",
-        libvirt.VIR_DOMAIN_PAUSED: "state_paused",
-        libvirt.VIR_DOMAIN_RUNNING: "state_running",
-        libvirt.VIR_DOMAIN_SHUTDOWN: "state_shutoff",
-        libvirt.VIR_DOMAIN_SHUTOFF: "state_shutoff",
-        libvirt.VIR_DOMAIN_NOSTATE: "state_running",
-        libvirt.VIR_DOMAIN_PMSUSPENDED: "state_paused",
+        libvirt.VIR_DOMAIN_BLOCKED: "vm_state_running-symbolic",
+        libvirt.VIR_DOMAIN_CRASHED: "vm_state_crashed-symbolic",
+        libvirt.VIR_DOMAIN_PAUSED: "vm_state_paused-symbolic",
+        libvirt.VIR_DOMAIN_RUNNING: "vm_state_running-symbolic",
+        libvirt.VIR_DOMAIN_SHUTDOWN: "vm_state_shutoff-symbolic",
+        libvirt.VIR_DOMAIN_SHUTOFF: "vm_state_shutoff-symbolic",
+        libvirt.VIR_DOMAIN_NOSTATE: "vm_state_running-symbolic",
+        libvirt.VIR_DOMAIN_PMSUSPENDED: "vm_state_paused-symbolic",
     }
 
     @staticmethod
@@ -92,7 +92,7 @@ class _LibvirtEnumMap:
                 key("RUNNING_MIGRATED", 2): _("Migrated"),
                 key("RUNNING_RESTORED", 3): _("Restored"),
                 key("RUNNING_FROM_SNAPSHOT", 4): _("From snapshot"),
-                key("RUNNING_UNPAUSED", 5): _("Unpaused"),
+                key("RUNNING_UNPAUSED", 5): _("Resumed"),
                 key("RUNNING_MIGRATION_CANCELED", 6): _("Migration canceled"),
                 key("RUNNING_SAVE_CANCELED", 7): _("Save canceled"),
                 key("RUNNING_WAKEUP", 8): _("Event wakeup"),

@@ -178,7 +178,7 @@ class vmmOverlayToolbar:
         button.connect("clicked", on_leave_fn)
 
         self._send_key_button = Gtk.ToolButton()
-        self._send_key_button.set_icon_name("preferences-desktop-keyboard-shortcuts")
+        self._send_key_button.set_icon_name("vm_send_key-symbolic")
         self._send_key_button.set_tooltip_text(_("Send key combination"))
         self._send_key_button.show_all()
         self._send_key_button.connect("clicked", self._on_send_key_button_clicked_cb)
@@ -437,6 +437,8 @@ class vmmConsolePages(vmmGObjectUI):
         self._console_cache_id = None
         self._pause_inset_left = 0
         self._pause_inset_top = 0
+        self._pause_inset_right = 0
+        self._pause_inset_bottom = 0
         self._paused_capture_id = None
         self._paused_capture_tries = 0
         self._paused_area = Gtk.DrawingArea()
@@ -580,7 +582,9 @@ class vmmConsolePages(vmmGObjectUI):
         valh = h + (top_h - viewer_alloc.height)
 
         log.debug("_set_size_to_vm vm=(%s, %s) window=(%s, %s)", w, h, valw, valh)
-        self.topwin.unmaximize()
+        # Unmaximizing an already restored window can drop the resize on Wayland.
+        if self.topwin.is_maximized():
+            self.topwin.unmaximize()
         self.topwin.resize(valw, valh)
 
     ################
@@ -730,8 +734,10 @@ class vmmConsolePages(vmmGObjectUI):
             cr.paint()
             inset_left = self._pause_inset_left
             inset_top = self._pause_inset_top
-            avail_w = max(alloc.width - inset_left, 1)
-            avail_h = max(alloc.height - inset_top, 1)
+            inset_right = self._pause_inset_right
+            inset_bottom = self._pause_inset_bottom
+            avail_w = max(alloc.width - inset_left - inset_right, 1)
+            avail_h = max(alloc.height - inset_top - inset_bottom, 1)
             pix_w = pixbuf.get_width()
             pix_h = pixbuf.get_height()
             if pix_w <= avail_w:
@@ -760,7 +766,8 @@ class vmmConsolePages(vmmGObjectUI):
         pad_y = 10
         box_w = extents.width + pad_x * 2
         box_h = extents.height + pad_y * 2
-        box_x = (alloc.width - box_w) / 2
+        avail_w = max(alloc.width - self._pause_inset_left - self._pause_inset_right, 1)
+        box_x = self._pause_inset_left + (avail_w - box_w) / 2
         box_y = self._pause_inset_top + 18
         cr.set_source_rgba(0, 0, 0, 0.55)
         cr.rectangle(box_x, box_y, box_w, box_h)
@@ -899,12 +906,22 @@ class vmmConsolePages(vmmGObjectUI):
         self._paused_capture_id = None
         if not self.vm or not self.vm.is_paused():
             return False
-        self.vmwindow_sync_paused_display(True, self._pause_inset_left, self._pause_inset_top)
+        self.vmwindow_sync_paused_display(
+            True,
+            self._pause_inset_left,
+            self._pause_inset_top,
+            self._pause_inset_right,
+            self._pause_inset_bottom,
+        )
         return False
 
-    def vmwindow_sync_paused_display(self, paused, inset_left=0, inset_top=0):
+    def vmwindow_sync_paused_display(
+        self, paused, inset_left=0, inset_top=0, inset_right=0, inset_bottom=0
+    ):
         self._pause_inset_left = max(0, int(inset_left))
         self._pause_inset_top = max(0, int(inset_top))
+        self._pause_inset_right = max(0, int(inset_right))
+        self._pause_inset_bottom = max(0, int(inset_bottom))
         if not paused or not self._viewer_is_visible():
             self._cancel_paused_capture_retry()
             self._paused_pixbuf = None

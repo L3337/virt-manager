@@ -173,10 +173,13 @@ def testNewVMManualDefault(app):
     newvm.find_fuzzy("Name", "text").set_text("vm1")
     newvm.find_fuzzy("Finish", "button").click()
 
-    # Delete it from the VM window
+    # Delete it from the manager window
     vmwindow = app.find_details_window("vm1")
-    app.details_open_menu(vmwindow, "Virtual Machine")
-    vmwindow.find("Delete", "menu item").click()
+    vmwindow.window_close()
+    manager = app.get_manager()
+    manager.find("vm-list").find("vm1", "table cell").click()
+    manager.find("Virtual Machine", "menu").click()
+    manager.find("Delete", "menu item").click()
 
     delete = app.find_window("Delete")
     delete.find_fuzzy("Delete", "button").click()
@@ -352,8 +355,7 @@ def testNewVMCDROMRegular(app):
     vmwindow.find_fuzzy("Begin Installation", "button").click()
     lib.utils.check(lambda: newvm.showing is False)
     vmwindow = app.find_details_window("win8")
-    app.details_open_menu(vmwindow, "File")
-    vmwindow.find_fuzzy("Quit", "menu item").click()
+    vmwindow.window_close()
     lib.utils.check(lambda: app.is_running())
 
 
