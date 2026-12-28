@@ -168,6 +168,7 @@ class vmmManager(vmmGObjectUI):
             return
 
         log.debug("Showing manager")
+        self._focus_vmlist()
         if self.prev_position:
             self.topwin.move(*self.prev_position)
             self.prev_position = None
@@ -263,6 +264,40 @@ class vmmManager(vmmGObjectUI):
 
     def init_toolbar(self):
         self.widget("vm-shutdown-menu").set_popup(self.shutdownmenu)
+
+        # Keep keyboard focus on the VM list after toolbar buttons are used.
+        for widget_id in ("vm-new", "vm-open", "vm-run", "vm-pause", "vm-shutdown"):
+            button = self.widget(widget_id)
+            button.set_focus_on_click(False)
+            button.connect_after("clicked", self._toolbar_button_clicked)
+        self.widget("vm-shutdown-menu").set_focus_on_click(False)
+        self.shutdownmenu.connect_after("deactivate", self._toolbar_button_clicked)
+
+        self.topwin.connect("key-press-event", self._window_key_press)
+
+    def _focus_vmlist(self):
+        if self.widget("vm-notebook").get_current_page() == 0:
+            self.widget("vm-list").grab_focus()
+
+    def _toolbar_button_clicked(self, _src):
+        focus = self.topwin.get_focus()
+        if focus is None or focus.is_ancestor(self.widget("vm-toolbar")):
+            self._focus_vmlist()
+
+    def _window_key_press(self, _src, event):
+        if event.keyval not in (Gdk.KEY_Return, Gdk.KEY_KP_Enter, Gdk.KEY_ISO_Enter):
+            return False
+        if event.state & Gtk.accelerator_get_default_mod_mask():
+            return False
+        if Gtk.grab_get_current() is not None:
+            return False
+        if self.widget("vm-notebook").get_current_page() != 0:
+            return False
+
+        # Enter always activates the selected row, whichever control has focus.
+        if self.current_row() is not None:
+            self.row_activated(self.widget("vm-list"))
+        return True
 
     def init_context_menus(self):
         def add_to_menu(idx, text, cb):
