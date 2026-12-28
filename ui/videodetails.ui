@@ -9,7 +9,7 @@
     <property name="step-increment">256</property>
     <property name="page-increment">1024</property>
   </object>
-  <!-- n-columns=2 n-rows=12 -->
+  <!-- n-columns=2 n-rows=13 -->
   <object class="GtkGrid" id="vmm-video-details">
     <property name="visible">True</property>
     <property name="can-focus">False</property>
@@ -326,6 +326,22 @@
       <packing>
         <property name="left-attach">0</property>
         <property name="top-attach">11</property>
+        <property name="width">2</property>
+      </packing>
+    </child>
+    <child>
+      <object class="GtkLabel" id="video-windows-note">
+        <property name="visible">False</property>
+        <property name="can-focus">False</property>
+        <property name="hexpand">True</property>
+        <property name="wrap">True</property>
+        <property name="width-chars">1</property>
+        <property name="xalign">0</property>
+        <property name="label" translatable="yes">Windows Easy Mode uses Virtio 2D. VirGL and Venus need experimental Windows drivers, test signing, and usually Secure Boot turned off. See the Windows Easy Mode help for those later steps.</property>
+      </object>
+      <packing>
+        <property name="left-attach">0</property>
+        <property name="top-attach">12</property>
         <property name="width">2</property>
       </packing>
     </child>

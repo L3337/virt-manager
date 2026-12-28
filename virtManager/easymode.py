@@ -18,6 +18,7 @@ from virtinst.buildconfig import BuildConfig
 from virtinst.osdict import OSDB
 
 from . import gfxdriver
+from . import winunattend
 from .asyncjob import vmmAsyncJob
 from .baseclass import vmmGObjectUI
 from .connmanager import vmmConnectionManager
@@ -28,7 +29,7 @@ from .oslist import vmmOSList
 from .vmwindow import vmmVMWindow
 
 
-PAGE_NAME, PAGE_HW, PAGE_USE, PAGE_FINISH = range(4)
+PAGE_NAME, PAGE_WINDOWS, PAGE_HW, PAGE_USE, PAGE_FINISH = range(5)
 DETECT_TIMEOUT = 20
 
 USE_DESKTOP = "desktop"
@@ -50,13 +51,15 @@ USE_RESOURCES = {
 
 
 def os_is_easy_linux(osobj):
-    if not osobj:
-        return False
-    if osobj.is_windows():
-        return False
-    if osobj.is_generic() or osobj.is_linux():
-        return True
-    return False
+    return winunattend.os_is_easy_linux(osobj)
+
+
+def os_is_easy_windows(osobj):
+    return winunattend.os_is_easy_windows(osobj)
+
+
+def os_supports_easy_mode(osobj):
+    return winunattend.os_supports_easy_mode(osobj)
 
 
 def _docs_path(filename):
@@ -83,6 +86,10 @@ def games_folder_docs_path():
 
 def gaming_docs_path():
     return _docs_path("gaming.md")
+
+
+def windows_easy_mode_docs_path():
+    return _docs_path("windows-easy-mode.md")
 
 
 def easy_cpu_default(use, host_cpus):
@@ -170,6 +177,10 @@ class vmmEasyMode(vmmGObjectUI):
         self._pending_console = None
         self._customize_window = None
         self._customize_installer = None
+        self._windows_unattend_iso = None
+        self._windows_virtio_iso = None
+        self._pending_windows = None
+        self._install_cancel = threading.Event()
 
         model = Gtk.ListStore(str, str)
         self.widget("easy-conn").set_model(model)
@@ -202,6 +213,11 @@ class vmmEasyMode(vmmGObjectUI):
                 "on_easy_learn_games_clicked": self._learn_games,
                 "on_easy_learn_mouse_clicked": self._learn_gaming,
                 "on_easy_learn_finish_clicked": self._learn_more,
+                "on_easy_learn_windows_clicked": self._learn_windows,
+                "on_easy_win_unattended_toggled": self._win_unattended_toggled,
+                "on_easy_win_edition_changed": self._win_edition_changed,
+                "on_easy_win_generic_key_clicked": self._win_generic_key_clicked,
+                "on_easy_win_account_later_toggled": self._win_account_later_toggled,
             }
         )
         self.widget("easy-pages").connect("switch-page", self._page_changed)
@@ -246,8 +262,12 @@ class vmmEasyMode(vmmGObjectUI):
         self.widget("easy-install-later").set_active(False)
         self.widget("easy-customize").set_active(False)
         self.widget("easy-nonlinux-box").hide()
+        self._reset_windows_fields()
         self._cleanup_customize_window()
         self._customize_installer = None
+        self._windows_unattend_iso = None
+        self._windows_virtio_iso = None
+        self._pending_windows = None
         self._os_list.reset_state()
         self._detected_for_iso = None
         self._mem_edited = False
@@ -255,6 +275,7 @@ class vmmEasyMode(vmmGObjectUI):
         self._gfx_edited = False
         self.widget("easy-os-status").set_text(_("Choose an ISO to detect the operating system"))
         self.widget("easy-use-desktop").set_active(True)
+        self._refresh_os_mode()
         self.widget("easy-games-share").set_active(True)
         self._populate_conn_list(urihint)
         if self.conn:
@@ -355,6 +376,18 @@ class vmmEasyMode(vmmGObjectUI):
             )
             self.widget("easy-cpu-warn").set_visible(True)
 
+    def _windows_ram_floor(self):
+        osobj = self._os_list.get_selected_os()
+        if not os_is_easy_windows(osobj):
+            return 0
+        try:
+            res = osobj.get_recommended_resources()
+            ram = res.get_recommended_ram("x86_64") or 0
+            return int(ram // (1024 * 1024))
+        except Exception:
+            log.debug("Could not read Windows RAM recommendation", exc_info=True)
+            return 4096 if osobj.name == "win11" else 2048
+
     def _apply_resource_defaults(self):
         if not self.conn:
             return
@@ -362,7 +395,13 @@ class vmmEasyMode(vmmGObjectUI):
         self._hw_lock = True
         try:
             if not self._mem_edited:
-                self.widget("easy-mem").set_value(easy_ram_default(use, self._host_memory_mib()))
+                ram = easy_ram_default(use, self._host_memory_mib())
+                floor = self._windows_ram_floor()
+                host_mib = self._host_memory_mib()
+                if floor and host_mib:
+                    floor = min(floor, max(host_mib - 1024, 256))
+                ram = max(ram, floor)
+                self.widget("easy-mem").set_value(ram)
             if not self._cpu_edited:
                 self.widget("easy-cpus").set_value(easy_cpu_default(use, self._host_cpus()))
         finally:
@@ -514,6 +553,10 @@ class vmmEasyMode(vmmGObjectUI):
             )
 
     def _refresh_graphics_status(self):
+        if self._windows_selected():
+            self.widget("easy-gfx-2d").set_active(True)
+            self.widget("easy-gfx-status").set_text(_("Windows Easy Mode uses Virtio 2D."))
+            return
         virgl_ok, venus_ok, reason = self._host_3d_caps()
         self.widget("easy-gfx-virgl").set_sensitive(virgl_ok)
         self.widget("easy-gfx-venus").set_sensitive(virgl_ok)
@@ -580,7 +623,7 @@ class vmmEasyMode(vmmGObjectUI):
         return True, None
 
     def _refresh_games_share(self):
-        gaming = self._selected_use() == USE_GAMING
+        gaming = self._selected_use() == USE_GAMING and not self._windows_selected()
         self.widget("easy-games-box").set_visible(gaming)
         if not gaming:
             return
@@ -600,41 +643,82 @@ class vmmEasyMode(vmmGObjectUI):
         self._games_toggled(self.widget("easy-games-share"))
 
     def _games_share_wanted(self):
+        if self._windows_selected():
+            return False
         return (
             self._selected_use() == USE_GAMING
             and self.widget("easy-games-share").get_active()
             and self.widget("easy-games-share").get_sensitive()
         )
 
+    def _windows_selected(self):
+        return os_is_easy_windows(self._os_list.get_selected_os())
+
+    def _page_sequence(self):
+        if self._windows_selected():
+            return [PAGE_NAME, PAGE_WINDOWS, PAGE_HW, PAGE_FINISH]
+        return [PAGE_NAME, PAGE_HW, PAGE_USE, PAGE_FINISH]
+
+    def _next_page(self, page):
+        seq = self._page_sequence()
+        if page not in seq:
+            return PAGE_HW if page == PAGE_NAME else page
+        idx = seq.index(page)
+        if idx + 1 < len(seq):
+            return seq[idx + 1]
+        return page
+
+    def _prev_page(self, page):
+        seq = self._page_sequence()
+        if page not in seq:
+            return PAGE_NAME
+        idx = seq.index(page)
+        if idx > 0:
+            return seq[idx - 1]
+        return page
+
     def _page_changed(self, ignore1, ignore2, pagenum):
         if isinstance(pagenum, Gtk.Notebook):
             pagenum = self.widget("easy-pages").get_current_page()
-        self.widget("easy-pagenum").set_text(_("Step %(current)d of 4") % {"current": pagenum + 1})
+        seq = self._page_sequence()
+        current = seq.index(pagenum) + 1 if pagenum in seq else 1
+        self.widget("easy-pagenum").set_text(
+            _("Step %(current)d of %(total)d") % {"current": current, "total": len(seq)}
+        )
         self.widget("easy-back").set_sensitive(pagenum != PAGE_NAME)
         self.widget("easy-forward").set_visible(pagenum != PAGE_FINISH)
         self.widget("easy-create").set_visible(pagenum == PAGE_FINISH)
+        if pagenum == PAGE_WINDOWS:
+            self._refresh_windows_page()
         if pagenum == PAGE_HW:
+            self._refresh_os_mode()
             self._apply_resource_defaults()
             self._refresh_games_share()
             self._refresh_disk_path()
+        if pagenum == PAGE_USE:
+            self._refresh_os_mode()
         if pagenum == PAGE_FINISH:
             self._populate_summary()
 
     def _back_clicked(self, src_ignore):
         page = self.widget("easy-pages").get_current_page()
-        if page > PAGE_NAME:
-            self.widget("easy-pages").set_current_page(page - 1)
+        prev_page = self._prev_page(page)
+        if prev_page != page:
+            self.widget("easy-pages").set_current_page(prev_page)
 
     def _forward_clicked(self, src_ignore):
         page = self.widget("easy-pages").get_current_page()
         if not self._validate(page):
             return
-        if page < PAGE_FINISH:
-            self.widget("easy-pages").set_current_page(page + 1)
+        next_page = self._next_page(page)
+        if next_page != page:
+            self.widget("easy-pages").set_current_page(next_page)
 
     def _validate(self, page):
         if page == PAGE_NAME:
             return self._validate_name_page()
+        if page == PAGE_WINDOWS:
+            return self._validate_windows_page()
         if page == PAGE_HW:
             return self._validate_hw_page()
         if page == PAGE_USE:
@@ -657,11 +741,11 @@ class vmmEasyMode(vmmGObjectUI):
         osobj = self._resolve_os()
         if not osobj:
             return self.err.val_err(_("Choose the operating system you are installing."))
-        if not os_is_easy_linux(osobj):
+        if not os_supports_easy_mode(osobj):
             self.widget("easy-nonlinux-box").show()
             return self._offer_advanced(
                 _(
-                    "Easy Mode currently supports Linux. "
+                    "Easy Mode supports Linux, Windows 10, and Windows 11. "
                     "Continue in Advanced Mode to install this operating system."
                 )
             )
@@ -716,6 +800,8 @@ class vmmEasyMode(vmmGObjectUI):
         return True
 
     def _validate_use_page(self):
+        if self._windows_selected():
+            return True
         if self.widget("easy-gfx-venus").get_active():
             virgl_ok, venus_ok, reason = self._host_3d_caps()
             if not virgl_ok or not venus_ok:
@@ -797,8 +883,9 @@ class vmmEasyMode(vmmGObjectUI):
         self.widget("easy-iso-browse").set_sensitive(not later)
         if later:
             self.widget("easy-os-status").set_text(
-                _("Choose the Linux operating system you will install later.")
+                _("Choose the operating system you will install later.")
             )
+        self._refresh_os_mode()
 
     def _start_detect(self, iso):
         if self._detect_in_progress:
@@ -835,15 +922,13 @@ class vmmEasyMode(vmmGObjectUI):
             self.widget("easy-os-status").set_text(
                 _("%(os)s (detected from ISO)") % {"os": osobj.label}
             )
-            if not os_is_easy_linux(osobj):
-                self.widget("easy-nonlinux-box").show()
-            else:
-                self.widget("easy-nonlinux-box").hide()
+            self._refresh_os_mode()
         else:
             self.widget("easy-os-status").set_text(
                 _("The operating system could not be detected. Choose it below.")
             )
             self.widget("easy-nonlinux-box").hide()
+            self._refresh_os_mode()
         return False
 
     def _resolve_os(self):
@@ -863,12 +948,8 @@ class vmmEasyMode(vmmGObjectUI):
     def _os_selected_cb(self, src_ignore, osobj):
         if not osobj:
             return
-        if os_is_easy_linux(osobj):
-            self.widget("easy-nonlinux-box").hide()
-            self.widget("easy-os-status").set_text(osobj.label)
-        else:
-            self.widget("easy-nonlinux-box").show()
-            self.widget("easy-os-status").set_text(osobj.label)
+        self.widget("easy-os-status").set_text(osobj.label)
+        self._refresh_os_mode()
 
     def _use_toggled(self, src):
         if not src.get_active() or self._purpose_lock:
@@ -896,6 +977,11 @@ class vmmEasyMode(vmmGObjectUI):
     def _apply_purpose_defaults(self):
         self._purpose_lock = True
         try:
+            if self._windows_selected():
+                self.widget("easy-gfx-2d").set_active(True)
+                self.widget("easy-mouse-desktop").set_active(True)
+                self.widget("easy-win-follow").set_active(True)
+                return
             virgl_ok, _venus_ok, _reason = self._host_3d_caps()
             if self.widget("easy-use-server").get_active():
                 self.widget("easy-gfx-2d").set_active(True)
@@ -941,6 +1027,8 @@ class vmmEasyMode(vmmGObjectUI):
         )
 
     def _selected_use(self):
+        if self._windows_selected():
+            return USE_DESKTOP
         if self.widget("easy-use-gaming").get_active():
             return USE_GAMING
         if self.widget("easy-use-server").get_active():
@@ -948,6 +1036,8 @@ class vmmEasyMode(vmmGObjectUI):
         return USE_DESKTOP
 
     def _selected_gfx(self):
+        if self._windows_selected():
+            return GFX_2D
         if self.widget("easy-gfx-venus").get_active():
             return GFX_VENUS
         if self.widget("easy-gfx-2d").get_active():
@@ -961,30 +1051,52 @@ class vmmEasyMode(vmmGObjectUI):
             GFX_VENUS: _("Venus (OpenGL and Vulkan)"),
             GFX_2D: _("Virtio 2D"),
         }[self._selected_gfx()]
-        mouse = (
-            _("Game mouse") if self.widget("easy-mouse-game").get_active() else _("Desktop mouse")
-        )
-        window = (
-            _("Screen follows the window")
-            if self.widget("easy-win-follow").get_active()
-            else _("Screen is scaled to fit")
-        )
-        use = {
-            USE_DESKTOP: _("Desktop"),
-            USE_GAMING: _("Gaming or 3D apps"),
-            USE_SERVER: _("Server or text install"),
-        }[self._selected_use()]
+        mouse = _("Desktop mouse")
+        if not self._windows_selected() and self.widget("easy-mouse-game").get_active():
+            mouse = _("Game mouse")
+        window = _("Screen follows the window")
+        if not self._windows_selected() and self.widget("easy-win-scale").get_active():
+            window = _("Screen is scaled to fit")
         iso = self.widget("easy-iso").get_text().strip() or _("Install later")
         lines = [
             _("Name: %s") % (self.widget("easy-name").get_text().strip() or "-"),
             _("ISO: %s") % iso,
             _("OS: %s") % (osobj.label if osobj else "-"),
-            _("Use: %s") % use,
-            _("Memory: %d MiB") % int(self.widget("easy-mem").get_value()),
-            _("CPUs: %d") % int(self.widget("easy-cpus").get_value()),
-            _("Disk: %.1f GiB") % float(self.widget("easy-disk").get_value()),
-            _("Disk file: %s") % (self._planned_disk_path() or "-"),
         ]
+        if not self._windows_selected():
+            use = {
+                USE_DESKTOP: _("Desktop"),
+                USE_GAMING: _("Gaming or 3D apps"),
+                USE_SERVER: _("Server or text install"),
+            }[self._selected_use()]
+            lines.append(_("Use: %s") % use)
+        lines.extend(
+            [
+                _("Memory: %d MiB") % int(self.widget("easy-mem").get_value()),
+                _("CPUs: %d") % int(self.widget("easy-cpus").get_value()),
+                _("Disk: %.1f GiB") % float(self.widget("easy-disk").get_value()),
+                _("Disk file: %s") % (self._planned_disk_path() or "-"),
+            ]
+        )
+        if self._windows_selected():
+            if self.widget("easy-install-later").get_active():
+                lines.append(_("Windows install: later"))
+            elif self.widget("easy-win-unattended").get_active():
+                edition = self._windows_edition()
+                lines.append(
+                    _("Windows install: automatic, %(edition)s")
+                    % {"edition": _("Home") if edition == "home" else _("Pro")}
+                )
+                if self.widget("easy-win-account-later").get_active():
+                    lines.append(_("Windows account: create during setup"))
+                else:
+                    lines.append(
+                        _("Windows account: local user %s")
+                        % (self.widget("easy-win-user").get_text().strip() or "-")
+                    )
+            else:
+                lines.append(_("Windows install: click through Setup"))
+            lines.append(_("Windows drivers: virtio-win guest tools after first sign-in"))
         if self._games_share_wanted():
             lines.append(
                 _("Games folder on this computer: %s")
@@ -1032,6 +1144,129 @@ class vmmEasyMode(vmmGObjectUI):
     def _learn_gaming(self, src_ignore):
         self._open_docs(gaming_docs_path())
 
+    def _learn_windows(self, src_ignore):
+        self._open_docs(windows_easy_mode_docs_path())
+
+    def _reset_windows_fields(self):
+        self.widget("easy-win-unattended").set_active(True)
+        self.widget("easy-win-edition").set_active_id(winunattend.EDITION_PRO)
+        self.widget("easy-win-key").set_text("")
+        self.widget("easy-win-user").set_text(winunattend.default_windows_username())
+        self.widget("easy-win-password").set_text("")
+        self.widget("easy-win-account-later").set_active(False)
+        self._refresh_windows_page()
+
+    def _windows_edition(self):
+        edition = self.widget("easy-win-edition").get_active_id()
+        if edition in (winunattend.EDITION_HOME, winunattend.EDITION_PRO):
+            return edition
+        return winunattend.EDITION_PRO
+
+    def _refresh_windows_page(self):
+        unattended = self.widget("easy-win-unattended").get_active()
+        later = self.widget("easy-win-account-later").get_active()
+        self.widget("easy-win-auto-box").set_visible(unattended)
+        self.widget("easy-win-manual-note").set_visible(not unattended)
+        account_widgets = (
+            "easy-win-user-label",
+            "easy-win-user",
+            "easy-win-password-label",
+            "easy-win-password",
+        )
+        for name in account_widgets:
+            self.widget(name).set_sensitive(unattended and not later)
+
+    def _refresh_os_mode(self):
+        osobj = self._os_list.get_selected_os()
+        windows = os_is_easy_windows(osobj)
+        supported = os_supports_easy_mode(osobj) if osobj else True
+        self.widget("easy-nonlinux-box").set_visible(bool(osobj) and not supported)
+        linux_gfx = (
+            "easy-gfx-virgl",
+            "easy-gfx-venus",
+            "easy-gfx-2d",
+            "easy-venus-note",
+            "easy-gfx-status",
+        )
+        for name in linux_gfx:
+            self.widget(name).set_visible(not windows)
+        self.widget("easy-win-gfx-note").set_visible(windows)
+        self.widget("easy-win-note").set_visible(not windows)
+        self.widget("easy-win-resize-note").set_visible(windows)
+        linux_use = (
+            "easy-use-caption",
+            "easy-use-desktop",
+            "easy-use-gaming",
+            "easy-use-server",
+            "easy-hw-note",
+        )
+        for name in linux_use:
+            self.widget(name).set_visible(not windows)
+        self.widget("easy-win-hw-note").set_visible(windows)
+        if windows:
+            self.widget("easy-use-desktop").set_active(True)
+            self.widget("easy-gfx-2d").set_active(True)
+            self.widget("easy-mouse-desktop").set_active(True)
+            self.widget("easy-win-follow").set_active(True)
+            self.widget("easy-games-box").hide()
+        if not self._gfx_edited:
+            self._apply_purpose_defaults()
+
+    def _validate_windows_page(self):
+        if not self._windows_selected():
+            return True
+        if self.widget("easy-install-later").get_active():
+            return True
+        if not self.widget("easy-win-unattended").get_active():
+            return True
+        key = self.widget("easy-win-key").get_text().strip()
+        if not winunattend.product_key_is_valid(key):
+            return self.err.val_err(
+                _(
+                    "Enter a Windows product key, or use a generic install key. "
+                    "A generic key does not activate Windows."
+                )
+            )
+        if not self.widget("easy-win-account-later").get_active():
+            username = self.widget("easy-win-user").get_text().strip()
+            if not username:
+                return self.err.val_err(
+                    _("Enter a Windows username, or create the account during setup.")
+                )
+        return True
+
+    def _win_unattended_toggled(self, src_ignore):
+        self._refresh_windows_page()
+
+    def _win_edition_changed(self, src_ignore):
+        key = winunattend.normalize_product_key(self.widget("easy-win-key").get_text())
+        if key in winunattend.GENERIC_KEYS.values():
+            self.widget("easy-win-key").set_text(
+                winunattend.generic_product_key(self._windows_edition())
+            )
+
+    def _win_generic_key_clicked(self, src_ignore):
+        self.widget("easy-win-key").set_text(
+            winunattend.generic_product_key(self._windows_edition())
+        )
+
+    def _win_account_later_toggled(self, src_ignore):
+        self._refresh_windows_page()
+
+    def _apply_windows_hardware(self, guest):
+        winunattend.force_windows_storage_layout(guest)
+        winunattend.force_windows_nic(guest)
+        video = None
+        for dev in guest.devices.video:
+            video = dev
+            break
+        if video is None:
+            video = virtinst.DeviceVideo(guest.conn)
+            video.set_defaults(guest)
+            guest.add_device(video)
+        video.model = "virtio"
+        gfxdriver.apply_video_3d(guest, video, accel3d=False, sync_graphics=True)
+
     def _advanced_clicked(self, src_ignore):
         from .createvm import vmmCreateVM
 
@@ -1053,6 +1288,8 @@ class vmmEasyMode(vmmGObjectUI):
     def _create_clicked(self, src_ignore):
         if not self._validate(PAGE_NAME) or not self._validate(PAGE_HW):
             return
+        if self._windows_selected() and not self._validate_windows_page():
+            return
         if not self._validate_use_page():
             return
         try:
@@ -1061,10 +1298,17 @@ class vmmEasyMode(vmmGObjectUI):
             self.err.show_err(_("The virtual machine could not be prepared."), e)
             return
 
-        self._pending_console = {
-            "follow": self.widget("easy-win-follow").get_active(),
-            "game_mouse": self.widget("easy-mouse-game").get_active(),
-        }
+        if self._windows_selected():
+            self._pending_console = {"follow": True, "game_mouse": False}
+        else:
+            self._pending_console = {
+                "follow": self.widget("easy-win-follow").get_active(),
+                "game_mouse": self.widget("easy-mouse-game").get_active(),
+            }
+        self._pending_windows = None
+        if self._windows_selected() and not self.widget("easy-install-later").get_active():
+            if self.widget("easy-iso").get_text().strip():
+                self._pending_windows = self._windows_install_options(guest)
         if self.widget("easy-customize").get_active():
             try:
                 log.debug("User requested Easy Mode customize, launching dialog")
@@ -1074,7 +1318,34 @@ class vmmEasyMode(vmmGObjectUI):
             return
         self._start_install(guest, installer)
 
+    def _cancel_install(self, asyncjob):
+        self._install_cancel.set()
+        asyncjob.job_canceled = True
+
+    def _vm_exists(self, guest):
+        if not self.conn or not guest:
+            return False
+        for vm in self.conn.list_vms():
+            if vm.get_uuid() == guest.uuid:
+                return True
+        return False
+
+    def _cleanup_cancelled_install(self, guest):
+        if self._vm_exists(guest):
+            return
+        try:
+            virtinst.Installer.cleanup_created_disks(guest, virtinst.progress.ensure_meter(None))
+        except Exception:
+            log.debug("Could not clean up disks after cancelled install", exc_info=True)
+        for path in (self._windows_unattend_iso,):
+            if path and os.path.exists(path):
+                try:
+                    os.unlink(path)
+                except OSError:
+                    log.debug("Could not remove cancelled answer ISO %s", path, exc_info=True)
+
     def _start_install(self, guest, installer):
+        self._install_cancel.clear()
         progWin = vmmAsyncJob(
             self._do_async_install,
             [guest, installer],
@@ -1086,6 +1357,7 @@ class vmmEasyMode(vmmGObjectUI):
                 "Creating the disk may take a few minutes."
             ),
             self.topwin,
+            cancel_cb=(self._cancel_install,),
         )
         progWin.run()
 
@@ -1133,7 +1405,7 @@ class vmmEasyMode(vmmGObjectUI):
         except Exception:
             log.debug("Could not apply capability defaults", exc_info=True)
         guest.set_os_name(osobj.name)
-        if guest.prefers_uefi():
+        if os_is_easy_windows(osobj) or guest.prefers_uefi():
             try:
                 guest.enable_uefi()
             except Exception:
@@ -1182,6 +1454,8 @@ class vmmEasyMode(vmmGObjectUI):
 
         installer.set_install_defaults(guest)
         self._apply_easy_overrides(guest)
+        if os_is_easy_windows(osobj):
+            self._apply_windows_hardware(guest)
         return guest, installer
 
     def _add_default_network(self, guest):
@@ -1235,7 +1509,7 @@ class vmmEasyMode(vmmGObjectUI):
                 sync_graphics=True,
             )
 
-        if self.widget("easy-mouse-game").get_active():
+        if not self._windows_selected() and self.widget("easy-mouse-game").get_active():
             # Keep the USB tablet and one relative mouse. The desktop stays
             # in client mouse mode so the pointer remains smooth. Capture
             # Mouse on the VM window switches to relative server mode.
@@ -1280,17 +1554,88 @@ class vmmEasyMode(vmmGObjectUI):
         fs.set_defaults(guest)
         guest.add_device(fs)
 
+    def _windows_install_options(self, guest):
+        osobj = self._os_list.get_selected_os()
+        return {
+            "os_name": osobj.name if osobj else "win10",
+            "edition": self._windows_edition(),
+            "product_key": self.widget("easy-win-key").get_text().strip(),
+            "username": self.widget("easy-win-user").get_text().strip()
+            or winunattend.default_windows_username(),
+            "password": self.widget("easy-win-password").get_text(),
+            "hostname": guest.name,
+            "unattended": self.widget("easy-win-unattended").get_active(),
+            "create_account_during_setup": self.widget("easy-win-account-later").get_active(),
+        }
+
+    def _prepare_windows_media(self, guest, meter):
+        options = self._pending_windows
+        if not options:
+            return
+        unattend_iso, virtio_iso = winunattend.prepare_windows_install_media(
+            guest, options, meter=meter, cancel_check=self._install_cancel.is_set
+        )
+        self._windows_unattend_iso = unattend_iso
+        self._windows_virtio_iso = virtio_iso
+
     def _do_async_install(self, asyncjob, guest, installer):
         meter = asyncjob.get_meter()
+        self._prepare_windows_media(guest, meter)
+        if self._install_cancel.is_set():
+            raise winunattend.InstallCancelled(_("Virtual machine creation was cancelled."))
         installer.start_install(guest, meter=meter)
         self.conn.schedule_priority_tick(pollvm=True)
+        foundvm = None
         for _count in range(200):
             for vm in self.conn.list_vms():
                 if vm.get_uuid() == guest.uuid:
-                    return
+                    foundvm = vm
+                    break
+            if foundvm:
+                break
             time.sleep(0.1)
 
+        if not foundvm:
+            return
+
+        # virt-install sets on_reboot=destroy for the install boot, so the
+        # first guest reboot powers the VM off. Restart it with the
+        # post-install XML, matching Advanced Mode.
+        if foundvm.is_shutoff():
+            foundvm.startup()
+        elif installer.requires_postboot_xml_changes():
+            vm = foundvm
+
+            def cb():
+                vm.connect_opt_out("state-changed", self._check_install_status)
+                return False
+
+            self.idle_add(cb)
+
+    def _check_install_status(self, vm):
+        if vm.is_crashed():
+            log.debug("VM crashed, cancelling install plans.")
+            return True
+
+        if not vm.is_shutoff():
+            return
+
+        if vm.get_install_abort():
+            log.debug("User manually shutdown VM, not restarting guest after install.")
+            return True
+
+        try:
+            log.debug("Install should be completed, starting VM.")
+            vm.startup()
+        except Exception as e:
+            self.err.show_err(_("Error continuing install: %s") % str(e))
+
+        return True
+
     def _install_finished_cb(self, error, details, guest):
+        if self._install_cancel.is_set():
+            self._cleanup_cancelled_install(guest)
+            return
         if error:
             self.err.show_err(_("Unable to complete install: '%s'") % error, details=details)
             return

@@ -15,6 +15,7 @@ import virtinst
 from virtinst import log
 from virtinst import xmlutil
 
+from . import winunattend
 from .asyncjob import vmmAsyncJob
 from .baseclass import vmmGObjectUI
 from .lib import uiutil
@@ -90,7 +91,7 @@ class _vmmDeleteBase(vmmGObjectUI):
         title_str = "<span size='large'>%s</span>" % xmlutil.xml_escape(text)
         self.widget("header-label").set_markup(title_str)
 
-        self.topwin.resize(1, 1)
+        self.topwin.resize(760, 540)
         self.widget("delete-cancel").grab_focus()
 
         # Show warning message if VM is running
@@ -147,12 +148,11 @@ class _vmmDeleteBase(vmmGObjectUI):
 
         if paths:
             title = _("Are you sure you want to delete the storage?")
-            message = _("The following paths will be deleted:\n\n%s") % "\n".join(paths)
-            ret = self.err.chkbox_helper(
+            ret = self.err.confirm_storage_delete(
                 self.config.get_confirm_delstorage,
                 self.config.set_confirm_delstorage,
-                text1=title,
-                text2=message,
+                title,
+                paths,
             )
             if not ret:
                 return
@@ -492,6 +492,12 @@ def _populate_storage_list(storage_list, vm, conn, diskdatas):
 
         if can_del:
             default, definfo = _do_we_default(conn, vm.get_name(), vol, diskdata)
+        elif winunattend.is_unattended_iso_path(diskdata.path) and os.path.exists(diskdata.path):
+            # The answer-file ISO is generated for this VM. Offer to delete it
+            # even if the usual media checks would hide it.
+            can_del = True
+            delinfo = None
+            default, definfo = _do_we_default(conn, vm.get_name(), vol, diskdata)
 
         info = None
         if not can_del:
@@ -555,8 +561,7 @@ def _prepare_storage_list(storage_list):
     pathCol.pack_start(path_txt, True)
     pathCol.add_attribute(path_txt, "text", STORAGE_ROW_PATH)
     pathCol.set_sort_column_id(STORAGE_ROW_PATH)
-    path_txt.set_property("width-chars", 50)
-    path_txt.set_property("ellipsize", Pango.EllipsizeMode.MIDDLE)
+    path_txt.set_property("ellipsize", Pango.EllipsizeMode.NONE)
 
     target_txt = Gtk.CellRendererText()
     targetCol.pack_start(target_txt, False)
@@ -606,31 +611,45 @@ def _can_delete(conn, vol, path):
 def _do_we_default(conn, vm_name, vol, diskdata):
     """Returns (do we delete by default?, info string if not)"""
     info = []
+    generated_iso = winunattend.is_unattended_iso_path(diskdata.path)
 
-    if diskdata.ro:
-        info.append(_("Storage is read-only."))
-    elif not vol and not os.access(diskdata.path, os.W_OK):
-        info.append(_("No write access to path."))
+    if generated_iso:
+        # Answer-file ISOs are created for one VM and are safe to remove with it.
+        pass
+    else:
+        if diskdata.ro:
+            info.append(_("Storage is read-only."))
+        elif not vol and not os.access(diskdata.path, os.W_OK):
+            # System libvirt often creates the disk as the QEMU user. The file
+            # can still be this VM's disk, and volume lookup can miss a newly
+            # created pool, so keep the warning without leaving the disk
+            # unchecked by default.
+            info.append(_("No write access to path."))
 
-    if diskdata.shared:
-        info.append(_("Storage is marked as shareable."))
+        if diskdata.shared:
+            info.append(_("Storage is marked as shareable."))
 
-    if not info and diskdata.is_media:
-        info.append(_("Storage is a media device."))
+        if diskdata.is_media and not info:
+            info.append(_("Storage is a media device."))
+
+    blockers = [item for item in info if item != _("No write access to path.")]
 
     try:
         names = virtinst.DeviceDisk.path_in_use_by(conn.get_backend(), diskdata.path)
+        names = [name for name in names if name != vm_name]
 
-        if len(names) > 1:
-            names.remove(vm_name)
+        if names:
             namestr = "\n- ".join(names)
             msg = _("Storage is in use by the following virtual machines")
             msg += "\n- " + namestr
             info.append(msg)
+            blockers.append(msg)
     except Exception as e:  # pragma: no cover
         log.exception("Failed checking disk conflict: %s", str(e))
-        info.append(_("Failed to check disk usage conflict."))
+        msg = _("Failed to check disk usage conflict.")
+        info.append(msg)
+        blockers.append(msg)
 
     infostr = "\n".join(info)
-    do_default = bool(not infostr)
+    do_default = bool(not blockers)
     return (do_default, infostr)

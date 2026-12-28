@@ -1,20 +1,20 @@
-# Easy Mode: create a Linux virtual machine
+# Easy Mode: create a virtual machine
 
-Easy Mode is the short path for creating a Linux virtual machine from an ISO file. It asks how you will use the VM, then chooses memory, processors, disk size, and a few display choices.
+Easy Mode is the short path for creating a Linux virtual machine, or a Windows 10 or Windows 11 virtual machine, from an ISO file. Linux Easy Mode asks how you will use the VM, then chooses memory, processors, disk size, and a few display choices. Windows Easy Mode uses a shorter path with Virtio 2D, a desktop mouse, and a screen that can follow the window.
 
-For a full gaming setup, follow [gaming.md](gaming.md).
+For a full Linux gaming setup, follow [gaming.md](gaming.md). For Windows, follow [windows-easy-mode.md](windows-easy-mode.md).
 
-Easy Mode and Advanced Mode split on the first page. Use **Advanced Mode** when you need network install, an existing disk, a container, a remote host, Windows, or custom hardware. Later Easy Mode pages stay on the Easy Mode path.
+Easy Mode and Advanced Mode split on the first page. Use **Advanced Mode** when you need network install, an existing disk, a container, a remote host, Windows 7, Windows 8.1, Windows Server, or custom hardware. Later Easy Mode pages stay on the Easy Mode path.
 
 On the last Easy Mode page, you can turn on **Customize configuration before install**. That opens the same hardware window as Advanced Mode, so you can change extra devices before the install starts.
 
-## Why Easy Mode is Linux only for now
+## Which systems Easy Mode supports
 
-Linux installers usually include the drivers a virtual machine needs. Windows installers often cannot see a high-performance virtual disk until extra drivers are loaded by hand. Easy Mode will add Windows later, after that driver step can be handled automatically.
+Linux installers usually include the drivers a virtual machine needs. Windows 10 and Windows 11 can use Easy Mode because it loads the virtio disk drivers and can install Windows automatically.
 
-If the ISO is not Linux, Easy Mode offers to continue in Advanced Mode and keeps the name and ISO you already chose.
+If the ISO is Windows 7, Windows 8.1, Windows Server, FreeBSD, or another unsupported system, Easy Mode offers to continue in Advanced Mode and keeps the name and ISO you already chose.
 
-If the ISO cannot be identified, choose the operating system yourself. Linux stays in Easy Mode.
+If the ISO cannot be identified, choose the operating system yourself. Linux, Windows 10, and Windows 11 stay in Easy Mode.
 
 ## Choosing an ISO
 
@@ -24,6 +24,8 @@ If the virtual machine is not allowed to open that file, Easy Mode can offer to 
 
 ## How you will use the VM
 
+Linux Easy Mode asks how you will use the VM.
+
 **Desktop** is for web, office, and everyday apps.
 
 **Gaming or 3D apps** is for games and other programs that need stronger 3D and a mouse that can look around.
@@ -31,6 +33,8 @@ If the virtual machine is not allowed to open that file, Easy Mode can offer to 
 **Server or text install** is for a VM with no graphical desktop.
 
 This choice sets the starting memory, processor count, graphics, mouse, and window behavior. You can still change those later in the wizard.
+
+Windows Easy Mode skips that question. Windows 10 and Windows 11 use Virtio 2D, a desktop mouse, and a screen that can follow the window after the guest tools are installed.
 
 ## Memory and processors
 
@@ -41,6 +45,8 @@ Easy Mode starts with a share of this computer's processor cores and memory:
 - Server or text install: about one tenth
 
 Those amounts also have a minimum and a maximum. The maximum is half of this computer, or 8 processors and 16 GiB of memory, whichever is less. Easy Mode also leaves some cores and memory for the host.
+
+Windows 10 and Windows 11 also keep the memory and disk floors recommended for that Windows version.
 
 The wizard shows how many cores and threads this computer has. A core is a real processor. A thread is an extra hardware slot on that core. Prefer not to give the VM more processors than this computer has cores. Using more can slow down both the VM and the host.
 
@@ -60,7 +66,7 @@ The disk holds the operating system. Large game downloads can go in a shared gam
 
 ## Games folder
 
-For a gaming VM, Easy Mode can share one folder on this computer with the VM. The usual folder on this computer is `~/Games`. You can choose another folder. Inside the VM, that host folder is mounted at `/mnt/games`.
+For a Linux gaming VM, Easy Mode can share one folder on this computer with the VM. The usual folder on this computer is `~/Games`. You can choose another folder. Inside the VM, that host folder is mounted at `/mnt/games`.
 
 This is a dedicated games folder. Easy Mode does not share a Steam library that is already used on this computer.
 
@@ -69,6 +75,8 @@ After Linux is installed, mount the host folder inside the VM. The full steps ar
 The VM can write to the shared folder. Choose a folder meant for games, not a folder that holds unrelated personal files.
 
 The virtual machine also needs permission to open the games folder. Easy Mode can offer to allow access.
+
+Windows Easy Mode does not add that shared folder yet. After Windows is installed, you can add a virtiofs share later. The steps are in [windows-easy-mode.md](windows-easy-mode.md).
 
 ## VirGL, Venus, and Virtio 2D
 
@@ -84,17 +92,23 @@ Starting a VM with Venus can make another already running VM lose its picture, i
 
 If this computer cannot run VirGL, Easy Mode uses Virtio 2D and explains why.
 
+Windows Easy Mode defaults to Virtio 2D. After the VM exists, the Video page can still offer VirGL or Venus. Those Windows modes need experimental guest drivers. See [windows-easy-mode.md](windows-easy-mode.md).
+
 ## Mouse
 
-**Desktop mouse** lets the pointer move in and out of the virtual machine like a normal window.
+Linux Easy Mode asks which mouse the VM should use. Windows Easy Mode uses the desktop mouse.
 
-**Game mouse** keeps a smooth desktop pointer and adds one relative mouse so games can look around. The USB tablet stays available. On the VM window, click **Capture Mouse**, then move the pointer into the VM. Press left-CTRL+left-ALT to release the pointer. In fullscreen, those keys release the mouse and keep the VM fullscreen, so you can still use host shortcuts such as Ctrl+Alt+arrow. The toolbar appears so you can leave fullscreen. Press the same keys again if the toolbar hides and you need it back. A second relative mouse can make the pointer freeze or disappear. The gaming walkthrough is in [gaming.md](gaming.md).
+**Desktop mouse** lets the pointer move in and out of the virtual machine like a normal window. The guest uses a tablet pointer, so the host and guest pointers stay lined up.
+
+**Game mouse** keeps that smooth desktop pointer and also adds one relative mouse. Games that look around need relative motion. The tablet alone cannot turn the camera. On the VM window, click **Capture Mouse**, then move the pointer into the VM. Press left-CTRL+left-ALT to release the pointer. Capture Mouse is the window control. Game mouse is the guest hardware those games need. In fullscreen, those keys release the mouse and keep the VM fullscreen, so you can still use host shortcuts such as Ctrl+Alt+arrow. The toolbar appears so you can leave fullscreen. Press the same keys again if the toolbar hides and you need it back. A second relative mouse can make the pointer freeze or disappear. The gaming walkthrough is in [gaming.md](gaming.md).
 
 ## Window size
 
 **Make the VM screen follow the window size** asks the guest to change resolution when you resize the window. That depends on the desktop inside the VM, not only the Linux distribution. GNOME, KDE, and Cinnamon usually follow the window. XFCE, MATE, and some other desktops often do not. The guest also needs the usual display tools for that desktop. If the picture stays small, keep the VM screen size and scale it instead.
 
 **Keep the VM screen size and scale it to fit the window** leaves the guest resolution alone and stretches the picture. Use this when the desktop does not resize, or when you want a fixed guest resolution.
+
+Windows can follow the window after the guest tools and VioGpu Resolution Service are installed. See [windows-easy-mode.md](windows-easy-mode.md).
 
 ## Venus host setup
 
@@ -108,6 +122,12 @@ If Easy Mode says this computer is not ready:
 
 ## Windows installs
 
-Windows Easy Mode is not available yet. A Windows installer often cannot see the virtual disk until extra drivers are loaded by hand. Easy Mode will add Windows later, after that driver step can happen automatically.
+Windows 10 and Windows 11 can stay in Easy Mode. After the name and ISO page, Easy Mode asks for the Windows install options, then memory, processors, disk, and folder. It does not ask whether the VM is for a desktop, games, or a server. The Windows page can install Windows automatically, create a local account, and load the virtio drivers.
 
-Until then, choose **Advanced Mode** on the first Easy Mode page for Windows. Easy Mode can keep the name and ISO you already chose.
+A generic install key lets Setup continue. It does not activate Windows.
+
+Windows Setup restarts the VM during install. Easy Mode starts it again automatically. Leave the VM running until Setup finishes.
+
+The full Windows notes are in [windows-easy-mode.md](windows-easy-mode.md).
+
+Windows 7, Windows 8.1, and Windows Server still use Advanced Mode.
