@@ -57,6 +57,10 @@ UNATTEND_ISO_MARKER = "virtinst-"
 UNATTEND_ISO_SUFFIX = "-unattended.iso"
 
 
+class InstallCancelled(Exception):
+    """Raised when the user cancels Windows media download or VM creation."""
+
+
 def _tr(message):
     try:
         return _(message)
@@ -622,7 +626,12 @@ def virtio_win_is_cached(path):
         return False
 
 
-def download_virtio_win(guest, meter=None):
+def _check_install_cancelled(cancel_check):
+    if cancel_check and cancel_check():
+        raise InstallCancelled(_tr("Virtual machine creation was cancelled."))
+
+
+def download_virtio_win(guest, meter=None, cancel_check=None):
     dest = virtio_win_cache_path(guest)
     if virtio_win_is_cached(dest):
         log.debug("Reusing cached virtio-win ISO at %s", dest)
@@ -631,9 +640,11 @@ def download_virtio_win(guest, meter=None):
     meter = progress.ensure_meter(meter)
     meter.start(_tr("Downloading Windows virtio drivers"), None)
     tmp = None
+    response = None
     try:
+        _check_install_cancelled(cancel_check)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
-        response = requests.get(VIRTIO_WIN_URL, stream=True, timeout=60)
+        response = requests.get(VIRTIO_WIN_URL, stream=True, timeout=(30, 60))
         response.raise_for_status()
         size = response.headers.get("Content-Length")
         size = int(size) if size and size.isdigit() else None
@@ -645,6 +656,7 @@ def download_virtio_win(guest, meter=None):
         read = 0
         with os.fdopen(fd, "wb") as out:
             for chunk in response.iter_content(chunk_size=1024 * 256):
+                _check_install_cancelled(cancel_check)
                 if not chunk:
                     continue
                 out.write(chunk)
@@ -660,11 +672,18 @@ def download_virtio_win(guest, meter=None):
         except OSError:
             log.debug("Could not chmod virtio-win ISO", exc_info=True)
         return dest
+    except InstallCancelled:
+        raise
     except Exception as e:
         raise RuntimeError(
             _tr("The Windows virtio driver ISO could not be downloaded: %s") % e
         ) from e
     finally:
+        if response is not None:
+            try:
+                response.close()
+            except Exception:
+                log.debug("Could not close virtio-win download", exc_info=True)
         if tmp and os.path.exists(tmp):
             try:
                 os.unlink(tmp)
@@ -756,8 +775,9 @@ def eject_unattended_iso(vm, unattend_iso):
             return
 
 
-def prepare_windows_install_media(guest, options, meter=None):
-    virtio_iso = download_virtio_win(guest, meter=meter)
+def prepare_windows_install_media(guest, options, meter=None, cancel_check=None):
+    virtio_iso = download_virtio_win(guest, meter=meter, cancel_check=cancel_check)
+    _check_install_cancelled(cancel_check)
     xml_text = generate_autounattend_xml(options)
     unattend_iso = build_unattended_iso(guest, xml_text)
     attach_windows_install_media(guest, unattend_iso, virtio_iso)

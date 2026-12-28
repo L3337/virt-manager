@@ -58,6 +58,10 @@ Easy Mode downloads the current virtio-win ISO and reuses it on later installs.
 
 The Windows ISO, the virtio-win ISO, and the small answer-file ISO stay attached through Setup and the first sign-in. Windows Setup reads `autounattend.xml` from that answer-file ISO, and the first sign-in runs the guest-tools script on the same ISO. You can remove the answer-file ISO later.
 
+If the virtio driver download is slow or the network fails, use **Cancel** on the Creating Virtual Machine dialog. A failed download also stops creation and shows an error.
+
+When you delete the VM, Easy Mode selects the VM disk and the answer-file ISO for deletion. The Windows ISO and the cached virtio-win ISO stay on this computer.
+
 Windows Setup restarts the VM during install. Easy Mode starts the VM again after that restart. Leave the VM window open and let Setup continue. If a VM is stuck on **The computer restarted unexpectedly or encountered an unexpected error**, or on **Windows could not complete the installation**, delete that VM and create a new one. Clicking OK only restarts the same failed Setup. Windows keeps the failed answer file on the disk, so the old VM cannot finish.
 
 ## Guest tools

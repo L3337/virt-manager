@@ -193,6 +193,7 @@ class vmmCreateVM(vmmGObjectUI):
         self._capsinfo = None
 
         self._gdata = None
+        self._install_cancel = threading.Event()
 
         # Distro detection state variables
         self._detect_os_in_progress = False
@@ -1905,6 +1906,21 @@ class vmmCreateVM(vmmGObjectUI):
     def _install_finished_cb(self, error, details, guest, parentobj):
         self.reset_finish_cursor(parentobj.topwin)
 
+        if self._install_cancel.is_set():
+            vm_exists = False
+            for vm in self.conn.list_vms():
+                if vm.get_uuid() == guest.uuid:
+                    vm_exists = True
+                    break
+            if not vm_exists:
+                try:
+                    virtinst.Installer.cleanup_created_disks(
+                        guest, virtinst.progress.ensure_meter(None)
+                    )
+                except Exception:
+                    log.debug("Could not clean up disks after cancelled install", exc_info=True)
+            return
+
         if error:
             error = _("Unable to complete install: '%s'") % error
             parentobj.err.show_err(error, details=details)
@@ -1941,6 +1957,7 @@ class vmmCreateVM(vmmGObjectUI):
                 bootstrap_args[key] = getter()
 
         parentobj = self._customize_window or self
+        self._install_cancel.clear()
         progWin = vmmAsyncJob(
             self._do_async_install,
             [guest, installer, bootstrap_args],
@@ -1955,8 +1972,13 @@ class vmmCreateVM(vmmGObjectUI):
                 "complete."
             ),
             parentobj.topwin,
+            cancel_cb=(self._cancel_install,),
         )
         progWin.run()
+
+    def _cancel_install(self, asyncjob):
+        self._install_cancel.set()
+        asyncjob.job_canceled = True
 
     def _do_async_install(self, asyncjob, guest, installer, bootstrap_args):
         """
@@ -1984,6 +2006,9 @@ class vmmCreateVM(vmmGObjectUI):
             poolname = pool.name()
             if poolname not in refresh_pools:
                 refresh_pools.append(poolname)
+
+        if self._install_cancel.is_set():
+            raise RuntimeError(_("Virtual machine creation was cancelled."))
 
         log.debug("Starting background install process")
         installer.start_install(guest, meter=meter)

@@ -231,6 +231,63 @@ class vmmErrorDialog(vmmGObject):
 
         return response
 
+    def confirm_storage_delete(self, getcb, setcb, title, paths):
+        """
+        Confirm deletion of storage paths in a wide, scrollable list.
+        """
+        do_prompt = getcb()
+        if not do_prompt:
+            return True
+
+        dialog = _errorDialog(
+            parent=self.get_parent(),
+            flags=0,
+            message_type=Gtk.MessageType.WARNING,
+            buttons=Gtk.ButtonsType.YES_NO,
+        )
+        dialog.set_default_size(880, 560)
+        dialog.set_resizable(True)
+
+        scroll = Gtk.ScrolledWindow()
+        scroll.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
+        scroll.set_shadow_type(Gtk.ShadowType.IN)
+        scroll.set_min_content_width(820)
+        scroll.set_min_content_height(260)
+        scroll.set_hexpand(True)
+        scroll.set_vexpand(True)
+
+        path_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        path_box.set_border_width(6)
+        for path in paths:
+            label = Gtk.Label(label=path)
+            label.set_xalign(0)
+            label.set_selectable(True)
+            label.set_line_wrap(False)
+            path_box.pack_start(label, False, False, 0)
+        scroll.add(path_box)
+        scroll.show_all()
+
+        chkbox = Gtk.CheckButton(_("Don't ask me again"))
+        dialog.chk_vbox.add(chkbox)
+        chkbox.show()
+
+        # This confirmation has no error details. Leaving the error-dialog
+        # expander visible shows an empty box and stretches the window.
+        dialog.buf_expander.hide()
+        dialog.buf_expander.set_expanded(False)
+        if dialog._copy_button:
+            dialog._copy_button.hide()
+
+        dialog.set_property("text", title)
+        dialog.format_secondary_text(_("The following paths will be deleted:"))
+        dialog.get_content_area().add(scroll)
+        response = dialog.run()
+        skip_prompt = chkbox.get_active()
+        accepted = bool(response in [Gtk.ResponseType.YES, Gtk.ResponseType.OK])
+        dialog.destroy()
+        setcb(not skip_prompt)
+        return accepted
+
     def browse_local(
         self,
         dialog_name,

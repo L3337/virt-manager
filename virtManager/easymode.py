@@ -180,6 +180,7 @@ class vmmEasyMode(vmmGObjectUI):
         self._windows_unattend_iso = None
         self._windows_virtio_iso = None
         self._pending_windows = None
+        self._install_cancel = threading.Event()
 
         model = Gtk.ListStore(str, str)
         self.widget("easy-conn").set_model(model)
@@ -1317,7 +1318,34 @@ class vmmEasyMode(vmmGObjectUI):
             return
         self._start_install(guest, installer)
 
+    def _cancel_install(self, asyncjob):
+        self._install_cancel.set()
+        asyncjob.job_canceled = True
+
+    def _vm_exists(self, guest):
+        if not self.conn or not guest:
+            return False
+        for vm in self.conn.list_vms():
+            if vm.get_uuid() == guest.uuid:
+                return True
+        return False
+
+    def _cleanup_cancelled_install(self, guest):
+        if self._vm_exists(guest):
+            return
+        try:
+            virtinst.Installer.cleanup_created_disks(guest, virtinst.progress.ensure_meter(None))
+        except Exception:
+            log.debug("Could not clean up disks after cancelled install", exc_info=True)
+        for path in (self._windows_unattend_iso,):
+            if path and os.path.exists(path):
+                try:
+                    os.unlink(path)
+                except OSError:
+                    log.debug("Could not remove cancelled answer ISO %s", path, exc_info=True)
+
     def _start_install(self, guest, installer):
+        self._install_cancel.clear()
         progWin = vmmAsyncJob(
             self._do_async_install,
             [guest, installer],
@@ -1329,6 +1357,7 @@ class vmmEasyMode(vmmGObjectUI):
                 "Creating the disk may take a few minutes."
             ),
             self.topwin,
+            cancel_cb=(self._cancel_install,),
         )
         progWin.run()
 
@@ -1544,7 +1573,7 @@ class vmmEasyMode(vmmGObjectUI):
         if not options:
             return
         unattend_iso, virtio_iso = winunattend.prepare_windows_install_media(
-            guest, options, meter=meter
+            guest, options, meter=meter, cancel_check=self._install_cancel.is_set
         )
         self._windows_unattend_iso = unattend_iso
         self._windows_virtio_iso = virtio_iso
@@ -1552,6 +1581,8 @@ class vmmEasyMode(vmmGObjectUI):
     def _do_async_install(self, asyncjob, guest, installer):
         meter = asyncjob.get_meter()
         self._prepare_windows_media(guest, meter)
+        if self._install_cancel.is_set():
+            raise winunattend.InstallCancelled(_("Virtual machine creation was cancelled."))
         installer.start_install(guest, meter=meter)
         self.conn.schedule_priority_tick(pollvm=True)
         foundvm = None
@@ -1602,6 +1633,9 @@ class vmmEasyMode(vmmGObjectUI):
         return True
 
     def _install_finished_cb(self, error, details, guest):
+        if self._install_cancel.is_set():
+            self._cleanup_cancelled_install(guest)
+            return
         if error:
             self.err.show_err(_("Unable to complete install: '%s'") % error, details=details)
             return

@@ -215,6 +215,9 @@ def test_virtio_win_download_ends_meter_without_arguments(monkeypatch, tmp_path)
         def iter_content(self, chunk_size):
             yield b"x" * winunattend.MIN_VIRTIO_WIN_BYTES
 
+        def close(self):
+            pass
+
     dest = tmp_path / "virtio-win.iso"
     monkeypatch.setattr(winunattend, "virtio_win_cache_path", lambda guest: str(dest))
     monkeypatch.setattr(winunattend.requests, "get", lambda *args, **kwargs: FakeResponse())
@@ -225,3 +228,53 @@ def test_virtio_win_download_ends_meter_without_arguments(monkeypatch, tmp_path)
     assert path == str(dest)
     assert meter.ended
     assert dest.stat().st_size >= winunattend.MIN_VIRTIO_WIN_BYTES
+
+
+def test_virtio_win_download_can_be_cancelled(monkeypatch, tmp_path):
+    class FakeMeter:
+        def start(self, text, size):
+            pass
+
+        def update(self, read):
+            pass
+
+        def end(self):
+            pass
+
+    class FakeResponse:
+        headers = {"Content-Length": str(winunattend.MIN_VIRTIO_WIN_BYTES)}
+        closed = False
+
+        def raise_for_status(self):
+            pass
+
+        def iter_content(self, chunk_size):
+            yield b"x" * 1024
+
+        def close(self):
+            self.closed = True
+
+    dest = tmp_path / "virtio-win.iso"
+    response = FakeResponse()
+    cancelled = {"value": False}
+
+    def cancel_check():
+        return cancelled["value"]
+
+    def iter_content(chunk_size):
+        yield b"x" * 1024
+        cancelled["value"] = True
+        yield b"y" * 1024
+
+    response.iter_content = iter_content
+    monkeypatch.setattr(winunattend, "virtio_win_cache_path", lambda guest: str(dest))
+    monkeypatch.setattr(winunattend.requests, "get", lambda *args, **kwargs: response)
+
+    try:
+        winunattend.download_virtio_win(object(), meter=FakeMeter(), cancel_check=cancel_check)
+        raise AssertionError("download should have been cancelled")
+    except winunattend.InstallCancelled:
+        pass
+
+    assert response.closed
+    assert not dest.exists()
