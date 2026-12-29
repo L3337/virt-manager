@@ -219,6 +219,7 @@ class vmmVMWindow(vmmGObjectUI):
                 "on_details_menu_view_manager_activate": self.view_manager,
                 "on_details_pages_switch_page": self._details_page_switch_cb,
                 "on_details_menu_view_size_to_vm_activate": self._size_to_vm_cb,
+                "on_details_menu_view_reset_viewer_activate": self._reset_viewer_cb,
                 "on_details_menu_view_scale_always_toggled": self._scaling_ui_changed_cb,
                 "on_details_menu_view_scale_fullscreen_toggled": self._scaling_ui_changed_cb,
                 "on_details_menu_view_scale_never_toggled": self._scaling_ui_changed_cb,
@@ -2041,6 +2042,7 @@ class vmmVMWindow(vmmGObjectUI):
 
         self.widget("control-fullscreen").set_sensitive(allow_fullscreen)
         self.widget("detains-menu-view-size-to-vm").set_sensitive(allow_fullscreen)
+        self.widget("details-menu-view-reset-viewer").set_sensitive(allow_fullscreen)
 
     def _console_refresh_scaling_from_settings(self):
         scale_type = self.vm.get_console_scaling()
@@ -2102,6 +2104,10 @@ class vmmVMWindow(vmmGObjectUI):
 
     def _size_to_vm_cb(self, src):
         self._console.vmwindow_set_size_to_vm()
+
+    def _reset_viewer_cb(self, src):
+        ignore = src
+        self._console.vmwindow_reset_viewer()
 
     def _console_leave_fullscreen_cb(self, src):
         # This will trigger de-fullscreening in a roundabout way
