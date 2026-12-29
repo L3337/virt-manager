@@ -439,7 +439,7 @@
                       </packing>
                     </child>
                     <child>
-                      <object class="GtkButton" id="control-shutdown">
+                      <object class="VMMToolbarMenuButton" id="control-shutdown">
                         <property name="visible">True</property>
                         <property name="can-focus">True</property>
                         <property name="receives-default">False</property>
@@ -457,7 +457,7 @@
                       </packing>
                     </child>
                     <child>
-                      <object class="GtkButton" id="control-send-key">
+                      <object class="VMMToolbarMenuButton" id="control-send-key">
                         <property name="visible">True</property>
                         <property name="can-focus">True</property>
                         <property name="receives-default">False</property>

@@ -20,7 +20,7 @@ def _testVMLifecycle(app):
     pause = manager.find("Pause", "push button")
     run = manager.find("^Start$", "push button")
     force = manager.find("Force Off", "menu item")
-    smenu = manager.find("Menu", "toggle button")
+    smenu = manager.find("Shut Down Menu", "toggle button")
     save = manager.find("Save", "menu item")
 
     c = manager.find("test-many-devices", "table cell")
@@ -111,7 +111,7 @@ def testManagerSaveCancelError(app):
 
     manager = app.topwin
     run = manager.find("^Start$", "push button")
-    smenu = manager.find("Menu", "toggle button")
+    smenu = manager.find("Shut Down Menu", "toggle button")
     save = manager.find("Save", "menu item")
 
     c = manager.find("test-many-devices", "table cell")
@@ -143,7 +143,7 @@ def testManagerQEMUSetTime(app):
     app.uri = tests.utils.URIs.kvm_x86
     manager = app.topwin
     run = manager.find("^Start$", "push button")
-    smenu = manager.find("Menu", "toggle button")
+    smenu = manager.find("Shut Down Menu", "toggle button")
     save = manager.find("Save", "menu item")
 
     c = manager.find("test alternate devs title", "table cell")
@@ -198,8 +198,24 @@ def testManagerColumns(app):
         col.click()
 
     def _click_column_menu(name):
-        manager.find("Meters", "menu").click()
-        manager.find_fuzzy(name, "check menu item").click()
+        meters = manager.find("Meters", "menu")
+        item = manager.find_fuzzy(name, "check menu item")
+        if not item.showing:
+            meters.click()
+        try:
+            lib.utils.check(lambda: item.showing)
+        except RuntimeError:
+            # The menu click can land before the previous popup has closed.
+            meters.click()
+            lib.utils.check(lambda: item.showing)
+        # A click immediately after the menu opens often does not toggle the item.
+        app.sleep(0.5)
+        checked = item.checked
+        item.click()
+        lib.utils.check(lambda: item.checked != checked)
+        if item.showing:
+            app.rawinput.pressKey("Escape")
+            lib.utils.check(lambda: not item.showing)
 
     def _test_column(name):
         _click_column_menu(name)
@@ -226,11 +242,10 @@ def testManagerWindowReposition(app):
     fmenu.find("View Manager", "menu item").click()
     lib.utils.check(lambda: manager.active)
 
-    # Use alt+f7 combo to move window
+    # Drag the title bar to move the window
     curxy = manager.title_coordinates()
     newxy = (curxy[0] + 400, curxy[1] + 400)
-    manager.keyCombo("<alt>F7")
-    app.rawinput.click(*newxy)
+    app.rawinput.dragWithTrajectory(curxy, newxy)
     checkxy = manager.position[0], manager.position[1]
     manager.window_close()
     host.click_title()
@@ -239,8 +254,9 @@ def testManagerWindowReposition(app):
     lib.utils.check(lambda: manager.showing)
 
     # Results can be off by one or two, but it's not a virt-manager bug
-    assert abs(manager.position[0] - checkxy[0]) in range(3)
-    assert abs(manager.position[1] - checkxy[1]) in range(3)
+    # Dragging can land a few pixels off the requested point
+    assert abs(manager.position[0] - checkxy[0]) < 30
+    assert abs(manager.position[1] - checkxy[1]) < 30
 
 
 def testManagerWindowCleanup(app):

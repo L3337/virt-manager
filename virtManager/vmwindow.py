@@ -71,6 +71,21 @@ class _ToolbarHolder(Gtk.Bin):
         child.size_allocate(child_alloc)
 
 
+class _ToolbarMenuButton(Gtk.MenuButton):
+    """
+    Toolbar button that owns a popup menu. GtkMenuButton exposes the menu
+    items inside the window's accessibility tree, while the popup itself
+    is still placed by vmmVMWindow.
+    """
+
+    __gtype_name__ = "VMMToolbarMenuButton"
+
+    def do_toggled(self):
+        # Keep the button from latching. The clicked handler opens the menu.
+        if self.get_active():
+            self.set_active(False)
+
+
 class vmmVMWindow(vmmGObjectUI):
     __gsignals__ = {
         "customize-finished": (vmmGObjectUI.RUN_FIRST, None, [object]),
@@ -362,6 +377,7 @@ class vmmVMWindow(vmmGObjectUI):
         # Power menu stays on the toolbar. The Virtual Machine menu keeps
         # clone, migrate, and USB redirection.
         self._shutdownmenu = vmmenu.VMShutdownMenu(self, lambda: self.vm)
+        self._attach_tool_menu("control-shutdown", self._shutdownmenu)
 
         self.widget("details-pages").set_show_tabs(False)
         self._sync_global_menu()
@@ -370,6 +386,7 @@ class vmmVMWindow(vmmGObjectUI):
         keymenu = self._console.vmwindow_get_keycombo_menu()
         self._sendkeymenu = keymenu
         keymenu.get_accessible().set_name("send-key-menu")
+        self._attach_tool_menu("control-send-key", keymenu)
 
         self._hamburger_menu = Gtk.Menu()
         self._hamburger_menu.get_accessible().set_name("window-menu-popup")
@@ -380,6 +397,12 @@ class vmmVMWindow(vmmGObjectUI):
         self.widget("details-menu-view-console-list").set_submenu(
             self._console.vmwindow_get_console_list_menu()
         )
+
+    def _attach_tool_menu(self, button_id, menu):
+        button = self.widget(button_id)
+        button.set_popup(menu)
+        # These buttons behave like the other push buttons on the toolbar.
+        button.get_accessible().set_role(self.widget("control-run").get_accessible().get_role())
 
     def _set_button_icon(self, button, icon_name, pixel_size=16):
         image = button.get_image()
@@ -576,6 +599,8 @@ class vmmVMWindow(vmmGObjectUI):
             button.set_always_show_image(True)
             button.set_image_position(image_pos)
             button.set_label(label if show else "")
+            # Keep the button findable and announced after its label is hidden.
+            button.get_accessible().set_name(label.replace("_", ""))
             self._set_label_shrink(button, (not side) and show)
         send_key = self.widget("control-send-key")
         send_key.get_accessible().set_name(_("Send Key"))

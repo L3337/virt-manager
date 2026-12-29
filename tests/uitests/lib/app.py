@@ -86,7 +86,7 @@ class VMMDogtailApp:
 
     def details_shutdown(self, win):
         win.find("Power", "push button").click()
-        win.find("Shut Down", "menu item").click()
+        win.find("Shut Down", "menu item").scroll_on_screen().click()
         run = win.find("^Start$", "push button")
         utils.check(lambda: run.sensitive)
 
@@ -110,6 +110,21 @@ class VMMDogtailApp:
     ##########################
     # manager window helpers #
     ##########################
+
+    def manager_open_newvm(self):
+        """
+        Open the New VM dialog and switch from Easy Mode to the
+        advanced wizard
+        """
+        button = self.root.find("New", "push button")
+        # Launching the dialog can be very flakey without this explicit
+        # point() call, not sure why
+        button.point()
+        button.click()
+        easy = self.find_window("New VM")
+        easy.find("Advanced Mode", "push button").click()
+        utils.check(lambda: not easy.showing)
+        return self.find_window("New VM")
 
     def manager_open_createconn(self):
         manager = self.get_manager()
@@ -152,6 +167,39 @@ class VMMDogtailApp:
         menu.find("conn-delete", "menu item").click()
         self.click_alert_button("will remove the connection", "Yes")
         utils.check(lambda: c.dead)
+
+    def manager_scroll_to_vm(self, vmcell):
+        """
+        Scroll the manager's VM list until vmcell is fully visible
+        """
+        vmlist = self.get_manager().find("vm-list")
+        lx, ly = vmlist.position
+        lw, lh = vmlist.size
+
+        def _visible():
+            if not vmcell.onscreen:
+                return False
+            y = vmcell.position[1]
+            return y >= ly and y + vmcell.size[1] <= ly + lh
+
+        if _visible():
+            return vmcell
+
+        # Rows scrolled out of view report no usable position, so rewind
+        # to the top and then scroll down until the row shows up.
+        cells = [c for c in vmlist.findChildren(lambda w: w.roleName == "table cell") if c.name]
+        first = cells[0]
+        cx, cy = lx + lw / 2, ly + lh / 2
+        dogtail.rawinput.point(cx, cy)
+        for _ in range(50):
+            if first.onscreen and first.position[1] >= ly:
+                break
+            dogtail.rawinput.click(cx, cy, button=4)
+        for _ in range(50):
+            if _visible():
+                return vmcell
+            dogtail.rawinput.click(cx, cy, button=5)
+        raise RuntimeError("Could not scroll %s into view" % vmcell.name)
 
     def manager_vm_action(
         self,
@@ -205,12 +253,14 @@ class VMMDogtailApp:
         needs_confirm = needs_shutdown or pause
 
         def _do_click():
+            self.manager_scroll_to_vm(vmcell)
             vmcell.click()
             vmcell.click(button=3)
             menu = self.root.find("vm-action-menu")
             utils.check(lambda: menu.onscreen)
             if needs_shutdown:
                 smenu = menu.find("Shut Down", "menu")
+                smenu.scroll_on_screen()
                 smenu.point()
                 utils.check(lambda: smenu.onscreen)
                 item = smenu.find(action, "menu item")
@@ -256,6 +306,7 @@ class VMMDogtailApp:
         # Give time for the child window to appear and possibly grab focus
         self.sleep(1)
         self.get_manager(check_active=False)
+        childwin.window_restore()
         dogtail.rawinput.dragWithTrajectory(childwin.title_coordinates(), (1000, 1000))
         self.manager_conn_disconnect(conn_label)
         utils.check(lambda: not childwin.showing)
