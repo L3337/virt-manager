@@ -4,6 +4,7 @@
 # This work is licensed under the GNU GPLv2 or later.
 # See the COPYING file in the top-level directory.
 
+from gi.repository import GLib
 from gi.repository import GObject
 from gi.repository import Gtk
 from gi.repository import Gdk
@@ -13,6 +14,7 @@ from virtinst import log
 from virtinst import xmlutil
 
 from . import vmmenu
+from .lib import flatpak
 from .lib import uiutil
 from .baseclass import vmmGObjectUI
 from .connmanager import vmmConnectionManager
@@ -206,7 +208,17 @@ class vmmManager(vmmGObjectUI):
 
     def set_startup_error(self, msg):
         self.widget("vm-notebook").set_current_page(1)
-        self.widget("startup-error-label").set_text(msg)
+        label = self.widget("startup-error-label")
+        url = flatpak.FLATPAK_GUIDE_URL
+        if url in (msg or ""):
+            escaped = GLib.markup_escape_text(msg)
+            link = '<a href="%s">%s</a>' % (
+                GLib.markup_escape_text(url),
+                GLib.markup_escape_text(url),
+            )
+            label.set_markup(escaped.replace(GLib.markup_escape_text(url), link))
+        else:
+            label.set_text(msg)
 
     ################
     # Init methods #
@@ -475,6 +487,11 @@ class vmmManager(vmmGObjectUI):
 
     def new_vm(self, _src):
         from .createvm import vmmCreateVM
+        from .easymode import has_active_install_connection
+
+        if not has_active_install_connection():
+            self.err.show_err(_("No active connection to install on."))
+            return
 
         conn = self.current_conn()
         vmmCreateVM.show_instance(self, conn and conn.get_uri() or None)

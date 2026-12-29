@@ -18,7 +18,35 @@ import libvirt
 from virtinst import log
 
 from ..baseclass import vmmGObjectUI
+from . import flatpak
 from . import uiutil
+
+
+def flatpak_host_deps_message():
+    return (
+        _(
+            "This Flatpak needs libvirt and QEMU installed on the host, "
+            "and permission to reach the system libvirt socket. "
+            "Those packages or permissions are missing, unavailable, or not working.\n\n"
+            "Setup steps are in the Flatpak guide:\n%s"
+        )
+        % flatpak.FLATPAK_GUIDE_URL
+    )
+
+
+def flatpak_host_ready_error():
+    """
+    Return a Flatpak host-dependency error, or None if the host looks usable.
+    """
+    if not flatpak.in_flatpak():
+        return None
+    if flatpak.host_qemu_present() and flatpak.system_libvirt_socket_present():
+        return None
+
+    msg = flatpak_host_deps_message()
+    msg += "\n\n"
+    msg += _("A virtualization connection can be manually added via Host->Add Connection")
+    return msg
 
 
 def do_we_have_session():
@@ -177,7 +205,10 @@ def connect_error(conn, errmsg, tb, warnconsole):
         )
 
     else:
-        if warnconsole:
+        if flatpak.in_flatpak():
+            hint += flatpak_host_deps_message()
+            show_errmsg = False
+        elif warnconsole:
             hint += _(
                 "Could not detect a local session: if you are "
                 "running virt-manager over ssh -X or VNC, you "
@@ -214,7 +245,13 @@ def connect_error(conn, errmsg, tb, warnconsole):
 
 def setup_first_uri(_config, detected_uri):
     msg = ""
-    if not detected_uri:
+    if flatpak.in_flatpak() and (
+        not detected_uri
+        or not flatpak.host_qemu_present()
+        or not flatpak.system_libvirt_socket_present()
+    ):
+        msg += flatpak_host_deps_message()
+    elif not detected_uri:
         msg += _(
             "Could not detect a default hypervisor. Make "
             "sure the appropriate QEMU/KVM virtualization and libvirt "

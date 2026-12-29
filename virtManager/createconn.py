@@ -24,13 +24,7 @@ def _default_uri():  # pragma: no cover
         if os.path.exists("/dev/xen/evtchn") or os.path.exists("/proc/xen"):
             return "xen:///"
 
-    if (
-        flatpak.host_exists("/usr/bin/qemu")
-        or flatpak.host_exists("/usr/bin/qemu-kvm")
-        or flatpak.host_exists("/usr/bin/kvm")
-        or flatpak.host_exists("/usr/libexec/qemu-kvm")
-        or flatpak.host_glob("/usr/bin/qemu-system-*")
-    ):
+    if flatpak.host_qemu_present():
         return "qemu:///system"
 
     if flatpak.host_exists("/usr/lib/libvirt/libvirt_lxc") or flatpak.host_exists(

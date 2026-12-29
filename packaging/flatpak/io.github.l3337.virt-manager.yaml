@@ -1,24 +1,15 @@
 app-id: io.github.l3337.virt-manager
 runtime: org.freedesktop.Platform
-runtime-version: '25.08'
+runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
 command: virt-manager
 finish-args:
   # USB device redirection
-  - --device=all
-  # Access to various folders that might be shared to VMs
-  - --filesystem=xdg-documents
-  - --filesystem=xdg-download
-  - --filesystem=xdg-music
-  - --filesystem=xdg-pictures
-  - --filesystem=xdg-public-share
-  - --filesystem=xdg-videos
+  - --device=usb
+  # SPICE GL needs the host render nodes
+  - --device=dri
   # Access to the UNIX socket for the local libvirtd system instance
   - --filesystem=/run/libvirt
-  # Access to the UNIX socket for the local libvirtd session instance
-  - --filesystem=xdg-run/libvirt
-  # Access to ssh configuration and keys
-  - --filesystem=~/.ssh
   # Access to ssh-agent pid and socket
   - --socket=ssh-auth
   # Host OS and config are needed for QEMU, qemu.conf, and graphics probes
@@ -28,11 +19,9 @@ finish-args:
   # remaps XDG_CONFIG_HOME, so the sandbox needs this directory to pick
   # up colors.css, gtk.css, and settings.ini.
   - --filesystem=xdg-config/gtk-3.0:ro
-  # Host disk paths must stay real host paths for qemu:///system
+  # Host disk paths must stay real host paths for qemu:///system.
+  # Home also covers ~/.ssh for remote connections.
   - --filesystem=home
-  # Allow host QEMU property probes through flatpak-spawn --host
-  - --talk-name=org.freedesktop.Flatpak
-  - --own-name=io.github.l3337.virt-manager
   - --share=ipc
   - --share=network
   - --socket=fallback-x11
@@ -287,8 +276,8 @@ modules:
         buildsystem: meson
         sources:
           - type: archive
-            url: https://download.gnome.org/sources/gtk-vnc/1.6/gtk-vnc-1.6.0.tar.xz
-            sha256: 0e1a1023f191a842e994e5d10053bbe0e76d5f5fb9ec2eb525e2f8fdea57347f
+            url: https://download.gnome.org/sources/gtk-vnc/1.6/gtk-vnc-1.6.1.tar.xz
+            sha256: a9ebc78e6d662c71ace0acb950b0bfa096e2d37427f7d7f81aac2d2ce96f8da4
             x-checker-data:
               type: anitya
               project-id: 13142

@@ -2,7 +2,7 @@
 <component type="desktop-application">
   <id>io.github.l3337.virt-manager</id>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>GPL-2.0+</project_license>
+  <project_license>GPL-2.0-or-later</project_license>
   <name>L3337 virt-manager</name>
   <developer id="io.github.l3337">
     <name>L3337</name>
@@ -16,24 +16,34 @@
    console, and see resource usage statistics for existing VMs on local or
    remote machines. Uses libvirt as the backend management API.
   </p>
+    <p>
+   Local virtual machines need libvirt and QEMU installed on the host. The
+   Flatpak talks to the host qemu:///system connection and does not ship a
+   hypervisor.
+  </p>
   </description>
   <screenshots>
     <screenshot type="default">
-      <image>https://virt-manager.org/appdata/en_US/manager.png</image>
+      <image>https://raw.githubusercontent.com/L3337/virt-manager/main/assets/screenshots/main-window.png</image>
       <caption>Main manager window</caption>
     </screenshot>
     <screenshot>
-      <image>https://virt-manager.org/appdata/en_US/details.png</image>
-      <caption>Virtual machine configuration screen</caption>
+      <image>https://raw.githubusercontent.com/L3337/virt-manager/main/assets/screenshots/new-vm-linux.png</image>
+      <caption>Easy Mode setup for a Linux virtual machine</caption>
     </screenshot>
     <screenshot>
-      <image>https://virt-manager.org/appdata/en_US/console.png</image>
-      <caption>Graphical console connection for a virtual machine</caption>
+      <image>https://raw.githubusercontent.com/L3337/virt-manager/main/assets/screenshots/vm-youtube.png</image>
+      <caption>Linux desktop virtual machine console</caption>
     </screenshot>
   </screenshots>
   <url type="homepage">https://github.com/L3337/virt-manager</url>
   <url type="bugtracker">https://github.com/L3337/virt-manager/issues</url>
+  <url type="vcs-browser">https://github.com/L3337/virt-manager</url>
   <translation type="gettext">virt-manager</translation>
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </requires>
   <keywords>
     <keyword>virtualization</keyword>
     <keyword>libvirt</keyword>

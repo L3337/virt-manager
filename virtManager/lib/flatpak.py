@@ -5,7 +5,7 @@
 
 import glob
 import os
-import subprocess
+import re
 
 
 _FLATPAK_INFO = "/.flatpak-info"
@@ -17,6 +17,13 @@ _HOST_PREFIXES = (
     "/lib",
     "/lib64",
 )
+_DOC_PORTAL_RE = re.compile(r"^/run/user/\d+/doc/([^/]+)(?:/.*)?$")
+_LIBVIRT_SYSTEM_SOCKETS = (
+    "/run/libvirt/libvirt-sock",
+    "/run/libvirt/virtqemud-sock",
+)
+
+FLATPAK_GUIDE_URL = "https://github.com/L3337/virt-manager/blob/main/docs/flatpak.md"
 
 
 def in_flatpak():
@@ -52,6 +59,8 @@ def host_which(command):
     for directory in (
         "/usr/bin",
         "/usr/libexec",
+        "/usr/lib/qemu",
+        "/usr/lib/virtiofsd",
         "/usr/lib/virglrenderer",
         "/usr/lib64/virglrenderer",
     ):
@@ -62,11 +71,68 @@ def host_which(command):
     return None
 
 
-def run_host_command(args, **kwargs):
+def host_qemu_present():
     """
-    Run a host command. Inside Flatpak this uses flatpak-spawn --host
-    so QEMU property probes execute the host emulator.
+    Return True if a host QEMU binary is visible.
+
+    Inside Flatpak this looks through the host-os remap.
+    """
+    return bool(
+        host_exists("/usr/bin/qemu")
+        or host_exists("/usr/bin/qemu-kvm")
+        or host_exists("/usr/bin/kvm")
+        or host_exists("/usr/libexec/qemu-kvm")
+        or host_glob("/usr/bin/qemu-system-*")
+    )
+
+
+def system_libvirt_socket_present():
+    return any(os.path.exists(path) for path in _LIBVIRT_SYSTEM_SOCKETS)
+
+
+def disable_gtk_portal():
+    """
+    Prefer real host paths from the file chooser. The Flatpak already has
+    home access, and qemu:///system cannot open document-portal paths.
     """
     if in_flatpak():
-        args = ["flatpak-spawn", "--host"] + list(args)
-    return subprocess.check_output(args, **kwargs)
+        os.environ.setdefault("GTK_USE_PORTAL", "0")
+
+
+def _document_host_path(doc_id):
+    try:
+        from gi.repository import Gio
+        from gi.repository import GLib
+
+        bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+        result = bus.call_sync(
+            "org.freedesktop.portal.Documents",
+            "/org/freedesktop/portal/documents",
+            "org.freedesktop.portal.Documents",
+            "GetHostPaths",
+            GLib.Variant("(as)", ([doc_id],)),
+            GLib.VariantType("(a{say})"),
+            Gio.DBusCallFlags.NONE,
+            -1,
+            None,
+        )
+        mapping = result.unpack()[0]
+        host = mapping.get(doc_id)
+        if isinstance(host, (bytes, bytearray)):
+            host = host.decode("utf-8", "replace")
+        return host or None
+    except Exception:
+        return None
+
+
+def host_visible_path(path):
+    """
+    Rewrite a document-portal path back to the host path QEMU can open.
+    """
+    if not path or not in_flatpak():
+        return path
+    match = _DOC_PORTAL_RE.match(path)
+    if not match:
+        return path
+    host = _document_host_path(match.group(1))
+    return host or path

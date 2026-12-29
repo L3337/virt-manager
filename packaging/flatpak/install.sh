@@ -5,7 +5,7 @@ set -eu
 ROOT=$(CDPATH= cd -- "$(dirname "$0")/../.." && pwd)
 REPO_DIR=${REPO_DIR:-"$ROOT/packaging/flatpak/repo"}
 APP_ID=io.github.l3337.virt-manager
-RUNTIME=org.freedesktop.Platform//25.08
+RUNTIME=org.freedesktop.Platform//26.08
 FLATHUB_REPO=https://dl.flathub.org/repo/flathub.flatpakrepo
 
 if ! command -v flatpak >/dev/null 2>&1; then

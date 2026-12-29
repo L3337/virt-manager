@@ -26,6 +26,7 @@ from .baseclass import vmmGObjectUI
 from .connmanager import vmmConnectionManager
 from .device.addstorage import vmmAddStorage
 from .engine import vmmEngine
+from .lib import flatpak
 from .lib import uiutil
 from .oslist import vmmOSList
 from .vmwindow import vmmVMWindow
@@ -142,8 +143,9 @@ def find_virtiofsd():
         "/usr/libexec/virtiofsd",
         "/usr/lib/virtiofsd",
         "/usr/lib/qemu/virtiofsd",
+        flatpak.host_which("virtiofsd"),
     ):
-        if path and os.path.exists(path):
+        if path and (os.path.exists(path) or flatpak.host_exists(path)):
             return path
     return None
 
@@ -204,10 +206,29 @@ def _add_class(widget, name):
     return widget
 
 
+def has_active_install_connection():
+    return any(
+        connobj.is_active() for connobj in vmmConnectionManager.get_instance().conns.values()
+    )
+
+
+def show_no_install_connection_error(parentobj=None):
+    if parentobj:
+        parentobj.err.show_err(_("No active connection to install on."))
+        return
+    from .error import vmmErrorDialog
+
+    vmmErrorDialog.get_instance().show_err(_("No active connection to install on."))
+
+
 class vmmEasyMode(vmmGObjectUI):
     @classmethod
     def show_instance(cls, parentobj, uri=None):
         try:
+            already_open = bool(cls._instance and cls._instance.is_visible())
+            if not already_open and not has_active_install_connection():
+                show_no_install_connection_error(parentobj)
+                return
             if not cls._instance:
                 cls._instance = vmmEasyMode()
             cls._instance.show(parentobj and parentobj.topwin or None, uri=uri)
@@ -727,7 +748,7 @@ class vmmEasyMode(vmmGObjectUI):
                     "so VirGL is not available."
                 ),
             )
-        if not os.path.exists("/dev/dri"):
+        if not os.path.exists("/dev/dri") and not flatpak.host_exists("/dev/dri"):
             return False, False, _("No graphics device was found for VirGL.")
         venus_ok = bool(gfxdriver.find_render_server())
         sandbox = None

@@ -108,7 +108,9 @@ using it as a desktop, for games, or for Windows.
 
 ## Flatpak
 
-TODO
+The Flatpak is the public install path. It needs libvirt and QEMU on the
+host. See [docs/flatpak.md](docs/flatpak.md) for install, host setup,
+permissions, and troubleshooting.
 
 ## Fedora COPR
 

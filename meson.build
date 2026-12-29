@@ -21,7 +21,13 @@ subdir('data')
 subdir('ui')
 
 install_data(
-  ['docs/easy-mode.md', 'docs/games-folder.md', 'docs/gaming.md', 'docs/windows-easy-mode.md'],
+  [
+    'docs/easy-mode.md',
+    'docs/flatpak.md',
+    'docs/games-folder.md',
+    'docs/gaming.md',
+    'docs/windows-easy-mode.md',
+  ],
   install_dir: pkgdir / 'docs',
 )
 subdir('virtinst')

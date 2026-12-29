@@ -41,9 +41,15 @@ class VirtinstConnection:
 
     @staticmethod
     def get_app_cache_dir():
-        ret = os.environ.get("XDG_CACHE_HOME")
-        if not ret:
+        # Flatpak remaps XDG_CACHE_HOME to ~/.var/app/<id>/cache, which
+        # qemu:///system on the host cannot open. Keep generated media on
+        # the real home cache so the host hypervisor can read the files.
+        if os.path.exists("/.flatpak-info"):
             ret = os.path.expanduser("~/.cache")
+        else:
+            ret = os.environ.get("XDG_CACHE_HOME")
+            if not ret:
+                ret = os.path.expanduser("~/.cache")
         return os.path.join(ret, "virt-manager")
 
     @staticmethod
