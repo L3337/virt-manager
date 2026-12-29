@@ -110,6 +110,77 @@ Translations are handled through the Weblate instance hosted by the Fedora Proje
   `.pot` template)
 
 
+## Bump the version
+
+The application version lives in [`meson.build`](meson.build):
+
+```meson
+project('virt-manager',
+  version: 'NEW_VERSION',
+```
+
+Meson copies that value into the generated `virtinst/build.cfg` at configure
+time. Installed builds, `--version`, the About dialog, debug logs, and
+screenshot metadata all read `BuildConfig.version` from that file. The RPM
+`Version:` field is `@VERSION@` in [`virt-manager.spec.in`](virt-manager.spec.in),
+and Meson fills it from `meson.project_version()`.
+[`packaging/rpm/build.sh`](packaging/rpm/build.sh) also reads the version from
+`meson.build`. Flatpak and COPR builds run Meson on this tree, so they pick up
+the same value.
+
+Keep [`pyproject.toml`](pyproject.toml) in sync. That file is the pip package
+version:
+
+```toml
+version = "NEW_VERSION"
+```
+
+When you bump the version, update these files together:
+
+1. `meson.build` — canonical version
+2. `pyproject.toml` — pip metadata
+3. [`data/io.github.l3337.virt-manager.metainfo.xml.in`](data/io.github.l3337.virt-manager.metainfo.xml.in)
+   — add a new `<release>` entry at the top of `<releases>`, with the new
+   version and the release date. Keep later entries in reverse chronological
+   order. Each new version must be greater than the previous one, because RPM,
+   DNF, and Flatpak treat a lower number as a downgrade.
+4. `virt-manager.spec.in` — add a `%changelog` entry for the new version.
+   Leave `Version: @VERSION@` unchanged.
+5. [`NEWS.md`](NEWS.md) — add a release section at the top
+6. [`po/virt-manager.pot`](po/virt-manager.pot) — update `Project-Id-Version`
+   in the header. Individual `.po` headers can wait for the next translation
+   refresh.
+
+Do not edit generated files such as `virtinst/build.cfg` or `virt-manager.spec`.
+Python code does not hard-code the application version.
+
+After editing, search the tree for the old version string and confirm that the
+remaining hits are historical notes, such as older `NEWS.md` sections:
+
+```sh
+rg -n "OLD_VERSION" --glob '!packaging/**' --glob '!.git/**'
+```
+
+Then configure a build and check the generated files. If `build/` already
+exists, add `--reconfigure`:
+
+```sh
+meson setup build -Dtests=disabled
+grep '^version =' build/virtinst/build.cfg
+grep '^Version:' build/virt-manager.spec
+```
+
+An installed or packaged build should print the new version:
+
+```sh
+virt-manager --version
+```
+
+A checkout run as `./virt-manager --version` prints an empty version until
+Meson has generated `virtinst/build.cfg`. That file is a build product, not a
+second place to store the version.
+
+
 ## Advanced testing
 
 There's a few standalone specialty tests:

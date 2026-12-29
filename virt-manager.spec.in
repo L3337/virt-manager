@@ -151,5 +151,5 @@ Common files used by L3337 virt-manager.
 
 
 %changelog
-* Sun Dec 27 2026 L3337 <L3337@noreply.github.com> - 5.1.0-1
-- Alpha COPR package that installs beside distribution virt-manager
+* Mon Dec 28 2026 L3337 <L3337@noreply.github.com> - 0.99.0-1
+- Alpha package that installs beside distribution virt-manager
