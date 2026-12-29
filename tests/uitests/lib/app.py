@@ -54,7 +54,9 @@ class VMMDogtailApp:
 
     def get_manager(self, check_active=True):
         if not self._manager:
-            self._manager = self.find_window("L3337 virt-manager", check_active=check_active)
+            self._manager = self.find_window(
+                "github.com/L3337/virt-manager", check_active=check_active
+            )
         return self._manager
 
     def find_details_window(self, vmname, click_details=False, shutdown=False):

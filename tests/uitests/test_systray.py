@@ -14,12 +14,12 @@ def testSystrayFake(app):
     app.open(
         keyfile="systray.ini",
         extra_opts=["--test-options=fake-systray"],
-        window_name="L3337 virt-manager",
+        window_name="github.com/L3337/virt-manager",
     )
 
     systray = app.root.find("vmm-fake-systray", check_active=False)
     systray.grab_focus()
-    manager = app.root.find("L3337 virt-manager", check_active=False)
+    manager = app.root.find("github.com/L3337/virt-manager", check_active=False)
 
     # Add a connection to trigger systray update
     uri = tests.utils.URIs.kvm_x86
@@ -102,12 +102,12 @@ def testSystrayToggle(app):
     app.open(
         keyfile="systray.ini",
         extra_opts=["--test-options=fake-systray"],
-        window_name="L3337 virt-manager",
+        window_name="github.com/L3337/virt-manager",
     )
 
     systray = app.root.find("vmm-fake-systray", check_active=False)
     systray.grab_focus()
-    manager = app.root.find("L3337 virt-manager", check_active=False)
+    manager = app.root.find("github.com/L3337/virt-manager", check_active=False)
     manager.grab_focus()
 
     manager.find("Edit", "menu").click()
