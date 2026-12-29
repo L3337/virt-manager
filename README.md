@@ -1,11 +1,16 @@
 # L3337 Virtual Machine Manager
 
 A fork of [virt-manager](https://github.com/virt-manager/virt-manager) with
-the goal of modernizing the UI and making more user friendly.
+a beautiful modern UI and simplified workflows.  All of the original
+functionality and workflows of virt-manager are still available.
 
 Note that this project can be installed alongside the original virt-manager,
 but that you should not have them both open at the same time making changes to
-the same VMs.
+the same VMs, for obvious reasons.
+
+## Gallery
+
+TODO
 
 ## Key Differences
 
@@ -22,4 +27,28 @@ the same VMs.
   * No 3D by default yet, the GPU drivers are highly experimental and only
     available in unsigned form at the time of this writing, but you can install
     them yourself
+
+# Installation
+
+## Flatpak
+
+TODO
+
+## Fedora COPR
+
+TODO
+
+# Project Non-Goals
+
+A port to GTK4 was evaluated, and turned out to be infeasible because SPICE GTK
+dependencies currently only working with GTK3, which cannot be mixed with GTK4.
+
+Which means:
+* Either we would need to fork the GTK3 dependnencies and migrate to GTK4, or
+  wait for / work with the project owners to do it.
+* More likely, we would choose to do a from-the-ground-up rewrite using
+  different technology choices, but this has not been seriously evaluated yet.
+
+Therefore, this project is current considered stable and in maintenance mode,
+until a future direction has been chosen.
 
