@@ -106,6 +106,12 @@ class vmmPreferences(vmmGObjectUI):
         log.debug("Showing preferences")
         self.refresh_details_toolbar_position()
         self.refresh_details_toolbar_side_labels()
+        # Polling can change from Meters or Performance while this dialog is hidden.
+        self.refresh_update_interval()
+        self.refresh_cpu_poll()
+        self.refresh_disk_poll()
+        self.refresh_net_poll()
+        self.refresh_memory_poll()
         self.topwin.set_transient_for(parent)
         self.topwin.present()
 

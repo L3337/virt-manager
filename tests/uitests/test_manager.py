@@ -175,18 +175,39 @@ def testManagerVMRunFail(app):
     app.click_alert_button("fake error", "Close")
 
 
+def _manager_column_menu(app, manager, name):
+    meters = manager.find("Meters", "menu")
+    item = manager.find_fuzzy(name, "check menu item")
+    if not item.showing:
+        meters.click()
+    try:
+        lib.utils.check(lambda: item.showing)
+    except RuntimeError:
+        # The menu click can land before the previous popup has closed.
+        meters.click()
+        lib.utils.check(lambda: item.showing)
+    # A click immediately after the menu opens often does not toggle the item.
+    app.sleep(0.5)
+    return item
+
+
+def _close_manager_menu(app, item):
+    if item.showing:
+        app.rawinput.pressKey("Escape")
+        lib.utils.check(lambda: not item.showing)
+
+
+def _manager_header_showing(manager, name):
+    try:
+        return manager.find(name, "table column header").showing
+    except Exception:
+        return False
+
+
 def testManagerColumns(app):
-    # Enable all stat options
-    # Need to expand the window size so all columns are onscreen
+    # Need to expand the window size so all columns are onscreen.
+    # Checking a meter enables the matching poll, so Preferences is not required.
     app.open(keyfile="winsize.ini")
-    app.root.find("Edit", "menu").click()
-    app.root.find("Preferences", "menu item").click()
-    win = app.find_window("Preferences")
-    win.find("Polling", "page tab").click()
-    win.find_fuzzy("Poll Disk", "check").click()
-    win.find_fuzzy("Poll Network", "check").click()
-    win.find_fuzzy("Poll Memory", "check").click()
-    win.find("Close", "push button").click()
 
     manager = app.topwin
 
@@ -198,24 +219,11 @@ def testManagerColumns(app):
         col.click()
 
     def _click_column_menu(name):
-        meters = manager.find("Meters", "menu")
-        item = manager.find_fuzzy(name, "check menu item")
-        if not item.showing:
-            meters.click()
-        try:
-            lib.utils.check(lambda: item.showing)
-        except RuntimeError:
-            # The menu click can land before the previous popup has closed.
-            meters.click()
-            lib.utils.check(lambda: item.showing)
-        # A click immediately after the menu opens often does not toggle the item.
-        app.sleep(0.5)
+        item = _manager_column_menu(app, manager, name)
         checked = item.checked
         item.click()
         lib.utils.check(lambda: item.checked != checked)
-        if item.showing:
-            app.rawinput.pressKey("Escape")
-            lib.utils.check(lambda: not item.showing)
+        _close_manager_menu(app, item)
 
     def _test_column(name):
         _click_column_menu(name)
@@ -229,6 +237,56 @@ def testManagerColumns(app):
     _test_column("Memory")
     _test_column("Disk I/O")
     _test_column("Network I/O")
+
+
+def testManagerMetersPolling(app):
+    # Default session: memory, disk, and network polling are off, but the
+    # Meters items stay enabled and checking one starts that poll.
+    app.open(keyfile="winsize.ini")
+    manager = app.topwin
+
+    for name in ("Memory", "Disk I/O", "Network I/O"):
+        item = _manager_column_menu(app, manager, name)
+        item.check_sensitive()
+        lib.utils.check(lambda: not item.checked)
+        _close_manager_menu(app, item)
+
+    # Open Preferences once so a later reopen has to refresh the poll boxes.
+    app.root.find("Edit", "menu").click()
+    app.root.find("Preferences", "menu item").click()
+    prefs = app.find_window("Preferences")
+    prefs.find("Polling", "page tab").click()
+    poll_memory = prefs.find("Poll Memory", "check box")
+    lib.utils.check(lambda: not poll_memory.checked)
+    prefs.find("Close", "push button").click()
+
+    item = _manager_column_menu(app, manager, "Memory")
+    item.click()
+    lib.utils.check(lambda: item.checked)
+    _close_manager_menu(app, item)
+    lib.utils.check(lambda: _manager_header_showing(manager, "Memory usage"))
+
+    app.root.find("Edit", "menu").click()
+    app.root.find("Preferences", "menu item").click()
+    prefs = app.find_window("Preferences")
+    prefs.find("Polling", "page tab").click()
+    poll_memory = prefs.find("Poll Memory", "check box")
+    lib.utils.check(lambda: poll_memory.checked)
+    poll_memory.click()
+    lib.utils.check(lambda: not poll_memory.checked)
+    prefs.find("Close", "push button").click()
+
+    item = _manager_column_menu(app, manager, "Memory")
+    item.check_sensitive()
+    lib.utils.check(lambda: not item.checked)
+    _close_manager_menu(app, item)
+    lib.utils.check(lambda: not _manager_header_showing(manager, "Memory usage"))
+
+    item = _manager_column_menu(app, manager, "Memory")
+    item.click()
+    lib.utils.check(lambda: item.checked)
+    _close_manager_menu(app, item)
+    lib.utils.check(lambda: _manager_header_showing(manager, "Memory usage"))
 
 
 def testManagerWindowReposition(app):

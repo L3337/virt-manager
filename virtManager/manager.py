@@ -144,8 +144,8 @@ class vmmManager(vmmGObjectUI):
         self.max_disk_rate = 10.0
         self.max_net_rate = 10.0
 
-        # Initialize stat polling columns based on global polling
-        # preferences (we want signal handlers for this)
+        # If polling is off, hide the matching meters. The menu items stay
+        # enabled so checking one can turn polling back on.
         self._config_polling_change_cb(COL_GUEST_CPU)
         self._config_polling_change_cb(COL_DISK)
         self._config_polling_change_cb(COL_NETWORK)
@@ -237,8 +237,8 @@ class vmmManager(vmmGObjectUI):
             )
         )
 
-        # Register callbacks with the global stats enable/disable values
-        # that disable the associated vmlist widgets if reporting is disabled
+        # Register callbacks with the global stats enable/disable values.
+        # Turning a poll off hides the matching meters without disabling them.
         self.add_gsettings_handle(
             self.config.on_stats_enable_cpu_poll_changed(
                 self._config_polling_change_cb, COL_GUEST_CPU
@@ -893,31 +893,30 @@ class vmmManager(vmmGObjectUI):
         return _cmp(obj1.network_traffic_rate(), obj2.network_traffic_rate())
 
     def _config_polling_change_cb(self, column):
-        # pylint: disable=redefined-variable-type
         if column == COL_GUEST_CPU:
-            widgn = ["menu_view_stats_guest_cpu", "menu_view_stats_host_cpu"]
             do_enable = self.config.get_stats_enable_cpu_poll()
-        if column == COL_DISK:
-            widgn = "menu_view_stats_disk"
+            hide = (
+                self.config.set_vmlist_guest_cpu_usage_visible,
+                self.config.set_vmlist_host_cpu_usage_visible,
+            )
+        elif column == COL_DISK:
             do_enable = self.config.get_stats_enable_disk_poll()
+            hide = (self.config.set_vmlist_disk_io_visible,)
         elif column == COL_NETWORK:
-            widgn = "menu_view_stats_network"
             do_enable = self.config.get_stats_enable_net_poll()
+            hide = (self.config.set_vmlist_network_traffic_visible,)
         elif column == COL_MEM:
-            widgn = "menu_view_stats_memory"
             do_enable = self.config.get_stats_enable_memory_poll()
+            hide = (self.config.set_vmlist_memory_usage_visible,)
+        else:
+            return
 
-        for w in xmlutil.listify(widgn):
-            widget = self.widget(w)
-            tool_text = ""
+        # Turning polling on leaves column visibility as the user left it.
+        if do_enable:
+            return
 
-            if do_enable:
-                widget.set_sensitive(True)
-            else:
-                widget.set_active(False)
-                widget.set_sensitive(False)
-                tool_text = _("Disabled in preferences dialog.")
-            widget.set_tooltip_text(tool_text)
+        for set_visible in hide:
+            set_visible(False)
 
     def _toggle_graph_helper(self, do_show, col, datafunc, menu):
         img = -1
@@ -978,8 +977,23 @@ class vmmManager(vmmGObjectUI):
             "menu_view_stats_host_cpu",
         )
 
+    def _enable_poll_for_stats(self, stats_id):
+        if stats_id in (COL_GUEST_CPU, COL_HOST_CPU):
+            self.config.set_stats_enable_cpu_poll(True)
+        elif stats_id == COL_MEM:
+            self.config.set_stats_enable_memory_poll(True)
+        elif stats_id == COL_DISK:
+            self.config.set_stats_enable_disk_poll(True)
+        elif stats_id == COL_NETWORK:
+            self.config.set_stats_enable_net_poll(True)
+
     def toggle_stats_visible(self, src, stats_id):
         visible = src.get_active()
+        # Enable polling before storing visibility, so a poll-off update
+        # cannot hide the column the user just checked.
+        if visible:
+            self._enable_poll_for_stats(stats_id)
+
         set_stats = {
             COL_GUEST_CPU: self.config.set_vmlist_guest_cpu_usage_visible,
             COL_HOST_CPU: self.config.set_vmlist_host_cpu_usage_visible,
