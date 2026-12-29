@@ -12,3 +12,8 @@ Non-Goals:
   with different technology choices before porting to GTK4)
 * Major disruptive UI features
 
+AI agents are intended to do all of the coding, although I may occasionally
+intervene.
+
+I will create one session per feature and provide direction, provide feedback,
+and test the resulting code.
