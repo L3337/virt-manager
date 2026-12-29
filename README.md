@@ -13,8 +13,8 @@ the same VMs.
   controls
 * Easy Mode for VM creation, with access to the original workflow through
   "Advanced Mode"
-* Simple to use aming options for Linux VMs to use the Venus Vulkan graphics
-  driver and a gaming mouse configuration
+* Simple to use gaming/3D options for Linux VMs to use the Venus Vulkan
+  graphics driver and a gaming mouse configuration
 * VM window: Improved control ergonomics, configurable tool bar position and
   much more efficient use of tool bar space
 * Unattended install of Windows that pre-installs the required SPICE, VirtIO
