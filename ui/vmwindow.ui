@@ -206,6 +206,16 @@
                         <property name="use-underline">True</property>
                       </object>
                     </child>
+                    <child>
+                      <object class="GtkMenuItem" id="details-menu-view-reset-viewer">
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
+                        <property name="tooltip-text" translatable="yes">Disconnect and reconnect the graphical console.</property>
+                        <property name="label" translatable="yes">_Reset Viewer</property>
+                        <property name="use-underline">True</property>
+                        <signal name="activate" handler="on_details_menu_view_reset_viewer_activate" swapped="no"/>
+                      </object>
+                    </child>
                   </object>
                 </child>
               </object>
