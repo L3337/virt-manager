@@ -18,6 +18,9 @@ from .details.console import vmmConsolePages
 from .details.details import vmmDetails
 from .details.snapshots import vmmSnapshotPage
 from .details.viewers import grab_modifiers_held
+from .lib.activitymonitor import vmmActivityMonitor
+from .lib.activitysampler import IDLE_STATE
+from .lib.activitywidgets import VMMActivityMeter
 
 
 # Main tab pages
@@ -127,6 +130,7 @@ class vmmVMWindow(vmmGObjectUI):
             self.widget("control-fullscreen").hide()
             self.widget("control-fullscreen-pin").hide()
             self.widget("control-minimize").hide()
+            self.widget("activity-lights").hide()
             self.widget("details-menubar").hide()
             pages = self.widget("details-pages")
             pages.set_current_page(DETAILS_PAGE_DETAILS)
@@ -182,8 +186,12 @@ class vmmVMWindow(vmmGObjectUI):
         self._fitting_toolbar = False
         self._toolbar_fit_id = None
         self._toolbar_fit_size = None
+        self._activity_state = IDLE_STATE
+        self._disk_activity = None
+        self._net_activity = None
         self._init_toolbar_holder()
         self._init_fullscreen_overlay()
+        self._init_activity_lights()
         self.init_menus()
 
         self.builder.connect_signals(
@@ -276,6 +284,7 @@ class vmmVMWindow(vmmGObjectUI):
         self._stop_fullscreen_hover_poll()
         self._cancel_capture_release_poll()
         self._cancel_capture_release_rearm()
+        vmmActivityMonitor.get_instance().window_hidden(self)
 
         if self._window_size:
             self.vm.set_details_window_size(*self._window_size)
@@ -299,6 +308,8 @@ class vmmVMWindow(vmmGObjectUI):
 
         vmmEngine.get_instance().increment_window_counter()
         self._refresh_vm_state()
+        if not self.is_customize_dialog:
+            vmmActivityMonitor.get_instance().window_shown(self)
 
     def customize_finish(self, src):
         ignore = src
@@ -362,6 +373,7 @@ class vmmVMWindow(vmmGObjectUI):
             return
 
         self.topwin.hide()
+        vmmActivityMonitor.get_instance().window_hidden(self)
         self._console.vmwindow_close()
         self._details.vmwindow_close()
 
@@ -822,7 +834,9 @@ class vmmVMWindow(vmmGObjectUI):
         spacer = self._fs_toolbar_spacer
         pin = self.widget("control-fullscreen-pin")
         minimize = self.widget("control-minimize")
-        order = [hamburger, toolbar, customize, spacer, pin, minimize, fullscreen]
+        lights = self.widget("activity-lights")
+        lights.set_orientation(Gtk.Orientation.VERTICAL if side else Gtk.Orientation.HORIZONTAL)
+        order = [hamburger, toolbar, customize, spacer, lights, pin, minimize, fullscreen]
         for index, widget in enumerate(order):
             toolbar_box.reorder_child(widget, index)
         spacer.set_visible(bool(side and fsactive))
@@ -1537,6 +1551,9 @@ class vmmVMWindow(vmmGObjectUI):
             tooltip += "\n" + errmsg
         self.widget("control-snapshots").set_tooltip_text(tooltip)
 
+        if not vm.is_active():
+            self.vmwindow_set_activity(IDLE_STATE)
+
         self._refresh_current_page()
 
     #############################
@@ -1922,6 +1939,54 @@ class vmmVMWindow(vmmGObjectUI):
     ########################
     # Details page refresh #
     ########################
+
+    def _init_activity_lights(self):
+        box = self.widget("activity-lights")
+        self._disk_activity = VMMActivityMeter(VMMActivityMeter.KIND_DISK)
+        self._net_activity = VMMActivityMeter(VMMActivityMeter.KIND_NETWORK)
+        box.pack_start(self._disk_activity, False, False, 0)
+        box.pack_start(self._net_activity, False, False, 0)
+        self._disk_activity.show()
+        self._net_activity.show()
+        self._disk_activity.set_tooltip_text(_("Hard drive activity"))
+        self._net_activity.set_tooltip_text(_("Network activity"))
+        self._disk_activity.get_accessible().set_name(_("Hard drive activity"))
+        self._net_activity.get_accessible().set_name(_("Network activity"))
+        if self.is_customize_dialog:
+            box.set_no_show_all(True)
+            box.hide()
+        else:
+            box.show()
+        self.vmwindow_set_activity(IDLE_STATE)
+
+    def vmwindow_set_activity(self, state):
+        if self.is_customize_dialog or self._disk_activity is None:
+            return
+        if state == self._activity_state:
+            return
+        self._activity_state = state
+        self._disk_activity.set_activity(state.disk_read, state.disk_write)
+        self._net_activity.set_activity(state.net_rx, state.net_tx)
+        self._disk_activity.get_accessible().set_description(self._disk_activity_tooltip(state))
+        self._net_activity.get_accessible().set_description(self._net_activity_tooltip(state))
+
+    def _disk_activity_tooltip(self, state):
+        if state.disk_read and state.disk_write:
+            return _("Disk: reading and writing")
+        if state.disk_read:
+            return _("Disk: reading")
+        if state.disk_write:
+            return _("Disk: writing")
+        return _("Disk: idle")
+
+    def _net_activity_tooltip(self, state):
+        if state.net_rx and state.net_tx:
+            return _("Network: receiving and transmitting")
+        if state.net_rx:
+            return _("Network: receiving")
+        if state.net_tx:
+            return _("Network: transmitting")
+        return _("Network: idle")
 
     def _refresh_resources(self):
         details = self.widget("details-pages")
