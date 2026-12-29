@@ -1,4 +1,6 @@
 icons = files(
+  'vm_activity_disk-symbolic.svg',
+  'vm_activity_network-symbolic.svg',
   'vm_add-symbolic.svg',
   'vm_clone-symbolic.svg',
   'vm_console-symbolic.svg',

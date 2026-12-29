@@ -56,6 +56,15 @@
     min-width: 40px;
 }
 
+.vmm-activity-lights {
+    padding: 2px;
+}
+
+.vmm-activity-meter {
+    min-width: 22px;
+    min-height: 26px;
+}
+
 /* The active view keeps the theme focus outline, including on first open.
  * GTK matches these indicator-free radio buttons with the button node. */
 .vmm-view-switcher button:checked,
