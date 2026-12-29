@@ -8,7 +8,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "virt-manager"
-version = "5.1.0"
+version = "0.99.0"
 description = "Desktop user interface for managing virtual machines"
 readme = "README.md"
 requires-python = ">=3.9"

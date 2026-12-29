@@ -1,5 +1,8 @@
 # Virtual Machine Manager News
 
+## Release 0.99.0 (December 28, 2026)
+- Initial alpha of L3337 virt-manager, a UI fork of virt-manager 5.1.0
+
 ## Release 5.1.0 (August 26, 2025)
 - cli: Support --cpu maximum (Andrea Bolognani)
 - Prefer maximum mode for many emulated guests (Andrea Bolognani)
