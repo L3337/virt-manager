@@ -5,12 +5,11 @@
 # L3337 Virtual Machine Manager
 
 A fork of [virt-manager](https://github.com/virt-manager/virt-manager) with
-a beautiful modern UI and simplified workflows.  All of the original
+a beautiful modern UI and simplified workflows. All of the original
 functionality and workflows of virt-manager are still available.
 
-Note that this project can be installed alongside the original virt-manager,
-but that you should not have them both open at the same time making changes to
-the same VMs, for obvious reasons.
+This project can be installed alongside the original virt-manager, but you
+should not have both open at the same time while changing the same VMs.
 
 ## Contents
 
@@ -29,7 +28,7 @@ the same VMs, for obvious reasons.
 ## Gallery
 
 A short walk through managing virtual machines, creating a new one, and
-using it for a desktop, games, or Windows.
+using it as a desktop, for games, or for Windows.
 
 ### Manage your virtual machines
 
@@ -91,17 +90,17 @@ using it for a desktop, games, or Windows.
 
 ## Key Differences
 
-* A more modern UI with a greatly improved style, and cleaned up menus and
+* A more modern UI, with a greatly improved style and cleaned-up menus and
   controls
 * Easy Mode for VM creation, with access to the original workflow through
-  "Advanced Mode"
-* Simple to use gaming/3D options for Linux VMs to use the Venus Vulkan
-  graphics driver and a gaming mouse configuration
-* VM window: Improved control ergonomics, configurable tool bar position and
-  much more efficient use of tool bar space
-* Unattended install of Windows that pre-installs the required SPICE, VirtIO
-  and Qemu drivers and agents for an optimal experience.
-  * No 3D by default yet, the GPU drivers are highly experimental and only
+  Advanced Mode
+* Simple gaming and 3D options for Linux VMs, including the Venus Vulkan
+  graphics driver and a gaming mouse
+* VM window: improved controls, a configurable toolbar position, and more
+  efficient use of toolbar space
+* Unattended Windows install that sets up the required SPICE, VirtIO, and
+  QEMU drivers and agents
+  * No 3D by default yet. The GPU drivers are highly experimental and only
     available in unsigned form at the time of this writing, but you can install
     them yourself
 
@@ -117,15 +116,15 @@ TODO
 
 # Project Non-Goals
 
-A port to GTK4 was evaluated, and turned out to be infeasible because SPICE GTK
-dependencies currently only working with GTK3, which cannot be mixed with GTK4.
+A port to GTK4 was evaluated and turned out to be infeasible because the SPICE
+GTK dependencies currently work only with GTK3, which cannot be mixed with GTK4.
 
-Which means:
-* Either we would need to fork the GTK3 dependnencies and migrate to GTK4, or
-  wait for / work with the project owners to do it.
-* More likely, we would choose to do a from-the-ground-up rewrite using
-  different technology choices, but this has not been seriously evaluated yet.
+That means:
+* We would need to fork the GTK3 dependencies and migrate them to GTK4, or
+  wait for the project owners to do it.
+* More likely, we would rewrite the app from the ground up with different
+  technology choices, but that has not been seriously evaluated yet.
 
-Therefore, this project is current considered stable and in maintenance mode,
-until a future direction has been chosen.
+Until a future direction is chosen, this project is considered stable and in
+maintenance mode.
 
