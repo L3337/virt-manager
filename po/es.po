@@ -38,11 +38,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: virt-manager\n"
 "Report-Msgid-Bugs-To: https://github.com/virt-manager/virt-manager/issues\n"
-"POT-Creation-Date: 2025-08-25 23:23+0200\n"
+"POT-Creation-Date: 2026-12-28 23:19-0700\n"
 "PO-Revision-Date: 2025-11-13 23:58+0000\n"
 "Last-Translator: Nicolás Gal <nialegal@yandex.com>\n"
-"Language-Team: Spanish <https://translate.fedoraproject.org/projects/"
-"virt-manager/virt-manager/es/>\n"
+"Language-Team: Spanish <https://translate.fedoraproject.org/projects/virt-"
+"manager/virt-manager/es/>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -50,79 +50,90 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.14.3\n"
 
-#: data/virt-manager.appdata.xml.in:6 data/virt-manager.desktop.in:2
-#: ui/manager.ui:7 virtManager/systray.py:148
-msgid "Virtual Machine Manager"
-msgstr "Gestor de Máquinas Virtuales"
-
-#: data/virt-manager.appdata.xml.in:7
-msgid "Graphically manage KVM, Xen, or LXC via libvirt"
-msgstr "Administrar gráficamente KVM, Xen, o LXC vía libvirt"
-
-#: data/virt-manager.appdata.xml.in:9
-msgid ""
-"Virtual Machine Manager provides a graphical tool for administering virtual "
-"machines for KVM, Xen, and LXC. Start, stop, add or remove virtual devices, "
-"connect to a graphical or serial console, and see resource usage statistics "
-"for existing VMs on local or remote machines. Uses libvirt as the backend "
-"management API."
+#: data/io.github.l3337.virt-manager.desktop.in:2
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:6
+#: virtManager/systray.py:150
+msgid "L3337 virt-manager"
 msgstr ""
-"El Gestor de Máquinas Virtuales provee una interfaz gráfica para administrar "
-"máquinas virtuales para KVM, Xen y LXC. Inicie, detenga, agregue o remueva "
-"dispositivos virtuales, acceda a una consola gráfica o serial, visualice "
-"estadísticas de uso de recursos de las MVs existentes en máquinas locales o "
-"remotas. Utiliza libvirt como API de la herramienta de gestión."
 
-#: data/virt-manager.appdata.xml.in:20
-msgid "Main manager window"
-msgstr "Ventana principal del gestor"
-
-#: data/virt-manager.appdata.xml.in:24
-msgid "Virtual machine configuration screen"
-msgstr "Pantalla de configuración de la máquina virtual"
-
-#: data/virt-manager.appdata.xml.in:28
-msgid "Graphical console connection for a virtual machine"
-msgstr "Conexión gráfica de consola para una máquina virtual"
-
-#: data/virt-manager.appdata.xml.in:36
-msgid "virtualization"
-msgstr "virtualización"
-
-#: data/virt-manager.appdata.xml.in:37
-msgid "libvirt"
-msgstr "libvirt"
-
-#: data/virt-manager.appdata.xml.in:38
-msgid "qemu"
-msgstr "qemu"
-
-#: data/virt-manager.appdata.xml.in:39
-msgid "kvm"
-msgstr "kvm"
-
-#: data/virt-manager.desktop.in:3
+#: data/io.github.l3337.virt-manager.desktop.in:3
 msgid "Virtual machine viewer/manager"
 msgstr "Gestor/visualizador de máquinas virtuales"
 
-#: data/virt-manager.desktop.in:4
-msgid "Manage virtual machines"
+#: data/io.github.l3337.virt-manager.desktop.in:4
+#, fuzzy
+#| msgid "Manage virtual machines"
+msgid "Alpha build: manage virtual machines"
 msgstr "Gestione máquinas virtuales"
 
-#: data/virt-manager.desktop.in:10
-msgid "virtualization;libvirt;vm;vmm;qemu;xen;lxc;kvm;"
+#: data/io.github.l3337.virt-manager.desktop.in:10
+#, fuzzy
+#| msgid "virtualization;libvirt;vm;vmm;qemu;xen;lxc;kvm;"
+msgid ""
+"virtualization;libvirt;vm;vmm;qemu;xen;lxc;kvm;virt-manager;virtmanager;"
 msgstr "virtualización;libvirt;mv;vm;vmm;qemu;xen;lxc;kvm;"
 
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:8
+msgid "L3337"
+msgstr ""
+
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:10
+#, fuzzy
+#| msgid "Graphically manage KVM, Xen, or LXC via libvirt"
+msgid "Alpha build: graphically manage KVM, Xen, or LXC via libvirt"
+msgstr "Administrar gráficamente KVM, Xen, o LXC vía libvirt"
+
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:12
+msgid ""
+"L3337 virt-manager is an alpha fork of Virtual Machine Manager. It provides "
+"a graphical tool for administering virtual machines for KVM, Xen, and LXC. "
+"Start, stop, add or remove virtual devices, connect to a graphical or serial "
+"console, and see resource usage statistics for existing VMs on local or "
+"remote machines. Uses libvirt as the backend management API."
+msgstr ""
+
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:23
+msgid "Main manager window"
+msgstr "Ventana principal del gestor"
+
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:27
+msgid "Virtual machine configuration screen"
+msgstr "Pantalla de configuración de la máquina virtual"
+
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:31
+msgid "Graphical console connection for a virtual machine"
+msgstr "Conexión gráfica de consola para una máquina virtual"
+
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:38
+msgid "virtualization"
+msgstr "virtualización"
+
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:39
+msgid "libvirt"
+msgstr "libvirt"
+
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:40
+msgid "qemu"
+msgstr "qemu"
+
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:41
+msgid "kvm"
+msgstr "kvm"
+
 #: ui/about.ui:10
-msgid "Copyright (C) 2006-2020 Red Hat Inc."
+#, fuzzy
+#| msgid "Copyright (C) 2006-2020 Red Hat Inc."
+msgid ""
+"Copyright (C) 2006-2020 Red Hat Inc.\n"
+"Copyright (C) 2026-2027 The Authors"
 msgstr "Derechos de autor © 2006-2020 de Red Hat Inc."
 
-#: ui/about.ui:11
+#: ui/about.ui:12
 msgid "Powered by libvirt"
 msgstr "Con tecnología de libvirt"
 
 #. TRANSLATORS: Replace this string with your names, one name per line.
-#: ui/about.ui:18
+#: ui/about.ui:19
 msgid "translator-credits"
 msgstr ""
 "Domingo Becker, 2006, beckerde@hotmail.com\n"
@@ -133,104 +144,106 @@ msgstr ""
 msgid "Add New Virtual Hardware"
 msgstr "Añadir nuevo hardware virtual"
 
-#: ui/addhardware.ui:153
+#: ui/addhardware.ui:154
 msgid "_Device type:"
 msgstr "Tipo de _dispositivo:"
 
-#: ui/addhardware.ui:184
+#: ui/addhardware.ui:185
 msgid "_Bus type:"
 msgstr "Tipo de _bus:"
 
-#: ui/addhardware.ui:261 ui/addhardware.ui:532 ui/addhardware.ui:1214
+#: ui/addhardware.ui:262 ui/addhardware.ui:533 ui/addhardware.ui:1216
 #: ui/createpool.ui:355 ui/fsdetails.ui:87 ui/gfxdetails.ui:107
 #: ui/tpmdetails.ui:49
 msgid "_Type:"
 msgstr "_Tipo:"
 
-#: ui/addhardware.ui:275 ui/addhardware.ui:613 ui/addhardware.ui:999
-#: ui/addhardware.ui:1067 ui/addhardware.ui:1344 ui/tpmdetails.ui:99
+#: ui/addhardware.ui:276 ui/addhardware.ui:614 ui/addhardware.ui:1001
+#: ui/addhardware.ui:1069 ui/addhardware.ui:1346 ui/tpmdetails.ui:99
 msgid "_Model:"
 msgstr "_Modelo:"
 
-#: ui/addhardware.ui:345
+#: ui/addhardware.ui:346
 msgid "ctrl"
 msgstr "ctrl"
 
-#: ui/addhardware.ui:397
+#: ui/addhardware.ui:398
 msgid "aa:bb:cc:dd:ee:ff"
 msgstr "aa:bb:cc:dd:ee:ff"
 
-#: ui/addhardware.ui:421 ui/details.ui:2978
+#: ui/addhardware.ui:422 ui/details.ui:3051
 msgid "_MAC address:"
 msgstr "Dirección _MAC:"
 
-#: ui/addhardware.ui:436 ui/details.ui:2964
+#: ui/addhardware.ui:437 ui/details.ui:3037
 msgid "Device mode_l:"
 msgstr "Mode_lo de dispositivo:"
 
-#: ui/addhardware.ui:673 ui/addhardware.ui:1291
+#: ui/addhardware.ui:674 ui/addhardware.ui:1293
 msgid "Host _Device:"
 msgstr "_Dispositivo anfitrión:"
 
-#: ui/addhardware.ui:715 ui/details.ui:3844
-msgid "Startup Policy:"
+#: ui/addhardware.ui:717 ui/details.ui:3917
+#, fuzzy
+#| msgid "Startup Policy:"
+msgid "_Startup Policy:"
 msgstr "Directiva de arranque:"
 
-#: ui/addhardware.ui:785
+#: ui/addhardware.ui:787
 msgid "_Path:"
 msgstr "Ruta:"
 
-#: ui/addhardware.ui:799
+#: ui/addhardware.ui:801
 msgid "Device _Type:"
 msgstr "_Tipo de dispositivo:"
 
-#: ui/addhardware.ui:825
+#: ui/addhardware.ui:827
 msgid "T_ype:"
 msgstr "Tipo:"
 
-#: ui/addhardware.ui:839 ui/clone.ui:480 ui/createnet.ui:213
+#: ui/addhardware.ui:841 ui/clone.ui:480 ui/createnet.ui:213
 #: ui/createpool.ui:330 ui/createvm.ui:2152 ui/createvol.ui:185
-#: ui/details.ui:218 ui/host.ui:169 ui/snapshotsnew.ui:103
+#: ui/details.ui:227 ui/host.ui:169 ui/snapshotsnew.ui:103
 msgid "_Name:"
 msgstr "_Nombre:"
 
-#: ui/addhardware.ui:876
+#: ui/addhardware.ui:878
 msgid "_Auto socket:"
 msgstr "Socket _automático:"
 
-#: ui/addhardware.ui:904
+#: ui/addhardware.ui:906
 msgid "_Channel:"
 msgstr "_Canal:"
 
-#: ui/addhardware.ui:944
+#: ui/addhardware.ui:946
 msgid "_Share Clipboard:"
 msgstr "Compartir portapapele_s:"
 
-#: ui/addhardware.ui:1080 ui/details.ui:4054
+#: ui/addhardware.ui:1082 ui/details.ui:4071
 msgid "Ac_tion:"
 msgstr "Acción:"
 
-#: ui/addhardware.ui:1172 ui/createnet.ui:139
+#: ui/addhardware.ui:1174 ui/createnet.ui:139
 msgid "_Mode:"
 msgstr "_Modo:"
 
-#: ui/addhardware.ui:1325 ui/details.ui:4742
+#: ui/addhardware.ui:1327 ui/details.ui:4784
 msgid "rng"
 msgstr "rng"
 
-#: ui/addhardware.ui:1383 ui/details.ui:4824
+#: ui/addhardware.ui:1385 ui/details.ui:4866
 msgid "panic"
 msgstr "pánico"
 
-#: ui/addhardware.ui:1489 ui/asyncjob.ui:146 ui/clone.ui:26 ui/clone.ui:690
+#: ui/addhardware.ui:1491 ui/asyncjob.ui:146 ui/clone.ui:26 ui/clone.ui:690
 #: ui/connectauth.ui:22 ui/createconn.ui:25 ui/createnet.ui:798
 #: ui/createpool.ui:478 ui/createvm.ui:2400 ui/createvol.ui:462
-#: ui/delete.ui:181 ui/details.ui:4920 ui/hoststorage.ui:154 ui/migrate.ui:638
-#: ui/snapshotsnew.ui:343
+#: ui/delete.ui:182 ui/details.ui:4966 ui/easymode.ui:3508
+#: ui/hoststorage.ui:154 ui/migrate.ui:638 ui/snapshotsnew.ui:343
 msgid "_Cancel"
 msgstr "_Cancelar"
 
-#: ui/addhardware.ui:1504 ui/createnet.ui:813 ui/createpool.ui:493
+#: ui/addhardware.ui:1506 ui/createnet.ui:813 ui/createpool.ui:493
 #: ui/createvm.ui:2446 ui/createvol.ui:477 ui/snapshotsnew.ui:358
 msgid "_Finish"
 msgstr "_Finalizar"
@@ -295,8 +308,7 @@ msgstr "Espere unos momentos..."
 msgid "Processing..."
 msgstr "Procesando..."
 
-#: ui/asyncjob.ui:188 ui/vmwindow.ui:132 ui/xmleditor.ui:26
-#: virtManager/manager.py:295
+#: ui/asyncjob.ui:188 ui/xmleditor.ui:26 virtManager/manager.py:318
 msgid "_Details"
 msgstr "_Detalles"
 
@@ -348,7 +360,7 @@ msgstr "<span size='large'>Clonar máquina virtual</span>"
 msgid "Original VM:"
 msgstr "MV original:"
 
-#: ui/clone.ui:434
+#: ui/clone.ui:434 ui/easymode.ui:550
 msgid "Connection:"
 msgstr "Conexión:"
 
@@ -380,7 +392,7 @@ msgstr "C_lonar"
 msgid "<b>The console is currently unavailable</b>"
 msgstr "<b>La consola no está actualmente disponible</b>"
 
-#: ui/console.ui:57 virtManager/addhardware.py:252
+#: ui/console.ui:57 virtManager/addhardware.py:257
 msgid "Serial"
 msgstr "Serial"
 
@@ -556,11 +568,11 @@ msgstr "Explo_rar"
 msgid "Bro_wse"
 msgstr "Explorar"
 
-#: ui/createvm.ui:19
+#: ui/createvm.ui:19 ui/easymode.ui:63
 msgid "New VM"
 msgstr "Nueva MV"
 
-#: ui/createvm.ui:66
+#: ui/createvm.ui:66 ui/easymode.ui:103
 msgid "<span size='large'>Create a new virtual machine</span>"
 msgstr "<span size='large'>Crear una nueva máquina virtual</span>"
 
@@ -632,8 +644,9 @@ msgstr "Tipo de _virtualización:"
 msgid "Architecture options"
 msgstr "Opciones de la arquitectura"
 
-#: ui/createvm.ui:748 virtManager/details/details.py:682
-#: virtManager/manager.py:321 virtManager/oslist.py:70
+#: ui/createvm.ui:748 virtManager/details/details.py:727
+#: virtManager/easymode.py:1267 virtManager/manager.py:344
+#: virtManager/oslist.py:70
 msgid "Name"
 msgstr "Nombre"
 
@@ -645,7 +658,7 @@ msgstr "Elija el medio de instalación _ISO o CDROM:"
 msgid "Bro_wse..."
 msgstr "Explorar..."
 
-#: ui/createvm.ui:837
+#: ui/createvm.ui:837 virtManager/easymode.py:1268
 msgid "ISO"
 msgstr "ISO"
 
@@ -740,11 +753,11 @@ msgstr ""
 msgid "Do not verify TLS certificates of registry"
 msgstr "No verificar certificados TLS del registro"
 
-#: ui/createvm.ui:1495
+#: ui/createvm.ui:1495 ui/easymode.ui:1067
 msgid "Username:"
 msgstr "Nombre de usuario:"
 
-#: ui/createvm.ui:1506
+#: ui/createvm.ui:1506 ui/easymode.ui:1091
 msgid "Password:"
 msgstr "Contraseña:"
 
@@ -792,7 +805,8 @@ msgstr "C_PUs:"
 msgid "(Insert host mem)"
 msgstr "(Insertar memoria del anfitrión)"
 
-#: ui/createvm.ui:1987 virtManager/details/details.py:2342
+#: ui/createvm.ui:1987 virtManager/details/details.py:2419
+#: virtManager/easymode.py:1280
 msgid "Memory"
 msgstr "Memoria"
 
@@ -801,7 +815,7 @@ msgid "_Enable storage for this virtual machine"
 msgstr "Habilitar almac_enamiento para esta máquina virtual"
 
 #: ui/createvm.ui:2040 virtManager/addhardware.py:228
-#: virtManager/addhardware.py:1006 virtManager/clone.py:279
+#: virtManager/addhardware.py:1020 virtManager/clone.py:279
 msgid "Storage"
 msgstr "Almacenamiento"
 
@@ -809,7 +823,7 @@ msgstr "Almacenamiento"
 msgid "Ready to begin the installation"
 msgstr "Listo para iniciar la instalación"
 
-#: ui/createvm.ui:2119
+#: ui/createvm.ui:2119 ui/easymode.ui:3426
 msgid "C_ustomize configuration before install"
 msgstr "Personalizar config_uración antes de instalar"
 
@@ -817,15 +831,15 @@ msgstr "Personalizar config_uración antes de instalar"
 msgid "Install:"
 msgstr "Instalar:"
 
-#: ui/createvm.ui:2200
+#: ui/createvm.ui:2200 ui/easymode.ui:2641
 msgid "Memory:"
 msgstr "Memoria:"
 
-#: ui/createvm.ui:2217
+#: ui/createvm.ui:2217 ui/easymode.ui:2707
 msgid "CPUs:"
 msgstr "CPUs:"
 
-#: ui/createvm.ui:2251
+#: ui/createvm.ui:2251 ui/easymode.ui:361
 msgid "OS:"
 msgstr "SO:"
 
@@ -837,11 +851,11 @@ msgstr "Selección de _red"
 msgid "Finish"
 msgstr "Finalizar"
 
-#: ui/createvm.ui:2415
+#: ui/createvm.ui:2415 ui/easymode.ui:3534
 msgid "_Back"
 msgstr "_Atrás"
 
-#: ui/createvm.ui:2431
+#: ui/createvm.ui:2431 ui/easymode.ui:3549
 msgid "_Forward"
 msgstr "Siguiente"
 
@@ -867,7 +881,7 @@ msgstr "<b>Cuota del volumen de almacenamiento</b>"
 msgid "1.0"
 msgstr "1.0"
 
-#: ui/createvol.ui:308
+#: ui/createvol.ui:308 ui/easymode.ui:2851
 msgid "GiB"
 msgstr "GiB"
 
@@ -887,7 +901,7 @@ msgstr "Ru_ta:"
 msgid "_Backing store"
 msgstr "Almacenamiento de respaldo"
 
-#: ui/delete.ui:9 virtManager/delete.py:294
+#: ui/delete.ui:9 virtManager/delete.py:300
 msgid "Delete Virtual Machine"
 msgstr "Borrar la máquina virtual"
 
@@ -903,7 +917,7 @@ msgstr ""
 msgid "Delete _associated storage files"
 msgstr "Eliminar los archivos de almacenamiento _asociados"
 
-#: ui/delete.ui:196 ui/manager.ui:110 virtManager/vmmenu.py:97
+#: ui/delete.ui:197 ui/manager.ui:118 virtManager/vmmenu.py:98
 msgid "_Delete"
 msgstr "Eliminar"
 
@@ -911,425 +925,821 @@ msgstr "Eliminar"
 msgid "A_dd Hardware"
 msgstr "Aña_dir hardware"
 
-#: ui/details.ui:194 ui/snapshotsnew.ui:164
+#: ui/details.ui:203 ui/snapshotsnew.ui:164
 msgid "Status:"
 msgstr "Estado:"
 
-#: ui/details.ui:206
+#: ui/details.ui:215
 msgid "UUID:"
 msgstr "UUID:"
 
-#: ui/details.ui:257
+#: ui/details.ui:266
 msgid "T_itle:"
 msgstr "T_ítulo:"
 
-#: ui/details.ui:288
+#: ui/details.ui:297
 msgid "Shut down"
 msgstr "Apagar"
 
-#: ui/details.ui:320
+#: ui/details.ui:329
 msgid "D_escription:"
 msgstr "D_escripción:"
 
-#: ui/details.ui:364
+#: ui/details.ui:373
 msgid "<b>Basic Details</b>"
 msgstr "<b>Detalles Básicos</b>"
 
-#: ui/details.ui:400
+#: ui/details.ui:409
 msgid "Hypervisor:"
 msgstr "Hipervisor:"
 
-#: ui/details.ui:412
+#: ui/details.ui:421
 msgid "Architecture:"
 msgstr "Arquitectura:"
 
-#: ui/details.ui:463
+#: ui/details.ui:472
 msgid "Emulator:"
 msgstr "Emulador:"
 
-#: ui/details.ui:475
+#: ui/details.ui:484
 msgid "Machine _Type: "
 msgstr "_Tipo de máquina: "
 
-#: ui/details.ui:488
+#: ui/details.ui:497
 msgid "Chipse_t:"
 msgstr "Chipse_t:"
 
-#: ui/details.ui:503
+#: ui/details.ui:512
 msgid "Firm_ware:"
 msgstr "Firm_ware:"
 
-#: ui/details.ui:663
+#: ui/details.ui:672
 msgid "<b>Hypervisor Details</b>"
 msgstr "<b>Detalles del hipervisor</b>"
 
-#: ui/details.ui:767
+#: ui/details.ui:776
 msgid "<b>Operating Sys_tem</b>"
 msgstr "<b>Sis_tema operativo</b>"
 
-#: ui/details.ui:824
+#: ui/details.ui:833
 msgid "<b>Applications</b>"
 msgstr "<b>Aplicaciones</b>"
 
-#: ui/details.ui:887
+#: ui/details.ui:896
 msgid "Refresh"
 msgstr "Actualizar"
 
-#: ui/details.ui:998 ui/host.ui:263
+#: ui/details.ui:996 ui/details.ui:1081 ui/details.ui:1167 ui/details.ui:1253
+msgid "Enable"
+msgstr ""
+
+#: ui/details.ui:1023 ui/host.ui:263
 msgid "<b>CPU usage</b>"
 msgstr "<b>Uso de CPU</b>"
 
-#: ui/details.ui:1067 ui/host.ui:321
+#: ui/details.ui:1108 ui/host.ui:321
 msgid "<b>Memory usage</b>"
 msgstr "<b>Uso de memoria</b>"
 
-#: ui/details.ui:1115
+#: ui/details.ui:1156
 msgid "0 KiBytes/s 0 KiBytes/s"
 msgstr "0 KiBytes/s 0 KiBytes/s"
 
-#: ui/details.ui:1137
+#: ui/details.ui:1194
 msgid "<b>Disk I/O</b>"
 msgstr "<b>E/S de disco</b>"
 
-#: ui/details.ui:1207
+#: ui/details.ui:1280
 msgid "<b>Network I/O</b>"
 msgstr "<b>E/S de red</b>"
 
-#: ui/details.ui:1299
+#: ui/details.ui:1372
 msgid "Logical host CPUs:"
 msgstr "CPUs lógicas del anfitrión:"
 
-#: ui/details.ui:1312
+#: ui/details.ui:1385
 msgid "vCPU a_llocation:"
 msgstr "Asignación de vCPU:"
 
-#: ui/details.ui:1329
+#: ui/details.ui:1402
 msgid "2"
 msgstr "2"
 
-#: ui/details.ui:1370
+#: ui/details.ui:1443
 msgid "<small>Overcommitting vCPUs can hurt performance</small>"
 msgstr ""
 "<small>Destinar CPUs virtuales en exceso puede dañar el desempeño</small>"
 
-#: ui/details.ui:1406
+#: ui/details.ui:1479
 msgid "<b>CPUs</b>"
 msgstr "<b>CPUs</b>"
 
-#: ui/details.ui:1443 ui/details.ui:3422 ui/details.ui:3933 ui/details.ui:4069
-#: ui/details.ui:4228
+#: ui/details.ui:1516 ui/details.ui:3495 ui/details.ui:4086 ui/details.ui:4245
 msgid "M_odel:"
 msgstr "M_odelo:"
 
-#: ui/details.ui:1454 virtManager/details/details.py:1894
+#: ui/details.ui:1527 virtManager/details/details.py:1959
 msgid "Copy host CP_U configuration"
 msgstr "Copiar configuración de la CP_U del anfitrión"
 
-#: ui/details.ui:1495
+#: ui/details.ui:1568
 msgid "Enable available CPU security flaw mitigations"
 msgstr ""
 "Activar las mitigaciones de fallos de seguridad disponibles para la CPU"
 
-#: ui/details.ui:1521
+#: ui/details.ui:1594
 msgid "<b>Configu_ration</b>"
 msgstr "<b>Configu_ración</b>"
 
-#: ui/details.ui:1551
+#: ui/details.ui:1624
 msgid "Manuall_y set CPU topology"
 msgstr "Establecer manualmente la topología de la CPU"
 
-#: ui/details.ui:1579
+#: ui/details.ui:1652
 msgid "Thread_s:"
 msgstr "Hilo_s:"
 
-#: ui/details.ui:1593
+#: ui/details.ui:1666
 msgid "Cor_es:"
 msgstr "Núcleos:"
 
-#: ui/details.ui:1607
+#: ui/details.ui:1680
 msgid "Socke_ts:"
 msgstr "Socke_ts:"
 
-#: ui/details.ui:1623 ui/details.ui:1641 ui/details.ui:1659
+#: ui/details.ui:1696 ui/details.ui:1714 ui/details.ui:1732
 msgid "1"
 msgstr "1"
 
-#: ui/details.ui:1698
+#: ui/details.ui:1771
 msgid "<b>To_pology</b>"
 msgstr "<b>To_pología</b>"
 
-#: ui/details.ui:1763
+#: ui/details.ui:1836
 msgid "Current a_llocation:"
 msgstr "Asignación actual:"
 
-#: ui/details.ui:1778
+#: ui/details.ui:1851
 msgid "Ma_ximum allocation:"
 msgstr "Asignación má_xima:"
 
-#: ui/details.ui:1793
+#: ui/details.ui:1866
 msgid "Total host memory:"
 msgstr "Memoria total del anfitrión:"
 
-#: ui/details.ui:1826 ui/details.ui:1875
+#: ui/details.ui:1899 ui/details.ui:1948
 msgid "50"
 msgstr "50"
 
-#: ui/details.ui:1850 ui/details.ui:1899 ui/fsdetails.ui:177
+#: ui/details.ui:1923 ui/details.ui:1972 ui/easymode.ui:2671
+#: ui/fsdetails.ui:177
 msgid "MiB"
 msgstr "MiB"
 
-#: ui/details.ui:1915
+#: ui/details.ui:1988
 msgid "Enable shared _memory"
 msgstr "Habilitar _memoria compartida"
 
-#: ui/details.ui:1945
+#: ui/details.ui:2018
 msgid "<b>Memory</b>"
 msgstr "<b>Memoria</b>"
 
-#: ui/details.ui:1997
+#: ui/details.ui:2070
 msgid "Start virt_ual machine on host boot up"
 msgstr "Iniciar la máquina virt_ual cuando arranque el anfitrión"
 
-#: ui/details.ui:2018
+#: ui/details.ui:2091
 msgid "<b>Autostart</b>"
 msgstr "<b>Autoiniciar</b>"
 
-#: ui/details.ui:2065
+#: ui/details.ui:2138
 msgid "Init _path:"
 msgstr "Ruta del init:"
 
-#: ui/details.ui:2079
+#: ui/details.ui:2152
 msgid "Init ar_gs:"
 msgstr "Ar_gumentos del init:"
 
-#: ui/details.ui:2113
+#: ui/details.ui:2186
 msgid "<b>Container init</b>"
 msgstr "<b>Init del contenedor</b>"
 
-#: ui/details.ui:2143
+#: ui/details.ui:2216
 msgid "Ena_ble direct kernel boot"
 msgstr "Ha_bilitar arranque directo del kernel"
 
-#: ui/details.ui:2176
+#: ui/details.ui:2249
 msgid "Ke_rnel path:"
 msgstr "Ruta del ke_rnel:"
 
-#: ui/details.ui:2192
+#: ui/details.ui:2265
 msgid "_Initrd path:"
 msgstr "Ruta de _initrd:"
 
-#: ui/details.ui:2223 ui/details.ui:2268 ui/details.ui:2359
+#: ui/details.ui:2296 ui/details.ui:2341 ui/details.ui:2432
 msgid "Browse"
 msgstr "Explorar"
 
-#: ui/details.ui:2298
+#: ui/details.ui:2371
 msgid "Kernel ar_gs:"
 msgstr "Ar_gumentos del kernel:"
 
-#: ui/details.ui:2328
+#: ui/details.ui:2401
 msgid "D_TB path:"
 msgstr "Ruta de D_TB:"
 
-#: ui/details.ui:2421
+#: ui/details.ui:2494
 msgid "<b>Dir_ect kernel boot</b>"
 msgstr "<b>Arranque dir_ecto del kernel</b>"
 
-#: ui/details.ui:2452
+#: ui/details.ui:2525
 msgid "Enable boot me_nu"
 msgstr "Habilitar me_nú de arranque"
 
-#: ui/details.ui:2589
+#: ui/details.ui:2662
 msgid "<b>Boot device order</b>"
 msgstr "<b>Orden de los dispositivos de arranque</b>"
 
-#: ui/details.ui:2657
+#: ui/details.ui:2730
 msgid "Storage size:"
 msgstr "Tamaño del almacenamiento:"
 
-#: ui/details.ui:2681
+#: ui/details.ui:2754
 msgid "Source _path:"
 msgstr "Ruta de origen:"
 
-#: ui/details.ui:2749
+#: ui/details.ui:2822
 msgid "_Browse"
 msgstr "Examinar"
 
-#: ui/details.ui:2780 ui/details.ui:3523
+#: ui/details.ui:2853 ui/details.ui:3596
 msgid "Device type:"
 msgstr "Tipo de dispositivo:"
 
-#: ui/details.ui:2793
+#: ui/details.ui:2866
 msgid "Disk b_us:"
 msgstr "B_us de disco:"
 
-#: ui/details.ui:2830
+#: ui/details.ui:2903
 msgid "disk-bus-label"
 msgstr "disk-bus-label"
 
-#: ui/details.ui:2878
+#: ui/details.ui:2951
 msgid "<b>Virtual Disk</b>"
 msgstr "<b>Disco virtual</b>"
 
-#: ui/details.ui:3082
+#: ui/details.ui:3155
 msgid "Link _state:"
 msgstr "E_stado de la conexión:"
 
-#: ui/details.ui:3093
+#: ui/details.ui:3166
 msgid "active"
 msgstr "activa"
 
-#: ui/details.ui:3115 ui/hoststorage.ui:429 ui/snapshots.ui:216
+#: ui/details.ui:3188 ui/hoststorage.ui:429 ui/snapshots.ui:216
 msgid "label"
 msgstr "etiqueta"
 
-#: ui/details.ui:3157
+#: ui/details.ui:3230
 msgid "I_P address:"
 msgstr "Dirección I_P:"
 
-#: ui/details.ui:3179
+#: ui/details.ui:3252
 msgid "<b>Virtual Network Interface</b>"
 msgstr "<b>Interfaz de red virtual</b>"
 
-#: ui/details.ui:3242 ui/details.ui:4181 ui/details.ui:4503 ui/details.ui:4679
+#: ui/details.ui:3315 ui/details.ui:4198 ui/details.ui:4545 ui/details.ui:4721
 msgid "Type:"
 msgstr "Tipo:"
 
-#: ui/details.ui:3255
+#: ui/details.ui:3328
 msgid "Mode:"
 msgstr "Modo:"
 
-#: ui/details.ui:3301
+#: ui/details.ui:3374
 msgid "<b>Virtual Input Device</b>"
 msgstr "<b>Dispositivo de entrada virtual</b>"
 
-#: ui/details.ui:3461
+#: ui/details.ui:3534
 msgid "<b>Sound Device</b>"
 msgstr "<b>Dispositivo de sonido</b>"
 
-#: ui/details.ui:3535
+#: ui/details.ui:3608
 msgid "label506"
 msgstr "label506"
 
-#: ui/details.ui:3548 ui/details.ui:3586
+#: ui/details.ui:3621 ui/details.ui:3659
 msgid "label508"
 msgstr "label508"
 
-#: ui/details.ui:3599 ui/details.ui:3612
+#: ui/details.ui:3672 ui/details.ui:3685
 msgid "label507"
 msgstr "label507"
 
-#: ui/details.ui:3637
+#: ui/details.ui:3710
 msgid "Source host:"
 msgstr "Equipo de origen:"
 
-#: ui/details.ui:3649
+#: ui/details.ui:3722
 msgid "Bind host:"
 msgstr "Equipo de enlace:"
 
-#: ui/details.ui:3661
+#: ui/details.ui:3734
 msgid "Target type:"
 msgstr "Tipo de destino:"
 
-#: ui/details.ui:3673
+#: ui/details.ui:3746
 msgid "Target name:"
 msgstr "Nombre del destino:"
 
-#: ui/details.ui:3685 ui/hostnets.ui:175 ui/hoststorage.ui:391
+#: ui/details.ui:3758 ui/hostnets.ui:175 ui/hoststorage.ui:391
 msgid "State:"
 msgstr "Estado:"
 
-#: ui/details.ui:3697
+#: ui/details.ui:3770
 msgid "Clipboard:"
 msgstr "Portapapeles:"
 
-#: ui/details.ui:3709
+#: ui/details.ui:3782
 msgid "Source path:"
 msgstr "Ruta de origen:"
 
-#: ui/details.ui:3729
+#: ui/details.ui:3802
 msgid "<b>insert type</b>"
 msgstr "<b>insertar tipo</b>"
 
-#: ui/details.ui:3790 ui/hostnets.ui:163
+#: ui/details.ui:3863 ui/hostnets.ui:163
 msgid "Device:"
 msgstr "Dispositivo:"
 
-#: ui/details.ui:3816
+#: ui/details.ui:3889
 msgid "ROM _BAR:"
 msgstr "ROM _BAR (registros de dirección base):"
 
-#: ui/details.ui:3964
-msgid "_3D acceleration:"
-msgstr "Aceleración _3D:"
-
-#: ui/details.ui:3992
+#: ui/details.ui:4009
 msgid "<b>Video</b>"
 msgstr "<b>Video</b>"
 
-#: ui/details.ui:4244
+#: ui/details.ui:4259
+#, fuzzy
+#| msgid "Seria_l:"
+msgid "Serial:"
+msgstr "Seria_l:"
+
+#: ui/details.ui:4286
 msgid "Devices:"
 msgstr "Dispositivos:"
 
-#: ui/details.ui:4300
+#: ui/details.ui:4342
 msgid "<b>Controller</b>"
 msgstr "<b>Controlador</b>"
 
-#: ui/details.ui:4346
+#: ui/details.ui:4388
 msgid "<b>Filesystem</b>"
 msgstr "<b>Sistema de archivos</b>"
 
-#: ui/details.ui:4401 ui/migrate.ui:390
+#: ui/details.ui:4443 ui/migrate.ui:390
 msgid "M_ode:"
 msgstr "M_odo:"
 
-#: ui/details.ui:4446
+#: ui/details.ui:4488
 msgid "<b>Smartcard Device</b>"
 msgstr "<b>Dispositivo de tarjeta inteligente</b>"
 
-#: ui/details.ui:4515
+#: ui/details.ui:4557
 msgid "Address:"
 msgstr "Dirección:"
 
-#: ui/details.ui:4527
+#: ui/details.ui:4569
 msgid "foo:12"
 msgstr "foo: 12"
 
-#: ui/details.ui:4559
+#: ui/details.ui:4601
 msgid "<b>Redirected device</b>"
 msgstr "<b>Dispositivo redirigido</b>"
 
-#: ui/details.ui:4611
+#: ui/details.ui:4653
 msgid "<b>TPM Device</b>"
 msgstr "<b>Dispositivo TPM</b>"
 
-#: ui/details.ui:4704
+#: ui/details.ui:4746
 msgid "Host Device:"
 msgstr "Dispositivo del anfitrión:"
 
-#: ui/details.ui:4724
+#: ui/details.ui:4766
 msgid "<b>Random Number Generator</b>"
 msgstr "<b>Generador de números aleatorios</b>"
 
-#: ui/details.ui:4774
+#: ui/details.ui:4816
 msgid "Model:"
 msgstr "Modelo:"
 
-#: ui/details.ui:4786
+#: ui/details.ui:4828
 msgid "panic-model"
 msgstr "panic-model"
 
-#: ui/details.ui:4806
+#: ui/details.ui:4848
 msgid "<b>Panic Notifier</b>"
 msgstr "<b>Notificador de pánico</b>"
 
-#: ui/details.ui:4899
+#: ui/details.ui:4945
 msgid "_Remove"
 msgstr "Quita_r"
 
-#: ui/details.ui:4940 ui/hostnets.ui:652 ui/hoststorage.ui:186
+#: ui/details.ui:4986 ui/hostnets.ui:652 ui/hoststorage.ui:186
 #: ui/snapshots.ui:499
 msgid "_Apply"
 msgstr "_Aplicar"
+
+#: ui/easymode.ui:119
+msgid "Easy Mode"
+msgstr ""
+
+#: ui/easymode.ui:219
+msgid "Operating system"
+msgstr ""
+
+#: ui/easymode.ui:237 ui/easymode.ui:1675 ui/easymode.ui:2255
+#: ui/easymode.ui:2936 ui/easymode.ui:3194
+msgid "Open the Easy Mode guide"
+msgstr ""
+
+#: ui/easymode.ui:262 ui/easymode.ui:772 ui/easymode.ui:1498
+#: ui/easymode.ui:1700 ui/easymode.ui:2053 ui/easymode.ui:2280
+#: ui/easymode.ui:2961 ui/easymode.ui:3219
+msgid "Learn more"
+msgstr ""
+
+#: ui/easymode.ui:297
+msgid "ISO:"
+msgstr ""
+
+#: ui/easymode.ui:324
+msgid "Browse..."
+msgstr "Navegar..."
+
+#: ui/easymode.ui:343
+msgid "I will install the OS later"
+msgstr ""
+
+#: ui/easymode.ui:382 virtManager/easymode.py:403
+msgid "Choose an ISO to detect the operating system"
+msgstr ""
+
+#: ui/easymode.ui:411
+msgid ""
+"Easy Mode can create Linux virtual machines, and Windows 10 or Windows 11 "
+"virtual machines."
+msgstr ""
+
+#: ui/easymode.ui:436
+msgid ""
+"This shortcut supports Linux, Windows 10, and Windows 11. Continue in "
+"Advanced Mode to install this operating system."
+msgstr ""
+
+#: ui/easymode.ui:446
+msgid "Continue in Advanced Mode"
+msgstr ""
+
+#: ui/easymode.ui:496
+#, fuzzy
+#| msgid "_Virtual machine"
+msgid "Virtual machine"
+msgstr "Máquina _virtual"
+
+#: ui/easymode.ui:525 ui/hostnets.ui:214 ui/hoststorage.ui:367
+msgid "Name:"
+msgstr "Nombre:"
+
+#: ui/easymode.ui:538
+msgid "Filled in from the operating system if left empty"
+msgstr ""
+
+#: ui/easymode.ui:605
+msgid "Need more options?"
+msgstr ""
+
+#: ui/easymode.ui:635
+msgid ""
+"Use Advanced Mode for a network install, an existing disk, older Windows, or "
+"other custom hardware. Easy Mode keeps the name and ISO you already chose."
+msgstr ""
+
+#: ui/easymode.ui:649
+msgid "Advanced Mode"
+msgstr ""
+
+#: ui/easymode.ui:728 virtManager/easymode.py:807 virtManager/easymode.py:1288
+#: virtManager/easymode.py:1293 virtManager/easymode.py:1306
+msgid "Windows install"
+msgstr ""
+
+#: ui/easymode.ui:747
+msgid "Open the Windows Easy Mode guide"
+msgstr ""
+
+#: ui/easymode.ui:798
+msgid "Install Windows automatically"
+msgstr ""
+
+#: ui/easymode.ui:818
+msgid ""
+"Easy Mode can answer the Windows installer for you, load the virtio disk "
+"drivers, and install the guest tools after the first sign-in. Leave this on "
+"unless you want to click through Windows Setup yourself."
+msgstr ""
+
+#: ui/easymode.ui:836
+msgid ""
+"Windows Setup will still get the virtio disk drivers, so the installer can "
+"see the virtual disk. You will click through the rest of Setup yourself."
+msgstr ""
+
+#: ui/easymode.ui:883
+msgid "Edition and product key"
+msgstr ""
+
+#: ui/easymode.ui:912
+msgid "Edition:"
+msgstr ""
+
+#: ui/easymode.ui:927 virtManager/easymode.py:1295
+msgid "Home"
+msgstr ""
+
+#: ui/easymode.ui:928 virtManager/easymode.py:1295
+msgid "Pro"
+msgstr ""
+
+#: ui/easymode.ui:941
+msgid "Product key:"
+msgstr ""
+
+#: ui/easymode.ui:959
+msgid "XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"
+msgstr ""
+
+#: ui/easymode.ui:968
+msgid "Use a generic install key"
+msgstr ""
+
+#: ui/easymode.ui:997
+msgid ""
+"A generic install key lets Windows Setup continue. It does not activate "
+"Windows. You still need a real license to activate."
+msgstr ""
+
+#: ui/easymode.ui:1038
+msgid "Local account"
+msgstr ""
+
+#: ui/easymode.ui:1105
+msgid "Optional"
+msgstr ""
+
+#: ui/easymode.ui:1120
+msgid "I will create the account during Windows setup"
+msgstr ""
+
+#: ui/easymode.ui:1139
+msgid ""
+"By default Easy Mode creates a local administrator account. The password can "
+"be empty. Turn on the checkbox above if you want to create the account "
+"yourself during Windows setup."
+msgstr ""
+
+#: ui/easymode.ui:1218
+msgid "How will you use this VM?"
+msgstr ""
+
+#: ui/easymode.ui:1259 virtManager/easymode.py:1273
+msgid "Desktop"
+msgstr ""
+
+#: ui/easymode.ui:1277
+msgid "Web, office, and everyday apps. The desktop needs 3D."
+msgstr ""
+
+#: ui/easymode.ui:1322 virtManager/easymode.py:1274
+msgid "Gaming or 3D apps"
+msgstr ""
+
+#: ui/easymode.ui:1340
+msgid "Games need 3D and a mouse that can look around."
+msgstr ""
+
+#: ui/easymode.ui:1385 virtManager/easymode.py:1275
+msgid "Server or text install"
+msgstr ""
+
+#: ui/easymode.ui:1403
+msgid "No graphical desktop. Virtio 2D is enough."
+msgstr ""
+
+#: ui/easymode.ui:1455
+msgid "Games folder"
+msgstr ""
+
+#: ui/easymode.ui:1473
+msgid "Open the games folder guide"
+msgstr ""
+
+#: ui/easymode.ui:1524
+msgid "Store downloaded games in a folder on this computer"
+msgstr ""
+
+#: ui/easymode.ui:1544
+msgid ""
+"The folder below is on this computer. The VM can use that same folder at /"
+"mnt/games after you mount it. Games saved there stay on this computer, so "
+"the VM disk can stay smaller. After Linux is installed, mount the folder in "
+"the VM and choose /mnt/games in Steam or another launcher."
+msgstr ""
+
+#: ui/easymode.ui:1575 ui/easymode.ui:3017
+msgid "Change folder..."
+msgstr ""
+
+#: ui/easymode.ui:1656 virtManager/addhardware.py:243
+#: virtManager/addhardware.py:1028 virtManager/easymode.py:1318
+msgid "Graphics"
+msgstr "Gráficos"
+
+#: ui/easymode.ui:1746 virtManager/easymode.py:1234
+msgid "VirGL"
+msgstr ""
+
+#: ui/easymode.ui:1764
+msgid "OpenGL only. Best default for a Linux desktop."
+msgstr ""
+
+#: ui/easymode.ui:1810 virtManager/easymode.py:1235 virtManager/vmmenu.py:279
+msgid "Venus"
+msgstr ""
+
+#: ui/easymode.ui:1828
+msgid ""
+"OpenGL and Vulkan. Can run some games better. Experimental, and this "
+"computer may need extra setup."
+msgstr ""
+
+#: ui/easymode.ui:1875
+msgid ""
+"Venus can make another running VM lose its picture. If that happens, shut "
+"that VM completely off and start it again. Restarting inside the VM is not "
+"enough."
+msgstr ""
+
+#: ui/easymode.ui:1915 virtManager/easymode.py:1236
+#: virtManager/easymode.py:1257
+msgid "Virtio 2D"
+msgstr ""
+
+#: ui/easymode.ui:1933
+msgid "Use this for a server, or if 3D does not work."
+msgstr ""
+
+#: ui/easymode.ui:2009 virtManager/addhardware.py:606
+#: virtManager/details/details.py:189 virtManager/easymode.py:1319
+msgid "Mouse"
+msgstr "Mouse"
+
+#: ui/easymode.ui:2028
+msgid "Open the gaming guide"
+msgstr ""
+
+#: ui/easymode.ui:2098 virtManager/easymode.py:1238
+#: virtManager/easymode.py:1259
+msgid "Desktop mouse"
+msgstr ""
+
+#: ui/easymode.ui:2116
+msgid "The pointer moves in and out of the VM like a normal window."
+msgstr ""
+
+#: ui/easymode.ui:2160 virtManager/easymode.py:1240
+#: virtManager/easymode.py:1261
+msgid "Game mouse"
+msgstr ""
+
+#: ui/easymode.ui:2178
+msgid ""
+"Smooth desktop pointer, plus a relative mouse for games. Use Capture Mouse, "
+"then left-CTRL+left-ALT to release."
+msgstr ""
+
+#: ui/easymode.ui:2236 virtManager/easymode.py:1320
+msgid "Window"
+msgstr ""
+
+#: ui/easymode.ui:2325
+msgid "Make the VM screen follow the window size"
+msgstr ""
+
+#: ui/easymode.ui:2343
+msgid "The guest changes its resolution when you resize the window."
+msgstr ""
+
+#: ui/easymode.ui:2387
+msgid "Keep the VM screen size and scale it to fit the window"
+msgstr ""
+
+#: ui/easymode.ui:2405
+msgid "The guest resolution stays the same and the picture is scaled."
+msgstr ""
+
+#: ui/easymode.ui:2434
+msgid ""
+"Automatic resizing depends on the desktop inside the VM, not only the Linux "
+"distribution. GNOME, KDE, and Cinnamon usually follow the window. XFCE, "
+"MATE, and some other desktops often do not. If the picture stays small, keep "
+"the VM screen size and scale it instead."
+msgstr ""
+
+#: ui/easymode.ui:2467
+msgid "Display and input"
+msgstr ""
+
+#: ui/easymode.ui:2576
+msgid "Resources"
+msgstr ""
+
+#: ui/easymode.ui:2600
+msgid ""
+"Memory and processors follow the use you chose and this computer's "
+"resources. You can change them."
+msgstr ""
+
+#: ui/easymode.ui:2618
+msgid ""
+"Windows Easy Mode uses Virtio 2D, a desktop mouse, and a screen that can "
+"follow the window after the guest tools are installed. You can change "
+"memory, processors, and disk size. Graphics can be changed later in the VM "
+"details."
+msgstr ""
+
+#: ui/easymode.ui:2791
+msgid "Prefer at most one processor for each host core."
+msgstr ""
+
+#: ui/easymode.ui:2820
+#, fuzzy
+#| msgid "Disk"
+msgid "Disk:"
+msgstr "Disco"
+
+#: ui/easymode.ui:2864
+msgid "A new disk image will be created."
+msgstr ""
+
+#: ui/easymode.ui:2918
+msgid "Storage location"
+msgstr ""
+
+#: ui/easymode.ui:2990
+msgid "VM files will be stored in:"
+msgstr ""
+
+#: ui/easymode.ui:3059 virtManager/easymode.py:671
+msgid "The disk file path will be shown here."
+msgstr ""
+
+#: ui/easymode.ui:3095
+msgid ""
+"This folder is on the system disk, which may be small. Choose a folder on a "
+"larger disk if you plan to keep several VMs."
+msgstr ""
+
+#: ui/easymode.ui:3176
+msgid "Summary"
+msgstr ""
+
+#: ui/easymode.ui:3284
+msgid "After Linux is installed"
+msgstr ""
+
+#: ui/easymode.ui:3308
+msgid "Mount the games folder inside the VM at /mnt/games:"
+msgstr ""
+
+#: ui/easymode.ui:3346
+msgid "To mount it at every VM start, add this line to /etc/fstab in the VM:"
+msgstr ""
+
+#: ui/easymode.ui:3406
+msgid "Before installing"
+msgstr ""
+
+#: ui/easymode.ui:3445
+msgid ""
+"Turn on the checkbox above if you want to change extra hardware before the "
+"install starts. The same customize window is used as Advanced Mode."
+msgstr ""
+
+#: ui/easymode.ui:3566
+msgid "_Create"
+msgstr ""
 
 #: ui/fsdetails.ui:30
 msgid "E_xport filesystem as readonly mount"
@@ -1351,6 +1761,45 @@ msgstr "_Formato:"
 msgid "blah foo warning message"
 msgstr "mensaje de advertencia blah foo"
 
+#: ui/fsdetails.ui:307
+msgid "_Sandbox:"
+msgstr ""
+
+#: ui/fsdetails.ui:341
+msgid ""
+"Namespace and chroot keep the guest inside the shared directory. Symlinks "
+"that point outside that directory will not open. Use a bind mount if the "
+"guest needs another host path."
+msgstr ""
+
+#: ui/fsdetails.ui:359
+msgid "_Extended attributes:"
+msgstr ""
+
+#: ui/fsdetails.ui:390
+msgid "Advanced virtiofs options"
+msgstr ""
+
+#: ui/fsdetails.ui:404
+msgid "_Cache:"
+msgstr ""
+
+#: ui/fsdetails.ui:436
+msgid "virtiofsd _path:"
+msgstr ""
+
+#: ui/fsdetails.ui:449 virtManager/addhardware.py:744
+#: virtManager/addhardware.py:778 virtManager/addhardware.py:855
+#: virtManager/addhardware.py:864 virtManager/addhardware.py:910
+#: virtManager/addhardware.py:937 virtManager/device/addstorage.py:98
+#: virtManager/device/addstorage.py:104 virtManager/device/fsdetails.py:95
+#: virtManager/device/fsdetails.py:132 virtManager/device/fsdetails.py:141
+#: virtManager/device/fsdetails.py:150 virtManager/device/gfxdetails.py:106
+#: virtManager/device/tpmdetails.py:77 virtManager/device/tpmdetails.py:88
+#: virtManager/preferences.py:197
+msgid "Hypervisor default"
+msgstr "Por defecto del hipervisor"
+
 #: ui/gfxdetails.ui:75
 msgid "Show passwor_d"
 msgstr "Mostrar contraseña"
@@ -1368,7 +1817,7 @@ msgid "_Port:"
 msgstr "_Puerto:"
 
 #: ui/gfxdetails.ui:168 ui/vsockdetails.ui:39
-#: virtManager/device/gfxdetails.py:204
+#: virtManager/device/gfxdetails.py:203
 msgid "A_uto"
 msgstr "A_utomático"
 
@@ -1395,11 +1844,17 @@ msgid "OpenGL only works with 'Listen type' value 'none'"
 msgstr ""
 "OpenGL solo funciona con el valor 'Tipo de escucha' definido en 'ninguno'"
 
-#: ui/host.ui:27 ui/manager.ui:26 ui/vmwindow.ui:25
+#: ui/gfxdetails.ui:421
+msgid ""
+"3D driver options are on the Video page under Advanced. OpenGL on this "
+"display is still required for Spice 3D."
+msgstr ""
+
+#: ui/host.ui:27
 msgid "_File"
 msgstr "_Archivo"
 
-#: ui/host.ui:36 ui/vmwindow.ui:34
+#: ui/host.ui:36 ui/vmwindow.ui:67
 msgid "_View Manager"
 msgstr "_Ver gestor"
 
@@ -1434,10 +1889,6 @@ msgstr "A_utoiniciar:"
 #: ui/hostnets.ui:201
 msgid "Domain:"
 msgstr "Dominio:"
-
-#: ui/hostnets.ui:214 ui/hoststorage.ui:367
-msgid "Name:"
-msgstr "Nombre:"
 
 #: ui/hostnets.ui:287 ui/hostnets.ui:403
 msgid "Network:"
@@ -1536,116 +1987,114 @@ msgstr "Refrescar lista de volúmenes"
 msgid "Delete volume"
 msgstr "Borrar volumen"
 
-#: ui/manager.ui:35
-msgid "_Add Connection..."
-msgstr "_Añadir conexión..."
-
-#: ui/manager.ui:44
-msgid "_New Virtual Machine"
-msgstr "_Nueva máquina virtual"
-
-#: ui/manager.ui:59 ui/preferences.ui:1013 ui/vmwindow.ui:49
-msgid "_Close"
-msgstr "_Cerrar"
-
-#: ui/manager.ui:69 ui/vmwindow.ui:59
-msgid "_Quit"
-msgstr "_Salir"
-
-#: ui/manager.ui:83
+#: ui/manager.ui:56
 msgid "_Edit"
 msgstr "_Editar"
 
-#: ui/manager.ui:92
-msgid "_Connection Details"
-msgstr "Detalles de la _conexión"
-
-#: ui/manager.ui:101
-msgid "_Virtual Machine Details"
-msgstr "Detalles de la máquina _virtual"
-
-#: ui/manager.ui:125
+#: ui/manager.ui:65
 msgid "_Preferences"
 msgstr "_Preferencias"
 
-#: ui/manager.ui:138 ui/vmwindow.ui:112
-msgid "_View"
-msgstr "_Vista"
+#: ui/manager.ui:78
+#, fuzzy
+#| msgid "Host"
+msgid "_Host"
+msgstr "Anfitrión"
 
-#: ui/manager.ui:147
-msgid "_Graph"
-msgstr "_Gráfico"
+#: ui/manager.ui:87
+msgid "_Add Connection..."
+msgstr "_Añadir conexión..."
 
-#: ui/manager.ui:157
+#: ui/manager.ui:96
+msgid "_Connection Details"
+msgstr "Detalles de la _conexión"
+
+#: ui/manager.ui:109
+#, fuzzy
+#| msgid "Virtual Machine"
+msgid "_Virtual Machine"
+msgstr "Máquina virtual"
+
+#: ui/manager.ui:131
+msgid "_Meters"
+msgstr ""
+
+#: ui/manager.ui:140
 msgid "_Guest CPU Usage"
 msgstr "Uso de CPU del huésped"
 
-#: ui/manager.ui:167
+#: ui/manager.ui:150
 msgid "_Host CPU Usage"
 msgstr "Uso de CPU del anfitrión"
 
-#: ui/manager.ui:176
+#: ui/manager.ui:159
 msgid "_Memory Usage"
 msgstr "Uso de _memoria"
 
-#: ui/manager.ui:185
+#: ui/manager.ui:168
 msgid "_Disk I/O"
 msgstr "E/S de _disco"
 
-#: ui/manager.ui:195
+#: ui/manager.ui:178
 msgid "_Network I/O"
 msgstr "E/S de red"
 
-#: ui/manager.ui:213
+#: ui/manager.ui:192
 msgid "_Help"
 msgstr "Ayuda"
 
-#: ui/manager.ui:222
+#: ui/manager.ui:201
 msgid "_About"
 msgstr "_Acerca de"
 
-#: ui/manager.ui:253
+#: ui/manager.ui:236
 msgid "Create a new virtual machine"
 msgstr "Crear una nueva máquina virtual"
 
-#: ui/manager.ui:254
+#: ui/manager.ui:237
 msgid "New"
 msgstr "Nueva"
 
-#: ui/manager.ui:279
+#: ui/manager.ui:258
 msgid "Show the virtual machine console and details"
 msgstr "Mostar detalles y consola de la máquina virtual"
 
-#: ui/manager.ui:281 virtManager/storagebrowse.py:32 virtManager/vmmenu.py:101
+#: ui/manager.ui:259 virtManager/storagebrowse.py:32 virtManager/vmmenu.py:102
 msgid "_Open"
 msgstr "Abrir"
 
-#: ui/manager.ui:296 ui/vmwindow.ui:339
-msgid "Power on the virtual machine"
-msgstr "Iniciar la máquina virtual"
+#: ui/manager.ui:290 ui/vmwindow.ui:428 virtManager/manager.py:776
+#: virtManager/vmwindow.py:1643
+msgid "Start the virtual machine"
+msgstr ""
 
-#: ui/manager.ui:297 virtManager/manager.py:752 virtManager/vmmenu.py:88
-#: virtManager/vmwindow.py:370
-msgid "_Run"
-msgstr "Ejecuta_r"
+#: ui/manager.ui:291 ui/vmwindow.ui:429 virtManager/manager.py:775
+#, fuzzy
+#| msgid "Start:"
+msgid "Start"
+msgstr "Inicio:"
 
-#: ui/manager.ui:312 ui/vmwindow.ui:354 virtManager/manager.py:789
-#: virtManager/vmwindow.py:410
+#: ui/manager.ui:309 virtManager/manager.py:810 virtManager/vmwindow.py:1657
+#: virtManager/vmwindow.py:1664
 msgid "Pause the virtual machine"
 msgstr "Pausar la máquina virtual"
 
-#: ui/manager.ui:313 virtManager/vmmenu.py:89
+#: ui/manager.ui:310 virtManager/manager.py:809 virtManager/vmmenu.py:90
+#: virtManager/vmwindow.py:1655 virtManager/vmwindow.py:1662
 msgid "_Pause"
 msgstr "_Pausar"
 
-#: ui/manager.ui:328 ui/vmwindow.ui:369
+#: ui/manager.ui:335
 msgid "Shut down the virtual machine"
 msgstr "Apagar la máquina virtual"
 
-#: ui/manager.ui:329 ui/vmwindow.ui:370 virtManager/vmmenu.py:58
-#: virtManager/vmmenu.py:91
+#: ui/manager.ui:336 virtManager/vmmenu.py:59 virtManager/vmmenu.py:92
 msgid "_Shut Down"
 msgstr "Apagar"
+
+#: ui/manager.ui:353
+msgid "More power options"
+msgstr ""
 
 #: ui/migrate.ui:14
 msgid "Migrate the virtual machine"
@@ -1896,23 +2345,23 @@ msgstr "<b>Configuración predeterminada para nuevas MVs</b>"
 msgid "N_ew VM"
 msgstr "Nu_eva MV"
 
-#: ui/preferences.ui:603
+#: ui/preferences.ui:609
 msgid "Graphical console _scaling:"
 msgstr "E_scalado de consola gráfica:"
 
-#: ui/preferences.ui:621
+#: ui/preferences.ui:627
 msgid "Gr_ab keys:"
 msgstr "C_apturar teclado:"
 
-#: ui/preferences.ui:636
+#: ui/preferences.ui:642
 msgid "Not supported"
 msgstr "No admitido"
 
-#: ui/preferences.ui:664
+#: ui/preferences.ui:670
 msgid "Change..."
 msgstr "Modificar..."
 
-#: ui/preferences.ui:681
+#: ui/preferences.ui:687
 msgid ""
 "Change guest resolution when the guest window size is changed. Only works "
 "with properly configured guest using spice and the desktop agent."
@@ -1921,15 +2370,15 @@ msgstr ""
 "cambie. Solo funciona con huéspedes configurados apropiadamente, que usen "
 "spice y el agente de escritorio."
 
-#: ui/preferences.ui:683
+#: ui/preferences.ui:689
 msgid "_Resize guest with window:"
 msgstr "_Redimensionar huésped con la ventana:"
 
-#: ui/preferences.ui:709
+#: ui/preferences.ui:715
 msgid "SPICE _USB Redirection:"
 msgstr "Redirección _USB SPICE:"
 
-#: ui/preferences.ui:733
+#: ui/preferences.ui:739
 msgid ""
 "If disabled, the VM window will not automatically connect to the running VM "
 "graphical console."
@@ -1937,49 +2386,65 @@ msgstr ""
 "Si se desactiva, la ventana de la MV no se conectará automáticamente a la "
 "consola gráfica de la MV en ejecución."
 
-#: ui/preferences.ui:735
+#: ui/preferences.ui:741
 msgid "Console autoconnec_t:"
 msgstr "Au_toconectar consola:"
 
-#: ui/preferences.ui:763
+#: ui/preferences.ui:769
 msgid "<b>Graphical Consoles</b>"
 msgstr "<b>Consolas gráficas</b>"
 
-#: ui/preferences.ui:781
+#: ui/preferences.ui:804
+msgid "Toolbar _position:"
+msgstr ""
+
+#: ui/preferences.ui:829
+msgid "Show _words on the side toolbar"
+msgstr ""
+
+#: ui/preferences.ui:862
+msgid "<b>VM Window Controls</b>"
+msgstr ""
+
+#: ui/preferences.ui:887
 msgid "Conso_le"
 msgstr "Conso_la"
 
-#: ui/preferences.ui:809
+#: ui/preferences.ui:915
 msgid "_Force Poweroff:"
 msgstr "_Forzar apagado:"
 
-#: ui/preferences.ui:836
+#: ui/preferences.ui:942
 msgid "Poweroff/_Reboot/Save:"
 msgstr "_Apagar/Reiniciar/Guardar:"
 
-#: ui/preferences.ui:850
+#: ui/preferences.ui:956
 msgid "_Pause:"
 msgstr "_Pausar:"
 
-#: ui/preferences.ui:903
+#: ui/preferences.ui:1009
 msgid "Device re_moval:"
 msgstr "_Quitar dispositivo:"
 
-#: ui/preferences.ui:917
+#: ui/preferences.ui:1023
 msgid "_Unapplied changes:"
 msgstr "_Cambios no aplicados:"
 
-#: ui/preferences.ui:944
+#: ui/preferences.ui:1050
 msgid "_Deleting storage:"
 msgstr "_Eliminar almacenamiento:"
 
-#: ui/preferences.ui:973
+#: ui/preferences.ui:1079
 msgid "<b>Confirmations</b>"
 msgstr "<b>Confirmaciones</b>"
 
-#: ui/preferences.ui:991
+#: ui/preferences.ui:1097
 msgid "Feed_back"
 msgstr "Ad_vertencias"
+
+#: ui/preferences.ui:1119
+msgid "_Close"
+msgstr "_Cerrar"
 
 #: ui/snapshots.ui:80
 msgid "Description:"
@@ -2074,123 +2539,171 @@ msgstr "_Versión:"
 msgid "Adva_nced options"
 msgstr "Opciones ava_nzadas"
 
-#: ui/vmwindow.ui:7
+#: ui/vmwindow.ui:49
 msgid "Virtual Machine"
 msgstr "Máquina virtual"
 
-#: ui/vmwindow.ui:73
-msgid "Virtual _Machine"
-msgstr "_Máquina virtual"
-
-#: ui/vmwindow.ui:89
+#: ui/vmwindow.ui:76
 msgid "_Take Screenshot"
 msgstr "Cap_tura de pantalla"
 
-#: ui/vmwindow.ui:98
+#: ui/vmwindow.ui:85
+msgid "Virtual _Machine"
+msgstr "_Máquina virtual"
+
+#: ui/vmwindow.ui:95 virtManager/vmmenu.py:96
+msgid "Clone..."
+msgstr "Clonar..."
+
+#: ui/vmwindow.ui:103 virtManager/vmmenu.py:97
+msgid "Migrate..."
+msgstr "Migrar..."
+
+#: ui/vmwindow.ui:117
 msgid "Redirect host USB device to virtual machine with SPICE graphics."
 msgstr ""
 "Redirigir un dispositivo USB del anfitrión a la máquina virtual con gráficos "
 "SPICE."
 
-#: ui/vmwindow.ui:99
+#: ui/vmwindow.ui:118
 msgid "_Redirect USB device"
 msgstr "_Redirigir dispositivo USB"
 
-#: ui/vmwindow.ui:121
-msgid "_Console"
-msgstr "_Consola"
+#: ui/vmwindow.ui:131
+msgid "_View"
+msgstr "_Vista"
 
-#: ui/vmwindow.ui:143
-msgid "Sna_pshots"
-msgstr "Instantáneas"
+#: ui/vmwindow.ui:140
+msgid "Resize this window to match the virtual machine's display size."
+msgstr ""
 
-#: ui/vmwindow.ui:160
-msgid "_Fullscreen"
-msgstr "Pantalla completa"
+#: ui/vmwindow.ui:141
+msgid "_Fit window to VM"
+msgstr ""
 
-#: ui/vmwindow.ui:169
-msgid "_Resize to VM"
-msgstr "_Redimensionar a MV"
-
-#: ui/vmwindow.ui:178
-msgid "_Scale Display"
-msgstr "_Escalar monitor"
-
-#: ui/vmwindow.ui:188
-msgid "_Always"
-msgstr "_Siempre"
-
-#: ui/vmwindow.ui:198
-msgid "_Only when Fullscreen"
-msgstr "_Solo en pantalla completa"
-
-#: ui/vmwindow.ui:209
-msgid "_Never"
-msgstr "_Nunca"
-
-#: ui/vmwindow.ui:226
+#: ui/vmwindow.ui:150
 msgid "Auto _resize VM with window"
 msgstr "Auto _redimensionar la MV con la ventana"
 
-#: ui/vmwindow.ui:239
+#: ui/vmwindow.ui:159
+msgid "_Scale Display"
+msgstr "_Escalar monitor"
+
+#: ui/vmwindow.ui:169
+msgid "_Always"
+msgstr "_Siempre"
+
+#: ui/vmwindow.ui:179
+msgid "_Only when Fullscreen"
+msgstr "_Solo en pantalla completa"
+
+#: ui/vmwindow.ui:190
+msgid "_Never"
+msgstr "_Nunca"
+
+#: ui/vmwindow.ui:205
 msgid "Co_nsoles"
 msgstr "Co_nsolas"
 
-#: ui/vmwindow.ui:247
-msgid "_Autoconnect"
-msgstr "_Autoconectar"
+#: ui/vmwindow.ui:217
+msgid "_Global"
+msgstr ""
 
-#: ui/vmwindow.ui:262
-msgid "T_oolbar"
-msgstr "Barra de herramientas"
+#: ui/vmwindow.ui:226
+msgid "Toolbar on _Top"
+msgstr ""
+
+#: ui/vmwindow.ui:236
+msgid "Toolbar on _Left"
+msgstr ""
+
+#: ui/vmwindow.ui:248
+msgid "Toolbar on _Right"
+msgstr ""
+
+#: ui/vmwindow.ui:259
+msgid "Toolbar on _Bottom"
+msgstr ""
 
 #: ui/vmwindow.ui:276
-msgid "Send _Key"
-msgstr "Enviar _tecla"
+msgid "Show _text on the side toolbar buttons"
+msgstr ""
 
-#: ui/vmwindow.ui:299
+#: ui/vmwindow.ui:312
+msgid "Window menu"
+msgstr ""
+
+#: ui/vmwindow.ui:350
 msgid "Show the graphical console"
 msgstr "Mostrar la consola gráfica"
 
-#: ui/vmwindow.ui:300 virtManager/addhardware.py:267
+#: ui/vmwindow.ui:351 virtManager/addhardware.py:272
 msgid "Console"
 msgstr "Consola"
 
-#: ui/vmwindow.ui:314
+#: ui/vmwindow.ui:369
 msgid "Show virtual hardware details"
 msgstr "Mostrar detalles del hardware virtual"
 
-#: ui/vmwindow.ui:315 virtManager/error.py:326
+#: ui/vmwindow.ui:370 virtManager/error.py:388
 msgid "Details"
 msgstr "Detalles"
 
-#: ui/vmwindow.ui:340
-msgid "Run"
-msgstr "Ejecutar"
+#: ui/vmwindow.ui:388 virtManager/vmwindow.py:1549
+msgid "Manage VM snapshots"
+msgstr "Gestionar instantáneas de la MV"
 
-#: ui/vmwindow.ui:355
-msgid "Pause"
-msgstr "Pausar"
-
-#: ui/vmwindow.ui:393
+#: ui/vmwindow.ui:389
 msgid "Snapshots"
 msgstr "Instantáneas"
 
-#: ui/vmwindow.ui:407
-msgid "Switch to fullscreen view"
-msgstr "Cambiar a modo de pantalla completa"
+#: ui/vmwindow.ui:446
+msgid "Power actions for the virtual machine"
+msgstr ""
 
-#: ui/vmwindow.ui:432
+#: ui/vmwindow.ui:447
+msgid "_Power"
+msgstr ""
+
+#: ui/vmwindow.ui:464 virtManager/details/console.py:182
+msgid "Send key combination"
+msgstr "Enviar combinación de teclas"
+
+#: ui/vmwindow.ui:465
+msgid "_Keys"
+msgstr ""
+
+#: ui/vmwindow.ui:487 virtManager/vmwindow.py:562
+msgid "Capture the mouse for games. Press left-CTRL+left-ALT to release."
+msgstr ""
+
+#: ui/vmwindow.ui:488 virtManager/vmwindow.py:554
+msgid "_Capture"
+msgstr ""
+
+#: ui/vmwindow.ui:527
 msgid "Begin Installation"
 msgstr "Iniciar la Instalación"
 
-#: ui/vmwindow.ui:434
+#: ui/vmwindow.ui:528
 msgid "_Begin Installation"
 msgstr "_Iniciar la instalación"
 
-#: ui/vmwindow.ui:448
+#: ui/vmwindow.ui:545
 msgid "_Cancel Installation"
 msgstr "_Cancelar la instalación"
+
+#: ui/vmwindow.ui:587 virtManager/vmwindow.py:782
+msgid "Switch to fullscreen view"
+msgstr "Cambiar a modo de pantalla completa"
+
+#: ui/vmwindow.ui:613
+msgid "Keep toolbar visible"
+msgstr ""
+
+#: ui/vmwindow.ui:642 virtManager/details/console.py:164
+msgid "Minimize window"
+msgstr ""
 
 #: ui/vsockdetails.ui:23
 msgid "Guest C_ID:"
@@ -2213,307 +2726,294 @@ msgstr "_XML"
 msgid "Error launching 'About' dialog: %s"
 msgstr "Error al iniciar el diálogo 'Acerca de': %s"
 
-#: virtManager/addhardware.py:174 virtManager/details/details.py:556
+#: virtManager/addhardware.py:174 virtManager/details/details.py:601
 msgid "Hardware"
 msgstr "Hardware"
 
-#: virtManager/addhardware.py:217 virtManager/createvm.py:506
-#: virtManager/device/addstorage.py:184
+#: virtManager/addhardware.py:217 virtManager/createvm.py:527
+#: virtManager/device/addstorage.py:190
 msgid "Connection does not support storage management."
 msgstr "La conexión no admite gestión de almacenamiento."
 
-#: virtManager/addhardware.py:234 virtManager/addhardware.py:1008
+#: virtManager/addhardware.py:234 virtManager/addhardware.py:1022
 msgid "Controller"
 msgstr "Controlador"
 
-#: virtManager/addhardware.py:235 virtManager/addhardware.py:1010
+#: virtManager/addhardware.py:235 virtManager/addhardware.py:1024
 #: virtManager/createnet.py:332
 msgid "Network"
 msgstr "Red"
 
-#: virtManager/addhardware.py:237 virtManager/addhardware.py:1012
-#: virtManager/details/details.py:191
+#: virtManager/addhardware.py:237 virtManager/addhardware.py:1026
+#: virtManager/details/details.py:192
 msgid "Input"
 msgstr "Entrada"
 
-#: virtManager/addhardware.py:241 virtManager/addhardware.py:249
-#: virtManager/addhardware.py:256 virtManager/addhardware.py:264
-#: virtManager/addhardware.py:273 virtManager/addhardware.py:314
+#: virtManager/addhardware.py:241 virtManager/addhardware.py:245
+#: virtManager/addhardware.py:261 virtManager/addhardware.py:269
+#: virtManager/addhardware.py:278 virtManager/addhardware.py:319
 msgid "Not supported for this guest type."
 msgstr "No se admite para este tipo de huésped."
 
-#: virtManager/addhardware.py:243 virtManager/addhardware.py:1014
-msgid "Graphics"
-msgstr "Gráficos"
+#: virtManager/addhardware.py:248 virtManager/addhardware.py:332
+msgid "Not supported for this hypervisor/libvirt/arch combination."
+msgstr "No se admite para esta combinación de hipervisor/libvirt/arquitectura."
 
-#: virtManager/addhardware.py:245 virtManager/addhardware.py:1016
+#: virtManager/addhardware.py:250 virtManager/addhardware.py:1030
 msgid "Sound"
 msgstr "Sonido"
 
-#: virtManager/addhardware.py:260
+#: virtManager/addhardware.py:265
 msgid "Parallel"
 msgstr "Paralelo"
 
-#: virtManager/addhardware.py:269
+#: virtManager/addhardware.py:274
 msgid "Channel"
 msgstr "Canal"
 
-#: virtManager/addhardware.py:277
+#: virtManager/addhardware.py:282
 msgid "USB Host Device"
 msgstr "Dispositivo USB anfitrión"
 
-#: virtManager/addhardware.py:281 virtManager/addhardware.py:286
-#: virtManager/addhardware.py:299
+#: virtManager/addhardware.py:286 virtManager/addhardware.py:291
+#: virtManager/addhardware.py:304
 msgid "Connection does not support host device enumeration"
 msgstr "La conexión no admite la enumeración de los dispositivos del anfitrión"
 
-#: virtManager/addhardware.py:289
+#: virtManager/addhardware.py:294
 msgid "Not supported for containers"
 msgstr "No admitido para contenedores"
 
-#: virtManager/addhardware.py:291
+#: virtManager/addhardware.py:296
 msgid "PCI Host Device"
 msgstr "Dispositivo PCI del anfitrión"
 
-#: virtManager/addhardware.py:295
+#: virtManager/addhardware.py:300
 msgid "MDEV Host Device"
 msgstr "Dispositivo MDEV del anfitrión"
 
-#: virtManager/addhardware.py:303
+#: virtManager/addhardware.py:308
 msgid "Video"
 msgstr "Video"
 
-#: virtManager/addhardware.py:307
+#: virtManager/addhardware.py:312
 msgid "Libvirt version does not support video devices."
 msgstr "La versión de libvirt no admite dispositivos de video."
 
-#: virtManager/addhardware.py:310 virtManager/details/details.py:253
+#: virtManager/addhardware.py:315 virtManager/details/details.py:256
 #: virtManager/lib/libvirtenummap.py:107
 msgid "Watchdog"
 msgstr "Watchdog"
 
-#: virtManager/addhardware.py:316
+#: virtManager/addhardware.py:321
 msgid "Filesystem"
 msgstr "Sistema de archivos"
 
-#: virtManager/addhardware.py:317 virtManager/addhardware.py:1024
-#: virtManager/details/details.py:251
+#: virtManager/addhardware.py:322 virtManager/addhardware.py:1038
+#: virtManager/details/details.py:254
 msgid "Smartcard"
 msgstr "Tarjeta inteligente"
 
-#: virtManager/addhardware.py:318 virtManager/addhardware.py:1026
+#: virtManager/addhardware.py:323 virtManager/addhardware.py:1040
 msgid "USB Redirection"
 msgstr "Redireccionamiento USB"
 
-#: virtManager/addhardware.py:319 virtManager/addhardware.py:1028
+#: virtManager/addhardware.py:324 virtManager/addhardware.py:1042
+#: virtManager/details/details.py:250
 msgid "TPM"
 msgstr "TPM"
 
-#: virtManager/addhardware.py:320 virtManager/details/details.py:243
+#: virtManager/addhardware.py:325 virtManager/details/details.py:244
 msgid "RNG"
 msgstr "RNG"
 
-#: virtManager/addhardware.py:321 virtManager/addhardware.py:1032
-#: virtManager/details/details.py:250
+#: virtManager/addhardware.py:326 virtManager/addhardware.py:1046
+#: virtManager/details/details.py:253
 msgid "Panic Notifier"
 msgstr "Notificador de pánico"
 
-#: virtManager/addhardware.py:323 virtManager/details/details.py:252
+#: virtManager/addhardware.py:328 virtManager/details/details.py:255
 msgid "VirtIO VSOCK"
 msgstr "VSOCK VirtIO"
 
-#: virtManager/addhardware.py:327
-msgid "Not supported for this hypervisor/libvirt/arch combination."
-msgstr "No se admite para esta combinación de hipervisor/libvirt/arquitectura."
-
-#: virtManager/addhardware.py:392
+#: virtManager/addhardware.py:397 virtManager/vmmenu.py:315
 #, python-format
 msgid "Error changing VM configuration: %s"
 msgstr "Error al modificar la configuración de la MV: %s"
 
-#: virtManager/addhardware.py:416
+#: virtManager/addhardware.py:421
 msgid "These changes will take effect after the next guest shutdown."
 msgstr ""
 "Estos cambios se harán efectivos tras el siguiente apagado del huésped."
 
-#: virtManager/addhardware.py:460
+#: virtManager/addhardware.py:465
 msgid "Pseudo TTY"
 msgstr "Seudo TTY"
 
-#: virtManager/addhardware.py:461
+#: virtManager/addhardware.py:466
 msgid "Output to a file"
 msgstr "Salida a un archivo"
 
-#: virtManager/addhardware.py:462
+#: virtManager/addhardware.py:467
 msgid "TCP net console"
 msgstr "Consola de red TCP"
 
-#: virtManager/addhardware.py:463
+#: virtManager/addhardware.py:468
 msgid "UDP net console"
 msgstr "Consola de red UDP"
 
-#: virtManager/addhardware.py:464
+#: virtManager/addhardware.py:469
 msgid "UNIX socket"
 msgstr "Socket de UNIX"
 
-#: virtManager/addhardware.py:465
+#: virtManager/addhardware.py:470
 msgid "Spice agent"
 msgstr "Agente Spice"
 
-#: virtManager/addhardware.py:466
+#: virtManager/addhardware.py:471
 msgid "Spice port"
 msgstr "Puerto de protocolo Spice"
 
-#: virtManager/addhardware.py:467
+#: virtManager/addhardware.py:472
 msgid "QEMU vdagent"
 msgstr "QEMU vdagent"
 
-#: virtManager/addhardware.py:483 virtManager/addhardware.py:544
+#: virtManager/addhardware.py:489 virtManager/addhardware.py:552
 msgid "IDE"
 msgstr "IDE"
 
-#: virtManager/addhardware.py:484 virtManager/details/details.py:2277
+#: virtManager/addhardware.py:490 virtManager/details/details.py:2354
 msgid "Floppy"
 msgstr "Disquete"
 
-#: virtManager/addhardware.py:485 virtManager/addhardware.py:546
+#: virtManager/addhardware.py:491 virtManager/addhardware.py:553
+msgid "NVMe"
+msgstr ""
+
+#: virtManager/addhardware.py:492 virtManager/addhardware.py:555
 msgid "SCSI"
 msgstr "SCSI"
 
-#: virtManager/addhardware.py:486 virtManager/addhardware.py:545
+#: virtManager/addhardware.py:493 virtManager/addhardware.py:554
 msgid "SATA"
 msgstr "SATA"
 
-#: virtManager/addhardware.py:487
+#: virtManager/addhardware.py:494
 msgid "VirtIO Serial"
 msgstr "Serial VirtIO"
 
-#: virtManager/addhardware.py:488 virtManager/addhardware.py:548
-#: virtManager/addhardware.py:599
+#: virtManager/addhardware.py:495 virtManager/addhardware.py:557
+#: virtManager/addhardware.py:612
 msgid "USB"
 msgstr "USB"
 
-#: virtManager/addhardware.py:489
+#: virtManager/addhardware.py:496
 msgid "PCI"
 msgstr "PCI"
 
-#: virtManager/addhardware.py:490
+#: virtManager/addhardware.py:497
 msgid "CCID"
 msgstr "CCID"
 
-#: virtManager/addhardware.py:491
+#: virtManager/addhardware.py:498
 msgid "xenbus"
 msgstr "xenbus"
 
-#: virtManager/addhardware.py:499 virtManager/addhardware.py:922
+#: virtManager/addhardware.py:506 virtManager/addhardware.py:936
 msgid "VirtIO SCSI"
 msgstr "SCSI VirtIO"
 
-#: virtManager/addhardware.py:502
+#: virtManager/addhardware.py:509
 msgid "PCIe"
 msgstr "PCIe"
 
-#: virtManager/addhardware.py:547
+#: virtManager/addhardware.py:556
 msgid "SD"
 msgstr "SD"
 
-#: virtManager/addhardware.py:549 virtManager/addhardware.py:600
+#: virtManager/addhardware.py:558 virtManager/addhardware.py:613
 msgid "VirtIO"
 msgstr "VirtIO"
 
-#: virtManager/addhardware.py:550 virtManager/addhardware.py:601
+#: virtManager/addhardware.py:559 virtManager/addhardware.py:614
 msgid "Xen"
 msgstr "Xen"
 
-#: virtManager/addhardware.py:557
+#: virtManager/addhardware.py:566
 msgid "Random"
 msgstr "Aleatorio"
 
-#: virtManager/addhardware.py:558
+#: virtManager/addhardware.py:567
 msgid "Entropy Gathering Daemon"
 msgstr "Demonio de recolección de entropía"
 
-#: virtManager/addhardware.py:559
+#: virtManager/addhardware.py:568
 msgid "Builtin RNG"
 msgstr "RNG incorporado"
 
-#: virtManager/addhardware.py:577
+#: virtManager/addhardware.py:590
 msgid "Forcefully reset the guest"
 msgstr "Forzar reinicio del huésped"
 
-#: virtManager/addhardware.py:578
+#: virtManager/addhardware.py:591
 msgid "Gracefully shutdown the guest"
 msgstr "Apagar correctamente el huésped"
 
-#: virtManager/addhardware.py:579
+#: virtManager/addhardware.py:592
 msgid "Forcefully power off the guest"
 msgstr "Forzar apagado del huésped"
 
-#: virtManager/addhardware.py:580
+#: virtManager/addhardware.py:593
 msgid "Pause the guest"
 msgstr "Pausar el huésped"
 
-#: virtManager/addhardware.py:581
+#: virtManager/addhardware.py:594
 msgid "No action"
 msgstr "Ninguna acción"
 
-#: virtManager/addhardware.py:582
+#: virtManager/addhardware.py:595
 msgid "Dump guest memory core"
 msgstr "Volcar la memoria del huésped"
 
-#: virtManager/addhardware.py:589
+#: virtManager/addhardware.py:602
 msgid "EvTouch USB Graphics Tablet"
 msgstr "Tableta gráfica USB EvTouch"
 
-#: virtManager/addhardware.py:592 virtManager/details/details.py:190
+#: virtManager/addhardware.py:605 virtManager/details/details.py:191
 msgid "Keyboard"
 msgstr "Teclado"
 
-#: virtManager/addhardware.py:593 virtManager/details/details.py:188
-msgid "Mouse"
-msgstr "Mouse"
-
-#: virtManager/addhardware.py:594 virtManager/details/details.py:186
+#: virtManager/addhardware.py:607 virtManager/details/details.py:187
 msgid "Tablet"
 msgstr "Tableta"
 
-#: virtManager/addhardware.py:598
+#: virtManager/addhardware.py:611
 msgid "PS/2"
 msgstr "PS/2"
 
 #. translators: Examples: 'USB Mouse', 'PS/2 Keyboard'
-#: virtManager/addhardware.py:607
+#: virtManager/addhardware.py:620
 #, python-format
 msgid "%(input_bus)s %(input_type)s"
 msgstr "%(input_type)s %(input_bus)s"
 
-#: virtManager/addhardware.py:704
+#: virtManager/addhardware.py:718
 msgid "Disk device"
 msgstr "Dispositivo de disco"
 
-#: virtManager/addhardware.py:705
+#: virtManager/addhardware.py:719
 msgid "CDROM device"
 msgstr "Dispositivo CDROM"
 
-#: virtManager/addhardware.py:706
+#: virtManager/addhardware.py:720
 msgid "Floppy device"
 msgstr "Dispositivo de disquete"
 
-#: virtManager/addhardware.py:708
+#: virtManager/addhardware.py:722
 msgid "LUN Passthrough"
 msgstr "Pasarela LUN (nº de unidad lógica no virtualizada/disco físico)"
 
-#: virtManager/addhardware.py:730 virtManager/addhardware.py:764
-#: virtManager/addhardware.py:841 virtManager/addhardware.py:850
-#: virtManager/addhardware.py:896 virtManager/addhardware.py:923
-#: virtManager/device/addstorage.py:98 virtManager/device/addstorage.py:104
-#: virtManager/device/fsdetails.py:87 virtManager/device/gfxdetails.py:105
-#: virtManager/device/tpmdetails.py:77 virtManager/device/tpmdetails.py:88
-#: virtManager/preferences.py:172
-msgid "Hypervisor default"
-msgstr "Por defecto del hipervisor"
-
-#: virtManager/addhardware.py:819
+#: virtManager/addhardware.py:833
 #, python-format
 msgid ""
 "%s is not active in the host system.\n"
@@ -2522,68 +3022,68 @@ msgstr ""
 "%s no está activo en el sistema anfitrión.\n"
 "Por favor, inicie mdev en el sistema anfitrión antes de añadirlo al huésped."
 
-#: virtManager/addhardware.py:828
+#: virtManager/addhardware.py:842
 msgid "No Devices Available"
 msgstr "No existen dispositivos disponibles"
 
-#: virtManager/addhardware.py:885 virtManager/device/tpmdetails.py:73
+#: virtManager/addhardware.py:899 virtManager/device/tpmdetails.py:73
 msgid "Passthrough"
 msgstr "Pasarela"
 
-#: virtManager/addhardware.py:886
+#: virtManager/addhardware.py:900
 msgid "Host"
 msgstr "Anfitrión"
 
-#: virtManager/addhardware.py:891
+#: virtManager/addhardware.py:905
 msgid "Spice channel"
 msgstr "Canal Spice"
 
-#: virtManager/addhardware.py:919
+#: virtManager/addhardware.py:933
 msgid "USB 3"
 msgstr "USB 3"
 
-#: virtManager/addhardware.py:920
+#: virtManager/addhardware.py:934
 msgid "USB 2"
 msgstr "USB 2"
 
-#: virtManager/addhardware.py:1018
+#: virtManager/addhardware.py:1032
 msgid "Video Device"
 msgstr "Dispositivo de video"
 
-#: virtManager/addhardware.py:1020
+#: virtManager/addhardware.py:1034
 msgid "Watchdog Device"
 msgstr "Dispositivo watchdog"
 
-#: virtManager/addhardware.py:1022
+#: virtManager/addhardware.py:1036
 msgid "Filesystem Passthrough"
 msgstr "Pasarela de sistema de archivos"
 
-#: virtManager/addhardware.py:1030
+#: virtManager/addhardware.py:1044
 msgid "Random Number Generator"
 msgstr "Generador de número aleatorio"
 
-#: virtManager/addhardware.py:1034
+#: virtManager/addhardware.py:1048
 msgid "VM Sockets"
 msgstr "Sockets de la MV"
 
-#: virtManager/addhardware.py:1038 virtManager/details/details.py:2054
+#: virtManager/addhardware.py:1052 virtManager/details/details.py:2119
 #, python-format
 msgid "%s Device"
 msgstr "Dispositivo %s"
 
-#: virtManager/addhardware.py:1042
+#: virtManager/addhardware.py:1056
 msgid "PCI Device"
 msgstr "Dispositivo PCI"
 
-#: virtManager/addhardware.py:1044
+#: virtManager/addhardware.py:1058
 msgid "MDEV Device"
 msgstr "Dispositivo MDEV"
 
-#: virtManager/addhardware.py:1045
+#: virtManager/addhardware.py:1059
 msgid "USB Device"
 msgstr "Dispositivo USB"
 
-#: virtManager/addhardware.py:1162
+#: virtManager/addhardware.py:1176
 #, python-format
 msgid ""
 "%s already has a USB controller attached.\n"
@@ -2594,11 +3094,11 @@ msgstr ""
 "No está soportada la adición de más de un controlador USB.\n"
 "Puede cambiar el tipo de controlador USB en la pantalla de detalles de la MV."
 
-#: virtManager/addhardware.py:1256
+#: virtManager/addhardware.py:1270
 msgid "Are you sure you want to add this device?"
 msgstr "¿Realmente desea añadir este dispositivo?"
 
-#: virtManager/addhardware.py:1260
+#: virtManager/addhardware.py:1274
 msgid ""
 "This device could not be attached to the running machine. Would you like to "
 "make the device available after the next guest shutdown?"
@@ -2607,35 +3107,35 @@ msgstr ""
 "hacer que el dispositivo esté disponible tras el siguiente apagado del "
 "huésped?"
 
-#: virtManager/addhardware.py:1287
+#: virtManager/addhardware.py:1301
 #, python-format
 msgid "Unable to add device: %s"
 msgstr "No se pudo agregar el dispositivo: %s"
 
-#: virtManager/addhardware.py:1307
+#: virtManager/addhardware.py:1321
 #, python-format
 msgid "Error validating device parameters: %s"
 msgstr "Error al validar parámetros del dispositivo: %s"
 
-#: virtManager/addhardware.py:1316
+#: virtManager/addhardware.py:1330
 msgid "Creating device"
 msgstr "Creando dispositivo"
 
-#: virtManager/addhardware.py:1317
+#: virtManager/addhardware.py:1331
 msgid "Depending on the device, this may take a few minutes to complete."
 msgstr ""
 "Dependiendo del dispositivo, esto podría tomarse unos minutos para completar."
 
-#: virtManager/addhardware.py:1338
+#: virtManager/addhardware.py:1352
 #, python-format
 msgid "The device is already in use by other guests %s"
 msgstr "El dispositivo ya está en uso por otros huéspedes %s"
 
-#: virtManager/addhardware.py:1339
+#: virtManager/addhardware.py:1353
 msgid "Do you really want to use the device?"
 msgstr "¿Realmente desea usar el dispositivo?"
 
-#: virtManager/addhardware.py:1383
+#: virtManager/addhardware.py:1397
 #, python-format
 msgid "Error building device XML: %s"
 msgstr "Error al construir el XML del dispositivo: %s"
@@ -2781,24 +3281,24 @@ msgstr ""
 "\n"
 "Error de recuperación: %(recovererror)s"
 
-#: virtManager/createconn.py:51
+#: virtManager/createconn.py:54
 #, python-format
 msgid "Error launching connect dialog: %s"
 msgstr "Error al iniciar el diálogo de conexión: %s"
 
-#: virtManager/createconn.py:114
+#: virtManager/createconn.py:117
 msgid "user session"
 msgstr "sesión de usuario"
 
-#: virtManager/createconn.py:120
+#: virtManager/createconn.py:123
 msgid "Custom URI..."
 msgstr "URI personalizada..."
 
-#: virtManager/createconn.py:236
+#: virtManager/createconn.py:241
 msgid "A hostname is required for remote connections."
 msgstr "Es necesario un nombre de equipo para conexiones remotas."
 
-#: virtManager/createconn.py:249
+#: virtManager/createconn.py:254
 msgid "Would you still like to remember this connection?"
 msgstr "¿Aún desea recordar esta conexión?"
 
@@ -2905,32 +3405,33 @@ msgstr "Elija la ruta de origen"
 msgid "Choose target directory"
 msgstr "Elija el directorio de destino"
 
-#: virtManager/createvm.py:66
+#: virtManager/createvm.py:66 virtManager/easymode.py:1282
 #, python-format
 msgid "%.1f GiB"
 msgstr "%.1f GiB"
 
-#: virtManager/createvm.py:70
+#: virtManager/createvm.py:70 virtManager/easymode.py:1280
+#: virtManager/easymode.py:1868
 #, python-format
 msgid "%d MiB"
 msgstr "%d MiB"
 
-#: virtManager/createvm.py:180
+#: virtManager/createvm.py:186 virtManager/easymode.py:217
 #, python-format
 msgid "Error launching create dialog: %s"
 msgstr "Error al lanzar el diálogo de creación: %s"
 
-#: virtManager/createvm.py:301
+#: virtManager/createvm.py:322
 #, python-format
 msgid "Error: %s"
 msgstr "Error: %s"
 
-#: virtManager/createvm.py:306 virtManager/createvm.py:310
+#: virtManager/createvm.py:327 virtManager/createvm.py:331
 #, python-format
 msgid "<span size='small'>Warning: %s</span>"
 msgstr "<span size='small'>Advertencia: %s</span>"
 
-#: virtManager/createvm.py:482
+#: virtManager/createvm.py:503
 #, python-format
 msgid ""
 "Failed to setup UEFI: %s\n"
@@ -2939,30 +3440,30 @@ msgstr ""
 "No se pudo configurar UEFI: %s\n"
 "Las opciones de instalación son limitadas."
 
-#: virtManager/createvm.py:504
+#: virtManager/createvm.py:525
 msgid "Libvirt version does not support remote URL installs."
 msgstr "La versión de libvirt no admite instalaciones de URL remoto."
 
-#: virtManager/createvm.py:510
+#: virtManager/createvm.py:531
 msgid "CDROM/ISO installs not available for paravirt guests."
 msgstr ""
 "Instalaciones desde CDROM/ISO no están disponibles para los huéspedes "
 "paravirt."
 
-#: virtManager/createvm.py:513
+#: virtManager/createvm.py:534
 #, python-format
 msgid "Architecture '%s' is not installable"
 msgstr "La arquitectura '%s' no es instalable"
 
-#: virtManager/createvm.py:525
+#: virtManager/createvm.py:546
 msgid "No install methods available for this connection."
 msgstr "No hay métodos de instalación disponibles para esta conexión."
 
-#: virtManager/createvm.py:553
+#: virtManager/createvm.py:574
 msgid "No hypervisor options were found for this connection."
 msgstr "No se encontraron opciones de hipervisor para esta conexión."
 
-#: virtManager/createvm.py:558
+#: virtManager/createvm.py:579
 msgid ""
 "This usually means that QEMU or KVM is not installed on your machine, or the "
 "KVM kernel modules are not loaded."
@@ -2970,7 +3471,7 @@ msgstr ""
 "Esto suele significar que QEMU o KVM no están instalados en su máquina, o "
 "bien que los módulos del kernel KVM no se han cargado."
 
-#: virtManager/createvm.py:583
+#: virtManager/createvm.py:604
 msgid ""
 "KVM is not available. This may mean the KVM package is not installed, or the "
 "KVM kernel modules are not loaded. Your virtual machines may perform poorly."
@@ -2979,105 +3480,107 @@ msgstr ""
 "instalado o a que los módulos KVM del kernel no están cargados. El "
 "rendimiento de sus máquinas virtuales puede decaer."
 
-#: virtManager/createvm.py:626
+#: virtManager/createvm.py:647
 #, python-format
 msgid "Up to %(maxmem)s available on the host"
 msgstr "Hasta %(maxmem)s disponible(s) en el equipo"
 
-#: virtManager/createvm.py:634
+#: virtManager/createvm.py:655
 #, python-format
 msgid "Up to %(numcpus)d available"
 msgid_plural "Up to %(numcpus)d available"
 msgstr[0] "Hasta %(numcpus)d disponible"
 msgstr[1] "Hasta %(numcpus)d disponibles"
 
-#: virtManager/createvm.py:669
+#: virtManager/createvm.py:690 virtManager/easymode.py:440
+#: virtManager/easymode.py:718 virtManager/easymode.py:744
+#: virtManager/easymode.py:915
 msgid "No active connection to install on."
 msgstr "No existe ninguna conexión activa en donde hacer la instalación."
 
-#: virtManager/createvm.py:921 virtManager/details/details.py:1718
-#: virtManager/device/gfxdetails.py:98
+#: virtManager/createvm.py:942 virtManager/details/details.py:1747
+#: virtManager/device/gfxdetails.py:99
 msgid "None"
 msgstr "Ninguno"
 
-#: virtManager/createvm.py:935
+#: virtManager/createvm.py:956
 msgid "Local CDROM/ISO"
 msgstr "CDROM/ISO local"
 
-#: virtManager/createvm.py:937
+#: virtManager/createvm.py:958
 msgid "URL Install Tree"
 msgstr "URL del árbol de instalación"
 
-#: virtManager/createvm.py:939
+#: virtManager/createvm.py:960
 msgid "Import existing OS image"
 msgstr "Importar imagen de SO existente"
 
-#: virtManager/createvm.py:941
+#: virtManager/createvm.py:962
 msgid "Manual install"
 msgstr "Instalación manual"
 
-#: virtManager/createvm.py:943
+#: virtManager/createvm.py:964
 msgid "Application container"
 msgstr "Contenedor de aplicación"
 
-#: virtManager/createvm.py:945
+#: virtManager/createvm.py:966
 msgid "Operating system container"
 msgstr "Contenedor de sistema operativo"
 
-#: virtManager/createvm.py:947
+#: virtManager/createvm.py:968
 msgid "Virtuozzo container"
 msgstr "Contenedor Virtuozzo"
 
-#: virtManager/createvm.py:1086
+#: virtManager/createvm.py:1107
 msgid "Removing disk images"
 msgstr "Eliminando imágenes de disco"
 
-#: virtManager/createvm.py:1087
+#: virtManager/createvm.py:1108
 msgid "Removing disk images we created for this virtual machine."
 msgstr "Eliminando imágenes de disco que creamos para esta máquina virtual."
 
-#: virtManager/createvm.py:1285
+#: virtManager/createvm.py:1306
 #, python-format
 msgid "Step %(current_page)d of %(max_page)d"
 msgstr "Etapa %(current_page)d de %(max_page)d"
 
-#: virtManager/createvm.py:1295
+#: virtManager/createvm.py:1316
 msgid "Waiting for install media / source"
 msgstr "Esperando al medio de instalación o fuente"
 
-#: virtManager/createvm.py:1365
+#: virtManager/createvm.py:1386
 #, python-format
 msgid "Error populating summary page: %s"
 msgstr "Error al completar la página de resumen: %s"
 
-#: virtManager/createvm.py:1407
+#: virtManager/createvm.py:1428
 #, python-format
 msgid "Uncaught error validating install parameters: %s"
 msgstr "Error no capturado al validar parámetros de instalación: %s"
 
-#: virtManager/createvm.py:1417
+#: virtManager/createvm.py:1438
 msgid "Source URL is required"
 msgstr "Se necesita la URL de la fuente"
 
-#: virtManager/createvm.py:1422
+#: virtManager/createvm.py:1443
 msgid "Please specify password for accessing source registry"
 msgstr "Introduzca la contraseña para acceder al registro de origen"
 
-#: virtManager/createvm.py:1430
+#: virtManager/createvm.py:1451
 #, python-format
 msgid "Destination path is not directory: %s"
 msgstr "La ruta de destino no es un directorio: %s"
 
-#: virtManager/createvm.py:1433
+#: virtManager/createvm.py:1454
 #, python-format
 msgid "No write permissions for directory path: %s"
 msgstr "No hay permisos de escritura para la ruta: %s"
 
-#: virtManager/createvm.py:1440
+#: virtManager/createvm.py:1461
 msgid "OS root directory is not empty"
 msgstr "El directorio raíz del SO no está vacío"
 
-#: virtManager/createvm.py:1442
+#: virtManager/createvm.py:1463
 msgid ""
 "Creating root file system in a non-empty directory might fail due to file "
 "conflicts.\n"
@@ -3087,77 +3590,77 @@ msgstr ""
 "podría fallar por conflictos con los archivos.\n"
 "¿Desea continuar?"
 
-#: virtManager/createvm.py:1463
+#: virtManager/createvm.py:1484
 msgid "An install media selection is required."
 msgstr "Es necesario seleccionar un medio de instalación."
 
-#: virtManager/createvm.py:1471
+#: virtManager/createvm.py:1492
 msgid "An install tree is required."
 msgstr "Es necesario un árbol de instalación."
 
-#: virtManager/createvm.py:1479
+#: virtManager/createvm.py:1500
 msgid "A storage path to import is required."
 msgstr "Debe ser especificada una ruta de almacenamiento que importar."
 
-#: virtManager/createvm.py:1483
+#: virtManager/createvm.py:1504
 msgid "The import path must point to an existing storage."
 msgstr "La ruta de importación debe apuntar a un almacenamiento existente."
 
-#: virtManager/createvm.py:1489
+#: virtManager/createvm.py:1510
 msgid "An application path is required."
 msgstr "Se requiere una ruta de aplicación."
 
-#: virtManager/createvm.py:1494
+#: virtManager/createvm.py:1515
 msgid "An OS directory path is required."
 msgstr "Se requiere una ruta de directorio de SO."
 
-#: virtManager/createvm.py:1507
+#: virtManager/createvm.py:1528
 msgid "A template name is required."
 msgstr "Es necesario ingresar un nombre para la plantilla."
 
-#: virtManager/createvm.py:1510
+#: virtManager/createvm.py:1531
 msgid "You must select an OS."
 msgstr "Debe elegir un SO."
 
-#: virtManager/createvm.py:1540
+#: virtManager/createvm.py:1561
 msgid "Error setting installer parameters."
 msgstr "Error al configurar los parámetros de instalación."
 
-#: virtManager/createvm.py:1548
+#: virtManager/createvm.py:1569
 msgid "Error setting default name."
 msgstr "Error al establecer el nombre predeterminado."
 
-#: virtManager/createvm.py:1643
+#: virtManager/createvm.py:1664
 msgid "Storage parameter error."
 msgstr "Error de parámetro de almacenamiento."
 
-#: virtManager/createvm.py:1664
+#: virtManager/createvm.py:1685
 msgid "Invalid guest name"
 msgstr "Nombre de huésped no válido"
 
-#: virtManager/createvm.py:1750
+#: virtManager/createvm.py:1771
 msgid "Detecting..."
 msgstr "Detectando..."
 
-#: virtManager/createvm.py:1812
+#: virtManager/createvm.py:1833
 msgid "None detected"
 msgstr "No detectada"
 
-#: virtManager/createvm.py:1848
+#: virtManager/createvm.py:1869
 #, python-format
 msgid "Error starting installation: %s"
 msgstr "Error al iniciar la instalación: %s"
 
-#: virtManager/createvm.py:1889
+#: virtManager/createvm.py:1925 virtManager/easymode.py:1843
 #, python-format
 msgid "Unable to complete install: '%s'"
 msgstr "Imposible completar la instalación: '%s'"
 
-#: virtManager/createvm.py:1929
+#: virtManager/createvm.py:1966 virtManager/easymode.py:1557
 msgid "Creating Virtual Machine"
 msgstr "Creando la máquina virtual"
 
-#: virtManager/createvm.py:1931
+#: virtManager/createvm.py:1968
 msgid ""
 "The virtual machine is now being created. Allocation of disk storage and "
 "retrieval of the installation images may take a few minutes to complete."
@@ -3166,17 +3669,21 @@ msgstr ""
 "almacenamiento en disco, y la obtención de las imágenes de instalación "
 "podría demorar unos minutos en completarse."
 
-#: virtManager/createvm.py:1987
+#: virtManager/createvm.py:2011 virtManager/easymode.py:1788
+msgid "Virtual machine creation was cancelled."
+msgstr ""
+
+#: virtManager/createvm.py:2032
 #, python-format
 msgid "VM '%s' didn't show up after expected time."
 msgstr "La MV '%s' no se mostró tras del intervalo esperado."
 
-#: virtManager/createvm.py:2039
+#: virtManager/createvm.py:2084 virtManager/easymode.py:1834
 #, python-format
 msgid "Error continuing install: %s"
 msgstr "Error al continuar con la instalación: %s"
 
-#: virtManager/createvm.py:2055
+#: virtManager/createvm.py:2100
 msgid "Bootstrapping container"
 msgstr "Inicializando el contenedor"
 
@@ -3203,53 +3710,42 @@ msgstr "Creando el volumen de almacenamiento..."
 msgid "Creating the storage volume may take a while..."
 msgstr "La creación del volumen de almacenamiento podría tomar un tiempo..."
 
-#: virtManager/delete.py:149
+#: virtManager/delete.py:156
 msgid "Are you sure you want to delete the storage?"
 msgstr "¿Confirma que desea eliminar el almacenamiento?"
 
-#: virtManager/delete.py:150
-#, python-format
-msgid ""
-"The following paths will be deleted:\n"
-"\n"
-"%s"
-msgstr ""
-"Las siguientes rutas serán borradas:\n"
-"\n"
-"%s"
-
-#: virtManager/delete.py:197
+#: virtManager/delete.py:203
 #, python-format
 msgid "Error deleting virtual machine '%(vm)s': %(error)s"
 msgstr "Error al eliminar la máquina virtual '%(vm)s': %(error)s"
 
-#: virtManager/delete.py:215
+#: virtManager/delete.py:221
 msgid "Additionally, there were errors removing certain storage devices: \n"
 msgstr ""
 "Además, hubo errores al eliminar determinados dispositivos de "
 "almacenamiento: \n"
 
-#: virtManager/delete.py:218
+#: virtManager/delete.py:224
 msgid "Errors encountered while removing certain storage devices."
 msgstr ""
 "Se encontraron errores al quitar determinados dispositivos de almacenamiento."
 
-#: virtManager/delete.py:228
+#: virtManager/delete.py:234
 #, python-format
 msgid "Deleting path '%s'"
 msgstr "Eliminando la ruta '%s'"
 
-#: virtManager/delete.py:291
+#: virtManager/delete.py:297
 #, python-format
 msgid "Error launching delete dialog: %s"
 msgstr "Error al abrir el cuadro de diálogo de borrado: %s"
 
-#: virtManager/delete.py:297
+#: virtManager/delete.py:303
 #, python-format
 msgid "Delete '%(vmname)s'"
 msgstr "Eliminar '%(vmname)s'"
 
-#: virtManager/delete.py:302
+#: virtManager/delete.py:308
 #, python-format
 msgid ""
 "Deleting virtual machine '%s' and selected storage (this may take a while)"
@@ -3257,162 +3753,170 @@ msgstr ""
 "Eliminando la máquina virtual '%s' y el almacenamiento seleccionado (esto "
 "puede tardar un poco)"
 
-#: virtManager/delete.py:307
+#: virtManager/delete.py:313
 #, python-format
 msgid "Deleting virtual machine '%s'"
 msgstr "Eliminando la máquina virtual '%s'"
 
-#: virtManager/delete.py:350
+#: virtManager/delete.py:356
 #, python-format
 msgid "Error Removing Device: %s"
 msgstr "Error al quitar el dispositivo: %s"
 
-#: virtManager/delete.py:364
+#: virtManager/delete.py:370
 msgid "This change will take effect after the next guest shutdown."
 msgstr "Este cambio se hará efectivo tras el siguiente apagado del huésped."
 
-#: virtManager/delete.py:367
+#: virtManager/delete.py:373
 msgid "Storage will not be deleted."
 msgstr "El almacenamiento no será eliminado."
 
-#: virtManager/delete.py:370
+#: virtManager/delete.py:376
 msgid "Device could not be removed from the running machine"
 msgstr "No se pudo desconectar el dispositivo de la máquina en ejecución"
 
-#: virtManager/delete.py:382
+#: virtManager/delete.py:388
 msgid "Remove Disk Device"
 msgstr "Quitar dispositivo de disco"
 
-#: virtManager/delete.py:385
+#: virtManager/delete.py:391
 #, python-format
 msgid "Remove disk device '%(target)s'"
 msgstr "Quitar dispositivo de disco '%(target)s'"
 
-#: virtManager/delete.py:390
+#: virtManager/delete.py:396
 #, python-format
 msgid "Removing disk device '%s' and selected storage (this may take a while)"
 msgstr ""
 "Eliminando dispositivo de disco '%s' y el almacenamiento seleccionado (esto "
 "podría tardar un poco)"
 
-#: virtManager/delete.py:394
+#: virtManager/delete.py:400
 #, python-format
 msgid "Removing disk device '%s'"
 msgstr "Eliminando dispositivo de disco '%s'"
 
-#: virtManager/delete.py:526
+#: virtManager/delete.py:541
 msgid "Target"
 msgstr "Destino"
 
-#: virtManager/delete.py:528
+#: virtManager/delete.py:543
 msgid "Storage Path"
 msgstr "Ruta de almacenamiento"
 
-#: virtManager/delete.py:589
+#: virtManager/delete.py:546 virtManager/hoststorage.py:191
+msgid "Size"
+msgstr "Tamaño"
+
+#: virtManager/delete.py:679
 msgid "Cannot delete iSCSI share."
 msgstr "No se puede eliminar el recurso compartido iSCSI."
 
-#: virtManager/delete.py:591
+#: virtManager/delete.py:681
 msgid "Cannot delete SCSI device."
 msgstr "No se puede eliminar el dispositivo SCSI."
 
-#: virtManager/delete.py:594
+#: virtManager/delete.py:684
 msgid "Cannot delete unmanaged remote storage."
 msgstr "No se puede eliminar el almacenamiento remoto no administrado."
 
-#: virtManager/delete.py:596
+#: virtManager/delete.py:686
 msgid "Path does not exist."
 msgstr "La ruta no existe."
 
-#: virtManager/delete.py:598
+#: virtManager/delete.py:688
 msgid "No write access to parent directory."
 msgstr "Sin permisos de escritura para el directorio padre."
 
-#: virtManager/delete.py:600
+#: virtManager/delete.py:690
 msgid "Cannot delete unmanaged block device."
 msgstr "No se puede eliminar el dispositivo de bloque no administrado."
 
-#: virtManager/delete.py:611
+#: virtManager/delete.py:706
 msgid "Storage is read-only."
 msgstr "El almacenamiento es de solo lectura."
 
-#: virtManager/delete.py:613
+#: virtManager/delete.py:712 virtManager/delete.py:720
 msgid "No write access to path."
 msgstr "Sin acceso de escritura para la ruta."
 
-#: virtManager/delete.py:616
+#: virtManager/delete.py:715
 msgid "Storage is marked as shareable."
 msgstr "El almacenamiento está identificado como posible de ser compartido."
 
-#: virtManager/delete.py:619
+#: virtManager/delete.py:718
 msgid "Storage is a media device."
 msgstr "El almacenamiento es un dispositivo de medios."
 
-#: virtManager/delete.py:627
+#: virtManager/delete.py:728
 msgid "Storage is in use by the following virtual machines"
 msgstr ""
 "El almacenamiento está siendo utilizado por las siguientes máquinas virtuales"
 
-#: virtManager/delete.py:632
+#: virtManager/delete.py:734
 msgid "Failed to check disk usage conflict."
 msgstr "Error al comprobar conflictos de uso de disco."
 
-#: virtManager/details/console.py:155
+#: virtManager/details/console.py:162
+msgid "Minimize"
+msgstr ""
+
+#: virtManager/details/console.py:172
 msgid "Leave Fullscreen"
 msgstr "Salir de pantalla completa"
 
-#: virtManager/details/console.py:157
+#: virtManager/details/console.py:174 virtManager/vmwindow.py:782
 msgid "Leave fullscreen"
 msgstr "Salir de pantalla completa"
 
-#: virtManager/details/console.py:165
-msgid "Send key combination"
-msgstr "Enviar combinación de teclas"
-
-#: virtManager/details/console.py:196
+#: virtManager/details/console.py:240
 #, python-format
 msgid "Cannot display graphical console type '%s'"
 msgstr "No se puede mostrar la consola gráfica del tipo '%s'"
 
-#: virtManager/details/console.py:224
+#: virtManager/details/console.py:268
 #, python-format
 msgid "Text Console %d"
 msgstr "Consola de texto %d"
 
-#: virtManager/details/console.py:226
+#: virtManager/details/console.py:270
 #, python-format
 msgid "Serial %d"
 msgstr "Serie %d"
 
-#: virtManager/details/console.py:232
+#: virtManager/details/console.py:276
 msgid "No text console available"
 msgstr "No hay consola de texto disponible"
 
-#: virtManager/details/console.py:246
+#: virtManager/details/console.py:290
 msgid "Graphical Console"
 msgstr "Consola gráfica"
 
-#: virtManager/details/console.py:258
+#: virtManager/details/console.py:302
 msgid "virt-manager does not support more than one graphical console"
 msgstr "virt-manager no admite más de una consola gráfica"
 
-#: virtManager/details/console.py:263
+#: virtManager/details/console.py:307
 msgid "Graphical console not configured for guest"
 msgstr "Consola gráfica para el huésped no configurada"
 
-#: virtManager/details/console.py:540
+#: virtManager/details/console.py:761 virtManager/lib/libvirtenummap.py:68
+msgid "Paused"
+msgstr "Pausada"
+
+#: virtManager/details/console.py:987
 msgid "Guest has crashed."
 msgstr "El huésped ha fallado."
 
-#: virtManager/details/console.py:542
+#: virtManager/details/console.py:989
 msgid "Guest is not running."
 msgstr "No se está ejecutando el huésped."
 
-#: virtManager/details/console.py:651
+#: virtManager/details/console.py:1106
 msgid "Connecting to graphical console for guest"
 msgstr "Conectando a la consola gráfica para el huésped"
 
-#: virtManager/details/console.py:671
+#: virtManager/details/console.py:1126
 #, python-format
 msgid ""
 "Error connecting to graphical console:\n"
@@ -3421,374 +3925,386 @@ msgstr ""
 "Error al conectar a la consola gráfica:\n"
 "%s"
 
-#: virtManager/details/console.py:724
+#: virtManager/details/console.py:1203
 #, python-format
 msgid "Viewer authentication error: %s"
 msgstr "Error de autenticación del visor: %s"
 
-#: virtManager/details/console.py:746
+#: virtManager/details/console.py:1225
 msgid "USB redirection error"
 msgstr "Error de redireccionamiento de USB"
 
-#: virtManager/details/console.py:755
+#: virtManager/details/console.py:1234
 msgid "Viewer was disconnected."
 msgstr "Se desconectó el visor."
 
-#: virtManager/details/console.py:762
+#: virtManager/details/console.py:1241
 #, python-format
 msgid "SSH tunnel error output: %s"
 msgstr "Error de salida del túnel SSH: %s"
 
-#: virtManager/details/console.py:775
+#: virtManager/details/console.py:1254
 msgid "Viewer is disconnecting."
 msgstr "El visor se está desconectando."
 
-#: virtManager/details/console.py:914
+#: virtManager/details/console.py:1395
 msgid "Viewer window closed."
 msgstr "Ventana del visor cerrada."
 
-#: virtManager/details/console.py:919
+#: virtManager/details/console.py:1400
 #, python-format
-msgid "Press %s to release pointer."
-msgstr "Presione %s para liberar el puntero."
+msgid "Mouse captured. Press %s to release."
+msgstr ""
 
-#: virtManager/details/details.py:159
+#: virtManager/details/details.py:160
 #, python-format
 msgid "Floppy %(index)d"
 msgstr "Disquete %(index)d"
 
-#: virtManager/details/details.py:165
+#: virtManager/details/details.py:166
 #, python-format
 msgid "%(bus)s CDROM %(index)d"
 msgstr "CDROM %(bus)s %(index)d"
 
-#: virtManager/details/details.py:170
+#: virtManager/details/details.py:171
 #, python-format
 msgid "%(bus)s Disk %(index)d"
 msgstr "Disco %(bus)s %(index)d"
 
-#: virtManager/details/details.py:174
+#: virtManager/details/details.py:175
 #, python-format
 msgid "%(bus)s %(device)s %(index)d"
 msgstr "%(device)s %(bus)s %(index)d"
 
-#: virtManager/details/details.py:182
+#: virtManager/details/details.py:183
 #, python-format
 msgid "NIC %(mac)s"
 msgstr "NIC %(mac)s"
 
-#: virtManager/details/details.py:195
+#: virtManager/details/details.py:196
 #, python-format
 msgid "Serial %(num)d"
 msgstr "Serie %(num)d"
 
-#: virtManager/details/details.py:199
+#: virtManager/details/details.py:200
 #, python-format
 msgid "Parallel %(num)d"
 msgstr "Paralelo %(num)d"
 
-#: virtManager/details/details.py:203
+#: virtManager/details/details.py:204
 #, python-format
 msgid "Console %(num)d"
 msgstr "Consola %(num)d"
 
-#: virtManager/details/details.py:211
+#: virtManager/details/details.py:212
 #, python-format
 msgid "Channel (%(name)s)"
 msgstr "Canal (%(name)s)"
 
-#: virtManager/details/details.py:212
+#: virtManager/details/details.py:213
 #, python-format
 msgid "Channel %(type)s"
 msgstr "Canal %(type)s"
 
-#: virtManager/details/details.py:216
+#: virtManager/details/details.py:217
 #, python-format
 msgid "Display %s"
 msgstr "Monitor %s"
 
-#: virtManager/details/details.py:218
+#: virtManager/details/details.py:219
 #, python-format
 msgid "%(bus)s Redirector %(index)d"
 msgstr "Redireccionador %(bus)s %(index)d"
 
-#: virtManager/details/details.py:225
+#: virtManager/details/details.py:226
 #, python-format
 msgid "Sound %s"
 msgstr "Sonido %s"
 
-#: virtManager/details/details.py:227
+#: virtManager/details/details.py:228
 #, python-format
 msgid "Video %s"
 msgstr "Video %s"
 
-#: virtManager/details/details.py:229
+#: virtManager/details/details.py:230
 #, python-format
 msgid "Filesystem %(path)s"
 msgstr "Sistema de archivos %(path)s"
 
-#: virtManager/details/details.py:233
+#: virtManager/details/details.py:234
 #, python-format
 msgid "Controller %(controller)s %(index)s"
 msgstr "Controlador %(controller)s %(index)s"
 
-#: virtManager/details/details.py:237
+#: virtManager/details/details.py:238
 #, python-format
 msgid "Controller %(controller)s"
 msgstr "Controlador %(controller)s"
 
-#: virtManager/details/details.py:242
+#: virtManager/details/details.py:243
 #, python-format
 msgid "RNG %(device)s"
 msgstr "RNG %(device)s"
 
-#: virtManager/details/details.py:246
+#: virtManager/details/details.py:247
 #, python-format
 msgid "TPM %(device)s"
 msgstr "TPM %(device)s"
 
-#: virtManager/details/details.py:247
+#: virtManager/details/details.py:249
 #, python-format
 msgid "TPM v%(version)s"
 msgstr "TPM v%(version)s"
 
-#: virtManager/details/details.py:498
+#: virtManager/details/details.py:512
 msgid "_Add Hardware"
 msgstr "_Añadir hardware"
 
-#: virtManager/details/details.py:506
+#: virtManager/details/details.py:520
 msgid "_Remove Hardware"
 msgstr "_Eliminar hardware"
 
-#: virtManager/details/details.py:626 virtManager/details/details.py:1725
+#: virtManager/details/details.py:565
+msgid "Enable CPU polling"
+msgstr ""
+
+#: virtManager/details/details.py:566
+msgid "Enable memory polling"
+msgstr ""
+
+#: virtManager/details/details.py:567
+msgid "Enable disk polling"
+msgstr ""
+
+#: virtManager/details/details.py:568
+msgid "Enable network polling"
+msgstr ""
+
+#: virtManager/details/details.py:671 virtManager/details/details.py:1754
 msgid "UEFI"
 msgstr "UEFI"
 
-#: virtManager/details/details.py:634
+#: virtManager/details/details.py:679
 msgid "Libvirt or hypervisor does not support UEFI."
 msgstr "Libvirt o el hipervisor no admite UEFI."
 
-#: virtManager/details/details.py:637
+#: virtManager/details/details.py:682
 msgid ""
 "Libvirt did not detect any UEFI/OVMF firmware image installed on the host."
 msgstr ""
 "Libvirt no detectó ninguna imagen de firmware UEFI/OVMF instalada en el "
 "anfitrión."
 
-#: virtManager/details/details.py:683
+#: virtManager/details/details.py:728
 msgid "Version"
 msgstr "Versión"
 
-#: virtManager/details/details.py:745
+#: virtManager/details/details.py:790
 msgid "Application Default"
 msgstr "Predeterminado de la aplicación"
 
-#: virtManager/details/details.py:748
+#: virtManager/details/details.py:793
 msgid "Hypervisor Default"
 msgstr "Predeterminado del hipervisor"
 
-#: virtManager/details/details.py:751
+#: virtManager/details/details.py:796
 msgid "Clear CPU configuration"
 msgstr "Borrar configuración de CPU"
 
-#: virtManager/details/details.py:769
+#: virtManager/details/details.py:814
 msgid "Disk bus:"
 msgstr "Bus de disco:"
 
-#: virtManager/details/details.py:979
+#: virtManager/details/details.py:1020
 #, python-format
 msgid "Error launching hardware dialog: %s"
 msgstr "Error al lanzar diálogo de hardware :%s"
 
-#: virtManager/details/details.py:985
+#: virtManager/details/details.py:1026
 msgid "Are you sure you want to remove this device?"
 msgstr "¿Confirma que desea quitar este dispositivo?"
 
-#: virtManager/details/details.py:1236 virtManager/details/details.py:1717
-#: virtManager/details/details.py:1734 virtManager/details/details.py:1935
+#: virtManager/details/details.py:1268 virtManager/details/details.py:1746
+#: virtManager/details/details.py:1763 virtManager/details/details.py:2000
 #: virtManager/lib/libvirtenummap.py:82
 msgid "Unknown"
 msgstr "Desconocido"
 
-#: virtManager/details/details.py:1317
+#: virtManager/details/details.py:1349
 #, python-format
 msgid "Error applying changes: %s"
 msgstr "Error al aplicar cambios: %s"
 
-#: virtManager/details/details.py:1444
+#: virtManager/details/details.py:1476
 #, python-format
 msgid "Error changing autostart value: %s"
 msgstr "Error al cambiar el valor de autoarranque: %s"
 
-#: virtManager/details/details.py:1460
+#: virtManager/details/details.py:1492
 msgid "Cannot set initrd without specifying a kernel path"
 msgstr "No se puede definir initrd sin especificar una ruta al kernel"
 
-#: virtManager/details/details.py:1463
+#: virtManager/details/details.py:1495
 msgid "Cannot set kernel arguments without specifying a kernel path"
 msgstr ""
 "No se pueden establecer argumentos de kernel sin especificar una ruta al "
 "kernel"
 
-#: virtManager/details/details.py:1470
+#: virtManager/details/details.py:1502
 msgid "An init path must be specified"
 msgstr "Debe especificarse una ruta de init"
 
-#: virtManager/details/details.py:1482 virtManager/device/addstorage.py:271
+#: virtManager/details/details.py:1514 virtManager/device/addstorage.py:277
 #, python-format
 msgid "Disk '%(path)s' is already in use by other guests %(names)s"
 msgstr ""
 "El disco '%(path)s' ya está siendo utilizado por otros huéspedes %(names)s"
 
-#: virtManager/details/details.py:1486 virtManager/device/addstorage.py:275
+#: virtManager/details/details.py:1518 virtManager/device/addstorage.py:281
 msgid "Do you really want to use the disk?"
 msgstr "¿Realmente desea usar el disco?"
 
-#: virtManager/details/details.py:1639
+#: virtManager/details/details.py:1668
 msgid "Remove this device from the virtual machine"
 msgstr "Quitar este dispositivo de la máquina virtual"
 
-#: virtManager/details/details.py:1696
+#: virtManager/details/details.py:1725
 #, python-format
 msgid "Error refreshing hardware page: %s"
 msgstr "Error al actualizar la página de hardware: %s"
 
-#: virtManager/details/details.py:1786
+#: virtManager/details/details.py:1815
 #, python-format
 msgid "%(summary)s ..."
 msgstr "%(summary)s ..."
 
-#: virtManager/details/details.py:1800
+#: virtManager/details/details.py:1829
 #, python-format
 msgid "%(received)d %(units)s read"
 msgstr "%(received)d %(units)s de lectura"
 
-#: virtManager/details/details.py:1800
+#: virtManager/details/details.py:1829
 #, python-format
 msgid "%(transferred)d %(units)s write"
 msgstr "%(transferred)d %(units)s de escritura"
 
-#: virtManager/details/details.py:1806
+#: virtManager/details/details.py:1835
 #, python-format
 msgid "%(received)d %(units)s in"
 msgstr "%(received)d %(units)s de entrada"
 
-#: virtManager/details/details.py:1806
+#: virtManager/details/details.py:1835
 #, python-format
 msgid "%(transferred)d %(units)s out"
 msgstr "%(transferred)d %(units)s de salida"
 
-#: virtManager/details/details.py:1809 virtManager/details/details.py:1810
-#: virtManager/details/details.py:1811 virtManager/details/details.py:1812
-#: virtManager/hostnets.py:203 virtManager/hostnets.py:222
-msgid "Disabled"
-msgstr "Desactivado"
-
-#: virtManager/details/details.py:1820
+#: virtManager/details/details.py:1863
 #, python-format
 msgid "%(current-memory)s of %(total-memory)s"
 msgstr "%(current-memory)s de %(total-memory)s"
 
-#: virtManager/details/details.py:1983
+#: virtManager/details/details.py:2048
 msgid "Absolute Movement"
 msgstr "Movimiento absoluto"
 
-#: virtManager/details/details.py:1985
+#: virtManager/details/details.py:2050
 msgid "Relative Movement"
 msgstr "Movimiento relativo"
 
-#: virtManager/details/details.py:1994 virtManager/details/details.py:2158
-#: virtManager/details/details.py:2160
+#: virtManager/details/details.py:2059 virtManager/details/details.py:2217
+#: virtManager/details/details.py:2219
 msgid "Hypervisor does not support removing this device"
 msgstr "El hipervisor no admite quitar este dispositivo"
 
-#: virtManager/details/details.py:1998
+#: virtManager/details/details.py:2063
 #, python-format
 msgid "%(graphicstype)s Server"
 msgstr "Servidor %(graphicstype)s"
 
-#: virtManager/details/details.py:2046
+#: virtManager/details/details.py:2111
 msgid "Serial Device"
 msgstr "Dispositivo serie"
 
-#: virtManager/details/details.py:2048
+#: virtManager/details/details.py:2113
 msgid "Parallel Device"
 msgstr "Dispositivo paralelo"
 
-#: virtManager/details/details.py:2050
+#: virtManager/details/details.py:2115
 msgid "Console Device"
 msgstr "Dispositivo de consola"
 
-#: virtManager/details/details.py:2052
+#: virtManager/details/details.py:2117
 msgid "Channel Device"
 msgstr "Dispositivo de canal"
 
-#: virtManager/details/details.py:2061
+#: virtManager/details/details.py:2126
 msgid "Primary Console"
 msgstr "Consola principal"
 
-#: virtManager/details/details.py:2095 virtManager/preferences.py:122
+#: virtManager/details/details.py:2160 virtManager/device/fsdetails.py:143
+#: virtManager/preferences.py:134
 msgid "Off"
 msgstr "Apagado"
 
-#: virtManager/details/details.py:2095 virtManager/preferences.py:123
+#: virtManager/details/details.py:2160 virtManager/device/fsdetails.py:142
+#: virtManager/preferences.py:135
 msgid "On"
 msgstr "Encendido"
 
-#: virtManager/details/details.py:2127
+#: virtManager/details/details.py:2192
 #, python-format
 msgid "Physical %s Device"
 msgstr "Dispositivo físico %s"
 
-#: virtManager/details/details.py:2143
+#: virtManager/details/details.py:2202
 msgid "Cannot remove last video device while Graphics/Display is attached."
 msgstr ""
 "No se puede eliminar el último dispositivo de vídeo mientras los Gráficos/"
 "Pantalla estén conectados."
 
-#: virtManager/details/details.py:2167
+#: virtManager/details/details.py:2226
 #, python-format
 msgid "%(device)s on %(address)s"
 msgstr "%(device)s en %(address)s"
 
-#: virtManager/details/details.py:2173 virtManager/details/details.py:2182
+#: virtManager/details/details.py:2232 virtManager/details/details.py:2241
 msgid "Cannot remove controller while devices are attached."
 msgstr ""
 "No se puede quitar el controlador mientras tenga dispositivos conectados."
 
-#: virtManager/details/details.py:2274
+#: virtManager/details/details.py:2341
 msgid "Hard Disk"
 msgstr "Disco duro"
 
-#: virtManager/details/details.py:2275
+#: virtManager/details/details.py:2346
 msgid "CDROM"
 msgstr "CDROM"
 
-#: virtManager/details/details.py:2276
+#: virtManager/details/details.py:2349
 msgid "Network (PXE)"
 msgstr "Red (PXE)"
 
-#: virtManager/details/details.py:2291
+#: virtManager/details/details.py:2368
 msgid "No bootable devices"
 msgstr "No hay dispositivos arrancables"
 
-#: virtManager/details/details.py:2337
+#: virtManager/details/details.py:2414
 msgid "Overview"
 msgstr "Resumen"
 
-#: virtManager/details/details.py:2338
+#: virtManager/details/details.py:2415
 msgid "OS information"
 msgstr "Información del SO"
 
-#: virtManager/details/details.py:2340
+#: virtManager/details/details.py:2417
 msgid "Performance"
 msgstr "Rendimiento"
 
-#: virtManager/details/details.py:2341
+#: virtManager/details/details.py:2418 virtManager/easymode.py:1281
 msgid "CPUs"
 msgstr "CPU"
 
-#: virtManager/details/details.py:2343
+#: virtManager/details/details.py:2420
 msgid "Boot Options"
 msgstr "Opciones de arranque"
 
@@ -4019,7 +4535,7 @@ msgstr ""
 "está configurado para solo escuchar localmente. Para conectarse de forma "
 "remota, necesitará cambiar la dirección de escucha del huésped."
 
-#: virtManager/details/viewers.py:389
+#: virtManager/details/viewers.py:535
 #, python-format
 msgid ""
 "Unable to provide requested credentials to the VNC server.\n"
@@ -4028,16 +4544,16 @@ msgstr ""
 "No fue posible proveerle las credenciales solicitadas al servidor VNC.\n"
 "El tipo de credencial %s no es admitido"
 
-#: virtManager/details/viewers.py:446
+#: virtManager/details/viewers.py:592
 msgid "GTK-VNC viewer is too old"
 msgstr "El visor GTK-VNC es demasiado antiguo"
 
-#: virtManager/details/viewers.py:594
+#: virtManager/details/viewers.py:1164
 #, python-format
 msgid "Encountered SPICE %(error-name)s"
 msgstr "Se encontraron %(error-name)s de SPICE"
 
-#: virtManager/details/viewers.py:741
+#: virtManager/details/viewers.py:1346
 msgid "Guest agent is not available."
 msgstr "El agente del huésped no está disponible."
 
@@ -4047,68 +4563,92 @@ msgid "%s available in the default location"
 msgstr "%s disponible(s) en la ubicación por defecto"
 
 #: virtManager/device/addstorage.py:128
+msgid "The virtual machine may not be allowed to open this file."
+msgstr ""
+
+#: virtManager/device/addstorage.py:129
+msgid "Allow access?"
+msgstr ""
+
+#: virtManager/device/addstorage.py:131
 #, python-format
 msgid "The emulator may not have search permissions for the path '%s'."
 msgstr "El emulador podría no tener permisos de búsqueda para la ruta '%s'."
 
-#: virtManager/device/addstorage.py:129
+#: virtManager/device/addstorage.py:132
 msgid "Do you want to correct this now?"
 msgstr "¿Desea corregirlo ahora?"
 
-#: virtManager/device/addstorage.py:130 virtManager/device/addstorage.py:154
+#: virtManager/device/addstorage.py:136 virtManager/device/addstorage.py:160
 msgid "Don't ask about these directories again."
 msgstr "No volver a preguntar sobre estos directorios."
 
-#: virtManager/device/addstorage.py:144
+#: virtManager/device/addstorage.py:150
 msgid ""
 "Errors were encountered changing permissions for the following directories:"
 msgstr ""
 "Se han encontrado errores al modificar los permisos de los siguientes "
 "directorios:"
 
-#: virtManager/device/addstorage.py:263
+#: virtManager/device/addstorage.py:269
 msgid "A storage path must be specified."
 msgstr "Debe ser especificada una ruta de almacenamiento."
 
-#: virtManager/device/fsdetails.py:140
+#: virtManager/device/fsdetails.py:133
+msgid "Namespace"
+msgstr ""
+
+#: virtManager/device/fsdetails.py:134
+msgid "Chroot"
+msgstr ""
+
+#: virtManager/device/fsdetails.py:151 virtManager/device/gfxdetails.py:115
+msgid "Auto"
+msgstr "Automático"
+
+#: virtManager/device/fsdetails.py:152 virtManager/preferences.py:125
+msgid "Always"
+msgstr "Siempre"
+
+#: virtManager/device/fsdetails.py:153 virtManager/preferences.py:125
+msgid "Never"
+msgstr "Nunca"
+
+#: virtManager/device/fsdetails.py:177
 msgid "Te_mplate:"
 msgstr "Plantilla:"
 
-#: virtManager/device/fsdetails.py:142
+#: virtManager/device/fsdetails.py:179
 msgid "_Source path:"
 msgstr "Ruta de origen:"
 
-#: virtManager/device/fsdetails.py:154
+#: virtManager/device/fsdetails.py:191
 msgid "You may need to 'Enable shared memory' on the 'Memory' screen."
 msgstr ""
 "Puede que necesite 'Habilitar memoria compartida' en la pantalla de "
 "'Memoria'."
 
-#: virtManager/device/gfxdetails.py:89
+#: virtManager/device/gfxdetails.py:90
 msgid "Spice server"
 msgstr "Servidor Spice"
 
-#: virtManager/device/gfxdetails.py:90
+#: virtManager/device/gfxdetails.py:91
 msgid "VNC server"
 msgstr "Servidor VNC"
 
-#: virtManager/device/gfxdetails.py:97
+#: virtManager/device/gfxdetails.py:98
 msgid "Address"
 msgstr "Dirección"
 
-#: virtManager/device/gfxdetails.py:106
+#: virtManager/device/gfxdetails.py:107
 msgid "Localhost only"
 msgstr "Solo servidor local"
 
-#: virtManager/device/gfxdetails.py:107
+#: virtManager/device/gfxdetails.py:108
 msgid "All interfaces"
 msgstr "Todas las interfaces"
 
-#: virtManager/device/gfxdetails.py:114
-msgid "Auto"
-msgstr "Automático"
-
-#: virtManager/device/gfxdetails.py:211
+#: virtManager/device/gfxdetails.py:210
 #, python-format
 msgid "A_uto (Port %(port)d)"
 msgstr "A_utomático (puerto %(port)d)"
@@ -4184,30 +4724,350 @@ msgstr "Emulado"
 msgid "CID"
 msgstr "CID"
 
+#: virtManager/easymode.py:458
+#, python-format
+msgid "Host has %s"
+msgstr ""
+
+#: virtManager/easymode.py:462
+#, python-format
+msgid "This computer has %(cores)d cores and %(threads)d threads."
+msgstr ""
+
+#: virtManager/easymode.py:499
+#, python-format
+msgid ""
+"Using more than %(cores)d processors can slow down this computer and the VM. "
+"Prefer at most %(cores)d."
+msgstr ""
+
+#: virtManager/easymode.py:508
+#, python-format
+msgid "Prefer at most %(cores)d processors, one for each core."
+msgstr ""
+
+#: virtManager/easymode.py:636
+msgid "Free space could not be checked yet."
+msgstr ""
+
+#: virtManager/easymode.py:638
+#, python-format
+msgid "%.1f GiB free on this disk"
+msgstr ""
+
+#: virtManager/easymode.py:669
+#, python-format
+msgid "Disk file: %s"
+msgstr ""
+
+#: virtManager/easymode.py:680
+msgid "Free space for the games folder could not be checked yet."
+msgstr ""
+
+#: virtManager/easymode.py:684
+#, python-format
+msgid "%.1f GiB free for downloaded games"
+msgstr ""
+
+#: virtManager/easymode.py:694
+msgid "Windows Easy Mode uses Virtio 2D."
+msgstr ""
+
+#: virtManager/easymode.py:706
+msgid "This computer cannot run VirGL, so Virtio 2D will be used."
+msgstr ""
+
+#: virtManager/easymode.py:711
+msgid "VirGL is available. Venus needs extra setup on this computer."
+msgstr ""
+
+#: virtManager/easymode.py:714
+msgid "VirGL is available."
+msgstr ""
+
+#: virtManager/easymode.py:726
+msgid ""
+"This computer is set up for a simple remote display, so VirGL is not "
+"available."
+msgstr ""
+
+#: virtManager/easymode.py:731
+msgid "No graphics device was found for VirGL."
+msgstr ""
+
+#: virtManager/easymode.py:748
+msgid "This computer is missing the helper needed to share a games folder."
+msgstr ""
+
+#: virtManager/easymode.py:756
+msgid "This computer cannot share a folder with the virtual machine."
+msgstr ""
+
+#: virtManager/easymode.py:774
+msgid "This computer cannot share a games folder with the VM."
+msgstr ""
+
+#: virtManager/easymode.py:806
+msgid "System"
+msgstr ""
+
+#: virtManager/easymode.py:808
+msgid "Setup"
+msgstr ""
+
+#: virtManager/easymode.py:809
+msgid "Review"
+msgstr ""
+
+#: virtManager/easymode.py:834
+#, python-format
+msgid "Step %(current)d of %(total)d: %(name)s"
+msgstr ""
+
+#: virtManager/easymode.py:917
+msgid "Easy Mode currently works with a local connection."
+msgstr ""
+
+#: virtManager/easymode.py:922
+msgid "Choose an ISO file, or install the OS later."
+msgstr ""
+
+#: virtManager/easymode.py:924
+msgid "The ISO file could not be found."
+msgstr ""
+
+#: virtManager/easymode.py:928
+#, fuzzy
+#| msgid "C_hoose the operating system you are installing:"
+msgid "Choose the operating system you are installing."
+msgstr "Elija el sistema operativo que va a instalar:"
+
+#: virtManager/easymode.py:933
+msgid ""
+"Easy Mode supports Linux, Windows 10, and Windows 11. Continue in Advanced "
+"Mode to install this operating system."
+msgstr ""
+
+#: virtManager/easymode.py:951
+msgid "That path is not a folder."
+msgstr ""
+
+#: virtManager/easymode.py:963
+msgid "Choose a folder for the virtual machine files."
+msgstr ""
+
+#: virtManager/easymode.py:964
+msgid "The VM folder could not be created. Choose a different folder."
+msgstr ""
+
+#: virtManager/easymode.py:972
+msgid "The VM folder could not be prepared. Choose a different folder."
+msgstr ""
+
+#: virtManager/easymode.py:979
+msgid "Choose a folder for downloaded games."
+msgstr ""
+
+#: virtManager/easymode.py:980
+msgid "The games folder could not be created. Choose a different folder."
+msgstr ""
+
+#: virtManager/easymode.py:994 virtManager/easymode.py:1199
+msgid "Venus is not ready on this computer. VirGL will be used instead."
+msgstr ""
+
+#: virtManager/easymode.py:1001
+msgid "Open Advanced Mode now?"
+msgstr ""
+
+#: virtManager/easymode.py:1032
+msgid "Choose an ISO file"
+msgstr ""
+
+#: virtManager/easymode.py:1040
+msgid "Choose a folder for VM files"
+msgstr ""
+
+#: virtManager/easymode.py:1050
+msgid "Choose a folder for downloaded games"
+msgstr ""
+
+#: virtManager/easymode.py:1071
+msgid "Choose the operating system you will install later."
+msgstr ""
+
+#: virtManager/easymode.py:1079
+msgid "Detecting the operating system..."
+msgstr ""
+
+#: virtManager/easymode.py:1108
+#, python-format
+msgid "%(os)s (detected from ISO)"
+msgstr ""
+
+#: virtManager/easymode.py:1113
+msgid "The operating system could not be detected. Choose it below."
+msgstr ""
+
+#: virtManager/easymode.py:1159
+msgid "Downloaded games will be stored on the VM disk."
+msgstr ""
+
+#: virtManager/easymode.py:1208
+msgid ""
+"Venus can make some games run better, but this computer is not ready for it "
+"yet. VirGL can still be used."
+msgstr ""
+
+#: virtManager/easymode.py:1241
+msgid "Follows the window"
+msgstr ""
+
+#: virtManager/easymode.py:1243
+msgid "Scaled to fit"
+msgstr ""
+
+#: virtManager/easymode.py:1255
+msgid "VirGL (OpenGL)"
+msgstr ""
+
+#: virtManager/easymode.py:1256
+msgid "Venus (OpenGL and Vulkan)"
+msgstr ""
+
+#: virtManager/easymode.py:1262
+msgid "Screen follows the window"
+msgstr ""
+
+#: virtManager/easymode.py:1264
+msgid "Screen is scaled to fit"
+msgstr ""
+
+#: virtManager/easymode.py:1265
+msgid "Install later"
+msgstr ""
+
+#: virtManager/easymode.py:1269
+#, fuzzy
+#| msgid "OS:"
+msgid "OS"
+msgstr "SO:"
+
+#: virtManager/easymode.py:1277
+msgid "Use"
+msgstr ""
+
+#: virtManager/easymode.py:1282
+msgid "Disk"
+msgstr "Disco"
+
+#: virtManager/easymode.py:1283
+msgid "Disk file"
+msgstr ""
+
+#: virtManager/easymode.py:1288
+msgid "Later"
+msgstr ""
+
+#: virtManager/easymode.py:1294
+#, python-format
+msgid "Automatic, %(edition)s"
+msgstr ""
+
+#: virtManager/easymode.py:1299
+msgid "Create during setup"
+msgstr ""
+
+#: virtManager/easymode.py:1301
+#, python-format
+msgid "Local user %s"
+msgstr ""
+
+#: virtManager/easymode.py:1304
+msgid "Windows account"
+msgstr ""
+
+#: virtManager/easymode.py:1306
+msgid "Click through Setup"
+msgstr ""
+
+#: virtManager/easymode.py:1307
+msgid "Windows drivers"
+msgstr ""
+
+#: virtManager/easymode.py:1307
+msgid "virtio-win guest tools after first sign-in"
+msgstr ""
+
+#: virtManager/easymode.py:1312
+msgid "Games folder on this computer"
+msgstr ""
+
+#: virtManager/easymode.py:1349
+msgid "The Easy Mode help file could not be opened."
+msgstr ""
+
+#: virtManager/easymode.py:1429
+msgid ""
+"Enter a Windows product key, or use a generic install key. A generic key "
+"does not activate Windows."
+msgstr ""
+
+#: virtManager/easymode.py:1437
+msgid "Enter a Windows username, or create the account during setup."
+msgstr ""
+
+#: virtManager/easymode.py:1501 virtManager/easymode.py:1520
+msgid "The virtual machine could not be prepared."
+msgstr ""
+
+#: virtManager/easymode.py:1559
+msgid ""
+"The virtual machine is now being created. Creating the disk may take a few "
+"minutes."
+msgstr ""
+
+#: virtManager/easymode.py:1635
+msgid "The disk file already exists. Choose a different VM name."
+msgstr ""
+
+#: virtManager/easymode.py:1867
+#, python-format
+msgid "%.0f GiB"
+msgstr ""
+
 #: virtManager/engine.py:120
 msgid "Checking for virtualization packages..."
 msgstr "Buscando paquetes de virtualización..."
 
-#: virtManager/error.py:145
+#: virtManager/error.py:146
 msgid "Input Error"
 msgstr "Error de entrada"
 
-#: virtManager/error.py:146
+#: virtManager/error.py:147
 #, python-format
 msgid "Validation Error: %s"
 msgstr "Error de validación: %s"
 
-#: virtManager/error.py:186
+#: virtManager/error.py:187
 msgid "There are unapplied changes. Would you like to apply them now?"
 msgstr "Hay cambios sin aplicar. ¿Desearía aplicarlos ahora?"
 
-#: virtManager/error.py:187
+#: virtManager/error.py:188
 msgid "Don't warn me again."
 msgstr "No avisarme de nuevo."
 
-#: virtManager/error.py:212
+#: virtManager/error.py:213 virtManager/error.py:270
 msgid "Don't ask me again"
 msgstr "No preguntarme de nuevo"
+
+#: virtManager/error.py:282
+msgid "The following paths will be deleted:"
+msgstr ""
+
+#: virtManager/error.py:404
+msgid "_Copy details"
+msgstr ""
 
 #: virtManager/host.py:31
 #, python-format
@@ -4244,6 +5104,10 @@ msgstr "No ha sido seleccionada una red virtual."
 #, python-format
 msgid "Error selecting network: %s"
 msgstr "Error al seleccionar red: %s"
+
+#: virtManager/hostnets.py:203 virtManager/hostnets.py:222
+msgid "Disabled"
+msgstr "Desactivado"
 
 #: virtManager/hostnets.py:215 virtManager/object/network.py:161
 msgid "Routed network"
@@ -4298,10 +5162,6 @@ msgstr "Copiar ruta del volumen"
 #: virtManager/hoststorage.py:183
 msgid "Volumes"
 msgstr "Volúmenes"
-
-#: virtManager/hoststorage.py:191
-msgid "Size"
-msgstr "Tamaño"
 
 #: virtManager/hoststorage.py:200
 msgid "Format"
@@ -4399,8 +5259,8 @@ msgstr "Se requiere autenticación"
 msgid ""
 "The remote host requires a version of netcat/nc which supports the -U option."
 msgstr ""
-"El anfitrión remoto requiere una versión de netcat/nc que admita la opción -"
-"U."
+"El anfitrión remoto requiere una versión de netcat/nc que admita la opción "
+"-U."
 
 #: virtManager/lib/connectauth.py:165
 msgid ""
@@ -4429,8 +5289,8 @@ msgstr ""
 
 #: virtManager/lib/connectauth.py:182
 msgid ""
-"Could not detect a local session: if you are running virt-manager over ssh -"
-"X or VNC, you may not be able to connect to libvirt as a regular user. Try "
+"Could not detect a local session: if you are running virt-manager over ssh "
+"-X or VNC, you may not be able to connect to libvirt as a regular user. Try "
 "running as root."
 msgstr ""
 "No se pudo detectar una sesión local: si está ejecutando virt-manager sobre "
@@ -4447,7 +5307,9 @@ msgid "Unable to connect to libvirt %s."
 msgstr "No se pudo conectar a libvirt %s."
 
 #: virtManager/lib/connectauth.py:204
-msgid "Virtual Machine Manager Connection Failure"
+#, fuzzy
+#| msgid "Virtual Machine Manager Connection Failure"
+msgid "L3337 virt-manager Connection Failure"
 msgstr "Fallo en la conexión al gestor de máquinas virtuales"
 
 #: virtManager/lib/connectauth.py:219
@@ -4462,10 +5324,8 @@ msgstr ""
 
 #: virtManager/lib/connectauth.py:227
 msgid ""
-"A virtualization connection can be manually added via File->Add Connection"
+"A virtualization connection can be manually added via Host->Add Connection"
 msgstr ""
-"Se puede añadir una conexión de virtualización manualmente mediante Archivo -"
-"> Añadir conexión"
 
 #: virtManager/lib/inspection.py:77
 #, python-format
@@ -4488,10 +5348,6 @@ msgstr "No se puede inspeccionar una MV en conexión remota"
 #: virtManager/lib/libvirtenummap.py:66
 msgid "Running"
 msgstr "Ejecutándose"
-
-#: virtManager/lib/libvirtenummap.py:68
-msgid "Paused"
-msgstr "Pausada"
 
 #: virtManager/lib/libvirtenummap.py:70
 msgid "Shutting Down"
@@ -4532,8 +5388,8 @@ msgid "From snapshot"
 msgstr "Desde instantánea"
 
 #: virtManager/lib/libvirtenummap.py:95
-msgid "Unpaused"
-msgstr "No pausada"
+msgid "Resumed"
+msgstr ""
 
 #: virtManager/lib/libvirtenummap.py:96
 msgid "Migration canceled"
@@ -4587,48 +5443,48 @@ msgstr "Fallida"
 msgid "Panicked"
 msgstr "En pánico"
 
-#: virtManager/manager.py:83
+#: virtManager/manager.py:84
 #, python-format
 msgid "Error launching manager: %s"
 msgstr "Error al lanzar el gestor: %s"
 
-#: virtManager/manager.py:289
+#: virtManager/manager.py:312
 msgid "_New"
 msgstr "_Nuevo"
 
-#: virtManager/manager.py:290
+#: virtManager/manager.py:313
 msgid "_Connect"
 msgstr "_Conectar"
 
-#: virtManager/manager.py:291
+#: virtManager/manager.py:314
 msgid "Dis_connect"
 msgstr "Des_conectar"
 
-#: virtManager/manager.py:293
+#: virtManager/manager.py:316
 msgid "De_lete"
 msgstr "E_liminar"
 
-#: virtManager/manager.py:370
+#: virtManager/manager.py:400
 msgid "CPU usage"
 msgstr "Uso de CPU"
 
-#: virtManager/manager.py:371
+#: virtManager/manager.py:403
 msgid "Host CPU usage"
 msgstr "Uso de CPU del anfitrión"
 
-#: virtManager/manager.py:372
+#: virtManager/manager.py:406
 msgid "Memory usage"
 msgstr "Uso de memoria"
 
-#: virtManager/manager.py:373
+#: virtManager/manager.py:408
 msgid "Disk I/O"
 msgstr "E/S de disco"
 
-#: virtManager/manager.py:374
+#: virtManager/manager.py:409
 msgid "Network I/O"
 msgstr "E/S de red"
 
-#: virtManager/manager.py:493
+#: virtManager/manager.py:525
 #, python-format
 msgid ""
 "This will remove the connection:\n"
@@ -4643,32 +5499,38 @@ msgstr ""
 "\n"
 " ¿Está seguro?"
 
-#: virtManager/manager.py:570
+#: virtManager/manager.py:591
 #, python-format
 msgid "%(uri)s (Double click to connect)"
 msgstr "%(uri)s (Pulse dos veces para conectar)"
 
-#: virtManager/manager.py:577
+#: virtManager/manager.py:598
 #, python-format
 msgid "%(connection)s - Not Connected"
 msgstr "%(connection)s - No conectado"
 
-#: virtManager/manager.py:579
+#: virtManager/manager.py:600
 #, python-format
 msgid "%(connection)s - Connecting..."
 msgstr "%(connection)s - Conectando..."
 
-#: virtManager/manager.py:750 virtManager/vmwindow.py:368
-msgid "_Restore"
-msgstr "_Reanudar"
+#: virtManager/manager.py:772
+msgid "Restore"
+msgstr ""
 
-#: virtManager/manager.py:787 virtManager/vmwindow.py:408
+#: virtManager/manager.py:773 virtManager/vmwindow.py:1641
+msgid "Restore the virtual machine"
+msgstr ""
+
+#: virtManager/manager.py:805 virtManager/vmwindow.py:1648
+#, fuzzy
+#| msgid "R_esume"
+msgid "_Resume"
+msgstr "R_eanudar"
+
+#: virtManager/manager.py:806 virtManager/vmwindow.py:1650
 msgid "Resume the virtual machine"
 msgstr "Reanudar la máquina virtual"
-
-#: virtManager/manager.py:898
-msgid "Disabled in preferences dialog."
-msgstr "Inhabilitado en diálogo de preferencias."
 
 #: virtManager/migrate.py:35
 #, python-format
@@ -4767,11 +5629,11 @@ msgstr ""
 "No se pudo encontrar el dispositivo especificado en la configuración de la "
 "MV inactiva: %s"
 
-#: virtManager/object/domain.py:1490
+#: virtManager/object/domain.py:1536
 msgid "Saving domain to disk"
 msgstr "Guardando dominio en disco"
 
-#: virtManager/object/domain.py:1555
+#: virtManager/object/domain.py:1601
 msgid "Migrating domain"
 msgstr "Migrando dominio"
 
@@ -4852,53 +5714,61 @@ msgstr "Escriba para iniciar la búsqueda..."
 msgid "Error launching preferences: %s"
 msgstr "Error al iniciar las preferencias: %s"
 
-#: virtManager/preferences.py:113
-msgid "Always"
-msgstr "Siempre"
-
-#: virtManager/preferences.py:113
+#: virtManager/preferences.py:125
 msgid "Fullscreen only"
 msgstr "Solo pantalla completa"
 
-#: virtManager/preferences.py:113
-msgid "Never"
-msgstr "Nunca"
-
-#: virtManager/preferences.py:125 virtManager/preferences.py:147
-#: virtManager/preferences.py:159
+#: virtManager/preferences.py:137 virtManager/preferences.py:172
+#: virtManager/preferences.py:184
 #, python-format
 msgid "System default (%s)"
 msgstr "Predeterminado del sistema (%s)"
 
-#: virtManager/preferences.py:135
+#: virtManager/preferences.py:147
+msgid "Top"
+msgstr ""
+
+#: virtManager/preferences.py:148
+msgid "Left"
+msgstr ""
+
+#: virtManager/preferences.py:149
+msgid "Right"
+msgstr ""
+
+#: virtManager/preferences.py:150
+msgid "Bottom"
+msgstr ""
+
+#: virtManager/preferences.py:160
 msgid "Manual redirect only"
 msgstr "Solo redirección manual"
 
-#: virtManager/preferences.py:136
+#: virtManager/preferences.py:161
 msgid "Auto redirect on USB attach"
 msgstr "Redirección automática al conectar USB"
 
-#: virtManager/preferences.py:171
+#: virtManager/preferences.py:196
 msgid "Application default"
 msgstr "Predeterminado de la aplicación"
 
-#: virtManager/preferences.py:173
+#: virtManager/preferences.py:198
 msgid "Nearest host CPU model"
 msgstr "Modelo más cercano a la CPU del anfitrión"
 
-#: virtManager/preferences.py:185
+#: virtManager/preferences.py:210
 msgid "System default"
 msgstr "Predeterminado del sistema"
 
-#: virtManager/preferences.py:193
+#: virtManager/preferences.py:218
 msgid "python libguestfs support is not installed"
 msgstr "No está instalado el soporte para libguestfs de python"
 
-#: virtManager/preferences.py:338
+#: virtManager/preferences.py:379
 msgid "Configure grab key combination"
 msgstr "Configurar combinación de teclas de captura"
 
-#: virtManager/preferences.py:348
+#: virtManager/preferences.py:389
 msgid ""
 "You can now define grab keys by pressing them.\n"
 "To confirm your selection please click OK button\n"
@@ -4908,7 +5778,7 @@ msgstr ""
 "Para confirmar su selección haga clic en Aceptar\n"
 "mientras presiona su combinación de teclas."
 
-#: virtManager/preferences.py:353
+#: virtManager/preferences.py:394
 msgid "Please press desired grab key combination"
 msgstr "Por favor presione la combinación deseada de teclas de captura"
 
@@ -4948,11 +5818,11 @@ msgstr "Elegir volumen de almacenamiento"
 msgid "Cannot use local storage on remote connection."
 msgstr "No es posible utilizar almacenamiento local en una conexión remota."
 
-#: virtManager/systray.py:118
-msgid "_Show Virtual Machine Manager"
-msgstr "Mo_strar el gestor de máquinas virtuales"
+#: virtManager/systray.py:120
+msgid "_Show L3337 virt-manager"
+msgstr ""
 
-#: virtManager/systray.py:419
+#: virtManager/systray.py:421
 msgid ""
 "AppIndicator not installed or usable, system tray icon not available on "
 "Wayland"
@@ -4961,71 +5831,77 @@ msgstr ""
 "bandeja del sistema no está disponible en Wayland"
 
 #: virtManager/virtmanager.py:43
-msgid "Error starting Virtual Machine Manager"
+#, fuzzy
+#| msgid "Error starting Virtual Machine Manager"
+msgid "Error starting L3337 virt-manager"
 msgstr "Error al iniciar el gestor de máquinas virtuales"
 
 #: virtManager/virtmanager.py:44
-#, python-format
-msgid "Error starting Virtual Machine Manager: %(error)s"
+#, fuzzy, python-format
+#| msgid "Error starting Virtual Machine Manager: %(error)s"
+msgid "Error starting L3337 virt-manager: %(error)s"
 msgstr "Error al iniciar el gestor de máquinas virtuales: %(error)s"
 
-#: virtManager/vmmenu.py:57
+#: virtManager/vmmenu.py:58
 msgid "_Reboot"
 msgstr "_Reiniciar"
 
-#: virtManager/vmmenu.py:59
+#: virtManager/vmmenu.py:60
 msgid "F_orce Reset"
 msgstr "F_orzar reinicio"
 
-#: virtManager/vmmenu.py:60
+#: virtManager/vmmenu.py:61
 msgid "_Force Off"
 msgstr "_Forzar apagado"
 
-#: virtManager/vmmenu.py:62
+#: virtManager/vmmenu.py:63
 msgid "Sa_ve"
 msgstr "Guardar"
 
-#: virtManager/vmmenu.py:90
+#: virtManager/vmmenu.py:89 virtManager/vmmenu.py:109
+#: virtManager/vmwindow.py:1638
+#, fuzzy
+#| msgid "Start:"
+msgid "S_tart"
+msgstr "Inicio:"
+
+#: virtManager/vmmenu.py:91
 msgid "R_esume"
 msgstr "R_eanudar"
 
-#: virtManager/vmmenu.py:95
-msgid "Clone..."
-msgstr "Clonar..."
+#: virtManager/vmmenu.py:109 virtManager/vmwindow.py:1638
+msgid "_Restore"
+msgstr "_Reanudar"
 
-#: virtManager/vmmenu.py:96
-msgid "Migrate..."
-msgstr "Migrar..."
-
-#: virtManager/vmmenu.py:151
+#: virtManager/vmmenu.py:155
 #, python-format
 msgid "Error cancelling save job: %s"
 msgstr "Error al cancelar el guardado del trabajo: %s"
 
-#: virtManager/vmmenu.py:161
+#: virtManager/vmmenu.py:165
 #, python-format
 msgid "Are you sure you want to save '%s'?"
 msgstr "¿Confirma que desea guardar '%s'?"
 
-#: virtManager/vmmenu.py:174
+#: virtManager/vmmenu.py:178
 #, python-format
 msgid "Error saving domain: %s"
 msgstr "Error al guardar el dominio: %s"
 
-#: virtManager/vmmenu.py:182
+#: virtManager/vmmenu.py:186
 msgid "Saving Virtual Machine"
 msgstr "Guardando la máquina virtual"
 
-#: virtManager/vmmenu.py:183
+#: virtManager/vmmenu.py:187
 msgid "Saving virtual machine memory to disk "
 msgstr "Guardando memoria de la máquina virtual en disco "
 
-#: virtManager/vmmenu.py:194
+#: virtManager/vmmenu.py:198
 #, python-format
 msgid "Are you sure you want to force poweroff '%s'?"
 msgstr "¿Confirma que desea forzar el apagado de '%s'?"
 
-#: virtManager/vmmenu.py:196
+#: virtManager/vmmenu.py:200
 msgid ""
 "This will immediately poweroff the VM without shutting down the OS and may "
 "cause data loss."
@@ -5033,29 +5909,29 @@ msgstr ""
 "Esto apagará inmediatamente la MV sin apagar el SO y podría provocar la "
 "pérdida de datos."
 
-#: virtManager/vmmenu.py:203 virtManager/vmmenu.py:272
+#: virtManager/vmmenu.py:207 virtManager/vmmenu.py:329
 msgid "Error shutting down domain"
 msgstr "Error al apagar el dominio"
 
-#: virtManager/vmmenu.py:210
+#: virtManager/vmmenu.py:214
 #, python-format
 msgid "Are you sure you want to pause '%s'?"
 msgstr "¿Confirma que desea pausar '%s'?"
 
-#: virtManager/vmmenu.py:215
+#: virtManager/vmmenu.py:219
 msgid "Error pausing domain"
 msgstr "Error al pausar el dominio"
 
-#: virtManager/vmmenu.py:220
-msgid "Error unpausing domain"
-msgstr "Error al reanudar el dominio"
+#: virtManager/vmmenu.py:224
+msgid "Error resuming domain"
+msgstr ""
 
-#: virtManager/vmmenu.py:231
+#: virtManager/vmmenu.py:235
 #, python-format
 msgid "Error restoring domain: %s"
 msgstr "Error al restaurar el dominio: %s"
 
-#: virtManager/vmmenu.py:234
+#: virtManager/vmmenu.py:238
 msgid ""
 "The domain could not be restored. Would you like\n"
 "to remove the saved state and perform a regular\n"
@@ -5065,43 +5941,80 @@ msgstr ""
 "remover el estado guardado y realizar un inicio\n"
 "regular?"
 
-#: virtManager/vmmenu.py:250
+#: virtManager/vmmenu.py:254
 #, python-format
 msgid "Error removing domain state: %s"
 msgstr "Error al remover el estado del dominio: %s"
 
-#: virtManager/vmmenu.py:253
+#: virtManager/vmmenu.py:257
 msgid "Restoring Virtual Machine"
 msgstr "Restaurando la máquina virtual"
 
-#: virtManager/vmmenu.py:254
+#: virtManager/vmmenu.py:258
 msgid "Restoring virtual machine memory from disk"
 msgstr "Restaurando memoria de la máquina virtual del disco"
 
-#: virtManager/vmmenu.py:259
+#: virtManager/vmmenu.py:263
 msgid "Error starting domain"
 msgstr "Error al iniciar el dominio"
 
-#: virtManager/vmmenu.py:267
+#: virtManager/vmmenu.py:279
+msgid "DRM native context"
+msgstr ""
+
+#: virtManager/vmmenu.py:286 virtManager/vmmenu.py:287
+#, python-format
+msgid "%s failed to start"
+msgstr ""
+
+#: virtManager/vmmenu.py:290
+#, python-format
+msgid ""
+"QEMU reported: %(error)s\n"
+"\n"
+"This usually means the host cannot start this graphics mode, or this guest/"
+"host combination does not support it yet.\n"
+"\n"
+"Switch to a graphics mode that is more likely to work?"
+msgstr ""
+
+#: virtManager/vmmenu.py:297
+msgid "Keep current settings"
+msgstr ""
+
+#: virtManager/vmmenu.py:298
+msgid "Disable 3D"
+msgstr ""
+
+#: virtManager/vmmenu.py:299
+msgid "Switch to VirGL"
+msgstr ""
+
+#: virtManager/vmmenu.py:309
+#, python-format
+msgid "Error starting domain: %s"
+msgstr ""
+
+#: virtManager/vmmenu.py:324
 #, python-format
 msgid "Are you sure you want to poweroff '%s'?"
 msgstr "¿Confirma que desea apagar '%s'?"
 
-#: virtManager/vmmenu.py:279
+#: virtManager/vmmenu.py:336
 #, python-format
 msgid "Are you sure you want to reboot '%s'?"
 msgstr "¿Confirma que desea reiniciar '%s'?"
 
-#: virtManager/vmmenu.py:284
+#: virtManager/vmmenu.py:341
 msgid "Error rebooting domain"
 msgstr "Error al reiniciar el dominio"
 
-#: virtManager/vmmenu.py:291
+#: virtManager/vmmenu.py:348
 #, python-format
 msgid "Are you sure you want to force reset '%s'?"
 msgstr "¿Confirma que desea resetear a la fuerza '%s'?"
 
-#: virtManager/vmmenu.py:293
+#: virtManager/vmmenu.py:350
 msgid ""
 "This will immediately reset the VM without shutting down the OS and may "
 "cause data loss."
@@ -5109,52 +6022,102 @@ msgstr ""
 "Esto reseteará inmediatamente la MV sin apagar el SO y podría causar la "
 "pérdida de datos."
 
-#: virtManager/vmmenu.py:300
+#: virtManager/vmmenu.py:357
 msgid "Error resetting domain"
 msgstr "Error al resetear el dominio"
 
-#: virtManager/vmwindow.py:43
+#: virtManager/vmwindow.py:111
 #, python-format
 msgid "Error launching details: %s"
 msgstr "Error al lanzar detalles: %s"
 
-#: virtManager/vmwindow.py:217
+#: virtManager/vmwindow.py:347
 msgid "This will abort the installation. Are you sure?"
 msgstr "Esto interrumpirá la instalación. ¿Confirma que desea hacerlo?"
 
-#: virtManager/vmwindow.py:377
+#: virtManager/vmwindow.py:558
+msgid "Mouse captured. Press left-CTRL+left-ALT to release."
+msgstr ""
+
+#: virtManager/vmwindow.py:618
+#, fuzzy
+#| msgid "Send _Key"
+msgid "Send Key"
+msgstr "Enviar _tecla"
+
+#: virtManager/vmwindow.py:620
+msgid "Capture Mouse"
+msgstr ""
+
+#: virtManager/vmwindow.py:1518
 #, python-format
 msgid "%(vm-name)s on %(connection-name)s"
 msgstr "%(vm-name)s en %(connection-name)s"
 
-#: virtManager/vmwindow.py:420
-msgid "Manage VM snapshots"
-msgstr "Gestionar instantáneas de la MV"
-
-#: virtManager/vmwindow.py:497
+#: virtManager/vmwindow.py:1873
 #, python-format
 msgid "Error taking screenshot: %s"
 msgstr "Error al tomar la captura de pantalla: %s"
 
-#: virtManager/vmwindow.py:505
+#: virtManager/vmwindow.py:1881
 msgid "Error initializing spice USB device widget"
 msgstr "Error al inicializar el asistente de dispositivo USB SPICE"
 
-#: virtManager/vmwindow.py:510
+#: virtManager/vmwindow.py:1886
 msgid "Select USB devices for redirection"
 msgstr "Seleccionar dispositivos USB a redireccionar"
 
-#: virtManager/vmwindow.py:545
+#: virtManager/vmwindow.py:1921
 msgid "Save Virtual Machine Screenshot"
 msgstr "Guardar captura de pantalla de la máquina virtual"
 
-#: virtManager/vmwindow.py:546
+#: virtManager/vmwindow.py:1922
 msgid "PNG files"
 msgstr "Archivos PNG"
 
-#: virtManager/vmwindow.py:548
+#: virtManager/vmwindow.py:1924
 msgid "_Save"
 msgstr "Guardar"
+
+#: virtManager/vmwindow.py:1951 virtManager/vmwindow.py:1953
+msgid "Hard drive activity"
+msgstr ""
+
+#: virtManager/vmwindow.py:1952 virtManager/vmwindow.py:1954
+msgid "Network activity"
+msgstr ""
+
+#: virtManager/vmwindow.py:1975
+msgid "Disk: reading and writing"
+msgstr ""
+
+#: virtManager/vmwindow.py:1977
+msgid "Disk: reading"
+msgstr ""
+
+#: virtManager/vmwindow.py:1979
+msgid "Disk: writing"
+msgstr ""
+
+#: virtManager/vmwindow.py:1980
+msgid "Disk: idle"
+msgstr ""
+
+#: virtManager/vmwindow.py:1984
+msgid "Network: receiving and transmitting"
+msgstr ""
+
+#: virtManager/vmwindow.py:1986
+msgid "Network: receiving"
+msgstr ""
+
+#: virtManager/vmwindow.py:1988
+msgid "Network: transmitting"
+msgstr ""
+
+#: virtManager/vmwindow.py:1989
+msgid "Network: idle"
+msgstr ""
 
 #: virtManager/xmleditor.py:131 virtManager/xmleditor.py:144
 msgid "There are unapplied changes."
@@ -5217,17 +6180,17 @@ msgstr ""
 "El anfitrión no admite el tipo de dominio %(domain)s para el tipo de "
 "virtualización '%(virttype)s' en la arquitectura '%(arch)s'"
 
-#: virtinst/cli.py:115
+#: virtinst/cli.py:116
 msgid "See man page for examples and full option syntax."
 msgstr "Ver página de manual para ejemplos y toda la sintaxis de las opciones."
 
-#: virtinst/cli.py:118
+#: virtinst/cli.py:119
 msgid "Use '--option=?' or '--option help' to see available suboptions"
 msgstr ""
 "Use (opción) '--option=?' u '--option help' para ver las subopciones "
 "disponibles"
 
-#: virtinst/cli.py:295
+#: virtinst/cli.py:296
 #, python-format
 msgid ""
 "Domain installation does not appear to have been successful.\n"
@@ -5240,7 +6203,7 @@ msgstr ""
 "  %s\n"
 "de lo contrario, por favor reinicie su instalación."
 
-#: virtinst/cli.py:316
+#: virtinst/cli.py:317
 #, python-format
 msgid ""
 "%(path)s may not be accessible by the hypervisor. You will need to grant the "
@@ -5250,49 +6213,49 @@ msgstr ""
 "permisos de búsqueda al usuario '%(user)s' para los siguientes directorios: "
 "%(dirs)s"
 
-#: virtinst/cli.py:329
+#: virtinst/cli.py:330
 #, python-format
 msgid " (Use --check %s=off or --check all=off to override)"
 msgstr " (Use --check %s=off o --check all=off para anular)"
 
-#: virtinst/cli.py:360
+#: virtinst/cli.py:361
 #, python-format
 msgid "This will overwrite the existing path '%s'"
 msgstr "Esto sobrescribirá la ruta existente '%s'"
 
-#: virtinst/cli.py:370
+#: virtinst/cli.py:371
 #, python-format
 msgid "Disk %(path)s is already in use by other guests %(names)s."
 msgstr ""
 "El disco %(path)s ya está siendo utilizado por otros huéspedes: %(names)s."
 
-#: virtinst/cli.py:414
+#: virtinst/cli.py:415
 #, python-format
 msgid "Running graphical console command: %(command)s"
 msgstr "Ejecutando el comando de consola gráfica: %(command)s"
 
-#: virtinst/cli.py:426
+#: virtinst/cli.py:427
 #, python-format
 msgid "Running text console command: %(command)s"
 msgstr "Ejecutando la orden de consola de texto: %(command)s"
 
-#: virtinst/cli.py:470
+#: virtinst/cli.py:471
 #, python-format
 msgid "Could not find domain '%(domain)s': %(error)s"
 msgstr "No se pudo encontrar el dominio '%(domain)s': %(error)s"
 
 #. translators: option1 and option2 are command line options,
 #. e.g. -a or --disk
-#: virtinst/cli.py:490
+#: virtinst/cli.py:491
 #, python-format
 msgid "Cannot use %(option1)s and %(option2)s at the same time"
 msgstr "No es posible usar %(option1)s y %(option2)s a la vez"
 
-#: virtinst/cli.py:608 virtinst/cli.py:612
+#: virtinst/cli.py:609 virtinst/cli.py:613
 msgid "Connect to hypervisor with libvirt URI"
 msgstr "Conectarse con el hipervisor mediante URI de libvirt"
 
-#: virtinst/cli.py:635
+#: virtinst/cli.py:636
 msgid ""
 "Configure guest console auto connect. Example:\n"
 "--autoconsole text\n"
@@ -5304,32 +6267,32 @@ msgstr ""
 "--autoconsole graphical\n"
 "--autoconsole none"
 
-#: virtinst/cli.py:646
+#: virtinst/cli.py:647
 msgid "Don't automatically try to connect to the guest console"
 msgstr "No intentar conectarse automáticamente con la consola de huésped"
 
-#: virtinst/cli.py:651
+#: virtinst/cli.py:652
 msgid "Don't boot guest after completing install."
 msgstr "No iniciar el huésped tras completar la instalación."
 
-#: virtinst/cli.py:658
+#: virtinst/cli.py:659
 msgid "Don't check name collision, overwrite any guest with the same name."
 msgstr ""
 "No comprobar conflictos de nombre, sobrescribir cualquier huésped con el "
 "mismo nombre."
 
-#: virtinst/cli.py:665
+#: virtinst/cli.py:666
 msgid "Print the generated domain XML rather than create the guest."
 msgstr "Visualizar el XML del dominio generado en lugar de crear el huésped."
 
-#: virtinst/cli.py:685
+#: virtinst/cli.py:686
 msgid ""
 "Run through install process, but do not create devices or define the guest."
 msgstr ""
 "Recorrer el proceso de instalación pero no crear dispositivos ni definir el "
 "huésped."
 
-#: virtinst/cli.py:693
+#: virtinst/cli.py:694
 msgid ""
 "Enable or disable validation checks. Example:\n"
 "--check path_in_use=off\n"
@@ -5339,15 +6302,15 @@ msgstr ""
 "--check path_in_use=off\n"
 "--check all=off"
 
-#: virtinst/cli.py:698
+#: virtinst/cli.py:699
 msgid "Suppress non-error output"
 msgstr "Suprimir salida sin errores"
 
-#: virtinst/cli.py:699
+#: virtinst/cli.py:700
 msgid "Print debugging information"
 msgstr "Mostrar información de depuración"
 
-#: virtinst/cli.py:708
+#: virtinst/cli.py:709
 msgid ""
 "Configure guest metadata. Ex:\n"
 "--metadata name=foo,title=\"My pretty title\",uuid=...\n"
@@ -5357,7 +6320,7 @@ msgstr ""
 "--metadata name=foo,title=\"Mi precioso título\",uuid=...\n"
 "--metadata description=\"Mi bonita y larga descripción\""
 
-#: virtinst/cli.py:721
+#: virtinst/cli.py:722
 msgid ""
 "Configure guest memory allocation. Ex:\n"
 "--memory 1024 (in MiB)\n"
@@ -5367,7 +6330,7 @@ msgstr ""
 "--memory 1024 (en MiB)\n"
 "--memory memory=1024,currentMemory=512\n"
 
-#: virtinst/cli.py:738
+#: virtinst/cli.py:739
 msgid ""
 "Number of vCPUs to configure for your guest. Ex:\n"
 "--vcpus 5\n"
@@ -5379,7 +6342,7 @@ msgstr ""
 "--vcpus 5,maxvcpus=10,cpuset=1-4,6,8\n"
 "--vcpus sockets=2,cores=4,threads=2"
 
-#: virtinst/cli.py:751
+#: virtinst/cli.py:752
 msgid ""
 "CPU model and features. Ex:\n"
 "--cpu coreduo,+x2apic\n"
@@ -5389,7 +6352,7 @@ msgstr ""
 "--cpu coreduo,+x2apic\n"
 "--cpu host-passthrough\n"
 
-#: virtinst/cli.py:766
+#: virtinst/cli.py:767
 msgid ""
 "Configure guest display settings. Ex:\n"
 "--graphics spice\n"
@@ -5401,7 +6364,7 @@ msgstr ""
 "--graphics vnc,port=5901,listen=0.0.0.0\n"
 "--graphics none\n"
 
-#: virtinst/cli.py:781
+#: virtinst/cli.py:782
 msgid ""
 "Configure a guest network interface. Ex:\n"
 "--network bridge=mybr0\n"
@@ -5417,7 +6380,7 @@ msgstr ""
 "--network none\n"
 "--network help"
 
-#: virtinst/cli.py:797
+#: virtinst/cli.py:798
 msgid ""
 "Configure a guest controller device. Ex:\n"
 "--controller type=usb,model=qemu-xhci\n"
@@ -5427,7 +6390,7 @@ msgstr ""
 "--controller type=usb,model=qemu-xhci\n"
 "--controller type=scsi,model=virtio-scsi\n"
 
-#: virtinst/cli.py:806
+#: virtinst/cli.py:807
 msgid ""
 "Configure a guest input device. Ex:\n"
 "--input tablet\n"
@@ -5437,30 +6400,30 @@ msgstr ""
 "--input tablet\n"
 "--input keyboard,bus=usb"
 
-#: virtinst/cli.py:809
+#: virtinst/cli.py:810
 msgid "Configure a guest serial device"
 msgstr "Configurar un dispositivo serie para el huésped"
 
-#: virtinst/cli.py:811
+#: virtinst/cli.py:812
 msgid "Configure a guest parallel device"
 msgstr "Configurar un dispositivo paralelo para el huésped"
 
-#: virtinst/cli.py:814
+#: virtinst/cli.py:815
 msgid "Configure a guest communication channel"
 msgstr "Configurar un canal de comunicaciones para el huésped"
 
-#: virtinst/cli.py:820
+#: virtinst/cli.py:821
 msgid "Configure a text console connection between the guest and host"
 msgstr ""
 "Configurar una conexión de consola de texto entre el huésped y el anfitrión"
 
-#: virtinst/cli.py:826
+#: virtinst/cli.py:827
 msgid "Configure physical USB/PCI/etc host devices to be shared with the guest"
 msgstr ""
 "Configurar dispositivos físicos del anfitrión USB/PCI/etc a ser compartidos "
 "con el huésped"
 
-#: virtinst/cli.py:836
+#: virtinst/cli.py:837
 msgid ""
 "Pass host directory to the guest. Ex: \n"
 "--filesystem /my/source/dir,/dir/in/guest\n"
@@ -5470,24 +6433,24 @@ msgstr ""
 "--filesystem /mi/dir/origen,/dir/en/huésped\n"
 "--filesystem nombre_de_plantilla,/,type=template"
 
-#: virtinst/cli.py:846
+#: virtinst/cli.py:847
 msgid "Configure guest sound device emulation"
 msgstr "Configurar la emulación de dispositivos de sonido para el huésped"
 
-#: virtinst/cli.py:856
+#: virtinst/cli.py:857
 msgid "Configure host audio backend for sound devices"
 msgstr ""
 "Configurar el servicio de audio en el anfitrión para dispositivos de sonido"
 
-#: virtinst/cli.py:860
+#: virtinst/cli.py:861
 msgid "Configure a guest watchdog device"
 msgstr "Configurar un dispositivo watchdog para el huésped"
 
-#: virtinst/cli.py:862
+#: virtinst/cli.py:863
 msgid "Configure guest video hardware."
 msgstr "Configurar hardware de video para el huésped."
 
-#: virtinst/cli.py:867
+#: virtinst/cli.py:868
 msgid ""
 "Configure a guest smartcard device. Ex:\n"
 "--smartcard mode=passthrough"
@@ -5495,7 +6458,7 @@ msgstr ""
 "Configurar un dispositivo de tarjeta inteligente para el huésped. Ej:\n"
 "--smartcard mode=passthrough"
 
-#: virtinst/cli.py:874
+#: virtinst/cli.py:875
 msgid ""
 "Configure a guest redirection device. Ex:\n"
 "--redirdev usb,type=tcp,server=192.168.1.1:4000"
@@ -5503,7 +6466,7 @@ msgstr ""
 "Configurar un dispositivo de redireccionamiento para el huésped. Ej:\n"
 "--redirdev usb,type=tcp,server=192.168.1.1:4000"
 
-#: virtinst/cli.py:882
+#: virtinst/cli.py:883
 msgid ""
 "Configure a guest memballoon device. Ex:\n"
 "--memballoon model=virtio"
@@ -5511,7 +6474,7 @@ msgstr ""
 "Configurar un dispositivo memballoon para el huésped. Ej.:\n"
 "--memballoon model=virtio"
 
-#: virtinst/cli.py:886
+#: virtinst/cli.py:887
 msgid ""
 "Configure a guest TPM device. Ex:\n"
 "--tpm /dev/tpm"
@@ -5519,7 +6482,7 @@ msgstr ""
 "Configurar un dispositivo TPM para el huésped. Ej.:\n"
 "--tpm /dev/tpm"
 
-#: virtinst/cli.py:890
+#: virtinst/cli.py:891
 msgid ""
 "Configure a guest RNG device. Ex:\n"
 "--rng /dev/urandom"
@@ -5527,7 +6490,7 @@ msgstr ""
 "Configurar un dispositivo RNG para el huésped. Ej:\n"
 "--rng /dev/urandom"
 
-#: virtinst/cli.py:896
+#: virtinst/cli.py:897
 msgid ""
 "Configure a guest panic device. Ex:\n"
 "--panic default"
@@ -5535,7 +6498,7 @@ msgstr ""
 "Configurar un dispositivo de pánico para el huésped. Ej:\n"
 "--panic default"
 
-#: virtinst/cli.py:902
+#: virtinst/cli.py:903
 msgid ""
 "Configure a guest shared memory device. Ex:\n"
 "--shmem name=shmem0"
@@ -5543,7 +6506,7 @@ msgstr ""
 "Configurar un dispositivo de memoria compartida para el huésped. Ej:\n"
 "--shmem name=shmem0"
 
-#: virtinst/cli.py:908
+#: virtinst/cli.py:909
 msgid ""
 "Configure a guest memory device. Ex:\n"
 "--memdev dimm,target.size=1024"
@@ -5551,7 +6514,7 @@ msgstr ""
 "Configurar un dispositivo de memoria para el huésped. Ej:\n"
 "--memdev dimm,target.size=1024"
 
-#: virtinst/cli.py:914
+#: virtinst/cli.py:915
 msgid ""
 "Configure guest vsock sockets. Ex:\n"
 "--vsock cid.auto=yes\n"
@@ -5561,7 +6524,7 @@ msgstr ""
 "--vsock cid.auto=yes\n"
 "--vsock cid.address=7"
 
-#: virtinst/cli.py:920
+#: virtinst/cli.py:921
 msgid ""
 "Configure an IOMMU device. Ex:\n"
 "--iommu model=intel,driver.aw_bits=48"
@@ -5569,7 +6532,7 @@ msgstr ""
 "Configurar un dispositivo IOMMU. Ej.:\n"
 "--iommu model=intel,driver.aw_bits=48"
 
-#: virtinst/cli.py:927
+#: virtinst/cli.py:928
 msgid ""
 "Configure a nvram storage device.\n"
 "It's for guest kernel to record oops/panic logs. Ex:\n"
@@ -5580,38 +6543,38 @@ msgstr ""
 "Ej.:\n"
 "--pstore backend=acpi-erst,size=8"
 
-#: virtinst/cli.py:939
+#: virtinst/cli.py:940
 msgid "Set domain <iothreads> and <iothreadids> configuration."
 msgstr ""
 "Establecer la configuración de <iothreads> y <iothreadids> del dominio."
 
-#: virtinst/cli.py:944
+#: virtinst/cli.py:945
 msgid "Set domain seclabel configuration."
 msgstr "Establecer la configuración de seclabel del dominio."
 
-#: virtinst/cli.py:951
+#: virtinst/cli.py:952
 msgid "Set guest to perform the S390 cryptographic key management operations."
 msgstr ""
 "Configurar invitado para que realice las operaciones de gestión de claves "
 "criptográficas S390."
 
-#: virtinst/cli.py:956
+#: virtinst/cli.py:957
 msgid "Tune CPU parameters for the domain process."
 msgstr "Ajustar los parámetros de la CPU para el proceso del dominio."
 
-#: virtinst/cli.py:961
+#: virtinst/cli.py:962
 msgid "Tune NUMA policy for the domain process."
 msgstr "Ajustar la directiva NUMA para los procesos del dominio."
 
-#: virtinst/cli.py:966
+#: virtinst/cli.py:967
 msgid "Tune memory policy for the domain process."
 msgstr "Ajustar la directiva de memoria para el proceso del dominio."
 
-#: virtinst/cli.py:971
+#: virtinst/cli.py:972
 msgid "Tune blkio policy for the domain process."
 msgstr "Ajustar la directiva blkio para el proceso del dominio."
 
-#: virtinst/cli.py:979
+#: virtinst/cli.py:980
 msgid ""
 "Set memory backing policy for the domain process. Ex:\n"
 "--memorybacking hugepages=on"
@@ -5620,7 +6583,7 @@ msgstr ""
 "Ej:\n"
 "--memorybacking hugepages=on"
 
-#: virtinst/cli.py:988
+#: virtinst/cli.py:989
 msgid ""
 "Set domain <features> XML. Ex:\n"
 "--features acpi=off\n"
@@ -5630,7 +6593,7 @@ msgstr ""
 "--features acpi=off\n"
 "--features apic=on,apic.eoi=on"
 
-#: virtinst/cli.py:998
+#: virtinst/cli.py:999
 msgid ""
 "Set domain <clock> XML. Ex:\n"
 "--clock offset=localtime,rtc_tickpolicy=catchup"
@@ -5638,19 +6601,19 @@ msgstr ""
 "Establecer <clock> en XML del dominio. Ej:\n"
 "--clock offset=localtime,rtc_tickpolicy=catchup"
 
-#: virtinst/cli.py:1002
+#: virtinst/cli.py:1003
 msgid "Configure VM power management features"
 msgstr "Configurar características de administración de energía de la MV"
 
-#: virtinst/cli.py:1006
+#: virtinst/cli.py:1007
 msgid "Configure VM lifecycle management policy"
 msgstr "Configurar la directiva de administración de ciclo de vida de la MV"
 
-#: virtinst/cli.py:1011
+#: virtinst/cli.py:1012
 msgid "Configure VM resource partitioning (cgroups)"
 msgstr "Configurar el particionado de recursos de la MV (cgroups)"
 
-#: virtinst/cli.py:1019
+#: virtinst/cli.py:1020
 msgid ""
 "Configure SMBIOS System Information. Ex:\n"
 "--sysinfo host\n"
@@ -5660,7 +6623,7 @@ msgstr ""
 "--sysinfo host\n"
 "--sysinfo bios.vendor=MyVendor,bios.version=1.2.3,...\n"
 
-#: virtinst/cli.py:1030
+#: virtinst/cli.py:1031
 msgid ""
 "Pass arguments directly to the QEMU emulator. Ex:\n"
 "--qemu-commandline='-display gtk,gl=on'\n"
@@ -5670,7 +6633,7 @@ msgstr ""
 "--qemu-commandline='-display gtk,gl=on'\n"
 "--qemu-commandline env=DISPLAY=:0.1"
 
-#: virtinst/cli.py:1042
+#: virtinst/cli.py:1043
 msgid ""
 "Configure VM launch security (e.g. SEV memory encryption). Ex:\n"
 "--launchSecurity sev"
@@ -5679,7 +6642,7 @@ msgstr ""
 "Ej.:\n"
 "--launchSecurity sev"
 
-#: virtinst/cli.py:1054
+#: virtinst/cli.py:1055
 msgid ""
 "Configure guest boot settings. Ex:\n"
 "--boot hd,cdrom,menu=on\n"
@@ -5689,7 +6652,7 @@ msgstr ""
 "--boot hd,cdrom,menu=on\n"
 "--boot init=/sbin/init (para contenedores)"
 
-#: virtinst/cli.py:1065
+#: virtinst/cli.py:1066
 msgid ""
 "Enable user namespace for LXC container. Ex:\n"
 "--idmap uid.start=0,uid.target=1000,uid.count=10"
@@ -5697,7 +6660,7 @@ msgstr ""
 "Habilitar el espacio de nombres de usuario para el contendor LXC. Ej.:\n"
 "--idmap uid.start=0,uid.target=1000,uid.count=10"
 
-#: virtinst/cli.py:1080
+#: virtinst/cli.py:1081
 msgid ""
 "Specify storage with various options. Ex.\n"
 "--disk size=10 (new 10GiB image in default location)\n"
@@ -5711,19 +6674,19 @@ msgstr ""
 "--disk device=cdrom,bus=scsi\n"
 "--disk=?"
 
-#: virtinst/cli.py:1091
+#: virtinst/cli.py:1092
 msgid "OS options"
 msgstr "Opciones del SO"
 
-#: virtinst/cli.py:1094
+#: virtinst/cli.py:1095
 msgid "The OS being installed in the guest."
 msgstr "El SO se está instalando en el huésped."
 
-#: virtinst/cli.py:1096
+#: virtinst/cli.py:1097
 msgid "The OS installed in the guest."
 msgstr "El SO instalado en el huésped."
 
-#: virtinst/cli.py:1099
+#: virtinst/cli.py:1100
 msgid ""
 "This is used for deciding optimal defaults like VirtIO.\n"
 "Example values: fedora29, rhel7.0, win10, ...\n"
@@ -5733,7 +6696,7 @@ msgstr ""
 "Valores de ejemplo: fedora29, rhel7.0, win10, ...\n"
 "Use '--osinfo list' para ver una lista completa."
 
-#: virtinst/cli.py:1115
+#: virtinst/cli.py:1116
 msgid ""
 "Perform raw XML XPath options on the final XML. Example:\n"
 "--xml ./cpu/@mode=host-passthrough\n"
@@ -5745,12 +6708,12 @@ msgstr ""
 "--xml ./devices/disk[2]/serial=new-serial\n"
 "--xml xpath.delete=./clock"
 
-#: virtinst/cli.py:1148
+#: virtinst/cli.py:1149
 #, python-format
 msgid "%(key)s must be 'yes' or 'no'"
 msgstr "%(key)s debe ser 'yes' o 'no'"
 
-#: virtinst/cli.py:1343
+#: virtinst/cli.py:1344
 #, python-format
 msgid ""
 "Don't know how to match device type '%(device_type)s' property "
@@ -5759,21 +6722,21 @@ msgstr ""
 "Se desconoce cómo emparejar la propiedad '%(property_name)s' del tipo de "
 "dispositivo '%(device_type)s'"
 
-#: virtinst/cli.py:1673
+#: virtinst/cli.py:1674
 #, python-format
 msgid "Unknown %(optionflag)s options: %(string)s"
 msgstr "Opciones %(optionflag)s desconocidas: %(string)s"
 
-#: virtinst/cli.py:1729 virtinst/cli.py:1760
+#: virtinst/cli.py:1730 virtinst/cli.py:1761
 #, python-format
 msgid "Error: %(cli_flag_name)s %(options)s: %(err)s"
 msgstr "Error: %(cli_flag_name)s %(options)s: %(err)s"
 
-#: virtinst/cli.py:2193
+#: virtinst/cli.py:2194
 msgid "No display detected. Not running virt-viewer."
 msgstr "No se ha detectado una pantalla. No ejecutará virt-viewer."
 
-#: virtinst/cli.py:2199
+#: virtinst/cli.py:2200
 msgid ""
 "Unable to connect to graphical console: virt-viewer not installed. Please "
 "install the 'virt-viewer' package."
@@ -5781,47 +6744,47 @@ msgstr ""
 "No se puede conectar con la consola gráfica: no está instalado virt-viewer. "
 "Instale el paquete 'virt-viewer'."
 
-#: virtinst/cli.py:2213
+#: virtinst/cli.py:2214
 #, python-format
 msgid "Unknown autoconsole type '%s'"
 msgstr "Tipo de autoconsola desconocido '%s'"
 
-#: virtinst/cli.py:2615
+#: virtinst/cli.py:2616
 msgid "CPU model=host is deprecated, use model=host-model"
 msgstr "CPU model=host es obsoleto, utilice model=host-model"
 
-#: virtinst/cli.py:3914
+#: virtinst/cli.py:3934
 #, python-format
 msgid "Improper value for 'size': %s"
 msgstr "Valor inadecuado para 'size': %s"
 
-#: virtinst/cli.py:3928
+#: virtinst/cli.py:3948
 #, python-format
 msgid "Unknown '%(optionname)s' value '%(string)s'"
 msgstr "Se desconoce el valor '%(string)s' para '%(optionname)s'"
 
-#: virtinst/cli.py:3944
+#: virtinst/cli.py:3964
 msgid "Storage volume must be specified as vol=poolname/volname"
 msgstr ""
 "El volumen de almacenamiento debe especificarse como vol=nombredelgrupo/"
 "nombredelvolumen"
 
-#: virtinst/cli.py:4470
+#: virtinst/cli.py:4492
 #, python-format
 msgid "Expected PCI format string for '%s'"
 msgstr "Se esperaba cadena de formato PCI para '%s'"
 
-#: virtinst/cli.py:5229
+#: virtinst/cli.py:5261
 #, python-format
 msgid "%s corresponds to multiple node devices"
 msgstr "%s corresponde a múltiples dispositivos de nodo"
 
-#: virtinst/cli.py:5231
+#: virtinst/cli.py:5263
 #, python-format
 msgid "Did not find a matching node device for '%s'"
 msgstr "No se ha encontrado un dispositivo de nodo coincidente para '%s'"
 
-#: virtinst/cli.py:5378
+#: virtinst/cli.py:5413
 msgid ""
 "You can see additional information with:\n"
 "\n"
@@ -5927,7 +6890,7 @@ msgstr ""
 "Debe especificar parámetros de creación de almacenamiento para la ruta no "
 "existente '%s'."
 
-#: virtinst/devices/disk.py:982
+#: virtinst/devices/disk.py:1004
 #, python-format
 msgid "Only %(number)s disk for bus '%(bus)s' are supported"
 msgid_plural "Only %(number)s disks for bus '%(bus)s' are supported"
@@ -5949,15 +6912,19 @@ msgstr "%s debe estar por encima de 5900, o -1 para asignar automáticamente"
 msgid "Don't know how to generate nodedev for mdev type id '%s'"
 msgstr "No se sabe cómo generar nodedev para id del tipo mdev '%s'"
 
-#: virtinst/devices/hostdev.py:93 virtinst/devices/interface.py:357
+#: virtinst/devices/hostdev.py:93 virtinst/devices/interface.py:358
 #, python-format
 msgid "Unsupported node device type '%s'"
 msgstr "Tipo de nodo de dispositivo no admitido: '%s'"
 
-#: virtinst/devices/interface.py:218
+#: virtinst/devices/interface.py:219
 #, python-format
 msgid "The MAC address '%s' is in use by another virtual machine."
 msgstr "La dirección MAC '%s' está en uso por otra máquina virtual."
+
+#: virtinst/devices/sound.py:63
+msgid "No sound device model is supported for this guest"
+msgstr ""
 
 #: virtinst/diskbackend.py:108
 #, python-format
@@ -6026,25 +6993,31 @@ msgstr "El inicio seguro con SEV-SNP requiere una máquina con UEFI Q35"
 msgid "TDX launch security requires a Q35 UEFI machine"
 msgstr "El inicio seguro con TDX requiere una máquina con UEFI Q35"
 
-#: virtinst/domcapabilities.py:217
+#: virtinst/domain/os.py:231
+msgid ""
+"Changing secure-boot requires resetting NVRAM. This can be done using `virsh "
+"start VM --reset-nvram`."
+msgstr ""
+
+#: virtinst/domcapabilities.py:218
 #, python-format
 msgid "Failed to get expanded CPU XML: %s"
 msgstr "Error al expandir XML de CPU: %s"
 
-#: virtinst/domcapabilities.py:346
+#: virtinst/domcapabilities.py:347
 msgid "BIOS"
 msgstr "BIOS"
 
-#: virtinst/domcapabilities.py:347
+#: virtinst/domcapabilities.py:348
 msgid "Default"
 msgstr "Predeterminado"
 
-#: virtinst/domcapabilities.py:352
+#: virtinst/domcapabilities.py:353
 #, python-format
 msgid "UEFI %(arch)s: %(path)s"
 msgstr "UEFI %(arch)s: %(path)s"
 
-#: virtinst/domcapabilities.py:354
+#: virtinst/domcapabilities.py:355
 #, python-format
 msgid "Custom: %(path)s"
 msgstr "Personalizada: %(path)s"
@@ -6058,16 +7031,16 @@ msgstr "Huésped"
 msgid "Guest name '%s' is already in use."
 msgstr "El nombre de huésped '%s' ya está siendo utilizado."
 
-#: virtinst/guest.py:1088
+#: virtinst/guest.py:1093
 msgid "Libvirt version does not support UEFI."
 msgstr "La versión de libvirt no admite UEFI."
 
-#: virtinst/guest.py:1092
+#: virtinst/guest.py:1097
 #, python-format
 msgid "Don't know how to setup UEFI for arch '%s'"
 msgstr "No se sabe como configurar UEFI para arch '%s'"
 
-#: virtinst/guest.py:1097
+#: virtinst/guest.py:1102
 #, python-format
 msgid "Did not find any UEFI binary path for arch '%s'"
 msgstr "No se encontró ninguna ruta de binario UEFI para arch '%s'"
@@ -6077,7 +7050,7 @@ msgstr "No se encontró ninguna ruta de binario UEFI para arch '%s'"
 msgid "Removing disk '%s'"
 msgstr "Quitando el disco '%s'"
 
-#: virtinst/install/installer.py:286
+#: virtinst/install/installer.py:292
 #, python-format
 msgid ""
 "Overriding memory to %(number)s MiB needed for %(osname)s network install."
@@ -6085,11 +7058,11 @@ msgstr ""
 "Es necesario establecer la memoria a %(number)s MiB para instalar %(osname)s "
 "en red."
 
-#: virtinst/install/installer.py:652
+#: virtinst/install/installer.py:658
 msgid "Creating domain..."
 msgstr "Creando el dominio..."
 
-#: virtinst/install/installer.py:659
+#: virtinst/install/installer.py:665
 msgid "Domain type 'vz' doesn't support transient installs."
 msgstr "El tipo de dominio 'vz' no admite instalaciones transitorias."
 
@@ -6232,12 +7205,12 @@ msgid "Unknown OS name '%s'. See `--osinfo list` for valid values."
 msgstr ""
 "Nombre de SO desconocido: %s. Consulte `--osinfo list` para nombre válidos."
 
-#: virtinst/osdict.py:535
+#: virtinst/osdict.py:538
 #, python-format
 msgid "OS '%s' does not have a URL location"
 msgstr "El SO '%s' no tiene una ubicación URL"
 
-#: virtinst/osdict.py:547
+#: virtinst/osdict.py:550
 #, python-format
 msgid ""
 "OS '%(osname)s' does not have a URL location for the architecture "
@@ -6328,7 +7301,14 @@ msgstr ""
 "Se requiere un nombre de máquina original, utilice '--original "
 "origen_nombre' e inténtelo de nuevo."
 
-#: virtinst/virtclone.py:66
+#: virtinst/virtclone.py:34
+#, python-format
+msgid ""
+"Number of MAC addresses (%d) does not match the number of network interfaces "
+"in the original guest (%d)."
+msgstr ""
+
+#: virtinst/virtclone.py:77
 msgid ""
 "Duplicate a virtual machine, changing all the unique host side configuration "
 "like MAC address, name, etc. \n"
@@ -6348,19 +7328,19 @@ msgstr ""
 "dirección IP estática, etc. están fuera del alcance de esta herramienta. "
 "Para estos tipos de cambios vea virt-sysprep(1)."
 
-#: virtinst/virtclone.py:77 virtinst/virtinstall.py:1056
+#: virtinst/virtclone.py:88 virtinst/virtinstall.py:1056
 msgid "General Options"
 msgstr "Opciones generales"
 
-#: virtinst/virtclone.py:79
+#: virtinst/virtclone.py:90
 msgid "Name of the original guest to clone."
 msgstr "Nombre del invitado original a clonar."
 
-#: virtinst/virtclone.py:81
+#: virtinst/virtclone.py:92
 msgid "XML file to use as the original guest."
 msgstr "Archivo XML a ser usado como huésped original."
 
-#: virtinst/virtclone.py:85
+#: virtinst/virtclone.py:96
 msgid ""
 "Auto generate clone name and storage paths from the original guest "
 "configuration."
@@ -6368,24 +7348,24 @@ msgstr ""
 "Generar automáticamente el nombre del clon y las rutas de almacenamiento "
 "desde la configuración original de huésped."
 
-#: virtinst/virtclone.py:87
+#: virtinst/virtclone.py:98
 msgid "Name for the new guest"
 msgstr "Nombre para el nuevo huésped"
 
-#: virtinst/virtclone.py:89
+#: virtinst/virtclone.py:100
 msgid "use btrfs COW lightweight copy"
 msgstr "utilizar copia ligera brtfs COW"
 
-#: virtinst/virtclone.py:91
+#: virtinst/virtclone.py:102
 msgid "Storage Configuration"
 msgstr "Configuración de almacenamiento"
 
-#: virtinst/virtclone.py:97
+#: virtinst/virtclone.py:108
 msgid "New file to use as the disk image for the new guest"
 msgstr ""
 "Nuevo archivo para ser usado como imagen de disco para el nuevo huésped"
 
-#: virtinst/virtclone.py:103
+#: virtinst/virtclone.py:114
 msgid ""
 "Force to copy devices (eg, if 'hdc' is a readonly cdrom device, --force-"
 "copy=hdc)"
@@ -6393,7 +7373,7 @@ msgstr ""
 "Copiar dispositivos de manera forzada (Ej.: si \"hdc\" es un dispositivo "
 "cdrom de solo lectura, --force-copy=hdc)"
 
-#: virtinst/virtclone.py:109
+#: virtinst/virtclone.py:120
 msgid ""
 "Skip copy of the device target. (eg, if 'vda' is a disk you don't want to "
 "copy and use the same path in the new VM, use --skip-copy=vda)"
@@ -6401,11 +7381,11 @@ msgstr ""
 "Saltear copia del destino del dispositivo. (Ej.: si 'vda' es un disco que no "
 "desea copiar y usar la misma ruta en la MV nueva use --skip-copy=vda)"
 
-#: virtinst/virtclone.py:119
+#: virtinst/virtclone.py:130
 msgid "Do not use a sparse file for the clone's disk image"
 msgstr "No usar un archivo disperso para la imagen de disco del clon"
 
-#: virtinst/virtclone.py:127
+#: virtinst/virtclone.py:138
 msgid ""
 "Do not clone storage contents to specified file paths, their contents will "
 "be left untouched. This requires specifying existing paths for every "
@@ -6415,15 +7395,15 @@ msgstr ""
 "especificadas, sus contenidos no serán tocados. Requiere especificar rutas "
 "existentes para cada imagen clonable de disco."
 
-#: virtinst/virtclone.py:134
+#: virtinst/virtclone.py:145
 msgid "New file to use as storage for nvram VARS"
 msgstr "Nuevo archivo a usar como almacenamiento para VARS de nvram"
 
-#: virtinst/virtclone.py:137
+#: virtinst/virtclone.py:148
 msgid "Networking Configuration"
 msgstr "Configuración de redes"
 
-#: virtinst/virtclone.py:143
+#: virtinst/virtclone.py:154
 msgid ""
 "New fixed MAC address for the clone guest. Default is a randomly generated "
 "MAC"
@@ -6431,12 +7411,12 @@ msgstr ""
 "Nueva dirección MAC fija para el huésped clonado. Por defecto se genera una "
 "MAC aleatoria"
 
-#: virtinst/virtclone.py:146 virtinst/virtinstall.py:1187
+#: virtinst/virtclone.py:157 virtinst/virtinstall.py:1187
 #: virtinst/virtxml.py:567
 msgid "Miscellaneous Options"
 msgstr "Opciones varias"
 
-#: virtinst/virtclone.py:179
+#: virtinst/virtclone.py:190
 msgid ""
 "Either --auto-clone or --file is required, use '--auto-clone or --file' and "
 "try again."
@@ -6444,7 +7424,7 @@ msgstr ""
 "Es necesario el uso de los parámetros --auto-clone o --file, inténtelo "
 "nuevamente usando '--auto-clone o --file'."
 
-#: virtinst/virtclone.py:215
+#: virtinst/virtclone.py:226
 msgid ""
 "A name is required for the new virtual machine, use '--name NEW_VM_NAME' to "
 "specify one."
@@ -6452,12 +7432,12 @@ msgstr ""
 "Se requiere un nombre para la nueva máquina virtual, utilice '--name "
 "NUEVO_NOMBRE_DE_VM' para especificar uno."
 
-#: virtinst/virtclone.py:234
+#: virtinst/virtclone.py:245
 #, python-format
 msgid "Clone '%s' created successfully."
 msgstr "Se creó exitosamente el clon '%s'."
 
-#: virtinst/virtclone.py:245 virtinst/virtinstall.py:1313
+#: virtinst/virtclone.py:256 virtinst/virtinstall.py:1313
 msgid "Installation aborted at user request"
 msgstr "Instalación interrumpida a pedido del usuario"
 
@@ -7224,15 +8204,6 @@ msgstr ""
 msgid "Aborted at user request"
 msgstr "Interrumpida a solicitud del usuario"
 
-#: virtinst/xmlapi.py:211
-#, python-format
-msgid ""
-"XML did not have expected root element name '%(expectname)s', found "
-"'%(foundname)s'"
-msgstr ""
-"El XML no tenía el nombre de elemento raíz que se esperaba '%(expectname)s', "
-"se encontró '%(foundname)s'"
-
 #. translators: value is a generic object type name
 #: virtinst/xmlbuilder.py:517
 #, python-format
@@ -7245,6 +8216,68 @@ msgid "%(objecttype)s name '%(name)s' can not contain '%(char)s' character."
 msgstr ""
 "El nombre '%(name)s' de %(objecttype)s no puede contener el caracter "
 "'%(char)s'."
+
+#~ msgid "Virtual Machine Manager"
+#~ msgstr "Gestor de Máquinas Virtuales"
+
+#~ msgid "_3D acceleration:"
+#~ msgstr "Aceleración _3D:"
+
+#~ msgid "_New Virtual Machine"
+#~ msgstr "_Nueva máquina virtual"
+
+#~ msgid "_Quit"
+#~ msgstr "_Salir"
+
+#~ msgid "_Virtual Machine Details"
+#~ msgstr "Detalles de la máquina _virtual"
+
+#~ msgid "_Graph"
+#~ msgstr "_Gráfico"
+
+#~ msgid "_Run"
+#~ msgstr "Ejecuta_r"
+
+#~ msgid "_Console"
+#~ msgstr "_Consola"
+
+#~ msgid "Sna_pshots"
+#~ msgstr "Instantáneas"
+
+#~ msgid "_Fullscreen"
+#~ msgstr "Pantalla completa"
+
+#~ msgid "_Resize to VM"
+#~ msgstr "_Redimensionar a MV"
+
+#~ msgid "_Autoconnect"
+#~ msgstr "_Autoconectar"
+
+#~ msgid "Run"
+#~ msgstr "Ejecutar"
+
+#~ msgid "Pause"
+#~ msgstr "Pausar"
+
+#~ msgid "Unpaused"
+#~ msgstr "No pausada"
+
+#~ msgid "Disabled in preferences dialog."
+#~ msgstr "Inhabilitado en diálogo de preferencias."
+
+#~ msgid "_Show Virtual Machine Manager"
+#~ msgstr "Mo_strar el gestor de máquinas virtuales"
+
+#~ msgid "Error unpausing domain"
+#~ msgstr "Error al reanudar el dominio"
+
+#, python-format
+#~ msgid ""
+#~ "XML did not have expected root element name '%(expectname)s', found "
+#~ "'%(foundname)s'"
+#~ msgstr ""
+#~ "El XML no tenía el nombre de elemento raíz que se esperaba "
+#~ "'%(expectname)s', se encontró '%(foundname)s'"
 
 #~ msgid "vmm;"
 #~ msgstr "vmm;"
@@ -7285,7 +8318,7 @@ msgstr ""
 #~ msgid "No --%s objects found in the XML"
 #~ msgstr "No se encontraron objetos --%s en el XML"
 
-#, fuzzy, python-format
+#, python-format
 #~ msgid ""
 #~ "'--edit %(number)s' requested but there's only %(max)s --%(type)s object "
 #~ "in the XML"
@@ -7356,7 +8389,6 @@ msgstr ""
 #~ msgid "UEFI not found"
 #~ msgstr "No se encontró UEFI"
 
-#, fuzzy
 #~ msgid ""
 #~ "OS name '%(oldname)s' is deprecated, using '%(newname)s' instead. This "
 #~ "alias will be removed in the future."
@@ -7375,9 +8407,6 @@ msgstr ""
 
 #~ msgid "_Allocation:"
 #~ msgstr "_Asignación:"
-
-#~ msgid "Browse..."
-#~ msgstr "Navegar..."
 
 #~ msgid "_Add sound device:"
 #~ msgstr "_Añadir dispositivo de sonido"
@@ -7488,9 +8517,6 @@ msgstr ""
 #~ "Los dispositivos de bloque a clonar deberían ser\n"
 #~ " volúmenes de almacenamiento administrados por libvirt."
 
-#~ msgid "No write access"
-#~ msgstr "Sin acceso de escritura"
-
 #~ msgid "Shareable"
 #~ msgstr "Compartible"
 
@@ -7530,8 +8556,8 @@ msgstr ""
 #~ msgstr "Se requiere el nombre del huésped o xml original."
 
 #~ msgid ""
-#~ "More disks to clone than new paths specified. (%(passed)d specified, "
-#~ "%(need)d needed"
+#~ "More disks to clone than new paths specified. (%(passed)d specified, %"
+#~ "(need)d needed"
 #~ msgstr ""
 #~ "Más discos para clonar que nuevas rutas especificadas. (Se ha "
 #~ "especificado %(passed)d, son necesarios %(need)d)"
@@ -7665,9 +8691,6 @@ msgstr ""
 #~ msgid "Bridge"
 #~ msgstr "Puente"
 
-#~ msgid "No networking"
-#~ msgstr "Sin red"
-
 #~ msgid ""
 #~ "The destination's hostname is 'localhost', which will be rejected by "
 #~ "libvirt. You must configure the destination to have a valid publicly "
@@ -7700,9 +8723,6 @@ msgstr ""
 
 #~ msgid "Warning"
 #~ msgstr "Advertencia"
-
-#~ msgid "Disk"
-#~ msgstr "Disco"
 
 #~ msgid "Not Connected"
 #~ msgstr "No conectado"

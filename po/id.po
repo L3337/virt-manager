@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: virt-manager\n"
 "Report-Msgid-Bugs-To: https://github.com/virt-manager/virt-manager/issues\n"
-"POT-Creation-Date: 2025-08-25 23:23+0200\n"
+"POT-Creation-Date: 2026-12-28 23:19-0700\n"
 "PO-Revision-Date: 2025-12-25 17:58+0000\n"
 "Last-Translator: Arif Budiman <arifpedia@gmail.com>\n"
 "Language-Team: Indonesian <https://translate.fedoraproject.org/projects/virt-"
@@ -18,79 +18,90 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 5.15.1\n"
 
-#: data/virt-manager.appdata.xml.in:6 data/virt-manager.desktop.in:2
-#: ui/manager.ui:7 virtManager/systray.py:148
-msgid "Virtual Machine Manager"
-msgstr "Manajer Mesin Virtual"
-
-#: data/virt-manager.appdata.xml.in:7
-msgid "Graphically manage KVM, Xen, or LXC via libvirt"
-msgstr "Mengelola KVM, Xen, atau LXC secara grafis melalui libvirt"
-
-#: data/virt-manager.appdata.xml.in:9
-msgid ""
-"Virtual Machine Manager provides a graphical tool for administering virtual "
-"machines for KVM, Xen, and LXC. Start, stop, add or remove virtual devices, "
-"connect to a graphical or serial console, and see resource usage statistics "
-"for existing VMs on local or remote machines. Uses libvirt as the backend "
-"management API."
+#: data/io.github.l3337.virt-manager.desktop.in:2
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:6
+#: virtManager/systray.py:150
+msgid "L3337 virt-manager"
 msgstr ""
-"Manajer Mesin Virtual menyediakan alat grafis untuk mengelola mesin virtual "
-"untuk KVM, Xen, dan LXC. Memulai, menghentikan, menambah, atau ,menghapus "
-"perangkat virtual, menyambungkan ke konsol grafis atau serial, dan melihat "
-"statistik penggunaan sumber daya untuk VM yang ada di mesin lokal atau jarak "
-"jauh. Menggunakan libvirt sebagai API manajemen backend."
 
-#: data/virt-manager.appdata.xml.in:20
-msgid "Main manager window"
-msgstr "Jendela manajer utama"
-
-#: data/virt-manager.appdata.xml.in:24
-msgid "Virtual machine configuration screen"
-msgstr "Layar konfigurasi mesin virtual"
-
-#: data/virt-manager.appdata.xml.in:28
-msgid "Graphical console connection for a virtual machine"
-msgstr "Koneksi konsol grafis untuk mesin virtual"
-
-#: data/virt-manager.appdata.xml.in:36
-msgid "virtualization"
-msgstr "virtualisasi"
-
-#: data/virt-manager.appdata.xml.in:37
-msgid "libvirt"
-msgstr "libvirt"
-
-#: data/virt-manager.appdata.xml.in:38
-msgid "qemu"
-msgstr "qemu"
-
-#: data/virt-manager.appdata.xml.in:39
-msgid "kvm"
-msgstr "kvm"
-
-#: data/virt-manager.desktop.in:3
+#: data/io.github.l3337.virt-manager.desktop.in:3
 msgid "Virtual machine viewer/manager"
 msgstr "Penampil/pengelola mesin virtual"
 
-#: data/virt-manager.desktop.in:4
-msgid "Manage virtual machines"
+#: data/io.github.l3337.virt-manager.desktop.in:4
+#, fuzzy
+#| msgid "Manage virtual machines"
+msgid "Alpha build: manage virtual machines"
 msgstr "Mengelola mesin virtual"
 
-#: data/virt-manager.desktop.in:10
-msgid "virtualization;libvirt;vm;vmm;qemu;xen;lxc;kvm;"
+#: data/io.github.l3337.virt-manager.desktop.in:10
+#, fuzzy
+#| msgid "virtualization;libvirt;vm;vmm;qemu;xen;lxc;kvm;"
+msgid ""
+"virtualization;libvirt;vm;vmm;qemu;xen;lxc;kvm;virt-manager;virtmanager;"
 msgstr "virtualisasi;libvirt;vm;vmm;qemu;xen;lxc;kvm;"
 
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:8
+msgid "L3337"
+msgstr ""
+
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:10
+#, fuzzy
+#| msgid "Graphically manage KVM, Xen, or LXC via libvirt"
+msgid "Alpha build: graphically manage KVM, Xen, or LXC via libvirt"
+msgstr "Mengelola KVM, Xen, atau LXC secara grafis melalui libvirt"
+
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:12
+msgid ""
+"L3337 virt-manager is an alpha fork of Virtual Machine Manager. It provides "
+"a graphical tool for administering virtual machines for KVM, Xen, and LXC. "
+"Start, stop, add or remove virtual devices, connect to a graphical or serial "
+"console, and see resource usage statistics for existing VMs on local or "
+"remote machines. Uses libvirt as the backend management API."
+msgstr ""
+
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:23
+msgid "Main manager window"
+msgstr "Jendela manajer utama"
+
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:27
+msgid "Virtual machine configuration screen"
+msgstr "Layar konfigurasi mesin virtual"
+
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:31
+msgid "Graphical console connection for a virtual machine"
+msgstr "Koneksi konsol grafis untuk mesin virtual"
+
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:38
+msgid "virtualization"
+msgstr "virtualisasi"
+
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:39
+msgid "libvirt"
+msgstr "libvirt"
+
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:40
+msgid "qemu"
+msgstr "qemu"
+
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:41
+msgid "kvm"
+msgstr "kvm"
+
 #: ui/about.ui:10
-msgid "Copyright (C) 2006-2020 Red Hat Inc."
+#, fuzzy
+#| msgid "Copyright (C) 2006-2020 Red Hat Inc."
+msgid ""
+"Copyright (C) 2006-2020 Red Hat Inc.\n"
+"Copyright (C) 2026-2027 The Authors"
 msgstr "Hak cipta (C) 2006-2020 Red Hat Inc."
 
-#: ui/about.ui:11
+#: ui/about.ui:12
 msgid "Powered by libvirt"
 msgstr "Ditenagai oleh libvirt"
 
 #. TRANSLATORS: Replace this string with your names, one name per line.
-#: ui/about.ui:18
+#: ui/about.ui:19
 msgid "translator-credits"
 msgstr ""
 "Andika Triwidada <andika@gmail.com>, 2020-2022, 2024.\n"
@@ -100,104 +111,106 @@ msgstr ""
 msgid "Add New Virtual Hardware"
 msgstr "Tambahkan Perangkat Keras Virtual Baru"
 
-#: ui/addhardware.ui:153
+#: ui/addhardware.ui:154
 msgid "_Device type:"
 msgstr "_Tipe peranti:"
 
-#: ui/addhardware.ui:184
+#: ui/addhardware.ui:185
 msgid "_Bus type:"
 msgstr "Tipe _bus:"
 
-#: ui/addhardware.ui:261 ui/addhardware.ui:532 ui/addhardware.ui:1214
+#: ui/addhardware.ui:262 ui/addhardware.ui:533 ui/addhardware.ui:1216
 #: ui/createpool.ui:355 ui/fsdetails.ui:87 ui/gfxdetails.ui:107
 #: ui/tpmdetails.ui:49
 msgid "_Type:"
 msgstr "_Tipe:"
 
-#: ui/addhardware.ui:275 ui/addhardware.ui:613 ui/addhardware.ui:999
-#: ui/addhardware.ui:1067 ui/addhardware.ui:1344 ui/tpmdetails.ui:99
+#: ui/addhardware.ui:276 ui/addhardware.ui:614 ui/addhardware.ui:1001
+#: ui/addhardware.ui:1069 ui/addhardware.ui:1346 ui/tpmdetails.ui:99
 msgid "_Model:"
 msgstr "_Model:"
 
-#: ui/addhardware.ui:345
+#: ui/addhardware.ui:346
 msgid "ctrl"
 msgstr "ctrl"
 
-#: ui/addhardware.ui:397
+#: ui/addhardware.ui:398
 msgid "aa:bb:cc:dd:ee:ff"
 msgstr "aa:bb:cc:dd:ee:ff"
 
-#: ui/addhardware.ui:421 ui/details.ui:2978
+#: ui/addhardware.ui:422 ui/details.ui:3051
 msgid "_MAC address:"
 msgstr "Alamat _MAC:"
 
-#: ui/addhardware.ui:436 ui/details.ui:2964
+#: ui/addhardware.ui:437 ui/details.ui:3037
 msgid "Device mode_l:"
 msgstr "Mode_l perangkat:"
 
-#: ui/addhardware.ui:673 ui/addhardware.ui:1291
+#: ui/addhardware.ui:674 ui/addhardware.ui:1293
 msgid "Host _Device:"
 msgstr "_Peranti Host:"
 
-#: ui/addhardware.ui:715 ui/details.ui:3844
-msgid "Startup Policy:"
+#: ui/addhardware.ui:717 ui/details.ui:3917
+#, fuzzy
+#| msgid "Startup Policy:"
+msgid "_Startup Policy:"
 msgstr "Kebijakan Startup:"
 
-#: ui/addhardware.ui:785
+#: ui/addhardware.ui:787
 msgid "_Path:"
 msgstr "_Path:"
 
-#: ui/addhardware.ui:799
+#: ui/addhardware.ui:801
 msgid "Device _Type:"
 msgstr "_Tipe Peranti:"
 
-#: ui/addhardware.ui:825
+#: ui/addhardware.ui:827
 msgid "T_ype:"
 msgstr "T_ipe:"
 
-#: ui/addhardware.ui:839 ui/clone.ui:480 ui/createnet.ui:213
+#: ui/addhardware.ui:841 ui/clone.ui:480 ui/createnet.ui:213
 #: ui/createpool.ui:330 ui/createvm.ui:2152 ui/createvol.ui:185
-#: ui/details.ui:218 ui/host.ui:169 ui/snapshotsnew.ui:103
+#: ui/details.ui:227 ui/host.ui:169 ui/snapshotsnew.ui:103
 msgid "_Name:"
 msgstr "_Nama:"
 
-#: ui/addhardware.ui:876
+#: ui/addhardware.ui:878
 msgid "_Auto socket:"
 msgstr "Soket otomatis:"
 
-#: ui/addhardware.ui:904
+#: ui/addhardware.ui:906
 msgid "_Channel:"
 msgstr "_Kanal:"
 
-#: ui/addhardware.ui:944
+#: ui/addhardware.ui:946
 msgid "_Share Clipboard:"
 msgstr "Papan Klip Ber_sama:"
 
-#: ui/addhardware.ui:1080 ui/details.ui:4054
+#: ui/addhardware.ui:1082 ui/details.ui:4071
 msgid "Ac_tion:"
 msgstr "Ak_si:"
 
-#: ui/addhardware.ui:1172 ui/createnet.ui:139
+#: ui/addhardware.ui:1174 ui/createnet.ui:139
 msgid "_Mode:"
 msgstr "_Mode:"
 
-#: ui/addhardware.ui:1325 ui/details.ui:4742
+#: ui/addhardware.ui:1327 ui/details.ui:4784
 msgid "rng"
 msgstr "rng"
 
-#: ui/addhardware.ui:1383 ui/details.ui:4824
+#: ui/addhardware.ui:1385 ui/details.ui:4866
 msgid "panic"
 msgstr "panic"
 
-#: ui/addhardware.ui:1489 ui/asyncjob.ui:146 ui/clone.ui:26 ui/clone.ui:690
+#: ui/addhardware.ui:1491 ui/asyncjob.ui:146 ui/clone.ui:26 ui/clone.ui:690
 #: ui/connectauth.ui:22 ui/createconn.ui:25 ui/createnet.ui:798
 #: ui/createpool.ui:478 ui/createvm.ui:2400 ui/createvol.ui:462
-#: ui/delete.ui:181 ui/details.ui:4920 ui/hoststorage.ui:154 ui/migrate.ui:638
-#: ui/snapshotsnew.ui:343
+#: ui/delete.ui:182 ui/details.ui:4966 ui/easymode.ui:3508
+#: ui/hoststorage.ui:154 ui/migrate.ui:638 ui/snapshotsnew.ui:343
 msgid "_Cancel"
 msgstr "_Batal"
 
-#: ui/addhardware.ui:1504 ui/createnet.ui:813 ui/createpool.ui:493
+#: ui/addhardware.ui:1506 ui/createnet.ui:813 ui/createpool.ui:493
 #: ui/createvm.ui:2446 ui/createvol.ui:477 ui/snapshotsnew.ui:358
 msgid "_Finish"
 msgstr "_Selesai"
@@ -262,8 +275,7 @@ msgstr "Mohon tunggu beberapa saat ..."
 msgid "Processing..."
 msgstr "Memroses..."
 
-#: ui/asyncjob.ui:188 ui/vmwindow.ui:132 ui/xmleditor.ui:26
-#: virtManager/manager.py:295
+#: ui/asyncjob.ui:188 ui/xmleditor.ui:26 virtManager/manager.py:318
 msgid "_Details"
 msgstr "_Rincian"
 
@@ -315,7 +327,7 @@ msgstr "<span size='large'>Klon mesin virtual</span>"
 msgid "Original VM:"
 msgstr "VM Asli:"
 
-#: ui/clone.ui:434
+#: ui/clone.ui:434 ui/easymode.ui:550
 msgid "Connection:"
 msgstr "Koneksi:"
 
@@ -347,7 +359,7 @@ msgstr "K_lon"
 msgid "<b>The console is currently unavailable</b>"
 msgstr "<b>Konsol saat ini tidak tersedia</b>"
 
-#: ui/console.ui:57 virtManager/addhardware.py:252
+#: ui/console.ui:57 virtManager/addhardware.py:257
 msgid "Serial"
 msgstr "Serial"
 
@@ -524,11 +536,11 @@ msgstr "_Ramban"
 msgid "Bro_wse"
 msgstr "Ra_mban"
 
-#: ui/createvm.ui:19
+#: ui/createvm.ui:19 ui/easymode.ui:63
 msgid "New VM"
 msgstr "VM baru"
 
-#: ui/createvm.ui:66
+#: ui/createvm.ui:66 ui/easymode.ui:103
 msgid "<span size='large'>Create a new virtual machine</span>"
 msgstr "<span size='large'>Buat mesin virtual baru</span>"
 
@@ -600,8 +612,9 @@ msgstr "Tipe _Virt:"
 msgid "Architecture options"
 msgstr "Opsi arsitektur"
 
-#: ui/createvm.ui:748 virtManager/details/details.py:682
-#: virtManager/manager.py:321 virtManager/oslist.py:70
+#: ui/createvm.ui:748 virtManager/details/details.py:727
+#: virtManager/easymode.py:1267 virtManager/manager.py:344
+#: virtManager/oslist.py:70
 msgid "Name"
 msgstr "Nama"
 
@@ -613,7 +626,7 @@ msgstr "Pilih media instalasi _ISO atau CDROM:"
 msgid "Bro_wse..."
 msgstr "Ra_mban..."
 
-#: ui/createvm.ui:837
+#: ui/createvm.ui:837 virtManager/easymode.py:1268
 msgid "ISO"
 msgstr "ISO"
 
@@ -707,11 +720,11 @@ msgstr ""
 msgid "Do not verify TLS certificates of registry"
 msgstr "Jangan verifikasi sertifikat TLS milik registry"
 
-#: ui/createvm.ui:1495
+#: ui/createvm.ui:1495 ui/easymode.ui:1067
 msgid "Username:"
 msgstr "Nama Pengguna:"
 
-#: ui/createvm.ui:1506
+#: ui/createvm.ui:1506 ui/easymode.ui:1091
 msgid "Password:"
 msgstr "Kata Sandi:"
 
@@ -759,7 +772,8 @@ msgstr "C_PU:"
 msgid "(Insert host mem)"
 msgstr "(Sisipkan mem host)"
 
-#: ui/createvm.ui:1987 virtManager/details/details.py:2342
+#: ui/createvm.ui:1987 virtManager/details/details.py:2419
+#: virtManager/easymode.py:1280
 msgid "Memory"
 msgstr "Memori"
 
@@ -768,7 +782,7 @@ msgid "_Enable storage for this virtual machine"
 msgstr "Fungsikan p_enyimpanan untuk mesin virtual ini"
 
 #: ui/createvm.ui:2040 virtManager/addhardware.py:228
-#: virtManager/addhardware.py:1006 virtManager/clone.py:279
+#: virtManager/addhardware.py:1020 virtManager/clone.py:279
 msgid "Storage"
 msgstr "Penyimpanan"
 
@@ -776,7 +790,7 @@ msgstr "Penyimpanan"
 msgid "Ready to begin the installation"
 msgstr "Siap memulai pemasangan"
 
-#: ui/createvm.ui:2119
+#: ui/createvm.ui:2119 ui/easymode.ui:3426
 msgid "C_ustomize configuration before install"
 msgstr "Ses_uaikan konfigurasi sebelum memasang"
 
@@ -784,15 +798,15 @@ msgstr "Ses_uaikan konfigurasi sebelum memasang"
 msgid "Install:"
 msgstr "Pasang:"
 
-#: ui/createvm.ui:2200
+#: ui/createvm.ui:2200 ui/easymode.ui:2641
 msgid "Memory:"
 msgstr "Memori:"
 
-#: ui/createvm.ui:2217
+#: ui/createvm.ui:2217 ui/easymode.ui:2707
 msgid "CPUs:"
 msgstr "CPU:"
 
-#: ui/createvm.ui:2251
+#: ui/createvm.ui:2251 ui/easymode.ui:361
 msgid "OS:"
 msgstr "OS:"
 
@@ -804,11 +818,11 @@ msgstr "P_emilihan jaringan"
 msgid "Finish"
 msgstr "Selesai"
 
-#: ui/createvm.ui:2415
+#: ui/createvm.ui:2415 ui/easymode.ui:3534
 msgid "_Back"
 msgstr "Kem_bali"
 
-#: ui/createvm.ui:2431
+#: ui/createvm.ui:2431 ui/easymode.ui:3549
 msgid "_Forward"
 msgstr "Ma_ju"
 
@@ -832,7 +846,7 @@ msgstr "<b>Kuota Volume Penyimpanan</b>"
 msgid "1.0"
 msgstr "1,0"
 
-#: ui/createvol.ui:308
+#: ui/createvol.ui:308 ui/easymode.ui:2851
 msgid "GiB"
 msgstr "GiB"
 
@@ -852,7 +866,7 @@ msgstr "Pa_th:"
 msgid "_Backing store"
 msgstr "Penyimpanan pendukung"
 
-#: ui/delete.ui:9 virtManager/delete.py:294
+#: ui/delete.ui:9 virtManager/delete.py:300
 msgid "Delete Virtual Machine"
 msgstr "Hapus Mesin Virtual"
 
@@ -867,7 +881,7 @@ msgstr ""
 msgid "Delete _associated storage files"
 msgstr "H_apus berkas-berkas penyimpanan terkait"
 
-#: ui/delete.ui:196 ui/manager.ui:110 virtManager/vmmenu.py:97
+#: ui/delete.ui:197 ui/manager.ui:118 virtManager/vmmenu.py:98
 msgid "_Delete"
 msgstr "_Hapus"
 
@@ -875,423 +889,819 @@ msgstr "_Hapus"
 msgid "A_dd Hardware"
 msgstr "Tam_bah Perangkat Keras"
 
-#: ui/details.ui:194 ui/snapshotsnew.ui:164
+#: ui/details.ui:203 ui/snapshotsnew.ui:164
 msgid "Status:"
 msgstr "Status:"
 
-#: ui/details.ui:206
+#: ui/details.ui:215
 msgid "UUID:"
 msgstr "UUID:"
 
-#: ui/details.ui:257
+#: ui/details.ui:266
 msgid "T_itle:"
 msgstr "_Judul:"
 
-#: ui/details.ui:288
+#: ui/details.ui:297
 msgid "Shut down"
 msgstr "Matikan"
 
-#: ui/details.ui:320
+#: ui/details.ui:329
 msgid "D_escription:"
 msgstr "D_eskripsi:"
 
-#: ui/details.ui:364
+#: ui/details.ui:373
 msgid "<b>Basic Details</b>"
 msgstr "<b>Rincian Dasar</b>"
 
-#: ui/details.ui:400
+#: ui/details.ui:409
 msgid "Hypervisor:"
 msgstr "Hypervisor:"
 
-#: ui/details.ui:412
+#: ui/details.ui:421
 msgid "Architecture:"
 msgstr "Arsitektur:"
 
-#: ui/details.ui:463
+#: ui/details.ui:472
 msgid "Emulator:"
 msgstr "Emulator:"
 
-#: ui/details.ui:475
+#: ui/details.ui:484
 msgid "Machine _Type: "
 msgstr "_Tipe Mesin: "
 
-#: ui/details.ui:488
+#: ui/details.ui:497
 msgid "Chipse_t:"
 msgstr "Chipse_t:"
 
-#: ui/details.ui:503
+#: ui/details.ui:512
 msgid "Firm_ware:"
 msgstr "Firm_ware:"
 
-#: ui/details.ui:663
+#: ui/details.ui:672
 msgid "<b>Hypervisor Details</b>"
 msgstr "<b>Rincian Hypervisor</b>"
 
-#: ui/details.ui:767
+#: ui/details.ui:776
 msgid "<b>Operating Sys_tem</b>"
 msgstr "<b>Sis_tem Operasi</b>"
 
-#: ui/details.ui:824
+#: ui/details.ui:833
 msgid "<b>Applications</b>"
 msgstr "<b>Aplikasi</b>"
 
-#: ui/details.ui:887
+#: ui/details.ui:896
 msgid "Refresh"
 msgstr "Segarkan"
 
-#: ui/details.ui:998 ui/host.ui:263
+#: ui/details.ui:996 ui/details.ui:1081 ui/details.ui:1167 ui/details.ui:1253
+msgid "Enable"
+msgstr ""
+
+#: ui/details.ui:1023 ui/host.ui:263
 msgid "<b>CPU usage</b>"
 msgstr "<b>Penggunaan CPU</b>"
 
-#: ui/details.ui:1067 ui/host.ui:321
+#: ui/details.ui:1108 ui/host.ui:321
 msgid "<b>Memory usage</b>"
 msgstr "<b>Penggunaan memori</b>"
 
-#: ui/details.ui:1115
+#: ui/details.ui:1156
 msgid "0 KiBytes/s 0 KiBytes/s"
 msgstr "0 KiBytes/s 0 KiBytes/s"
 
-#: ui/details.ui:1137
+#: ui/details.ui:1194
 msgid "<b>Disk I/O</b>"
 msgstr "<b>I/O Disk</b>"
 
-#: ui/details.ui:1207
+#: ui/details.ui:1280
 msgid "<b>Network I/O</b>"
 msgstr "<b>I/O Jaringan</b>"
 
-#: ui/details.ui:1299
+#: ui/details.ui:1372
 msgid "Logical host CPUs:"
 msgstr "CPU host logis:"
 
-#: ui/details.ui:1312
+#: ui/details.ui:1385
 msgid "vCPU a_llocation:"
 msgstr "A_lokasi vCPU:"
 
-#: ui/details.ui:1329
+#: ui/details.ui:1402
 msgid "2"
 msgstr "2"
 
-#: ui/details.ui:1370
+#: ui/details.ui:1443
 msgid "<small>Overcommitting vCPUs can hurt performance</small>"
 msgstr "<small>vCPU yang di-komit berlebih dapat mengganggu kinerja</small>"
 
-#: ui/details.ui:1406
+#: ui/details.ui:1479
 msgid "<b>CPUs</b>"
 msgstr "<b>CPU</b>"
 
-#: ui/details.ui:1443 ui/details.ui:3422 ui/details.ui:3933 ui/details.ui:4069
-#: ui/details.ui:4228
+#: ui/details.ui:1516 ui/details.ui:3495 ui/details.ui:4086 ui/details.ui:4245
 msgid "M_odel:"
 msgstr "M_odel:"
 
-#: ui/details.ui:1454 virtManager/details/details.py:1894
+#: ui/details.ui:1527 virtManager/details/details.py:1959
 msgid "Copy host CP_U configuration"
 msgstr "Salin konfigurasi CP_U host"
 
-#: ui/details.ui:1495
+#: ui/details.ui:1568
 msgid "Enable available CPU security flaw mitigations"
 msgstr "Fungsikan mitigasi cacat keamanan CPU yang tersedia"
 
-#: ui/details.ui:1521
+#: ui/details.ui:1594
 msgid "<b>Configu_ration</b>"
 msgstr "<b>Konfigu_rasi</b>"
 
-#: ui/details.ui:1551
+#: ui/details.ui:1624
 msgid "Manuall_y set CPU topology"
 msgstr "Atur topolog_i CPU secara manual"
 
-#: ui/details.ui:1579
+#: ui/details.ui:1652
 msgid "Thread_s:"
 msgstr "_Thread:"
 
-#: ui/details.ui:1593
+#: ui/details.ui:1666
 msgid "Cor_es:"
 msgstr "Cor_e:"
 
-#: ui/details.ui:1607
+#: ui/details.ui:1680
 msgid "Socke_ts:"
 msgstr "Soke_t:"
 
-#: ui/details.ui:1623 ui/details.ui:1641 ui/details.ui:1659
+#: ui/details.ui:1696 ui/details.ui:1714 ui/details.ui:1732
 msgid "1"
 msgstr "1"
 
-#: ui/details.ui:1698
+#: ui/details.ui:1771
 msgid "<b>To_pology</b>"
 msgstr "<b>To_pologi</b>"
 
-#: ui/details.ui:1763
+#: ui/details.ui:1836
 msgid "Current a_llocation:"
 msgstr "A_lokasi saat ini:"
 
-#: ui/details.ui:1778
+#: ui/details.ui:1851
 msgid "Ma_ximum allocation:"
 msgstr "Alokasi ma_ksimum:"
 
-#: ui/details.ui:1793
+#: ui/details.ui:1866
 msgid "Total host memory:"
 msgstr "Total memori host:"
 
-#: ui/details.ui:1826 ui/details.ui:1875
+#: ui/details.ui:1899 ui/details.ui:1948
 msgid "50"
 msgstr "50"
 
-#: ui/details.ui:1850 ui/details.ui:1899 ui/fsdetails.ui:177
+#: ui/details.ui:1923 ui/details.ui:1972 ui/easymode.ui:2671
+#: ui/fsdetails.ui:177
 msgid "MiB"
 msgstr "MiB"
 
-#: ui/details.ui:1915
+#: ui/details.ui:1988
 msgid "Enable shared _memory"
 msgstr "Fungsikan _memori bersama"
 
-#: ui/details.ui:1945
+#: ui/details.ui:2018
 msgid "<b>Memory</b>"
 msgstr "<b>Memori</b>"
 
-#: ui/details.ui:1997
+#: ui/details.ui:2070
 msgid "Start virt_ual machine on host boot up"
 msgstr "Mulai mesin virt_ual saat host boot"
 
-#: ui/details.ui:2018
+#: ui/details.ui:2091
 msgid "<b>Autostart</b>"
 msgstr "<b>Mulai otomatis</b>"
 
-#: ui/details.ui:2065
+#: ui/details.ui:2138
 msgid "Init _path:"
 msgstr "Path _init:"
 
-#: ui/details.ui:2079
+#: ui/details.ui:2152
 msgid "Init ar_gs:"
 msgstr "Ar_g init:"
 
-#: ui/details.ui:2113
+#: ui/details.ui:2186
 msgid "<b>Container init</b>"
 msgstr "<b>Init kontainer</b>"
 
-#: ui/details.ui:2143
+#: ui/details.ui:2216
 msgid "Ena_ble direct kernel boot"
 msgstr "Fungsikan _boot kernel langsung"
 
-#: ui/details.ui:2176
+#: ui/details.ui:2249
 msgid "Ke_rnel path:"
 msgstr "Path ke_rnel:"
 
-#: ui/details.ui:2192
+#: ui/details.ui:2265
 msgid "_Initrd path:"
 msgstr "Path _initrd:"
 
-#: ui/details.ui:2223 ui/details.ui:2268 ui/details.ui:2359
+#: ui/details.ui:2296 ui/details.ui:2341 ui/details.ui:2432
 msgid "Browse"
 msgstr "Ramban"
 
-#: ui/details.ui:2298
+#: ui/details.ui:2371
 msgid "Kernel ar_gs:"
 msgstr "Ar_g kernel:"
 
-#: ui/details.ui:2328
+#: ui/details.ui:2401
 msgid "D_TB path:"
 msgstr "Path D_TB:"
 
-#: ui/details.ui:2421
+#: ui/details.ui:2494
 msgid "<b>Dir_ect kernel boot</b>"
 msgstr "<b>Boot k_ernel langsung</b>"
 
-#: ui/details.ui:2452
+#: ui/details.ui:2525
 msgid "Enable boot me_nu"
 msgstr "Fungsikan me_nu boot"
 
-#: ui/details.ui:2589
+#: ui/details.ui:2662
 msgid "<b>Boot device order</b>"
 msgstr "<b>Urutan perangkat boot</b>"
 
-#: ui/details.ui:2657
+#: ui/details.ui:2730
 msgid "Storage size:"
 msgstr "Ukuran penyimpanan:"
 
-#: ui/details.ui:2681
+#: ui/details.ui:2754
 msgid "Source _path:"
 msgstr "_Path sumber:"
 
-#: ui/details.ui:2749
+#: ui/details.ui:2822
 msgid "_Browse"
 msgstr "Ram_ban"
 
-#: ui/details.ui:2780 ui/details.ui:3523
+#: ui/details.ui:2853 ui/details.ui:3596
 msgid "Device type:"
 msgstr "Tipe peranti:"
 
-#: ui/details.ui:2793
+#: ui/details.ui:2866
 msgid "Disk b_us:"
 msgstr "B_us disk:"
 
-#: ui/details.ui:2830
+#: ui/details.ui:2903
 msgid "disk-bus-label"
 msgstr "disk-bus-label"
 
-#: ui/details.ui:2878
+#: ui/details.ui:2951
 msgid "<b>Virtual Disk</b>"
 msgstr "<b>Disk Virtual</b>"
 
-#: ui/details.ui:3082
+#: ui/details.ui:3155
 msgid "Link _state:"
 msgstr "_Keadaan link:"
 
-#: ui/details.ui:3093
+#: ui/details.ui:3166
 msgid "active"
 msgstr "aktif"
 
-#: ui/details.ui:3115 ui/hoststorage.ui:429 ui/snapshots.ui:216
+#: ui/details.ui:3188 ui/hoststorage.ui:429 ui/snapshots.ui:216
 msgid "label"
 msgstr "label"
 
-#: ui/details.ui:3157
+#: ui/details.ui:3230
 msgid "I_P address:"
 msgstr "Alamat I_P:"
 
-#: ui/details.ui:3179
+#: ui/details.ui:3252
 msgid "<b>Virtual Network Interface</b>"
 msgstr "<b>Antarmuka Jaringan Virtual</b>"
 
-#: ui/details.ui:3242 ui/details.ui:4181 ui/details.ui:4503 ui/details.ui:4679
+#: ui/details.ui:3315 ui/details.ui:4198 ui/details.ui:4545 ui/details.ui:4721
 msgid "Type:"
 msgstr "Tipe:"
 
-#: ui/details.ui:3255
+#: ui/details.ui:3328
 msgid "Mode:"
 msgstr "Mode:"
 
-#: ui/details.ui:3301
+#: ui/details.ui:3374
 msgid "<b>Virtual Input Device</b>"
 msgstr "<b>Perangkat Masukan Virtual</b>"
 
-#: ui/details.ui:3461
+#: ui/details.ui:3534
 msgid "<b>Sound Device</b>"
 msgstr "<b>Perangkat Suara</b>"
 
-#: ui/details.ui:3535
+#: ui/details.ui:3608
 msgid "label506"
 msgstr "label506"
 
-#: ui/details.ui:3548 ui/details.ui:3586
+#: ui/details.ui:3621 ui/details.ui:3659
 msgid "label508"
 msgstr "label508"
 
-#: ui/details.ui:3599 ui/details.ui:3612
+#: ui/details.ui:3672 ui/details.ui:3685
 msgid "label507"
 msgstr "label507"
 
-#: ui/details.ui:3637
+#: ui/details.ui:3710
 msgid "Source host:"
 msgstr "Host sumber:"
 
-#: ui/details.ui:3649
+#: ui/details.ui:3722
 msgid "Bind host:"
 msgstr "Host terikat:"
 
-#: ui/details.ui:3661
+#: ui/details.ui:3734
 msgid "Target type:"
 msgstr "Tipe target:"
 
-#: ui/details.ui:3673
+#: ui/details.ui:3746
 msgid "Target name:"
 msgstr "Nama target:"
 
-#: ui/details.ui:3685 ui/hostnets.ui:175 ui/hoststorage.ui:391
+#: ui/details.ui:3758 ui/hostnets.ui:175 ui/hoststorage.ui:391
 msgid "State:"
 msgstr "Negara Bagian:"
 
-#: ui/details.ui:3697
+#: ui/details.ui:3770
 msgid "Clipboard:"
 msgstr "Papan klip:"
 
-#: ui/details.ui:3709
+#: ui/details.ui:3782
 msgid "Source path:"
 msgstr "Path sumber:"
 
-#: ui/details.ui:3729
+#: ui/details.ui:3802
 msgid "<b>insert type</b>"
 msgstr "<b>masukkan tipe</b>"
 
-#: ui/details.ui:3790 ui/hostnets.ui:163
+#: ui/details.ui:3863 ui/hostnets.ui:163
 msgid "Device:"
 msgstr "Perangkat:"
 
-#: ui/details.ui:3816
+#: ui/details.ui:3889
 msgid "ROM _BAR:"
 msgstr "_BAR ROM:"
 
-#: ui/details.ui:3964
-msgid "_3D acceleration:"
-msgstr "Akselerasi _3D:"
-
-#: ui/details.ui:3992
+#: ui/details.ui:4009
 msgid "<b>Video</b>"
 msgstr "<b>Video</b>"
 
-#: ui/details.ui:4244
+#: ui/details.ui:4259
+#, fuzzy
+#| msgid "Seria_l:"
+msgid "Serial:"
+msgstr "Seria_l:"
+
+#: ui/details.ui:4286
 msgid "Devices:"
 msgstr "Perangkat:"
 
-#: ui/details.ui:4300
+#: ui/details.ui:4342
 msgid "<b>Controller</b>"
 msgstr "<b>Pengendali</b>"
 
-#: ui/details.ui:4346
+#: ui/details.ui:4388
 msgid "<b>Filesystem</b>"
 msgstr "<b>Sistem berkas</b>"
 
-#: ui/details.ui:4401 ui/migrate.ui:390
+#: ui/details.ui:4443 ui/migrate.ui:390
 msgid "M_ode:"
 msgstr "M_ode:"
 
-#: ui/details.ui:4446
+#: ui/details.ui:4488
 msgid "<b>Smartcard Device</b>"
 msgstr "<b>Perangkat Smartcard</b>"
 
-#: ui/details.ui:4515
+#: ui/details.ui:4557
 msgid "Address:"
 msgstr "Alamat:"
 
-#: ui/details.ui:4527
+#: ui/details.ui:4569
 msgid "foo:12"
 msgstr "foo:12"
 
-#: ui/details.ui:4559
+#: ui/details.ui:4601
 msgid "<b>Redirected device</b>"
 msgstr "<b>Perangkat yang dialihkan</b>"
 
-#: ui/details.ui:4611
+#: ui/details.ui:4653
 msgid "<b>TPM Device</b>"
 msgstr "<b>Perangkat TPM</b>"
 
-#: ui/details.ui:4704
+#: ui/details.ui:4746
 msgid "Host Device:"
 msgstr "Peranti Host:"
 
-#: ui/details.ui:4724
+#: ui/details.ui:4766
 msgid "<b>Random Number Generator</b>"
 msgstr "<b>Pembangkit Angka Acak</b>"
 
-#: ui/details.ui:4774
+#: ui/details.ui:4816
 msgid "Model:"
 msgstr "Model:"
 
-#: ui/details.ui:4786
+#: ui/details.ui:4828
 msgid "panic-model"
 msgstr "panic-model"
 
-#: ui/details.ui:4806
+#: ui/details.ui:4848
 msgid "<b>Panic Notifier</b>"
 msgstr "<b>Pemberi Notifikasi Panic</b>"
 
-#: ui/details.ui:4899
+#: ui/details.ui:4945
 msgid "_Remove"
 msgstr "_Buang"
 
-#: ui/details.ui:4940 ui/hostnets.ui:652 ui/hoststorage.ui:186
+#: ui/details.ui:4986 ui/hostnets.ui:652 ui/hoststorage.ui:186
 #: ui/snapshots.ui:499
 msgid "_Apply"
 msgstr "Terapk_an"
+
+#: ui/easymode.ui:119
+msgid "Easy Mode"
+msgstr ""
+
+#: ui/easymode.ui:219
+msgid "Operating system"
+msgstr ""
+
+#: ui/easymode.ui:237 ui/easymode.ui:1675 ui/easymode.ui:2255
+#: ui/easymode.ui:2936 ui/easymode.ui:3194
+msgid "Open the Easy Mode guide"
+msgstr ""
+
+#: ui/easymode.ui:262 ui/easymode.ui:772 ui/easymode.ui:1498
+#: ui/easymode.ui:1700 ui/easymode.ui:2053 ui/easymode.ui:2280
+#: ui/easymode.ui:2961 ui/easymode.ui:3219
+msgid "Learn more"
+msgstr ""
+
+#: ui/easymode.ui:297
+msgid "ISO:"
+msgstr ""
+
+#: ui/easymode.ui:324
+#, fuzzy
+#| msgid "_Browse..."
+msgid "Browse..."
+msgstr "Ram_ban..."
+
+#: ui/easymode.ui:343
+msgid "I will install the OS later"
+msgstr ""
+
+#: ui/easymode.ui:382 virtManager/easymode.py:403
+msgid "Choose an ISO to detect the operating system"
+msgstr ""
+
+#: ui/easymode.ui:411
+msgid ""
+"Easy Mode can create Linux virtual machines, and Windows 10 or Windows 11 "
+"virtual machines."
+msgstr ""
+
+#: ui/easymode.ui:436
+msgid ""
+"This shortcut supports Linux, Windows 10, and Windows 11. Continue in "
+"Advanced Mode to install this operating system."
+msgstr ""
+
+#: ui/easymode.ui:446
+msgid "Continue in Advanced Mode"
+msgstr ""
+
+#: ui/easymode.ui:496
+#, fuzzy
+#| msgid "_Virtual machine"
+msgid "Virtual machine"
+msgstr "Mesin _virtual"
+
+#: ui/easymode.ui:525 ui/hostnets.ui:214 ui/hoststorage.ui:367
+msgid "Name:"
+msgstr "Nama:"
+
+#: ui/easymode.ui:538
+msgid "Filled in from the operating system if left empty"
+msgstr ""
+
+#: ui/easymode.ui:605
+msgid "Need more options?"
+msgstr ""
+
+#: ui/easymode.ui:635
+msgid ""
+"Use Advanced Mode for a network install, an existing disk, older Windows, or "
+"other custom hardware. Easy Mode keeps the name and ISO you already chose."
+msgstr ""
+
+#: ui/easymode.ui:649
+msgid "Advanced Mode"
+msgstr ""
+
+#: ui/easymode.ui:728 virtManager/easymode.py:807 virtManager/easymode.py:1288
+#: virtManager/easymode.py:1293 virtManager/easymode.py:1306
+msgid "Windows install"
+msgstr ""
+
+#: ui/easymode.ui:747
+msgid "Open the Windows Easy Mode guide"
+msgstr ""
+
+#: ui/easymode.ui:798
+msgid "Install Windows automatically"
+msgstr ""
+
+#: ui/easymode.ui:818
+msgid ""
+"Easy Mode can answer the Windows installer for you, load the virtio disk "
+"drivers, and install the guest tools after the first sign-in. Leave this on "
+"unless you want to click through Windows Setup yourself."
+msgstr ""
+
+#: ui/easymode.ui:836
+msgid ""
+"Windows Setup will still get the virtio disk drivers, so the installer can "
+"see the virtual disk. You will click through the rest of Setup yourself."
+msgstr ""
+
+#: ui/easymode.ui:883
+msgid "Edition and product key"
+msgstr ""
+
+#: ui/easymode.ui:912
+msgid "Edition:"
+msgstr ""
+
+#: ui/easymode.ui:927 virtManager/easymode.py:1295
+msgid "Home"
+msgstr ""
+
+#: ui/easymode.ui:928 virtManager/easymode.py:1295
+msgid "Pro"
+msgstr ""
+
+#: ui/easymode.ui:941
+msgid "Product key:"
+msgstr ""
+
+#: ui/easymode.ui:959
+msgid "XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"
+msgstr ""
+
+#: ui/easymode.ui:968
+msgid "Use a generic install key"
+msgstr ""
+
+#: ui/easymode.ui:997
+msgid ""
+"A generic install key lets Windows Setup continue. It does not activate "
+"Windows. You still need a real license to activate."
+msgstr ""
+
+#: ui/easymode.ui:1038
+msgid "Local account"
+msgstr ""
+
+#: ui/easymode.ui:1105
+msgid "Optional"
+msgstr ""
+
+#: ui/easymode.ui:1120
+msgid "I will create the account during Windows setup"
+msgstr ""
+
+#: ui/easymode.ui:1139
+msgid ""
+"By default Easy Mode creates a local administrator account. The password can "
+"be empty. Turn on the checkbox above if you want to create the account "
+"yourself during Windows setup."
+msgstr ""
+
+#: ui/easymode.ui:1218
+msgid "How will you use this VM?"
+msgstr ""
+
+#: ui/easymode.ui:1259 virtManager/easymode.py:1273
+msgid "Desktop"
+msgstr ""
+
+#: ui/easymode.ui:1277
+msgid "Web, office, and everyday apps. The desktop needs 3D."
+msgstr ""
+
+#: ui/easymode.ui:1322 virtManager/easymode.py:1274
+msgid "Gaming or 3D apps"
+msgstr ""
+
+#: ui/easymode.ui:1340
+msgid "Games need 3D and a mouse that can look around."
+msgstr ""
+
+#: ui/easymode.ui:1385 virtManager/easymode.py:1275
+msgid "Server or text install"
+msgstr ""
+
+#: ui/easymode.ui:1403
+msgid "No graphical desktop. Virtio 2D is enough."
+msgstr ""
+
+#: ui/easymode.ui:1455
+msgid "Games folder"
+msgstr ""
+
+#: ui/easymode.ui:1473
+msgid "Open the games folder guide"
+msgstr ""
+
+#: ui/easymode.ui:1524
+msgid "Store downloaded games in a folder on this computer"
+msgstr ""
+
+#: ui/easymode.ui:1544
+msgid ""
+"The folder below is on this computer. The VM can use that same folder at /"
+"mnt/games after you mount it. Games saved there stay on this computer, so "
+"the VM disk can stay smaller. After Linux is installed, mount the folder in "
+"the VM and choose /mnt/games in Steam or another launcher."
+msgstr ""
+
+#: ui/easymode.ui:1575 ui/easymode.ui:3017
+msgid "Change folder..."
+msgstr ""
+
+#: ui/easymode.ui:1656 virtManager/addhardware.py:243
+#: virtManager/addhardware.py:1028 virtManager/easymode.py:1318
+msgid "Graphics"
+msgstr "Grafis"
+
+#: ui/easymode.ui:1746 virtManager/easymode.py:1234
+msgid "VirGL"
+msgstr ""
+
+#: ui/easymode.ui:1764
+msgid "OpenGL only. Best default for a Linux desktop."
+msgstr ""
+
+#: ui/easymode.ui:1810 virtManager/easymode.py:1235 virtManager/vmmenu.py:279
+msgid "Venus"
+msgstr ""
+
+#: ui/easymode.ui:1828
+msgid ""
+"OpenGL and Vulkan. Can run some games better. Experimental, and this "
+"computer may need extra setup."
+msgstr ""
+
+#: ui/easymode.ui:1875
+msgid ""
+"Venus can make another running VM lose its picture. If that happens, shut "
+"that VM completely off and start it again. Restarting inside the VM is not "
+"enough."
+msgstr ""
+
+#: ui/easymode.ui:1915 virtManager/easymode.py:1236
+#: virtManager/easymode.py:1257
+msgid "Virtio 2D"
+msgstr ""
+
+#: ui/easymode.ui:1933
+msgid "Use this for a server, or if 3D does not work."
+msgstr ""
+
+#: ui/easymode.ui:2009 virtManager/addhardware.py:606
+#: virtManager/details/details.py:189 virtManager/easymode.py:1319
+msgid "Mouse"
+msgstr "Tetikus"
+
+#: ui/easymode.ui:2028
+msgid "Open the gaming guide"
+msgstr ""
+
+#: ui/easymode.ui:2098 virtManager/easymode.py:1238
+#: virtManager/easymode.py:1259
+msgid "Desktop mouse"
+msgstr ""
+
+#: ui/easymode.ui:2116
+msgid "The pointer moves in and out of the VM like a normal window."
+msgstr ""
+
+#: ui/easymode.ui:2160 virtManager/easymode.py:1240
+#: virtManager/easymode.py:1261
+msgid "Game mouse"
+msgstr ""
+
+#: ui/easymode.ui:2178
+msgid ""
+"Smooth desktop pointer, plus a relative mouse for games. Use Capture Mouse, "
+"then left-CTRL+left-ALT to release."
+msgstr ""
+
+#: ui/easymode.ui:2236 virtManager/easymode.py:1320
+msgid "Window"
+msgstr ""
+
+#: ui/easymode.ui:2325
+msgid "Make the VM screen follow the window size"
+msgstr ""
+
+#: ui/easymode.ui:2343
+msgid "The guest changes its resolution when you resize the window."
+msgstr ""
+
+#: ui/easymode.ui:2387
+msgid "Keep the VM screen size and scale it to fit the window"
+msgstr ""
+
+#: ui/easymode.ui:2405
+msgid "The guest resolution stays the same and the picture is scaled."
+msgstr ""
+
+#: ui/easymode.ui:2434
+msgid ""
+"Automatic resizing depends on the desktop inside the VM, not only the Linux "
+"distribution. GNOME, KDE, and Cinnamon usually follow the window. XFCE, "
+"MATE, and some other desktops often do not. If the picture stays small, keep "
+"the VM screen size and scale it instead."
+msgstr ""
+
+#: ui/easymode.ui:2467
+msgid "Display and input"
+msgstr ""
+
+#: ui/easymode.ui:2576
+msgid "Resources"
+msgstr ""
+
+#: ui/easymode.ui:2600
+msgid ""
+"Memory and processors follow the use you chose and this computer's "
+"resources. You can change them."
+msgstr ""
+
+#: ui/easymode.ui:2618
+msgid ""
+"Windows Easy Mode uses Virtio 2D, a desktop mouse, and a screen that can "
+"follow the window after the guest tools are installed. You can change "
+"memory, processors, and disk size. Graphics can be changed later in the VM "
+"details."
+msgstr ""
+
+#: ui/easymode.ui:2791
+msgid "Prefer at most one processor for each host core."
+msgstr ""
+
+#: ui/easymode.ui:2820
+msgid "Disk:"
+msgstr ""
+
+#: ui/easymode.ui:2864
+msgid "A new disk image will be created."
+msgstr ""
+
+#: ui/easymode.ui:2918
+msgid "Storage location"
+msgstr ""
+
+#: ui/easymode.ui:2990
+msgid "VM files will be stored in:"
+msgstr ""
+
+#: ui/easymode.ui:3059 virtManager/easymode.py:671
+msgid "The disk file path will be shown here."
+msgstr ""
+
+#: ui/easymode.ui:3095
+msgid ""
+"This folder is on the system disk, which may be small. Choose a folder on a "
+"larger disk if you plan to keep several VMs."
+msgstr ""
+
+#: ui/easymode.ui:3176
+msgid "Summary"
+msgstr ""
+
+#: ui/easymode.ui:3284
+msgid "After Linux is installed"
+msgstr ""
+
+#: ui/easymode.ui:3308
+msgid "Mount the games folder inside the VM at /mnt/games:"
+msgstr ""
+
+#: ui/easymode.ui:3346
+msgid "To mount it at every VM start, add this line to /etc/fstab in the VM:"
+msgstr ""
+
+#: ui/easymode.ui:3406
+msgid "Before installing"
+msgstr ""
+
+#: ui/easymode.ui:3445
+msgid ""
+"Turn on the checkbox above if you want to change extra hardware before the "
+"install starts. The same customize window is used as Advanced Mode."
+msgstr ""
+
+#: ui/easymode.ui:3566
+msgid "_Create"
+msgstr ""
 
 #: ui/fsdetails.ui:30
 msgid "E_xport filesystem as readonly mount"
@@ -1313,6 +1723,45 @@ msgstr "_Format:"
 msgid "blah foo warning message"
 msgstr "pesan peringatan blah foo"
 
+#: ui/fsdetails.ui:307
+msgid "_Sandbox:"
+msgstr ""
+
+#: ui/fsdetails.ui:341
+msgid ""
+"Namespace and chroot keep the guest inside the shared directory. Symlinks "
+"that point outside that directory will not open. Use a bind mount if the "
+"guest needs another host path."
+msgstr ""
+
+#: ui/fsdetails.ui:359
+msgid "_Extended attributes:"
+msgstr ""
+
+#: ui/fsdetails.ui:390
+msgid "Advanced virtiofs options"
+msgstr ""
+
+#: ui/fsdetails.ui:404
+msgid "_Cache:"
+msgstr ""
+
+#: ui/fsdetails.ui:436
+msgid "virtiofsd _path:"
+msgstr ""
+
+#: ui/fsdetails.ui:449 virtManager/addhardware.py:744
+#: virtManager/addhardware.py:778 virtManager/addhardware.py:855
+#: virtManager/addhardware.py:864 virtManager/addhardware.py:910
+#: virtManager/addhardware.py:937 virtManager/device/addstorage.py:98
+#: virtManager/device/addstorage.py:104 virtManager/device/fsdetails.py:95
+#: virtManager/device/fsdetails.py:132 virtManager/device/fsdetails.py:141
+#: virtManager/device/fsdetails.py:150 virtManager/device/gfxdetails.py:106
+#: virtManager/device/tpmdetails.py:77 virtManager/device/tpmdetails.py:88
+#: virtManager/preferences.py:197
+msgid "Hypervisor default"
+msgstr "Baku hypervisor"
+
 #: ui/gfxdetails.ui:75
 msgid "Show passwor_d"
 msgstr "Tampilkan kata san_di"
@@ -1330,7 +1779,7 @@ msgid "_Port:"
 msgstr "_Port:"
 
 #: ui/gfxdetails.ui:168 ui/vsockdetails.ui:39
-#: virtManager/device/gfxdetails.py:204
+#: virtManager/device/gfxdetails.py:203
 msgid "A_uto"
 msgstr "_Otomatis"
 
@@ -1355,11 +1804,17 @@ msgstr ""
 msgid "OpenGL only works with 'Listen type' value 'none'"
 msgstr "OpenGL hanya berfungsi dengan nilai 'Jenis pendengaran' = 'none'."
 
-#: ui/host.ui:27 ui/manager.ui:26 ui/vmwindow.ui:25
+#: ui/gfxdetails.ui:421
+msgid ""
+"3D driver options are on the Video page under Advanced. OpenGL on this "
+"display is still required for Spice 3D."
+msgstr ""
+
+#: ui/host.ui:27
 msgid "_File"
 msgstr "_Berkas"
 
-#: ui/host.ui:36 ui/vmwindow.ui:34
+#: ui/host.ui:36 ui/vmwindow.ui:67
 msgid "_View Manager"
 msgstr "_Pengelola Tampilan"
 
@@ -1394,10 +1849,6 @@ msgstr "M_ulai otomatis:"
 #: ui/hostnets.ui:201
 msgid "Domain:"
 msgstr "Domain:"
-
-#: ui/hostnets.ui:214 ui/hoststorage.ui:367
-msgid "Name:"
-msgstr "Nama:"
 
 #: ui/hostnets.ui:287 ui/hostnets.ui:403
 msgid "Network:"
@@ -1496,116 +1947,114 @@ msgstr "Segarkan daftar volume"
 msgid "Delete volume"
 msgstr "Hapus volume"
 
-#: ui/manager.ui:35
-msgid "_Add Connection..."
-msgstr "T_ambahkan Koneksi..."
-
-#: ui/manager.ui:44
-msgid "_New Virtual Machine"
-msgstr "Mesi_n Virtual Baru"
-
-#: ui/manager.ui:59 ui/preferences.ui:1013 ui/vmwindow.ui:49
-msgid "_Close"
-msgstr "_Tutup"
-
-#: ui/manager.ui:69 ui/vmwindow.ui:59
-msgid "_Quit"
-msgstr "_Keluar"
-
-#: ui/manager.ui:83
+#: ui/manager.ui:56
 msgid "_Edit"
 msgstr "_Sunting"
 
-#: ui/manager.ui:92
-msgid "_Connection Details"
-msgstr "Rin_cian koneksi"
-
-#: ui/manager.ui:101
-msgid "_Virtual Machine Details"
-msgstr "Detail Mesin _Virtual"
-
-#: ui/manager.ui:125
+#: ui/manager.ui:65
 msgid "_Preferences"
 msgstr "_Preferensi"
 
-#: ui/manager.ui:138 ui/vmwindow.ui:112
-msgid "_View"
-msgstr "Tampilan"
+#: ui/manager.ui:78
+#, fuzzy
+#| msgid "Host"
+msgid "_Host"
+msgstr "Host"
 
-#: ui/manager.ui:147
-msgid "_Graph"
-msgstr "_Grafik"
+#: ui/manager.ui:87
+msgid "_Add Connection..."
+msgstr "T_ambahkan Koneksi..."
 
-#: ui/manager.ui:157
+#: ui/manager.ui:96
+msgid "_Connection Details"
+msgstr "Rin_cian koneksi"
+
+#: ui/manager.ui:109
+#, fuzzy
+#| msgid "Virtual Machine"
+msgid "_Virtual Machine"
+msgstr "Mesin Virtual"
+
+#: ui/manager.ui:131
+msgid "_Meters"
+msgstr ""
+
+#: ui/manager.ui:140
 msgid "_Guest CPU Usage"
 msgstr "Penggunaan CPU _Guest"
 
-#: ui/manager.ui:167
+#: ui/manager.ui:150
 msgid "_Host CPU Usage"
 msgstr "Penggunaan CPU _Host"
 
-#: ui/manager.ui:176
+#: ui/manager.ui:159
 msgid "_Memory Usage"
 msgstr "Penggunaan _Memori"
 
-#: ui/manager.ui:185
+#: ui/manager.ui:168
 msgid "_Disk I/O"
 msgstr "I/O _Disk"
 
-#: ui/manager.ui:195
+#: ui/manager.ui:178
 msgid "_Network I/O"
 msgstr "I/O Jari_ngan"
 
-#: ui/manager.ui:213
+#: ui/manager.ui:192
 msgid "_Help"
 msgstr "_Bantuan"
 
-#: ui/manager.ui:222
+#: ui/manager.ui:201
 msgid "_About"
 msgstr "Tent_ang"
 
-#: ui/manager.ui:253
+#: ui/manager.ui:236
 msgid "Create a new virtual machine"
 msgstr "Buat mesin virtual baru"
 
-#: ui/manager.ui:254
+#: ui/manager.ui:237
 msgid "New"
 msgstr "Baru"
 
-#: ui/manager.ui:279
+#: ui/manager.ui:258
 msgid "Show the virtual machine console and details"
 msgstr "Tampilkan konsol dan detail mesin virtual"
 
-#: ui/manager.ui:281 virtManager/storagebrowse.py:32 virtManager/vmmenu.py:101
+#: ui/manager.ui:259 virtManager/storagebrowse.py:32 virtManager/vmmenu.py:102
 msgid "_Open"
 msgstr "_Buka"
 
-#: ui/manager.ui:296 ui/vmwindow.ui:339
-msgid "Power on the virtual machine"
-msgstr "Nyalakan mesin virtual"
+#: ui/manager.ui:290 ui/vmwindow.ui:428 virtManager/manager.py:776
+#: virtManager/vmwindow.py:1643
+msgid "Start the virtual machine"
+msgstr ""
 
-#: ui/manager.ui:297 virtManager/manager.py:752 virtManager/vmmenu.py:88
-#: virtManager/vmwindow.py:370
-msgid "_Run"
-msgstr "_Jalankan"
+#: ui/manager.ui:291 ui/vmwindow.ui:429 virtManager/manager.py:775
+#, fuzzy
+#| msgid "Start:"
+msgid "Start"
+msgstr "Mulai:"
 
-#: ui/manager.ui:312 ui/vmwindow.ui:354 virtManager/manager.py:789
-#: virtManager/vmwindow.py:410
+#: ui/manager.ui:309 virtManager/manager.py:810 virtManager/vmwindow.py:1657
+#: virtManager/vmwindow.py:1664
 msgid "Pause the virtual machine"
 msgstr "Istirahatkan mesin virtual"
 
-#: ui/manager.ui:313 virtManager/vmmenu.py:89
+#: ui/manager.ui:310 virtManager/manager.py:809 virtManager/vmmenu.py:90
+#: virtManager/vmwindow.py:1655 virtManager/vmwindow.py:1662
 msgid "_Pause"
 msgstr "_Jeda"
 
-#: ui/manager.ui:328 ui/vmwindow.ui:369
+#: ui/manager.ui:335
 msgid "Shut down the virtual machine"
 msgstr "Matikan mesin virtual"
 
-#: ui/manager.ui:329 ui/vmwindow.ui:370 virtManager/vmmenu.py:58
-#: virtManager/vmmenu.py:91
+#: ui/manager.ui:336 virtManager/vmmenu.py:59 virtManager/vmmenu.py:92
 msgid "_Shut Down"
 msgstr "_Matikan"
+
+#: ui/manager.ui:353
+msgid "More power options"
+msgstr ""
 
 #: ui/migrate.ui:14
 msgid "Migrate the virtual machine"
@@ -1852,23 +2301,23 @@ msgstr "<b>Baku VM Baru</b>"
 msgid "N_ew VM"
 msgstr "VM _Baru"
 
-#: ui/preferences.ui:603
+#: ui/preferences.ui:609
 msgid "Graphical console _scaling:"
 msgstr "Pen_skalaan konsol grafis:"
 
-#: ui/preferences.ui:621
+#: ui/preferences.ui:627
 msgid "Gr_ab keys:"
 msgstr "Tangkap tombol:"
 
-#: ui/preferences.ui:636
+#: ui/preferences.ui:642
 msgid "Not supported"
 msgstr "Tidak didukung"
 
-#: ui/preferences.ui:664
+#: ui/preferences.ui:670
 msgid "Change..."
 msgstr "Ubah..."
 
-#: ui/preferences.ui:681
+#: ui/preferences.ui:687
 msgid ""
 "Change guest resolution when the guest window size is changed. Only works "
 "with properly configured guest using spice and the desktop agent."
@@ -1876,15 +2325,15 @@ msgstr ""
 "Ubah resolusi guest saat ukuran jendela guest diubah. Hanya berfungsi dengan "
 "guest yang dikonfigurasi dengan benar menggunakan spice dan agen desktop."
 
-#: ui/preferences.ui:683
+#: ui/preferences.ui:689
 msgid "_Resize guest with window:"
 msgstr "Ubah uku_ran guest dengan jendela:"
 
-#: ui/preferences.ui:709
+#: ui/preferences.ui:715
 msgid "SPICE _USB Redirection:"
 msgstr "Pengalihan _USB SPICE:"
 
-#: ui/preferences.ui:733
+#: ui/preferences.ui:739
 msgid ""
 "If disabled, the VM window will not automatically connect to the running VM "
 "graphical console."
@@ -1892,49 +2341,65 @@ msgstr ""
 "Jika dinonaktifkan, jendela VM tidak akan secara otomatis terhubung ke "
 "konsol grafis VM yang sedang berjalan."
 
-#: ui/preferences.ui:735
+#: ui/preferences.ui:741
 msgid "Console autoconnec_t:"
 msgstr "Koneksi otoma_tis konsol:"
 
-#: ui/preferences.ui:763
+#: ui/preferences.ui:769
 msgid "<b>Graphical Consoles</b>"
 msgstr "<b>Konsol Grafis</b>"
 
-#: ui/preferences.ui:781
+#: ui/preferences.ui:804
+msgid "Toolbar _position:"
+msgstr ""
+
+#: ui/preferences.ui:829
+msgid "Show _words on the side toolbar"
+msgstr ""
+
+#: ui/preferences.ui:862
+msgid "<b>VM Window Controls</b>"
+msgstr ""
+
+#: ui/preferences.ui:887
 msgid "Conso_le"
 msgstr "Konso_l"
 
-#: ui/preferences.ui:809
+#: ui/preferences.ui:915
 msgid "_Force Poweroff:"
 msgstr "_Paksa Mati:"
 
-#: ui/preferences.ui:836
+#: ui/preferences.ui:942
 msgid "Poweroff/_Reboot/Save:"
 msgstr "Matikan/Boot Ulang/Simpan:"
 
-#: ui/preferences.ui:850
+#: ui/preferences.ui:956
 msgid "_Pause:"
 msgstr "_Jeda:"
 
-#: ui/preferences.ui:903
+#: ui/preferences.ui:1009
 msgid "Device re_moval:"
 msgstr "Pe_ncopotan perangkat:"
 
-#: ui/preferences.ui:917
+#: ui/preferences.ui:1023
 msgid "_Unapplied changes:"
 msgstr "Per_ubahan yang belum diterapkan:"
 
-#: ui/preferences.ui:944
+#: ui/preferences.ui:1050
 msgid "_Deleting storage:"
 msgstr "_Menghapus penyimpanan:"
 
-#: ui/preferences.ui:973
+#: ui/preferences.ui:1079
 msgid "<b>Confirmations</b>"
 msgstr "<b>Konfirmasi</b>"
 
-#: ui/preferences.ui:991
+#: ui/preferences.ui:1097
 msgid "Feed_back"
 msgstr "Umpan balik"
+
+#: ui/preferences.ui:1119
+msgid "_Close"
+msgstr "_Tutup"
 
 #: ui/snapshots.ui:80
 msgid "Description:"
@@ -2028,121 +2493,169 @@ msgstr "_Versi:"
 msgid "Adva_nced options"
 msgstr "Opsi ti_ngkat lanjut"
 
-#: ui/vmwindow.ui:7
+#: ui/vmwindow.ui:49
 msgid "Virtual Machine"
 msgstr "Mesin Virtual"
 
-#: ui/vmwindow.ui:73
-msgid "Virtual _Machine"
-msgstr "_Mesin Virtual"
-
-#: ui/vmwindow.ui:89
+#: ui/vmwindow.ui:76
 msgid "_Take Screenshot"
 msgstr "Ambil _Cuplikan Layar"
 
-#: ui/vmwindow.ui:98
+#: ui/vmwindow.ui:85
+msgid "Virtual _Machine"
+msgstr "_Mesin Virtual"
+
+#: ui/vmwindow.ui:95 virtManager/vmmenu.py:96
+msgid "Clone..."
+msgstr "Klon..."
+
+#: ui/vmwindow.ui:103 virtManager/vmmenu.py:97
+msgid "Migrate..."
+msgstr "Migrasikan..."
+
+#: ui/vmwindow.ui:117
 msgid "Redirect host USB device to virtual machine with SPICE graphics."
 msgstr "Arahkan ulang perangkat USB host ke mesin virtual dengan grafik SPICE."
 
-#: ui/vmwindow.ui:99
+#: ui/vmwindow.ui:118
 msgid "_Redirect USB device"
 msgstr "Arahkan ulang perangkat USB"
 
-#: ui/vmwindow.ui:121
-msgid "_Console"
-msgstr "_Konsol"
+#: ui/vmwindow.ui:131
+msgid "_View"
+msgstr "Tampilan"
 
-#: ui/vmwindow.ui:143
-msgid "Sna_pshots"
-msgstr "Sna_pshot"
+#: ui/vmwindow.ui:140
+msgid "Resize this window to match the virtual machine's display size."
+msgstr ""
 
-#: ui/vmwindow.ui:160
-msgid "_Fullscreen"
-msgstr "Layar _Penuh"
+#: ui/vmwindow.ui:141
+msgid "_Fit window to VM"
+msgstr ""
 
-#: ui/vmwindow.ui:169
-msgid "_Resize to VM"
-msgstr "Ubah uku_ran ke VM"
-
-#: ui/vmwindow.ui:178
-msgid "_Scale Display"
-msgstr "_Skalakan Tampilan"
-
-#: ui/vmwindow.ui:188
-msgid "_Always"
-msgstr "Sel_alu"
-
-#: ui/vmwindow.ui:198
-msgid "_Only when Fullscreen"
-msgstr "_Hanya saat Layar Penuh"
-
-#: ui/vmwindow.ui:209
-msgid "_Never"
-msgstr "Tidak per_nah"
-
-#: ui/vmwindow.ui:226
+#: ui/vmwindow.ui:150
 msgid "Auto _resize VM with window"
 msgstr "Otomatis mengubah uku_ran VM dengan jendela"
 
-#: ui/vmwindow.ui:239
+#: ui/vmwindow.ui:159
+msgid "_Scale Display"
+msgstr "_Skalakan Tampilan"
+
+#: ui/vmwindow.ui:169
+msgid "_Always"
+msgstr "Sel_alu"
+
+#: ui/vmwindow.ui:179
+msgid "_Only when Fullscreen"
+msgstr "_Hanya saat Layar Penuh"
+
+#: ui/vmwindow.ui:190
+msgid "_Never"
+msgstr "Tidak per_nah"
+
+#: ui/vmwindow.ui:205
 msgid "Co_nsoles"
 msgstr "Ko_nsol"
 
-#: ui/vmwindow.ui:247
-msgid "_Autoconnect"
-msgstr "S_ambung otomatis"
+#: ui/vmwindow.ui:217
+msgid "_Global"
+msgstr ""
 
-#: ui/vmwindow.ui:262
-msgid "T_oolbar"
-msgstr "Bil_ah Alat"
+#: ui/vmwindow.ui:226
+msgid "Toolbar on _Top"
+msgstr ""
+
+#: ui/vmwindow.ui:236
+msgid "Toolbar on _Left"
+msgstr ""
+
+#: ui/vmwindow.ui:248
+msgid "Toolbar on _Right"
+msgstr ""
+
+#: ui/vmwindow.ui:259
+msgid "Toolbar on _Bottom"
+msgstr ""
 
 #: ui/vmwindow.ui:276
-msgid "Send _Key"
-msgstr "_Kirim Tombol"
+msgid "Show _text on the side toolbar buttons"
+msgstr ""
 
-#: ui/vmwindow.ui:299
+#: ui/vmwindow.ui:312
+msgid "Window menu"
+msgstr ""
+
+#: ui/vmwindow.ui:350
 msgid "Show the graphical console"
 msgstr "Tampilkan konsol grafis"
 
-#: ui/vmwindow.ui:300 virtManager/addhardware.py:267
+#: ui/vmwindow.ui:351 virtManager/addhardware.py:272
 msgid "Console"
 msgstr "Konsol"
 
-#: ui/vmwindow.ui:314
+#: ui/vmwindow.ui:369
 msgid "Show virtual hardware details"
 msgstr "Tampilkan detail perangkat keras virtual"
 
-#: ui/vmwindow.ui:315 virtManager/error.py:326
+#: ui/vmwindow.ui:370 virtManager/error.py:388
 msgid "Details"
 msgstr "Rincian"
 
-#: ui/vmwindow.ui:340
-msgid "Run"
-msgstr "Jalankan"
+#: ui/vmwindow.ui:388 virtManager/vmwindow.py:1549
+msgid "Manage VM snapshots"
+msgstr "Kelola snapshot VM"
 
-#: ui/vmwindow.ui:355
-msgid "Pause"
-msgstr "Jeda"
-
-#: ui/vmwindow.ui:393
+#: ui/vmwindow.ui:389
 msgid "Snapshots"
 msgstr "Snapshot"
 
-#: ui/vmwindow.ui:407
-msgid "Switch to fullscreen view"
-msgstr "Beralih ke tampilan layar penuh"
+#: ui/vmwindow.ui:446
+msgid "Power actions for the virtual machine"
+msgstr ""
 
-#: ui/vmwindow.ui:432
+#: ui/vmwindow.ui:447
+msgid "_Power"
+msgstr ""
+
+#: ui/vmwindow.ui:464 virtManager/details/console.py:182
+msgid "Send key combination"
+msgstr "Kirim kombinasi tombol"
+
+#: ui/vmwindow.ui:465
+msgid "_Keys"
+msgstr ""
+
+#: ui/vmwindow.ui:487 virtManager/vmwindow.py:562
+msgid "Capture the mouse for games. Press left-CTRL+left-ALT to release."
+msgstr ""
+
+#: ui/vmwindow.ui:488 virtManager/vmwindow.py:554
+msgid "_Capture"
+msgstr ""
+
+#: ui/vmwindow.ui:527
 msgid "Begin Installation"
 msgstr "Mulai Instalasi"
 
-#: ui/vmwindow.ui:434
+#: ui/vmwindow.ui:528
 msgid "_Begin Installation"
 msgstr "_Mulai Instalasi"
 
-#: ui/vmwindow.ui:448
+#: ui/vmwindow.ui:545
 msgid "_Cancel Installation"
 msgstr "_Batalkan Instalasi"
+
+#: ui/vmwindow.ui:587 virtManager/vmwindow.py:782
+msgid "Switch to fullscreen view"
+msgstr "Beralih ke tampilan layar penuh"
+
+#: ui/vmwindow.ui:613
+msgid "Keep toolbar visible"
+msgstr ""
+
+#: ui/vmwindow.ui:642 virtManager/details/console.py:164
+msgid "Minimize window"
+msgstr ""
 
 #: ui/vsockdetails.ui:23
 msgid "Guest C_ID:"
@@ -2165,306 +2678,293 @@ msgstr "_XML"
 msgid "Error launching 'About' dialog: %s"
 msgstr "Galat saat meluncurkan dialog 'Tentang': %s"
 
-#: virtManager/addhardware.py:174 virtManager/details/details.py:556
+#: virtManager/addhardware.py:174 virtManager/details/details.py:601
 msgid "Hardware"
 msgstr "Perangkat keras"
 
-#: virtManager/addhardware.py:217 virtManager/createvm.py:506
-#: virtManager/device/addstorage.py:184
+#: virtManager/addhardware.py:217 virtManager/createvm.py:527
+#: virtManager/device/addstorage.py:190
 msgid "Connection does not support storage management."
 msgstr "Koneksi tidak mendukung manajemen penyimpanan."
 
-#: virtManager/addhardware.py:234 virtManager/addhardware.py:1008
+#: virtManager/addhardware.py:234 virtManager/addhardware.py:1022
 msgid "Controller"
 msgstr "Pengendali"
 
-#: virtManager/addhardware.py:235 virtManager/addhardware.py:1010
+#: virtManager/addhardware.py:235 virtManager/addhardware.py:1024
 #: virtManager/createnet.py:332
 msgid "Network"
 msgstr "Jaringan"
 
-#: virtManager/addhardware.py:237 virtManager/addhardware.py:1012
-#: virtManager/details/details.py:191
+#: virtManager/addhardware.py:237 virtManager/addhardware.py:1026
+#: virtManager/details/details.py:192
 msgid "Input"
 msgstr "Masukan"
 
-#: virtManager/addhardware.py:241 virtManager/addhardware.py:249
-#: virtManager/addhardware.py:256 virtManager/addhardware.py:264
-#: virtManager/addhardware.py:273 virtManager/addhardware.py:314
+#: virtManager/addhardware.py:241 virtManager/addhardware.py:245
+#: virtManager/addhardware.py:261 virtManager/addhardware.py:269
+#: virtManager/addhardware.py:278 virtManager/addhardware.py:319
 msgid "Not supported for this guest type."
 msgstr "Tidak didukung untuk tipe guest ini."
 
-#: virtManager/addhardware.py:243 virtManager/addhardware.py:1014
-msgid "Graphics"
-msgstr "Grafis"
+#: virtManager/addhardware.py:248 virtManager/addhardware.py:332
+msgid "Not supported for this hypervisor/libvirt/arch combination."
+msgstr "Tidak didukung untuk kombinasi hypervisor/libvirt/arsitektr ini."
 
-#: virtManager/addhardware.py:245 virtManager/addhardware.py:1016
+#: virtManager/addhardware.py:250 virtManager/addhardware.py:1030
 msgid "Sound"
 msgstr "Suara"
 
-#: virtManager/addhardware.py:260
+#: virtManager/addhardware.py:265
 msgid "Parallel"
 msgstr "Parallel"
 
-#: virtManager/addhardware.py:269
+#: virtManager/addhardware.py:274
 msgid "Channel"
 msgstr "Kanal"
 
-#: virtManager/addhardware.py:277
+#: virtManager/addhardware.py:282
 msgid "USB Host Device"
 msgstr "Perangkat Host USB"
 
-#: virtManager/addhardware.py:281 virtManager/addhardware.py:286
-#: virtManager/addhardware.py:299
+#: virtManager/addhardware.py:286 virtManager/addhardware.py:291
+#: virtManager/addhardware.py:304
 msgid "Connection does not support host device enumeration"
 msgstr "Koneksi tidak mendukung enumerasi perangkat host"
 
-#: virtManager/addhardware.py:289
+#: virtManager/addhardware.py:294
 msgid "Not supported for containers"
 msgstr "Tidak didukung untuk kontainer"
 
-#: virtManager/addhardware.py:291
+#: virtManager/addhardware.py:296
 msgid "PCI Host Device"
 msgstr "Perangkat Host PCI"
 
-#: virtManager/addhardware.py:295
+#: virtManager/addhardware.py:300
 msgid "MDEV Host Device"
 msgstr "Peranti Host MDEV"
 
-#: virtManager/addhardware.py:303
+#: virtManager/addhardware.py:308
 msgid "Video"
 msgstr "Video"
 
-#: virtManager/addhardware.py:307
+#: virtManager/addhardware.py:312
 msgid "Libvirt version does not support video devices."
 msgstr "Versi libvirt tidak mendukung perangkat video."
 
-#: virtManager/addhardware.py:310 virtManager/details/details.py:253
+#: virtManager/addhardware.py:315 virtManager/details/details.py:256
 #: virtManager/lib/libvirtenummap.py:107
 msgid "Watchdog"
 msgstr "Watchdog"
 
-#: virtManager/addhardware.py:316
+#: virtManager/addhardware.py:321
 msgid "Filesystem"
 msgstr "Sistem Berkas"
 
-#: virtManager/addhardware.py:317 virtManager/addhardware.py:1024
-#: virtManager/details/details.py:251
+#: virtManager/addhardware.py:322 virtManager/addhardware.py:1038
+#: virtManager/details/details.py:254
 msgid "Smartcard"
 msgstr "Smartcard"
 
-#: virtManager/addhardware.py:318 virtManager/addhardware.py:1026
+#: virtManager/addhardware.py:323 virtManager/addhardware.py:1040
 msgid "USB Redirection"
 msgstr "Pengalihan USB"
 
-#: virtManager/addhardware.py:319 virtManager/addhardware.py:1028
+#: virtManager/addhardware.py:324 virtManager/addhardware.py:1042
+#: virtManager/details/details.py:250
 msgid "TPM"
 msgstr "TPM"
 
-#: virtManager/addhardware.py:320 virtManager/details/details.py:243
+#: virtManager/addhardware.py:325 virtManager/details/details.py:244
 msgid "RNG"
 msgstr "RNG"
 
-#: virtManager/addhardware.py:321 virtManager/addhardware.py:1032
-#: virtManager/details/details.py:250
+#: virtManager/addhardware.py:326 virtManager/addhardware.py:1046
+#: virtManager/details/details.py:253
 msgid "Panic Notifier"
 msgstr "Pemberi Notifikasi Panic"
 
-#: virtManager/addhardware.py:323 virtManager/details/details.py:252
+#: virtManager/addhardware.py:328 virtManager/details/details.py:255
 msgid "VirtIO VSOCK"
 msgstr "VSOCK VirtIO"
 
-#: virtManager/addhardware.py:327
-msgid "Not supported for this hypervisor/libvirt/arch combination."
-msgstr "Tidak didukung untuk kombinasi hypervisor/libvirt/arsitektr ini."
-
-#: virtManager/addhardware.py:392
+#: virtManager/addhardware.py:397 virtManager/vmmenu.py:315
 #, python-format
 msgid "Error changing VM configuration: %s"
 msgstr "Galat saat mengubah konfigurasi VM: %s"
 
-#: virtManager/addhardware.py:416
+#: virtManager/addhardware.py:421
 msgid "These changes will take effect after the next guest shutdown."
 msgstr "Perubahan ini akan berlaku setelah penghentian guest berikutnya."
 
-#: virtManager/addhardware.py:460
+#: virtManager/addhardware.py:465
 msgid "Pseudo TTY"
 msgstr "TTY Pseudo"
 
-#: virtManager/addhardware.py:461
+#: virtManager/addhardware.py:466
 msgid "Output to a file"
 msgstr "Keluaran ke berkas"
 
-#: virtManager/addhardware.py:462
+#: virtManager/addhardware.py:467
 msgid "TCP net console"
 msgstr "Konsol jaringan TCP"
 
-#: virtManager/addhardware.py:463
+#: virtManager/addhardware.py:468
 msgid "UDP net console"
 msgstr "Konsol jaringan UDP"
 
-#: virtManager/addhardware.py:464
+#: virtManager/addhardware.py:469
 msgid "UNIX socket"
 msgstr "Soket UNIX"
 
-#: virtManager/addhardware.py:465
+#: virtManager/addhardware.py:470
 msgid "Spice agent"
 msgstr "Agen Spice"
 
-#: virtManager/addhardware.py:466
+#: virtManager/addhardware.py:471
 msgid "Spice port"
 msgstr "Port Spice"
 
-#: virtManager/addhardware.py:467
+#: virtManager/addhardware.py:472
 msgid "QEMU vdagent"
 msgstr "vdagent QEMU"
 
-#: virtManager/addhardware.py:483 virtManager/addhardware.py:544
+#: virtManager/addhardware.py:489 virtManager/addhardware.py:552
 msgid "IDE"
 msgstr "IDE"
 
-#: virtManager/addhardware.py:484 virtManager/details/details.py:2277
+#: virtManager/addhardware.py:490 virtManager/details/details.py:2354
 msgid "Floppy"
 msgstr "Floppy"
 
-#: virtManager/addhardware.py:485 virtManager/addhardware.py:546
+#: virtManager/addhardware.py:491 virtManager/addhardware.py:553
+msgid "NVMe"
+msgstr ""
+
+#: virtManager/addhardware.py:492 virtManager/addhardware.py:555
 msgid "SCSI"
 msgstr "SCSI"
 
-#: virtManager/addhardware.py:486 virtManager/addhardware.py:545
+#: virtManager/addhardware.py:493 virtManager/addhardware.py:554
 msgid "SATA"
 msgstr "SATA"
 
-#: virtManager/addhardware.py:487
+#: virtManager/addhardware.py:494
 msgid "VirtIO Serial"
 msgstr "VirtIO Serial"
 
-#: virtManager/addhardware.py:488 virtManager/addhardware.py:548
-#: virtManager/addhardware.py:599
+#: virtManager/addhardware.py:495 virtManager/addhardware.py:557
+#: virtManager/addhardware.py:612
 msgid "USB"
 msgstr "USB"
 
-#: virtManager/addhardware.py:489
+#: virtManager/addhardware.py:496
 msgid "PCI"
 msgstr "PCI"
 
-#: virtManager/addhardware.py:490
+#: virtManager/addhardware.py:497
 msgid "CCID"
 msgstr "CCID"
 
-#: virtManager/addhardware.py:491
+#: virtManager/addhardware.py:498
 msgid "xenbus"
 msgstr "xenbus"
 
-#: virtManager/addhardware.py:499 virtManager/addhardware.py:922
+#: virtManager/addhardware.py:506 virtManager/addhardware.py:936
 msgid "VirtIO SCSI"
 msgstr "VirtIO SCSI"
 
-#: virtManager/addhardware.py:502
+#: virtManager/addhardware.py:509
 msgid "PCIe"
 msgstr "PCIe"
 
-#: virtManager/addhardware.py:547
+#: virtManager/addhardware.py:556
 msgid "SD"
 msgstr "SD"
 
-#: virtManager/addhardware.py:549 virtManager/addhardware.py:600
+#: virtManager/addhardware.py:558 virtManager/addhardware.py:613
 msgid "VirtIO"
 msgstr "VirtIO"
 
-#: virtManager/addhardware.py:550 virtManager/addhardware.py:601
+#: virtManager/addhardware.py:559 virtManager/addhardware.py:614
 msgid "Xen"
 msgstr "Xen"
 
-#: virtManager/addhardware.py:557
+#: virtManager/addhardware.py:566
 msgid "Random"
 msgstr "Acak"
 
-#: virtManager/addhardware.py:558
+#: virtManager/addhardware.py:567
 msgid "Entropy Gathering Daemon"
 msgstr "Daemon Pengumpulan Entropi"
 
-#: virtManager/addhardware.py:559
+#: virtManager/addhardware.py:568
 msgid "Builtin RNG"
 msgstr "RNG Bawaan"
 
-#: virtManager/addhardware.py:577
+#: virtManager/addhardware.py:590
 msgid "Forcefully reset the guest"
 msgstr "Reset guest secara paksa"
 
-#: virtManager/addhardware.py:578
+#: virtManager/addhardware.py:591
 msgid "Gracefully shutdown the guest"
 msgstr "Matikan guest dengan anggun"
 
-#: virtManager/addhardware.py:579
+#: virtManager/addhardware.py:592
 msgid "Forcefully power off the guest"
 msgstr "Matikan guest secara paksa"
 
-#: virtManager/addhardware.py:580
+#: virtManager/addhardware.py:593
 msgid "Pause the guest"
 msgstr "Istirahatkan guest"
 
-#: virtManager/addhardware.py:581
+#: virtManager/addhardware.py:594
 msgid "No action"
 msgstr "Tidak ada tindakan"
 
-#: virtManager/addhardware.py:582
+#: virtManager/addhardware.py:595
 msgid "Dump guest memory core"
 msgstr "Curahkan inti memori guest"
 
-#: virtManager/addhardware.py:589
+#: virtManager/addhardware.py:602
 msgid "EvTouch USB Graphics Tablet"
 msgstr "Tablet Grafis EvTouch USB"
 
-#: virtManager/addhardware.py:592 virtManager/details/details.py:190
+#: virtManager/addhardware.py:605 virtManager/details/details.py:191
 msgid "Keyboard"
 msgstr "Papan tik"
 
-#: virtManager/addhardware.py:593 virtManager/details/details.py:188
-msgid "Mouse"
-msgstr "Tetikus"
-
-#: virtManager/addhardware.py:594 virtManager/details/details.py:186
+#: virtManager/addhardware.py:607 virtManager/details/details.py:187
 msgid "Tablet"
 msgstr "Tablet"
 
-#: virtManager/addhardware.py:598
+#: virtManager/addhardware.py:611
 msgid "PS/2"
 msgstr "PS/2"
 
 #. translators: Examples: 'USB Mouse', 'PS/2 Keyboard'
-#: virtManager/addhardware.py:607
+#: virtManager/addhardware.py:620
 #, python-format
 msgid "%(input_bus)s %(input_type)s"
 msgstr "%(input_bus)s %(input_type)s"
 
-#: virtManager/addhardware.py:704
+#: virtManager/addhardware.py:718
 msgid "Disk device"
 msgstr "Perangkat disk"
 
-#: virtManager/addhardware.py:705
+#: virtManager/addhardware.py:719
 msgid "CDROM device"
 msgstr "Perangkat CDROM"
 
-#: virtManager/addhardware.py:706
+#: virtManager/addhardware.py:720
 msgid "Floppy device"
 msgstr "Perangkat floppy"
 
-#: virtManager/addhardware.py:708
+#: virtManager/addhardware.py:722
 msgid "LUN Passthrough"
 msgstr "LUN Passthrough"
 
-#: virtManager/addhardware.py:730 virtManager/addhardware.py:764
-#: virtManager/addhardware.py:841 virtManager/addhardware.py:850
-#: virtManager/addhardware.py:896 virtManager/addhardware.py:923
-#: virtManager/device/addstorage.py:98 virtManager/device/addstorage.py:104
-#: virtManager/device/fsdetails.py:87 virtManager/device/gfxdetails.py:105
-#: virtManager/device/tpmdetails.py:77 virtManager/device/tpmdetails.py:88
-#: virtManager/preferences.py:172
-msgid "Hypervisor default"
-msgstr "Baku hypervisor"
-
-#: virtManager/addhardware.py:819
+#: virtManager/addhardware.py:833
 #, python-format
 msgid ""
 "%s is not active in the host system.\n"
@@ -2473,68 +2973,68 @@ msgstr ""
 "%s tidak aktif dalam sistem host.\n"
 "Harap jalankan mdev dalam sistem host sebelum menambahkannya ke guest."
 
-#: virtManager/addhardware.py:828
+#: virtManager/addhardware.py:842
 msgid "No Devices Available"
 msgstr "Tidak Ada Perangkat yang Tersedia"
 
-#: virtManager/addhardware.py:885 virtManager/device/tpmdetails.py:73
+#: virtManager/addhardware.py:899 virtManager/device/tpmdetails.py:73
 msgid "Passthrough"
 msgstr "Passthrough"
 
-#: virtManager/addhardware.py:886
+#: virtManager/addhardware.py:900
 msgid "Host"
 msgstr "Host"
 
-#: virtManager/addhardware.py:891
+#: virtManager/addhardware.py:905
 msgid "Spice channel"
 msgstr "Kanal Spice"
 
-#: virtManager/addhardware.py:919
+#: virtManager/addhardware.py:933
 msgid "USB 3"
 msgstr "USB 3"
 
-#: virtManager/addhardware.py:920
+#: virtManager/addhardware.py:934
 msgid "USB 2"
 msgstr "USB 2"
 
-#: virtManager/addhardware.py:1018
+#: virtManager/addhardware.py:1032
 msgid "Video Device"
 msgstr "Perangkat Video"
 
-#: virtManager/addhardware.py:1020
+#: virtManager/addhardware.py:1034
 msgid "Watchdog Device"
 msgstr "Perangkat Watchdog"
 
-#: virtManager/addhardware.py:1022
+#: virtManager/addhardware.py:1036
 msgid "Filesystem Passthrough"
 msgstr "Filesystem Passthrough"
 
-#: virtManager/addhardware.py:1030
+#: virtManager/addhardware.py:1044
 msgid "Random Number Generator"
 msgstr "Generator Angka Acak"
 
-#: virtManager/addhardware.py:1034
+#: virtManager/addhardware.py:1048
 msgid "VM Sockets"
 msgstr "Soket VM"
 
-#: virtManager/addhardware.py:1038 virtManager/details/details.py:2054
+#: virtManager/addhardware.py:1052 virtManager/details/details.py:2119
 #, python-format
 msgid "%s Device"
 msgstr "Perangkat %s"
 
-#: virtManager/addhardware.py:1042
+#: virtManager/addhardware.py:1056
 msgid "PCI Device"
 msgstr "Perangkat PCI"
 
-#: virtManager/addhardware.py:1044
+#: virtManager/addhardware.py:1058
 msgid "MDEV Device"
 msgstr "Perangkat MDEV"
 
-#: virtManager/addhardware.py:1045
+#: virtManager/addhardware.py:1059
 msgid "USB Device"
 msgstr "Perangkat USB"
 
-#: virtManager/addhardware.py:1162
+#: virtManager/addhardware.py:1176
 #, python-format
 msgid ""
 "%s already has a USB controller attached.\n"
@@ -2545,11 +3045,11 @@ msgstr ""
 "Menambahkan lebih dari satu pengendali USB tidak didukung.\n"
 "Anda dapat mengubah jenis pengendali USB di layar detail VM."
 
-#: virtManager/addhardware.py:1256
+#: virtManager/addhardware.py:1270
 msgid "Are you sure you want to add this device?"
 msgstr "Anda yakin ingin menambahkan perangkat ini?"
 
-#: virtManager/addhardware.py:1260
+#: virtManager/addhardware.py:1274
 msgid ""
 "This device could not be attached to the running machine. Would you like to "
 "make the device available after the next guest shutdown?"
@@ -2557,35 +3057,35 @@ msgstr ""
 "Perangkat ini tidak dapat dipasang ke mesin yang sedang berjalan. Apakah "
 "Anda ingin membuat perangkat tersedia setelah guest dimatikan berikutnya?"
 
-#: virtManager/addhardware.py:1287
+#: virtManager/addhardware.py:1301
 #, python-format
 msgid "Unable to add device: %s"
 msgstr "Tidak bisa menambahkan perangkat: %s"
 
-#: virtManager/addhardware.py:1307
+#: virtManager/addhardware.py:1321
 #, python-format
 msgid "Error validating device parameters: %s"
 msgstr "Galat saat memvalidasi parameter perangkat: %s"
 
-#: virtManager/addhardware.py:1316
+#: virtManager/addhardware.py:1330
 msgid "Creating device"
 msgstr "Membuat perangkat"
 
-#: virtManager/addhardware.py:1317
+#: virtManager/addhardware.py:1331
 msgid "Depending on the device, this may take a few minutes to complete."
 msgstr ""
 "Bergantung pada perangkatnya, proses ini mungkin makan waktu beberapa menit."
 
-#: virtManager/addhardware.py:1338
+#: virtManager/addhardware.py:1352
 #, python-format
 msgid "The device is already in use by other guests %s"
 msgstr "Perangkat sudah digunakan oleh guest lain %s"
 
-#: virtManager/addhardware.py:1339
+#: virtManager/addhardware.py:1353
 msgid "Do you really want to use the device?"
 msgstr "Anda yakin ingin menggunakan perangkat ini?"
 
-#: virtManager/addhardware.py:1383
+#: virtManager/addhardware.py:1397
 #, python-format
 msgid "Error building device XML: %s"
 msgstr "Galat saat membangun XML perangkat: %s"
@@ -2729,24 +3229,24 @@ msgstr ""
 "\n"
 "Kesalahan pemulihan: %(recovererror)s"
 
-#: virtManager/createconn.py:51
+#: virtManager/createconn.py:54
 #, python-format
 msgid "Error launching connect dialog: %s"
 msgstr "Galat saat meluncurkan dialog hubungkan: %s"
 
-#: virtManager/createconn.py:114
+#: virtManager/createconn.py:117
 msgid "user session"
 msgstr "sesi pengguna"
 
-#: virtManager/createconn.py:120
+#: virtManager/createconn.py:123
 msgid "Custom URI..."
 msgstr "URI Ubahan..."
 
-#: virtManager/createconn.py:236
+#: virtManager/createconn.py:241
 msgid "A hostname is required for remote connections."
 msgstr "Nama host diperlukan untuk koneksi jarak jauh."
 
-#: virtManager/createconn.py:249
+#: virtManager/createconn.py:254
 msgid "Would you still like to remember this connection?"
 msgstr "Apakah Anda masih ingin mengingat hubungan ini?"
 
@@ -2853,32 +3353,33 @@ msgstr "Pilih path sumber"
 msgid "Choose target directory"
 msgstr "Pilih direktori target"
 
-#: virtManager/createvm.py:66
+#: virtManager/createvm.py:66 virtManager/easymode.py:1282
 #, python-format
 msgid "%.1f GiB"
 msgstr "%.1f GiB"
 
-#: virtManager/createvm.py:70
+#: virtManager/createvm.py:70 virtManager/easymode.py:1280
+#: virtManager/easymode.py:1868
 #, python-format
 msgid "%d MiB"
 msgstr "%d MiB"
 
-#: virtManager/createvm.py:180
+#: virtManager/createvm.py:186 virtManager/easymode.py:217
 #, python-format
 msgid "Error launching create dialog: %s"
 msgstr "Galat saat meluncurkan dialog penciptaan: %s"
 
-#: virtManager/createvm.py:301
+#: virtManager/createvm.py:322
 #, python-format
 msgid "Error: %s"
 msgstr "Galat: %s"
 
-#: virtManager/createvm.py:306 virtManager/createvm.py:310
+#: virtManager/createvm.py:327 virtManager/createvm.py:331
 #, python-format
 msgid "<span size='small'>Warning: %s</span>"
 msgstr "<span size='small'>Peringatan: %s</span>"
 
-#: virtManager/createvm.py:482
+#: virtManager/createvm.py:503
 #, python-format
 msgid ""
 "Failed to setup UEFI: %s\n"
@@ -2887,28 +3388,28 @@ msgstr ""
 "Gagal menyiapkan UEFI: %s\n"
 "Opsi instalasi terbatas."
 
-#: virtManager/createvm.py:504
+#: virtManager/createvm.py:525
 msgid "Libvirt version does not support remote URL installs."
 msgstr "Versi libvirt tidak mendukung instalasi URL jarak jauh."
 
-#: virtManager/createvm.py:510
+#: virtManager/createvm.py:531
 msgid "CDROM/ISO installs not available for paravirt guests."
 msgstr "Instalasi CDROM/ISO tidak tersedia untuk guest paravirt."
 
-#: virtManager/createvm.py:513
+#: virtManager/createvm.py:534
 #, python-format
 msgid "Architecture '%s' is not installable"
 msgstr "Arsitektur '%s' tidak dapat dipasang"
 
-#: virtManager/createvm.py:525
+#: virtManager/createvm.py:546
 msgid "No install methods available for this connection."
 msgstr "Tidak ada metode instalasi yang tersedia untuk koneksi ini."
 
-#: virtManager/createvm.py:553
+#: virtManager/createvm.py:574
 msgid "No hypervisor options were found for this connection."
 msgstr "Tidak ada opsi hipervisor yang ditemukan untuk koneksi ini."
 
-#: virtManager/createvm.py:558
+#: virtManager/createvm.py:579
 msgid ""
 "This usually means that QEMU or KVM is not installed on your machine, or the "
 "KVM kernel modules are not loaded."
@@ -2916,7 +3417,7 @@ msgstr ""
 "Ini biasanya berarti QEMU atau KVM tidak terpasang pada mesin Anda, atau "
 "modul kernel KVM tidak dimuat."
 
-#: virtManager/createvm.py:583
+#: virtManager/createvm.py:604
 msgid ""
 "KVM is not available. This may mean the KVM package is not installed, or the "
 "KVM kernel modules are not loaded. Your virtual machines may perform poorly."
@@ -2924,104 +3425,106 @@ msgstr ""
 "KVM tidak tersedia. Ini mungkin berarti paket KVM belum terpasang, atau "
 "modul kernel KVM tidak dimuat. Mesin virtual Anda mungkin berkinerja buruk."
 
-#: virtManager/createvm.py:626
+#: virtManager/createvm.py:647
 #, python-format
 msgid "Up to %(maxmem)s available on the host"
 msgstr "Hingga %(maxmem)s tersedia pada host"
 
-#: virtManager/createvm.py:634
+#: virtManager/createvm.py:655
 #, python-format
 msgid "Up to %(numcpus)d available"
 msgid_plural "Up to %(numcpus)d available"
 msgstr[0] "Tersedia hingga %(numcpus)d"
 
-#: virtManager/createvm.py:669
+#: virtManager/createvm.py:690 virtManager/easymode.py:440
+#: virtManager/easymode.py:718 virtManager/easymode.py:744
+#: virtManager/easymode.py:915
 msgid "No active connection to install on."
 msgstr "Tidak ada koneksi aktif tempat memasang."
 
-#: virtManager/createvm.py:921 virtManager/details/details.py:1718
-#: virtManager/device/gfxdetails.py:98
+#: virtManager/createvm.py:942 virtManager/details/details.py:1747
+#: virtManager/device/gfxdetails.py:99
 msgid "None"
 msgstr "Nihil"
 
-#: virtManager/createvm.py:935
+#: virtManager/createvm.py:956
 msgid "Local CDROM/ISO"
 msgstr "CDROM/ISO lokal"
 
-#: virtManager/createvm.py:937
+#: virtManager/createvm.py:958
 msgid "URL Install Tree"
 msgstr "Pohon Instalasi URL"
 
-#: virtManager/createvm.py:939
+#: virtManager/createvm.py:960
 msgid "Import existing OS image"
 msgstr "Impor image OS yang ada"
 
-#: virtManager/createvm.py:941
+#: virtManager/createvm.py:962
 msgid "Manual install"
 msgstr "Instalasi manual"
 
-#: virtManager/createvm.py:943
+#: virtManager/createvm.py:964
 msgid "Application container"
 msgstr "Kontainer aplikasi"
 
-#: virtManager/createvm.py:945
+#: virtManager/createvm.py:966
 msgid "Operating system container"
 msgstr "Kontainer sistem operasi"
 
-#: virtManager/createvm.py:947
+#: virtManager/createvm.py:968
 msgid "Virtuozzo container"
 msgstr "Kontainer Virtuozzo"
 
-#: virtManager/createvm.py:1086
+#: virtManager/createvm.py:1107
 msgid "Removing disk images"
 msgstr "Menghapus image disk"
 
-#: virtManager/createvm.py:1087
+#: virtManager/createvm.py:1108
 msgid "Removing disk images we created for this virtual machine."
 msgstr "Menghapus image disk yang kami buat untuk mesin virtual ini."
 
-#: virtManager/createvm.py:1285
+#: virtManager/createvm.py:1306
 #, python-format
 msgid "Step %(current_page)d of %(max_page)d"
 msgstr "Langkah %(current_page)d dari %(max_page)d"
 
-#: virtManager/createvm.py:1295
+#: virtManager/createvm.py:1316
 msgid "Waiting for install media / source"
 msgstr "Menunggu media / sumber instalasi"
 
-#: virtManager/createvm.py:1365
+#: virtManager/createvm.py:1386
 #, python-format
 msgid "Error populating summary page: %s"
 msgstr "Galat saat mengisi halaman ringkasan: %s"
 
-#: virtManager/createvm.py:1407
+#: virtManager/createvm.py:1428
 #, python-format
 msgid "Uncaught error validating install parameters: %s"
 msgstr "Galat tak tertangkap saat memvalidasi parameter pemasangan: %s"
 
-#: virtManager/createvm.py:1417
+#: virtManager/createvm.py:1438
 msgid "Source URL is required"
 msgstr "URL sumber diperlukan"
 
-#: virtManager/createvm.py:1422
+#: virtManager/createvm.py:1443
 msgid "Please specify password for accessing source registry"
 msgstr "Harap tentukan sandi untuk mengakses registri sumber"
 
-#: virtManager/createvm.py:1430
+#: virtManager/createvm.py:1451
 #, python-format
 msgid "Destination path is not directory: %s"
 msgstr "Path tujuan bukan direktori: %s"
 
-#: virtManager/createvm.py:1433
+#: virtManager/createvm.py:1454
 #, python-format
 msgid "No write permissions for directory path: %s"
 msgstr "Tidak ada izin tulis untuk path direktori: %s"
 
-#: virtManager/createvm.py:1440
+#: virtManager/createvm.py:1461
 msgid "OS root directory is not empty"
 msgstr "Direktori root OS tidak kosong"
 
-#: virtManager/createvm.py:1442
+#: virtManager/createvm.py:1463
 msgid ""
 "Creating root file system in a non-empty directory might fail due to file "
 "conflicts.\n"
@@ -3031,77 +3534,77 @@ msgstr ""
 "karena konflik berkas.\n"
 "Apakah Anda ingin melanjutkan?"
 
-#: virtManager/createvm.py:1463
+#: virtManager/createvm.py:1484
 msgid "An install media selection is required."
 msgstr "Pemilihan media instalasi diperlukan."
 
-#: virtManager/createvm.py:1471
+#: virtManager/createvm.py:1492
 msgid "An install tree is required."
 msgstr "Pohon instalasi diperlukan."
 
-#: virtManager/createvm.py:1479
+#: virtManager/createvm.py:1500
 msgid "A storage path to import is required."
 msgstr "Path penyimpanan yang akan diimpor diperlukan."
 
-#: virtManager/createvm.py:1483
+#: virtManager/createvm.py:1504
 msgid "The import path must point to an existing storage."
 msgstr "Path impor harus menunjuk ke penyimpanan yang ada."
 
-#: virtManager/createvm.py:1489
+#: virtManager/createvm.py:1510
 msgid "An application path is required."
 msgstr "Path aplikasi diperlukan."
 
-#: virtManager/createvm.py:1494
+#: virtManager/createvm.py:1515
 msgid "An OS directory path is required."
 msgstr "Path direktori OS diperlukan."
 
-#: virtManager/createvm.py:1507
+#: virtManager/createvm.py:1528
 msgid "A template name is required."
 msgstr "Nama templat diperlukan."
 
-#: virtManager/createvm.py:1510
+#: virtManager/createvm.py:1531
 msgid "You must select an OS."
 msgstr "Anda harus memilih OS."
 
-#: virtManager/createvm.py:1540
+#: virtManager/createvm.py:1561
 msgid "Error setting installer parameters."
 msgstr "Galat saat menata parameter pemasang."
 
-#: virtManager/createvm.py:1548
+#: virtManager/createvm.py:1569
 msgid "Error setting default name."
 msgstr "Kesalahan saat menyetel nama baku."
 
-#: virtManager/createvm.py:1643
+#: virtManager/createvm.py:1664
 msgid "Storage parameter error."
 msgstr "Kesalahan parameter penyimpanan."
 
-#: virtManager/createvm.py:1664
+#: virtManager/createvm.py:1685
 msgid "Invalid guest name"
 msgstr "Nama guest tidak valid"
 
-#: virtManager/createvm.py:1750
+#: virtManager/createvm.py:1771
 msgid "Detecting..."
 msgstr "Mendeteksi..."
 
-#: virtManager/createvm.py:1812
+#: virtManager/createvm.py:1833
 msgid "None detected"
 msgstr "Tidak ada yang terdeteksi"
 
-#: virtManager/createvm.py:1848
+#: virtManager/createvm.py:1869
 #, python-format
 msgid "Error starting installation: %s"
 msgstr "Galat saat memulai pemasangan: %s"
 
-#: virtManager/createvm.py:1889
+#: virtManager/createvm.py:1925 virtManager/easymode.py:1843
 #, python-format
 msgid "Unable to complete install: '%s'"
 msgstr "Tidak bisa menyelesaikan pemasangan: '%s'"
 
-#: virtManager/createvm.py:1929
+#: virtManager/createvm.py:1966 virtManager/easymode.py:1557
 msgid "Creating Virtual Machine"
 msgstr "Membuat Mesin Virtual"
 
-#: virtManager/createvm.py:1931
+#: virtManager/createvm.py:1968
 msgid ""
 "The virtual machine is now being created. Allocation of disk storage and "
 "retrieval of the installation images may take a few minutes to complete."
@@ -3110,17 +3613,21 @@ msgstr ""
 "pengambilan image instalasi mungkin makan waktu beberapa menit sampai "
 "selesai."
 
-#: virtManager/createvm.py:1987
+#: virtManager/createvm.py:2011 virtManager/easymode.py:1788
+msgid "Virtual machine creation was cancelled."
+msgstr ""
+
+#: virtManager/createvm.py:2032
 #, python-format
 msgid "VM '%s' didn't show up after expected time."
 msgstr "VM '%s' tidak muncul setelah waktu yang diharapkan."
 
-#: virtManager/createvm.py:2039
+#: virtManager/createvm.py:2084 virtManager/easymode.py:1834
 #, python-format
 msgid "Error continuing install: %s"
 msgstr "Galat saat melanjutkan pemasangan: %s"
 
-#: virtManager/createvm.py:2055
+#: virtManager/createvm.py:2100
 msgid "Bootstrapping container"
 msgstr "Menyiapkan kontainer"
 
@@ -3147,51 +3654,40 @@ msgstr "Membuat volume penyimpanan ..."
 msgid "Creating the storage volume may take a while..."
 msgstr "Membuat volume penyimpanan mungkin perlu waktu..."
 
-#: virtManager/delete.py:149
+#: virtManager/delete.py:156
 msgid "Are you sure you want to delete the storage?"
 msgstr "Anda yakin ingin menghapus penyimpanan?"
 
-#: virtManager/delete.py:150
-#, python-format
-msgid ""
-"The following paths will be deleted:\n"
-"\n"
-"%s"
-msgstr ""
-"Path berikut akan dihapus:\n"
-"\n"
-"%s"
-
-#: virtManager/delete.py:197
+#: virtManager/delete.py:203
 #, python-format
 msgid "Error deleting virtual machine '%(vm)s': %(error)s"
 msgstr "Kesalahan saat menghapus mesin virtual '%(vm)s': %(error)s"
 
-#: virtManager/delete.py:215
+#: virtManager/delete.py:221
 msgid "Additionally, there were errors removing certain storage devices: \n"
 msgstr ""
 "Selain itu, ada galat saat menghapus perangkat penyimpanan tertentu: \n"
 
-#: virtManager/delete.py:218
+#: virtManager/delete.py:224
 msgid "Errors encountered while removing certain storage devices."
 msgstr "Terjadi galat saat menyingkirkan perangkat penyimpanan tertentu."
 
-#: virtManager/delete.py:228
+#: virtManager/delete.py:234
 #, python-format
 msgid "Deleting path '%s'"
 msgstr "Menghapus path '%s'"
 
-#: virtManager/delete.py:291
+#: virtManager/delete.py:297
 #, python-format
 msgid "Error launching delete dialog: %s"
 msgstr "Galat saat meluncurkan dialog hapus: %s"
 
-#: virtManager/delete.py:297
+#: virtManager/delete.py:303
 #, python-format
 msgid "Delete '%(vmname)s'"
 msgstr "Hapus '%(vmname)s'"
 
-#: virtManager/delete.py:302
+#: virtManager/delete.py:308
 #, python-format
 msgid ""
 "Deleting virtual machine '%s' and selected storage (this may take a while)"
@@ -3199,161 +3695,169 @@ msgstr ""
 "Menghapus mesin virtual '%s' dan penyimpanan yang dipilih (ini mungkin perlu "
 "waktu)"
 
-#: virtManager/delete.py:307
+#: virtManager/delete.py:313
 #, python-format
 msgid "Deleting virtual machine '%s'"
 msgstr "Menghapus mesin virtual '%s'"
 
-#: virtManager/delete.py:350
+#: virtManager/delete.py:356
 #, python-format
 msgid "Error Removing Device: %s"
 msgstr "Galat Saat Menghapus Perangkat: %s"
 
-#: virtManager/delete.py:364
+#: virtManager/delete.py:370
 msgid "This change will take effect after the next guest shutdown."
 msgstr "Perubahan ini akan berlaku setelah mematikan guest."
 
-#: virtManager/delete.py:367
+#: virtManager/delete.py:373
 msgid "Storage will not be deleted."
 msgstr "Penyimpanan tidak akan dihapus."
 
-#: virtManager/delete.py:370
+#: virtManager/delete.py:376
 msgid "Device could not be removed from the running machine"
 msgstr "Perangkat tidak bisa dihapus dari mesin yang sedang berjalan"
 
-#: virtManager/delete.py:382
+#: virtManager/delete.py:388
 msgid "Remove Disk Device"
 msgstr "Singkirkan Perangkat Disk"
 
-#: virtManager/delete.py:385
+#: virtManager/delete.py:391
 #, python-format
 msgid "Remove disk device '%(target)s'"
 msgstr "Hapus perangkat disk '%(target)s'"
 
-#: virtManager/delete.py:390
+#: virtManager/delete.py:396
 #, python-format
 msgid "Removing disk device '%s' and selected storage (this may take a while)"
 msgstr ""
 "Menyingkirkan perangkat disk '%s' dan penyimpanan yang dipilih (ini mungkin "
 "makan waktu)"
 
-#: virtManager/delete.py:394
+#: virtManager/delete.py:400
 #, python-format
 msgid "Removing disk device '%s'"
 msgstr "Menyingkirkan perangkat disk '%s'"
 
-#: virtManager/delete.py:526
+#: virtManager/delete.py:541
 msgid "Target"
 msgstr "Target"
 
-#: virtManager/delete.py:528
+#: virtManager/delete.py:543
 msgid "Storage Path"
 msgstr "Path Penyimpanan"
 
-#: virtManager/delete.py:589
+#: virtManager/delete.py:546 virtManager/hoststorage.py:191
+msgid "Size"
+msgstr "Ukuran"
+
+#: virtManager/delete.py:679
 msgid "Cannot delete iSCSI share."
 msgstr "Tidak bisa menghapus berbagi iSCSI."
 
-#: virtManager/delete.py:591
+#: virtManager/delete.py:681
 msgid "Cannot delete SCSI device."
 msgstr "Tidak bisa menghapus perangkat SCSI."
 
-#: virtManager/delete.py:594
+#: virtManager/delete.py:684
 msgid "Cannot delete unmanaged remote storage."
 msgstr "Tidak bisa menghapus penyimpanan jarak jauh yang tidak dikelola."
 
-#: virtManager/delete.py:596
+#: virtManager/delete.py:686
 msgid "Path does not exist."
 msgstr "Path tidak ada."
 
-#: virtManager/delete.py:598
+#: virtManager/delete.py:688
 msgid "No write access to parent directory."
 msgstr "Tidak ada akses tulis ke direktori induk."
 
-#: virtManager/delete.py:600
+#: virtManager/delete.py:690
 msgid "Cannot delete unmanaged block device."
 msgstr "Tidak bisa menghapus perangkat blok yang tidak dikelola."
 
-#: virtManager/delete.py:611
+#: virtManager/delete.py:706
 msgid "Storage is read-only."
 msgstr "Penyimpanan hanya baca."
 
-#: virtManager/delete.py:613
+#: virtManager/delete.py:712 virtManager/delete.py:720
 msgid "No write access to path."
 msgstr "Tidak ada akses tulis ke path."
 
-#: virtManager/delete.py:616
+#: virtManager/delete.py:715
 msgid "Storage is marked as shareable."
 msgstr "Penyimpanan ditandai sebagai dapat dibagikan."
 
-#: virtManager/delete.py:619
+#: virtManager/delete.py:718
 msgid "Storage is a media device."
 msgstr "Penyimpanan adalah perangkat media."
 
-#: virtManager/delete.py:627
+#: virtManager/delete.py:728
 msgid "Storage is in use by the following virtual machines"
 msgstr "Penyimpanan sedang digunakan oleh mesin virtual berikut"
 
-#: virtManager/delete.py:632
+#: virtManager/delete.py:734
 msgid "Failed to check disk usage conflict."
 msgstr "Gagal memeriksa konflik penggunaan disk."
 
-#: virtManager/details/console.py:155
+#: virtManager/details/console.py:162
+msgid "Minimize"
+msgstr ""
+
+#: virtManager/details/console.py:172
 msgid "Leave Fullscreen"
 msgstr "Keluar dari Layar Penuh"
 
-#: virtManager/details/console.py:157
+#: virtManager/details/console.py:174 virtManager/vmwindow.py:782
 msgid "Leave fullscreen"
 msgstr "Keluar dari layar penuh"
 
-#: virtManager/details/console.py:165
-msgid "Send key combination"
-msgstr "Kirim kombinasi tombol"
-
-#: virtManager/details/console.py:196
+#: virtManager/details/console.py:240
 #, python-format
 msgid "Cannot display graphical console type '%s'"
 msgstr "Tidak bisa menampilkan tipe konsol grafis '%s'"
 
-#: virtManager/details/console.py:224
+#: virtManager/details/console.py:268
 #, python-format
 msgid "Text Console %d"
 msgstr "Konsol Teks %d"
 
-#: virtManager/details/console.py:226
+#: virtManager/details/console.py:270
 #, python-format
 msgid "Serial %d"
 msgstr "Serial %d"
 
-#: virtManager/details/console.py:232
+#: virtManager/details/console.py:276
 msgid "No text console available"
 msgstr "Tidak ada konsol teks yang tersedia"
 
-#: virtManager/details/console.py:246
+#: virtManager/details/console.py:290
 msgid "Graphical Console"
 msgstr "Konsol Grafis"
 
-#: virtManager/details/console.py:258
+#: virtManager/details/console.py:302
 msgid "virt-manager does not support more than one graphical console"
 msgstr "virt-manager tidak mendukung lebih dari satu konsol grafis"
 
-#: virtManager/details/console.py:263
+#: virtManager/details/console.py:307
 msgid "Graphical console not configured for guest"
 msgstr "Konsol grafis tidak dikonfigurasi untuk guest"
 
-#: virtManager/details/console.py:540
+#: virtManager/details/console.py:761 virtManager/lib/libvirtenummap.py:68
+msgid "Paused"
+msgstr "Diistirahatkan"
+
+#: virtManager/details/console.py:987
 msgid "Guest has crashed."
 msgstr "Guest mengalami crash."
 
-#: virtManager/details/console.py:542
+#: virtManager/details/console.py:989
 msgid "Guest is not running."
 msgstr "Guest tidak sedang berjalan."
 
-#: virtManager/details/console.py:651
+#: virtManager/details/console.py:1106
 msgid "Connecting to graphical console for guest"
 msgstr "Menyambung ke konsol grafis untuk guest"
 
-#: virtManager/details/console.py:671
+#: virtManager/details/console.py:1126
 #, python-format
 msgid ""
 "Error connecting to graphical console:\n"
@@ -3362,368 +3866,380 @@ msgstr ""
 "Terjadi galat saat menyambungkan ke konsol grafis:\n"
 "%s"
 
-#: virtManager/details/console.py:724
+#: virtManager/details/console.py:1203
 #, python-format
 msgid "Viewer authentication error: %s"
 msgstr "Galat otentikasi penampil: %s"
 
-#: virtManager/details/console.py:746
+#: virtManager/details/console.py:1225
 msgid "USB redirection error"
 msgstr "Galat pengalihan USB"
 
-#: virtManager/details/console.py:755
+#: virtManager/details/console.py:1234
 msgid "Viewer was disconnected."
 msgstr "Penampil telah terputus."
 
-#: virtManager/details/console.py:762
+#: virtManager/details/console.py:1241
 #, python-format
 msgid "SSH tunnel error output: %s"
 msgstr "Keluaran galat tunnel SSH: %s"
 
-#: virtManager/details/console.py:775
+#: virtManager/details/console.py:1254
 msgid "Viewer is disconnecting."
 msgstr "Penampil sedang memutus."
 
-#: virtManager/details/console.py:914
+#: virtManager/details/console.py:1395
 msgid "Viewer window closed."
 msgstr "Jendela penampil ditutup."
 
-#: virtManager/details/console.py:919
+#: virtManager/details/console.py:1400
 #, python-format
-msgid "Press %s to release pointer."
-msgstr "Tekan %s untuk melepaskan penunjuk."
+msgid "Mouse captured. Press %s to release."
+msgstr ""
 
-#: virtManager/details/details.py:159
+#: virtManager/details/details.py:160
 #, python-format
 msgid "Floppy %(index)d"
 msgstr "Floppy %(index)d"
 
-#: virtManager/details/details.py:165
+#: virtManager/details/details.py:166
 #, python-format
 msgid "%(bus)s CDROM %(index)d"
 msgstr "CDROM %(bus)s %(index)d"
 
-#: virtManager/details/details.py:170
+#: virtManager/details/details.py:171
 #, python-format
 msgid "%(bus)s Disk %(index)d"
 msgstr "Disk %(bus)s %(index)d"
 
-#: virtManager/details/details.py:174
+#: virtManager/details/details.py:175
 #, python-format
 msgid "%(bus)s %(device)s %(index)d"
 msgstr "%(bus)s %(device)s %(index)d"
 
-#: virtManager/details/details.py:182
+#: virtManager/details/details.py:183
 #, python-format
 msgid "NIC %(mac)s"
 msgstr "NIC %(mac)s"
 
-#: virtManager/details/details.py:195
+#: virtManager/details/details.py:196
 #, python-format
 msgid "Serial %(num)d"
 msgstr "Serial %(num)d"
 
-#: virtManager/details/details.py:199
+#: virtManager/details/details.py:200
 #, python-format
 msgid "Parallel %(num)d"
 msgstr "Paralel %(num)d"
 
-#: virtManager/details/details.py:203
+#: virtManager/details/details.py:204
 #, python-format
 msgid "Console %(num)d"
 msgstr "Konsol %(num)d"
 
-#: virtManager/details/details.py:211
+#: virtManager/details/details.py:212
 #, python-format
 msgid "Channel (%(name)s)"
 msgstr "Kanal (%(name)s)"
 
-#: virtManager/details/details.py:212
+#: virtManager/details/details.py:213
 #, python-format
 msgid "Channel %(type)s"
 msgstr "Kanal %(type)s"
 
-#: virtManager/details/details.py:216
+#: virtManager/details/details.py:217
 #, python-format
 msgid "Display %s"
 msgstr "Tampilan %s"
 
-#: virtManager/details/details.py:218
+#: virtManager/details/details.py:219
 #, python-format
 msgid "%(bus)s Redirector %(index)d"
 msgstr "Pengalih %(bus)s %(index)d"
 
-#: virtManager/details/details.py:225
+#: virtManager/details/details.py:226
 #, python-format
 msgid "Sound %s"
 msgstr "Suara %s"
 
-#: virtManager/details/details.py:227
+#: virtManager/details/details.py:228
 #, python-format
 msgid "Video %s"
 msgstr "Video %s"
 
-#: virtManager/details/details.py:229
+#: virtManager/details/details.py:230
 #, python-format
 msgid "Filesystem %(path)s"
 msgstr "Sistem berkas %(path)s"
 
-#: virtManager/details/details.py:233
+#: virtManager/details/details.py:234
 #, python-format
 msgid "Controller %(controller)s %(index)s"
 msgstr "Pengendali %(controller)s %(index)s"
 
-#: virtManager/details/details.py:237
+#: virtManager/details/details.py:238
 #, python-format
 msgid "Controller %(controller)s"
 msgstr "Pengendali %(controller)s"
 
-#: virtManager/details/details.py:242
+#: virtManager/details/details.py:243
 #, python-format
 msgid "RNG %(device)s"
 msgstr "RNG %(device)s"
 
-#: virtManager/details/details.py:246
+#: virtManager/details/details.py:247
 #, python-format
 msgid "TPM %(device)s"
 msgstr "TPM %(device)s"
 
-#: virtManager/details/details.py:247
+#: virtManager/details/details.py:249
 #, python-format
 msgid "TPM v%(version)s"
 msgstr "TPM v%(version)s"
 
-#: virtManager/details/details.py:498
+#: virtManager/details/details.py:512
 msgid "_Add Hardware"
 msgstr "T_ambah Perangkat Keras"
 
-#: virtManager/details/details.py:506
+#: virtManager/details/details.py:520
 msgid "_Remove Hardware"
 msgstr "Hapus Pe_rangkat Keras"
 
-#: virtManager/details/details.py:626 virtManager/details/details.py:1725
+#: virtManager/details/details.py:565
+msgid "Enable CPU polling"
+msgstr ""
+
+#: virtManager/details/details.py:566
+msgid "Enable memory polling"
+msgstr ""
+
+#: virtManager/details/details.py:567
+msgid "Enable disk polling"
+msgstr ""
+
+#: virtManager/details/details.py:568
+msgid "Enable network polling"
+msgstr ""
+
+#: virtManager/details/details.py:671 virtManager/details/details.py:1754
 msgid "UEFI"
 msgstr "UEFI"
 
-#: virtManager/details/details.py:634
+#: virtManager/details/details.py:679
 msgid "Libvirt or hypervisor does not support UEFI."
 msgstr "Libvirt atau hipervisor tidak mendukung UEFI."
 
-#: virtManager/details/details.py:637
+#: virtManager/details/details.py:682
 msgid ""
 "Libvirt did not detect any UEFI/OVMF firmware image installed on the host."
 msgstr ""
 "Libvirt tidak mendeteksi image firmware UEFI/OVMF yang dipasang pada host."
 
-#: virtManager/details/details.py:683
+#: virtManager/details/details.py:728
 msgid "Version"
 msgstr "Versi"
 
-#: virtManager/details/details.py:745
+#: virtManager/details/details.py:790
 msgid "Application Default"
 msgstr "Baku Aplikasi"
 
-#: virtManager/details/details.py:748
+#: virtManager/details/details.py:793
 msgid "Hypervisor Default"
 msgstr "Baku Hypervisor"
 
-#: virtManager/details/details.py:751
+#: virtManager/details/details.py:796
 msgid "Clear CPU configuration"
 msgstr "Bersihkan konfigurasi CPU"
 
-#: virtManager/details/details.py:769
+#: virtManager/details/details.py:814
 msgid "Disk bus:"
 msgstr "Bus disk:"
 
-#: virtManager/details/details.py:979
+#: virtManager/details/details.py:1020
 #, python-format
 msgid "Error launching hardware dialog: %s"
 msgstr "Galat saat meluncurkan dialog perangkat keras: %s"
 
-#: virtManager/details/details.py:985
+#: virtManager/details/details.py:1026
 msgid "Are you sure you want to remove this device?"
 msgstr "Anda yakin ingin menghapus perangkat ini?"
 
-#: virtManager/details/details.py:1236 virtManager/details/details.py:1717
-#: virtManager/details/details.py:1734 virtManager/details/details.py:1935
+#: virtManager/details/details.py:1268 virtManager/details/details.py:1746
+#: virtManager/details/details.py:1763 virtManager/details/details.py:2000
 #: virtManager/lib/libvirtenummap.py:82
 msgid "Unknown"
 msgstr "Tidak Diketahui"
 
-#: virtManager/details/details.py:1317
+#: virtManager/details/details.py:1349
 #, python-format
 msgid "Error applying changes: %s"
 msgstr "Galat saat menerapkan perubahan: %s"
 
-#: virtManager/details/details.py:1444
+#: virtManager/details/details.py:1476
 #, python-format
 msgid "Error changing autostart value: %s"
 msgstr "Galat saat mengubah nilai mulai otomatis: %s"
 
-#: virtManager/details/details.py:1460
+#: virtManager/details/details.py:1492
 msgid "Cannot set initrd without specifying a kernel path"
 msgstr "Tidak bisa menyetel initrd tanpa menyatakan path kernel"
 
-#: virtManager/details/details.py:1463
+#: virtManager/details/details.py:1495
 msgid "Cannot set kernel arguments without specifying a kernel path"
 msgstr "Tidak bisa menyetel argumen kernel tanpa menyatakan path kernel"
 
-#: virtManager/details/details.py:1470
+#: virtManager/details/details.py:1502
 msgid "An init path must be specified"
 msgstr "Path init harus dinyatakan"
 
-#: virtManager/details/details.py:1482 virtManager/device/addstorage.py:271
+#: virtManager/details/details.py:1514 virtManager/device/addstorage.py:277
 #, python-format
 msgid "Disk '%(path)s' is already in use by other guests %(names)s"
 msgstr "Disk '%(path)s' sudah digunakan oleh guest lain %(names)s"
 
-#: virtManager/details/details.py:1486 virtManager/device/addstorage.py:275
+#: virtManager/details/details.py:1518 virtManager/device/addstorage.py:281
 msgid "Do you really want to use the disk?"
 msgstr "Anda yakin ingin menggunakan disk?"
 
-#: virtManager/details/details.py:1639
+#: virtManager/details/details.py:1668
 msgid "Remove this device from the virtual machine"
 msgstr "Singkirkan perangkat ini dari mesin virtual"
 
-#: virtManager/details/details.py:1696
+#: virtManager/details/details.py:1725
 #, python-format
 msgid "Error refreshing hardware page: %s"
 msgstr "Galat saat menyegarkan laman perangkat keras: %s"
 
-#: virtManager/details/details.py:1786
+#: virtManager/details/details.py:1815
 #, python-format
 msgid "%(summary)s ..."
 msgstr "%(summary)s ..."
 
-#: virtManager/details/details.py:1800
+#: virtManager/details/details.py:1829
 #, python-format
 msgid "%(received)d %(units)s read"
 msgstr "%(received)d %(units)s dibaca"
 
-#: virtManager/details/details.py:1800
+#: virtManager/details/details.py:1829
 #, python-format
 msgid "%(transferred)d %(units)s write"
 msgstr "%(transferred)d %(units)s ditulis"
 
-#: virtManager/details/details.py:1806
+#: virtManager/details/details.py:1835
 #, python-format
 msgid "%(received)d %(units)s in"
 msgstr "%(received)d %(units)s masuk"
 
-#: virtManager/details/details.py:1806
+#: virtManager/details/details.py:1835
 #, python-format
 msgid "%(transferred)d %(units)s out"
 msgstr "%(transferred)d %(units)s keluar"
 
-#: virtManager/details/details.py:1809 virtManager/details/details.py:1810
-#: virtManager/details/details.py:1811 virtManager/details/details.py:1812
-#: virtManager/hostnets.py:203 virtManager/hostnets.py:222
-msgid "Disabled"
-msgstr "Dinonaktifkan"
-
-#: virtManager/details/details.py:1820
+#: virtManager/details/details.py:1863
 #, python-format
 msgid "%(current-memory)s of %(total-memory)s"
 msgstr "%(current-memory)s dari %(total-memory)s"
 
-#: virtManager/details/details.py:1983
+#: virtManager/details/details.py:2048
 msgid "Absolute Movement"
 msgstr "Pergerakan Absolut"
 
-#: virtManager/details/details.py:1985
+#: virtManager/details/details.py:2050
 msgid "Relative Movement"
 msgstr "Pergerakan Relatif"
 
-#: virtManager/details/details.py:1994 virtManager/details/details.py:2158
-#: virtManager/details/details.py:2160
+#: virtManager/details/details.py:2059 virtManager/details/details.py:2217
+#: virtManager/details/details.py:2219
 msgid "Hypervisor does not support removing this device"
 msgstr "Hipervisor tidak mendukung penyingkiran perangkat ini"
 
-#: virtManager/details/details.py:1998
+#: virtManager/details/details.py:2063
 #, python-format
 msgid "%(graphicstype)s Server"
 msgstr "Server %(graphicstype)s"
 
-#: virtManager/details/details.py:2046
+#: virtManager/details/details.py:2111
 msgid "Serial Device"
 msgstr "Perangkat Serial"
 
-#: virtManager/details/details.py:2048
+#: virtManager/details/details.py:2113
 msgid "Parallel Device"
 msgstr "Perangkat Paralel"
 
-#: virtManager/details/details.py:2050
+#: virtManager/details/details.py:2115
 msgid "Console Device"
 msgstr "Perangkat Konsol"
 
-#: virtManager/details/details.py:2052
+#: virtManager/details/details.py:2117
 msgid "Channel Device"
 msgstr "Perangkat Kanal"
 
-#: virtManager/details/details.py:2061
+#: virtManager/details/details.py:2126
 msgid "Primary Console"
 msgstr "Konsol Primer"
 
-#: virtManager/details/details.py:2095 virtManager/preferences.py:122
+#: virtManager/details/details.py:2160 virtManager/device/fsdetails.py:143
+#: virtManager/preferences.py:134
 msgid "Off"
 msgstr "Mati"
 
-#: virtManager/details/details.py:2095 virtManager/preferences.py:123
+#: virtManager/details/details.py:2160 virtManager/device/fsdetails.py:142
+#: virtManager/preferences.py:135
 msgid "On"
 msgstr "Nyala"
 
-#: virtManager/details/details.py:2127
+#: virtManager/details/details.py:2192
 #, python-format
 msgid "Physical %s Device"
 msgstr "Perangkat %s Fisik"
 
-#: virtManager/details/details.py:2143
+#: virtManager/details/details.py:2202
 msgid "Cannot remove last video device while Graphics/Display is attached."
 msgstr ""
 "Tidak bisa menghapus perangkat video terakhir saat Grafik/Tampilan tercantol."
 
-#: virtManager/details/details.py:2167
+#: virtManager/details/details.py:2226
 #, python-format
 msgid "%(device)s on %(address)s"
 msgstr "%(device)s pada %(address)s"
 
-#: virtManager/details/details.py:2173 virtManager/details/details.py:2182
+#: virtManager/details/details.py:2232 virtManager/details/details.py:2241
 msgid "Cannot remove controller while devices are attached."
 msgstr "Tidak bisa menghapus pengendali saat perangkat tercantol."
 
-#: virtManager/details/details.py:2274
+#: virtManager/details/details.py:2341
 msgid "Hard Disk"
 msgstr "Hard Disk"
 
-#: virtManager/details/details.py:2275
+#: virtManager/details/details.py:2346
 msgid "CDROM"
 msgstr "CDROM"
 
-#: virtManager/details/details.py:2276
+#: virtManager/details/details.py:2349
 msgid "Network (PXE)"
 msgstr "Network (PXE)"
 
-#: virtManager/details/details.py:2291
+#: virtManager/details/details.py:2368
 msgid "No bootable devices"
 msgstr "Tidak ada perangkat yang dapat di-boot"
 
-#: virtManager/details/details.py:2337
+#: virtManager/details/details.py:2414
 msgid "Overview"
 msgstr "Ringkasan"
 
-#: virtManager/details/details.py:2338
+#: virtManager/details/details.py:2415
 msgid "OS information"
 msgstr "Informasi OS"
 
-#: virtManager/details/details.py:2340
+#: virtManager/details/details.py:2417
 msgid "Performance"
 msgstr "Kinerja"
 
-#: virtManager/details/details.py:2341
+#: virtManager/details/details.py:2418 virtManager/easymode.py:1281
 msgid "CPUs"
 msgstr "CPU"
 
-#: virtManager/details/details.py:2343
+#: virtManager/details/details.py:2420
 msgid "Boot Options"
 msgstr "Opsi Boot"
 
@@ -3950,7 +4466,7 @@ msgstr ""
 "dikonfigurasi untuk mendengarkan secara lokal. Untuk terhubung dari jarak "
 "jauh, Anda perlu mengubah alamat dengar guest."
 
-#: virtManager/details/viewers.py:389
+#: virtManager/details/viewers.py:535
 #, python-format
 msgid ""
 "Unable to provide requested credentials to the VNC server.\n"
@@ -3959,16 +4475,16 @@ msgstr ""
 "Tidak bisa memberikan kredensial yang diminta ke server VNC.\n"
 "Jenis kredensial %s tidak didukung"
 
-#: virtManager/details/viewers.py:446
+#: virtManager/details/viewers.py:592
 msgid "GTK-VNC viewer is too old"
 msgstr "Penampil GTK-VNC terlalu tua"
 
-#: virtManager/details/viewers.py:594
+#: virtManager/details/viewers.py:1164
 #, python-format
 msgid "Encountered SPICE %(error-name)s"
 msgstr "Ditemui %(error-name)s SPICE"
 
-#: virtManager/details/viewers.py:741
+#: virtManager/details/viewers.py:1346
 msgid "Guest agent is not available."
 msgstr "Agen guest tidak tersedia."
 
@@ -3978,64 +4494,88 @@ msgid "%s available in the default location"
 msgstr "%s tersedia di lokasi baku"
 
 #: virtManager/device/addstorage.py:128
+msgid "The virtual machine may not be allowed to open this file."
+msgstr ""
+
+#: virtManager/device/addstorage.py:129
+msgid "Allow access?"
+msgstr ""
+
+#: virtManager/device/addstorage.py:131
 #, python-format
 msgid "The emulator may not have search permissions for the path '%s'."
 msgstr "Emulator mungkin tidak memiliki izin pencarian untuk path '%s'."
 
-#: virtManager/device/addstorage.py:129
+#: virtManager/device/addstorage.py:132
 msgid "Do you want to correct this now?"
 msgstr "Apakah Anda ingin memperbaikinya sekarang?"
 
-#: virtManager/device/addstorage.py:130 virtManager/device/addstorage.py:154
+#: virtManager/device/addstorage.py:136 virtManager/device/addstorage.py:160
 msgid "Don't ask about these directories again."
 msgstr "Jangan tanya tentang direktori ini lagi."
 
-#: virtManager/device/addstorage.py:144
+#: virtManager/device/addstorage.py:150
 msgid ""
 "Errors were encountered changing permissions for the following directories:"
 msgstr "Ditemui galat saat mengubah izin untuk direktori berikut:"
 
-#: virtManager/device/addstorage.py:263
+#: virtManager/device/addstorage.py:269
 msgid "A storage path must be specified."
 msgstr "Path penyimpanan harus dinyatakan."
 
-#: virtManager/device/fsdetails.py:140
-msgid "Te_mplate:"
-msgstr "Te_mplat:"
+#: virtManager/device/fsdetails.py:133
+msgid "Namespace"
+msgstr ""
 
-#: virtManager/device/fsdetails.py:142
-msgid "_Source path:"
-msgstr "Path _sumber:"
+#: virtManager/device/fsdetails.py:134
+msgid "Chroot"
+msgstr ""
 
-#: virtManager/device/fsdetails.py:154
-msgid "You may need to 'Enable shared memory' on the 'Memory' screen."
-msgstr "Anda mungkin perlu 'Memfungsikan memori bersama' pada layar 'Memori'."
-
-#: virtManager/device/gfxdetails.py:89
-msgid "Spice server"
-msgstr "Server Spice"
-
-#: virtManager/device/gfxdetails.py:90
-msgid "VNC server"
-msgstr "Peladen VNC"
-
-#: virtManager/device/gfxdetails.py:97
-msgid "Address"
-msgstr "Alamat"
-
-#: virtManager/device/gfxdetails.py:106
-msgid "Localhost only"
-msgstr "Localhost saja"
-
-#: virtManager/device/gfxdetails.py:107
-msgid "All interfaces"
-msgstr "Semua antar muka"
-
-#: virtManager/device/gfxdetails.py:114
+#: virtManager/device/fsdetails.py:151 virtManager/device/gfxdetails.py:115
 msgid "Auto"
 msgstr "Otomatis"
 
-#: virtManager/device/gfxdetails.py:211
+#: virtManager/device/fsdetails.py:152 virtManager/preferences.py:125
+msgid "Always"
+msgstr "Selalu"
+
+#: virtManager/device/fsdetails.py:153 virtManager/preferences.py:125
+msgid "Never"
+msgstr "Tidak pernah"
+
+#: virtManager/device/fsdetails.py:177
+msgid "Te_mplate:"
+msgstr "Te_mplat:"
+
+#: virtManager/device/fsdetails.py:179
+msgid "_Source path:"
+msgstr "Path _sumber:"
+
+#: virtManager/device/fsdetails.py:191
+msgid "You may need to 'Enable shared memory' on the 'Memory' screen."
+msgstr "Anda mungkin perlu 'Memfungsikan memori bersama' pada layar 'Memori'."
+
+#: virtManager/device/gfxdetails.py:90
+msgid "Spice server"
+msgstr "Server Spice"
+
+#: virtManager/device/gfxdetails.py:91
+msgid "VNC server"
+msgstr "Peladen VNC"
+
+#: virtManager/device/gfxdetails.py:98
+msgid "Address"
+msgstr "Alamat"
+
+#: virtManager/device/gfxdetails.py:107
+msgid "Localhost only"
+msgstr "Localhost saja"
+
+#: virtManager/device/gfxdetails.py:108
+msgid "All interfaces"
+msgstr "Semua antar muka"
+
+#: virtManager/device/gfxdetails.py:210
 #, python-format
 msgid "A_uto (Port %(port)d)"
 msgstr "Otomatis (Port %(port)d)"
@@ -4113,32 +4653,352 @@ msgstr "Diemulasi"
 msgid "CID"
 msgstr "CID"
 
+#: virtManager/easymode.py:458
+#, python-format
+msgid "Host has %s"
+msgstr ""
+
+#: virtManager/easymode.py:462
+#, python-format
+msgid "This computer has %(cores)d cores and %(threads)d threads."
+msgstr ""
+
+#: virtManager/easymode.py:499
+#, python-format
+msgid ""
+"Using more than %(cores)d processors can slow down this computer and the VM. "
+"Prefer at most %(cores)d."
+msgstr ""
+
+#: virtManager/easymode.py:508
+#, python-format
+msgid "Prefer at most %(cores)d processors, one for each core."
+msgstr ""
+
+#: virtManager/easymode.py:636
+msgid "Free space could not be checked yet."
+msgstr ""
+
+#: virtManager/easymode.py:638
+#, python-format
+msgid "%.1f GiB free on this disk"
+msgstr ""
+
+#: virtManager/easymode.py:669
+#, python-format
+msgid "Disk file: %s"
+msgstr ""
+
+#: virtManager/easymode.py:680
+msgid "Free space for the games folder could not be checked yet."
+msgstr ""
+
+#: virtManager/easymode.py:684
+#, python-format
+msgid "%.1f GiB free for downloaded games"
+msgstr ""
+
+#: virtManager/easymode.py:694
+msgid "Windows Easy Mode uses Virtio 2D."
+msgstr ""
+
+#: virtManager/easymode.py:706
+msgid "This computer cannot run VirGL, so Virtio 2D will be used."
+msgstr ""
+
+#: virtManager/easymode.py:711
+msgid "VirGL is available. Venus needs extra setup on this computer."
+msgstr ""
+
+#: virtManager/easymode.py:714
+msgid "VirGL is available."
+msgstr ""
+
+#: virtManager/easymode.py:726
+msgid ""
+"This computer is set up for a simple remote display, so VirGL is not "
+"available."
+msgstr ""
+
+#: virtManager/easymode.py:731
+msgid "No graphics device was found for VirGL."
+msgstr ""
+
+#: virtManager/easymode.py:748
+msgid "This computer is missing the helper needed to share a games folder."
+msgstr ""
+
+#: virtManager/easymode.py:756
+msgid "This computer cannot share a folder with the virtual machine."
+msgstr ""
+
+#: virtManager/easymode.py:774
+msgid "This computer cannot share a games folder with the VM."
+msgstr ""
+
+#: virtManager/easymode.py:806
+msgid "System"
+msgstr ""
+
+#: virtManager/easymode.py:808
+msgid "Setup"
+msgstr ""
+
+#: virtManager/easymode.py:809
+msgid "Review"
+msgstr ""
+
+#: virtManager/easymode.py:834
+#, python-format
+msgid "Step %(current)d of %(total)d: %(name)s"
+msgstr ""
+
+#: virtManager/easymode.py:917
+msgid "Easy Mode currently works with a local connection."
+msgstr ""
+
+#: virtManager/easymode.py:922
+msgid "Choose an ISO file, or install the OS later."
+msgstr ""
+
+#: virtManager/easymode.py:924
+msgid "The ISO file could not be found."
+msgstr ""
+
+#: virtManager/easymode.py:928
+#, fuzzy
+#| msgid "C_hoose the operating system you are installing:"
+msgid "Choose the operating system you are installing."
+msgstr "Pili_h sistem operasi yang Anda pasang:"
+
+#: virtManager/easymode.py:933
+msgid ""
+"Easy Mode supports Linux, Windows 10, and Windows 11. Continue in Advanced "
+"Mode to install this operating system."
+msgstr ""
+
+#: virtManager/easymode.py:951
+msgid "That path is not a folder."
+msgstr ""
+
+#: virtManager/easymode.py:963
+msgid "Choose a folder for the virtual machine files."
+msgstr ""
+
+#: virtManager/easymode.py:964
+msgid "The VM folder could not be created. Choose a different folder."
+msgstr ""
+
+#: virtManager/easymode.py:972
+msgid "The VM folder could not be prepared. Choose a different folder."
+msgstr ""
+
+#: virtManager/easymode.py:979
+msgid "Choose a folder for downloaded games."
+msgstr ""
+
+#: virtManager/easymode.py:980
+msgid "The games folder could not be created. Choose a different folder."
+msgstr ""
+
+#: virtManager/easymode.py:994 virtManager/easymode.py:1199
+msgid "Venus is not ready on this computer. VirGL will be used instead."
+msgstr ""
+
+#: virtManager/easymode.py:1001
+msgid "Open Advanced Mode now?"
+msgstr ""
+
+#: virtManager/easymode.py:1032
+msgid "Choose an ISO file"
+msgstr ""
+
+#: virtManager/easymode.py:1040
+msgid "Choose a folder for VM files"
+msgstr ""
+
+#: virtManager/easymode.py:1050
+msgid "Choose a folder for downloaded games"
+msgstr ""
+
+#: virtManager/easymode.py:1071
+msgid "Choose the operating system you will install later."
+msgstr ""
+
+#: virtManager/easymode.py:1079
+msgid "Detecting the operating system..."
+msgstr ""
+
+#: virtManager/easymode.py:1108
+#, python-format
+msgid "%(os)s (detected from ISO)"
+msgstr ""
+
+#: virtManager/easymode.py:1113
+msgid "The operating system could not be detected. Choose it below."
+msgstr ""
+
+#: virtManager/easymode.py:1159
+msgid "Downloaded games will be stored on the VM disk."
+msgstr ""
+
+#: virtManager/easymode.py:1208
+msgid ""
+"Venus can make some games run better, but this computer is not ready for it "
+"yet. VirGL can still be used."
+msgstr ""
+
+#: virtManager/easymode.py:1241
+msgid "Follows the window"
+msgstr ""
+
+#: virtManager/easymode.py:1243
+msgid "Scaled to fit"
+msgstr ""
+
+#: virtManager/easymode.py:1255
+msgid "VirGL (OpenGL)"
+msgstr ""
+
+#: virtManager/easymode.py:1256
+msgid "Venus (OpenGL and Vulkan)"
+msgstr ""
+
+#: virtManager/easymode.py:1262
+msgid "Screen follows the window"
+msgstr ""
+
+#: virtManager/easymode.py:1264
+msgid "Screen is scaled to fit"
+msgstr ""
+
+#: virtManager/easymode.py:1265
+msgid "Install later"
+msgstr ""
+
+#: virtManager/easymode.py:1269
+#, fuzzy
+#| msgid "OS:"
+msgid "OS"
+msgstr "OS:"
+
+#: virtManager/easymode.py:1277
+msgid "Use"
+msgstr ""
+
+#: virtManager/easymode.py:1282
+msgid "Disk"
+msgstr ""
+
+#: virtManager/easymode.py:1283
+msgid "Disk file"
+msgstr ""
+
+#: virtManager/easymode.py:1288
+msgid "Later"
+msgstr ""
+
+#: virtManager/easymode.py:1294
+#, python-format
+msgid "Automatic, %(edition)s"
+msgstr ""
+
+#: virtManager/easymode.py:1299
+msgid "Create during setup"
+msgstr ""
+
+#: virtManager/easymode.py:1301
+#, python-format
+msgid "Local user %s"
+msgstr ""
+
+#: virtManager/easymode.py:1304
+msgid "Windows account"
+msgstr ""
+
+#: virtManager/easymode.py:1306
+msgid "Click through Setup"
+msgstr ""
+
+#: virtManager/easymode.py:1307
+msgid "Windows drivers"
+msgstr ""
+
+#: virtManager/easymode.py:1307
+msgid "virtio-win guest tools after first sign-in"
+msgstr ""
+
+#: virtManager/easymode.py:1312
+msgid "Games folder on this computer"
+msgstr ""
+
+#: virtManager/easymode.py:1349
+msgid "The Easy Mode help file could not be opened."
+msgstr ""
+
+#: virtManager/easymode.py:1429
+msgid ""
+"Enter a Windows product key, or use a generic install key. A generic key "
+"does not activate Windows."
+msgstr ""
+
+#: virtManager/easymode.py:1437
+msgid "Enter a Windows username, or create the account during setup."
+msgstr ""
+
+#: virtManager/easymode.py:1501 virtManager/easymode.py:1520
+msgid "The virtual machine could not be prepared."
+msgstr ""
+
+#: virtManager/easymode.py:1559
+msgid ""
+"The virtual machine is now being created. Creating the disk may take a few "
+"minutes."
+msgstr ""
+
+#: virtManager/easymode.py:1635
+msgid "The disk file already exists. Choose a different VM name."
+msgstr ""
+
+#: virtManager/easymode.py:1867
+#, python-format
+msgid "%.0f GiB"
+msgstr ""
+
 #: virtManager/engine.py:120
 msgid "Checking for virtualization packages..."
 msgstr "Memeriksa paket virtualisasi..."
 
-#: virtManager/error.py:145
+#: virtManager/error.py:146
 msgid "Input Error"
 msgstr "Galat Masukan"
 
-#: virtManager/error.py:146
+#: virtManager/error.py:147
 #, python-format
 msgid "Validation Error: %s"
 msgstr "Kesalahan Validasi: %s"
 
-#: virtManager/error.py:186
+#: virtManager/error.py:187
 msgid "There are unapplied changes. Would you like to apply them now?"
 msgstr ""
 "Ada perubahan yang belum diterapkan. Apakah Anda ingin menerapkannya "
 "sekarang?"
 
-#: virtManager/error.py:187
+#: virtManager/error.py:188
 msgid "Don't warn me again."
 msgstr "Jangan peringatkan saya lagi."
 
-#: virtManager/error.py:212
+#: virtManager/error.py:213 virtManager/error.py:270
 msgid "Don't ask me again"
 msgstr "Jangan tanya lagi"
+
+#: virtManager/error.py:282
+msgid "The following paths will be deleted:"
+msgstr ""
+
+#: virtManager/error.py:404
+msgid "_Copy details"
+msgstr ""
 
 #: virtManager/host.py:31
 #, python-format
@@ -4175,6 +5035,10 @@ msgstr "Tidak ada jaringan virtual yang dipilih."
 #, python-format
 msgid "Error selecting network: %s"
 msgstr "Galat saat memilih jaringan: %s"
+
+#: virtManager/hostnets.py:203 virtManager/hostnets.py:222
+msgid "Disabled"
+msgstr "Dinonaktifkan"
 
 #: virtManager/hostnets.py:215 virtManager/object/network.py:161
 msgid "Routed network"
@@ -4229,10 +5093,6 @@ msgstr "Salin Path Volume"
 #: virtManager/hoststorage.py:183
 msgid "Volumes"
 msgstr "Volume"
-
-#: virtManager/hoststorage.py:191
-msgid "Size"
-msgstr "Ukuran"
 
 #: virtManager/hoststorage.py:200
 msgid "Format"
@@ -4356,8 +5216,8 @@ msgstr ""
 
 #: virtManager/lib/connectauth.py:182
 msgid ""
-"Could not detect a local session: if you are running virt-manager over ssh -"
-"X or VNC, you may not be able to connect to libvirt as a regular user. Try "
+"Could not detect a local session: if you are running virt-manager over ssh "
+"-X or VNC, you may not be able to connect to libvirt as a regular user. Try "
 "running as root."
 msgstr ""
 "Tidak bisa mendeteksi sesi lokal: jika Anda menjalankan virt-manager melalui "
@@ -4374,7 +5234,9 @@ msgid "Unable to connect to libvirt %s."
 msgstr "Tidak bisa terhubung ke libvirt %s."
 
 #: virtManager/lib/connectauth.py:204
-msgid "Virtual Machine Manager Connection Failure"
+#, fuzzy
+#| msgid "Virtual Machine Manager Connection Failure"
+msgid "L3337 virt-manager Connection Failure"
 msgstr "Kegagalan Koneksi Manajer Mesin Virtual"
 
 #: virtManager/lib/connectauth.py:219
@@ -4388,10 +5250,8 @@ msgstr ""
 
 #: virtManager/lib/connectauth.py:227
 msgid ""
-"A virtualization connection can be manually added via File->Add Connection"
+"A virtualization connection can be manually added via Host->Add Connection"
 msgstr ""
-"Koneksi virtualisasi dapat ditambahkan secara manual melalui Berkas->Tambah "
-"Koneksi"
 
 #: virtManager/lib/inspection.py:77
 #, python-format
@@ -4414,10 +5274,6 @@ msgstr "Tidak bisa memeriksa VM pada koneksi jarak jauh"
 #: virtManager/lib/libvirtenummap.py:66
 msgid "Running"
 msgstr "Berjalan"
-
-#: virtManager/lib/libvirtenummap.py:68
-msgid "Paused"
-msgstr "Diistirahatkan"
 
 #: virtManager/lib/libvirtenummap.py:70
 msgid "Shutting Down"
@@ -4458,8 +5314,8 @@ msgid "From snapshot"
 msgstr "Dari snapshot"
 
 #: virtManager/lib/libvirtenummap.py:95
-msgid "Unpaused"
-msgstr "Dilanjutkan"
+msgid "Resumed"
+msgstr ""
 
 #: virtManager/lib/libvirtenummap.py:96
 msgid "Migration canceled"
@@ -4513,48 +5369,48 @@ msgstr "Gagal"
 msgid "Panicked"
 msgstr "Panik"
 
-#: virtManager/manager.py:83
+#: virtManager/manager.py:84
 #, python-format
 msgid "Error launching manager: %s"
 msgstr "Galat saat meluncurkan manajer: %s"
 
-#: virtManager/manager.py:289
+#: virtManager/manager.py:312
 msgid "_New"
 msgstr "_Baru"
 
-#: virtManager/manager.py:290
+#: virtManager/manager.py:313
 msgid "_Connect"
 msgstr "Sambu_ng"
 
-#: virtManager/manager.py:291
+#: virtManager/manager.py:314
 msgid "Dis_connect"
 msgstr "_Putus"
 
-#: virtManager/manager.py:293
+#: virtManager/manager.py:316
 msgid "De_lete"
 msgstr "_Hapus"
 
-#: virtManager/manager.py:370
+#: virtManager/manager.py:400
 msgid "CPU usage"
 msgstr "Penggunaan CPU"
 
-#: virtManager/manager.py:371
+#: virtManager/manager.py:403
 msgid "Host CPU usage"
 msgstr "Penggunaan CPU host"
 
-#: virtManager/manager.py:372
+#: virtManager/manager.py:406
 msgid "Memory usage"
 msgstr "Penggunaan memori"
 
-#: virtManager/manager.py:373
+#: virtManager/manager.py:408
 msgid "Disk I/O"
 msgstr "I/O disk"
 
-#: virtManager/manager.py:374
+#: virtManager/manager.py:409
 msgid "Network I/O"
 msgstr "I/O jaringan"
 
-#: virtManager/manager.py:493
+#: virtManager/manager.py:525
 #, python-format
 msgid ""
 "This will remove the connection:\n"
@@ -4569,32 +5425,38 @@ msgstr ""
 "\n"
 "Anda yakin?"
 
-#: virtManager/manager.py:570
+#: virtManager/manager.py:591
 #, python-format
 msgid "%(uri)s (Double click to connect)"
 msgstr "%(uri)s (Klik ganda untuk menyambung)"
 
-#: virtManager/manager.py:577
+#: virtManager/manager.py:598
 #, python-format
 msgid "%(connection)s - Not Connected"
 msgstr "%(connection)s - Tidak Terhubung"
 
-#: virtManager/manager.py:579
+#: virtManager/manager.py:600
 #, python-format
 msgid "%(connection)s - Connecting..."
 msgstr "%(connection)s - Menyambung..."
 
-#: virtManager/manager.py:750 virtManager/vmwindow.py:368
-msgid "_Restore"
-msgstr "P_ulihkan"
+#: virtManager/manager.py:772
+msgid "Restore"
+msgstr ""
 
-#: virtManager/manager.py:787 virtManager/vmwindow.py:408
+#: virtManager/manager.py:773 virtManager/vmwindow.py:1641
+msgid "Restore the virtual machine"
+msgstr ""
+
+#: virtManager/manager.py:805 virtManager/vmwindow.py:1648
+#, fuzzy
+#| msgid "R_esume"
+msgid "_Resume"
+msgstr "La_njut"
+
+#: virtManager/manager.py:806 virtManager/vmwindow.py:1650
 msgid "Resume the virtual machine"
 msgstr "Lanjutkan mesin virtual"
-
-#: virtManager/manager.py:898
-msgid "Disabled in preferences dialog."
-msgstr "Dinonaktifkan di dialog preferensi."
 
 #: virtManager/migrate.py:35
 #, python-format
@@ -4692,11 +5554,11 @@ msgstr ""
 "Tidak bisa temukan perangkat yang ditentukan dalam konfigurasi VM yang tidak "
 "aktif: %s"
 
-#: virtManager/object/domain.py:1490
+#: virtManager/object/domain.py:1536
 msgid "Saving domain to disk"
 msgstr "Menyimpan domain ke disk"
 
-#: virtManager/object/domain.py:1555
+#: virtManager/object/domain.py:1601
 msgid "Migrating domain"
 msgstr "Memigrasi domain"
 
@@ -4777,53 +5639,61 @@ msgstr "Ketik untuk mulai mencari..."
 msgid "Error launching preferences: %s"
 msgstr "Galat saat meluncurkan preferensi: %s"
 
-#: virtManager/preferences.py:113
-msgid "Always"
-msgstr "Selalu"
-
-#: virtManager/preferences.py:113
+#: virtManager/preferences.py:125
 msgid "Fullscreen only"
 msgstr "Hanya layar penuh"
 
-#: virtManager/preferences.py:113
-msgid "Never"
-msgstr "Tidak pernah"
-
-#: virtManager/preferences.py:125 virtManager/preferences.py:147
-#: virtManager/preferences.py:159
+#: virtManager/preferences.py:137 virtManager/preferences.py:172
+#: virtManager/preferences.py:184
 #, python-format
 msgid "System default (%s)"
 msgstr "Bawaan sistem (%s)"
 
-#: virtManager/preferences.py:135
+#: virtManager/preferences.py:147
+msgid "Top"
+msgstr ""
+
+#: virtManager/preferences.py:148
+msgid "Left"
+msgstr ""
+
+#: virtManager/preferences.py:149
+msgid "Right"
+msgstr ""
+
+#: virtManager/preferences.py:150
+msgid "Bottom"
+msgstr ""
+
+#: virtManager/preferences.py:160
 msgid "Manual redirect only"
 msgstr "Pengalihan manual saja"
 
-#: virtManager/preferences.py:136
+#: virtManager/preferences.py:161
 msgid "Auto redirect on USB attach"
 msgstr "Pengalihan otomatis saat pencantolan USB"
 
-#: virtManager/preferences.py:171
+#: virtManager/preferences.py:196
 msgid "Application default"
 msgstr "Baku aplikasi"
 
-#: virtManager/preferences.py:173
+#: virtManager/preferences.py:198
 msgid "Nearest host CPU model"
 msgstr "Model CPU host terdekat"
 
-#: virtManager/preferences.py:185
+#: virtManager/preferences.py:210
 msgid "System default"
 msgstr "Baku sistem"
 
-#: virtManager/preferences.py:193
+#: virtManager/preferences.py:218
 msgid "python libguestfs support is not installed"
 msgstr "dukungan python libguestfs tidak diinstal"
 
-#: virtManager/preferences.py:338
+#: virtManager/preferences.py:379
 msgid "Configure grab key combination"
 msgstr "Konfigurasikan kombinasi tombol genggam"
 
-#: virtManager/preferences.py:348
+#: virtManager/preferences.py:389
 msgid ""
 "You can now define grab keys by pressing them.\n"
 "To confirm your selection please click OK button\n"
@@ -4833,7 +5703,7 @@ msgstr ""
 "Untuk mengonfirmasi pilihan Anda, silakan klik tombol OK\n"
 "sambil Anda menekan tombol-tombol yang diinginkan."
 
-#: virtManager/preferences.py:353
+#: virtManager/preferences.py:394
 msgid "Please press desired grab key combination"
 msgstr "Silakan tekan kombinasi tombol genggam yang diinginkan"
 
@@ -4873,11 +5743,11 @@ msgstr "Pilih Volume Penyimpanan"
 msgid "Cannot use local storage on remote connection."
 msgstr "Tidak bisa menggunakan penyimpanan lokal pada koneksi jarak jauh."
 
-#: virtManager/systray.py:118
-msgid "_Show Virtual Machine Manager"
-msgstr "Tampilkan Manajer Me_sin Virtual"
+#: virtManager/systray.py:120
+msgid "_Show L3337 virt-manager"
+msgstr ""
 
-#: virtManager/systray.py:419
+#: virtManager/systray.py:421
 msgid ""
 "AppIndicator not installed or usable, system tray icon not available on "
 "Wayland"
@@ -4886,71 +5756,77 @@ msgstr ""
 "tidak tersedia di Wayland."
 
 #: virtManager/virtmanager.py:43
-msgid "Error starting Virtual Machine Manager"
+#, fuzzy
+#| msgid "Error starting Virtual Machine Manager"
+msgid "Error starting L3337 virt-manager"
 msgstr "Kesalahan saat memulai Manajer Mesin Virtual"
 
 #: virtManager/virtmanager.py:44
-#, python-format
-msgid "Error starting Virtual Machine Manager: %(error)s"
+#, fuzzy, python-format
+#| msgid "Error starting Virtual Machine Manager: %(error)s"
+msgid "Error starting L3337 virt-manager: %(error)s"
 msgstr "Galat saat memulai Manajer Mesin Virtual: %(error)s"
 
-#: virtManager/vmmenu.py:57
+#: virtManager/vmmenu.py:58
 msgid "_Reboot"
 msgstr "_Reboot"
 
-#: virtManager/vmmenu.py:59
+#: virtManager/vmmenu.py:60
 msgid "F_orce Reset"
 msgstr "P_aksa Reset"
 
-#: virtManager/vmmenu.py:60
+#: virtManager/vmmenu.py:61
 msgid "_Force Off"
 msgstr "_Paksa Mati"
 
-#: virtManager/vmmenu.py:62
+#: virtManager/vmmenu.py:63
 msgid "Sa_ve"
 msgstr "Sim_pan"
 
-#: virtManager/vmmenu.py:90
+#: virtManager/vmmenu.py:89 virtManager/vmmenu.py:109
+#: virtManager/vmwindow.py:1638
+#, fuzzy
+#| msgid "Start:"
+msgid "S_tart"
+msgstr "Mulai:"
+
+#: virtManager/vmmenu.py:91
 msgid "R_esume"
 msgstr "La_njut"
 
-#: virtManager/vmmenu.py:95
-msgid "Clone..."
-msgstr "Klon..."
+#: virtManager/vmmenu.py:109 virtManager/vmwindow.py:1638
+msgid "_Restore"
+msgstr "P_ulihkan"
 
-#: virtManager/vmmenu.py:96
-msgid "Migrate..."
-msgstr "Migrasikan..."
-
-#: virtManager/vmmenu.py:151
+#: virtManager/vmmenu.py:155
 #, python-format
 msgid "Error cancelling save job: %s"
 msgstr "Galat saat membatalkan pekerjaan simpan: %s"
 
-#: virtManager/vmmenu.py:161
+#: virtManager/vmmenu.py:165
 #, python-format
 msgid "Are you sure you want to save '%s'?"
 msgstr "Anda yakin ingin menyimpan '%s'?"
 
-#: virtManager/vmmenu.py:174
+#: virtManager/vmmenu.py:178
 #, python-format
 msgid "Error saving domain: %s"
 msgstr "Galat saat menyimpan domain: %s"
 
-#: virtManager/vmmenu.py:182
+#: virtManager/vmmenu.py:186
 msgid "Saving Virtual Machine"
 msgstr "Menyimpan Mesin Virtual"
 
-#: virtManager/vmmenu.py:183
+#: virtManager/vmmenu.py:187
 msgid "Saving virtual machine memory to disk "
 msgstr "Menyimpan memori mesin virtual ke disk "
 
-#: virtManager/vmmenu.py:194
+#: virtManager/vmmenu.py:198
 #, python-format
 msgid "Are you sure you want to force poweroff '%s'?"
 msgstr "Anda yakin ingin mematikan paksa '%s'?"
 
-#: virtManager/vmmenu.py:196
+#: virtManager/vmmenu.py:200
 msgid ""
 "This will immediately poweroff the VM without shutting down the OS and may "
 "cause data loss."
@@ -4958,29 +5834,29 @@ msgstr ""
 "Ini akan seketika mematikan daya VM tanpa mematikan OS dan dapat menyebabkan "
 "kehilangan data."
 
-#: virtManager/vmmenu.py:203 virtManager/vmmenu.py:272
+#: virtManager/vmmenu.py:207 virtManager/vmmenu.py:329
 msgid "Error shutting down domain"
 msgstr "Galat saat mematikan domain"
 
-#: virtManager/vmmenu.py:210
+#: virtManager/vmmenu.py:214
 #, python-format
 msgid "Are you sure you want to pause '%s'?"
 msgstr "Anda yakin ingin menjeda '%s'?"
 
-#: virtManager/vmmenu.py:215
+#: virtManager/vmmenu.py:219
 msgid "Error pausing domain"
 msgstr "Galat saat mengistirahatkan domain"
 
-#: virtManager/vmmenu.py:220
-msgid "Error unpausing domain"
-msgstr "Galat saat membatalkan jeda domain"
+#: virtManager/vmmenu.py:224
+msgid "Error resuming domain"
+msgstr ""
 
-#: virtManager/vmmenu.py:231
+#: virtManager/vmmenu.py:235
 #, python-format
 msgid "Error restoring domain: %s"
 msgstr "Galat saat memulihkan domain: %s"
 
-#: virtManager/vmmenu.py:234
+#: virtManager/vmmenu.py:238
 msgid ""
 "The domain could not be restored. Would you like\n"
 "to remove the saved state and perform a regular\n"
@@ -4989,43 +5865,80 @@ msgstr ""
 "Domain tidak dapat dipulihkan. Anda mau menghapus\n"
 "keadaan tersimpan dan melakukan awal mula reguler?"
 
-#: virtManager/vmmenu.py:250
+#: virtManager/vmmenu.py:254
 #, python-format
 msgid "Error removing domain state: %s"
 msgstr "Galat saat menghapus keadaan domain: %s"
 
-#: virtManager/vmmenu.py:253
+#: virtManager/vmmenu.py:257
 msgid "Restoring Virtual Machine"
 msgstr "Memulihkan Mesin Virtual"
 
-#: virtManager/vmmenu.py:254
+#: virtManager/vmmenu.py:258
 msgid "Restoring virtual machine memory from disk"
 msgstr "Memulihkan memori mesin virtual dari disk"
 
-#: virtManager/vmmenu.py:259
+#: virtManager/vmmenu.py:263
 msgid "Error starting domain"
 msgstr "Galat saat memulai domain"
 
-#: virtManager/vmmenu.py:267
+#: virtManager/vmmenu.py:279
+msgid "DRM native context"
+msgstr ""
+
+#: virtManager/vmmenu.py:286 virtManager/vmmenu.py:287
+#, python-format
+msgid "%s failed to start"
+msgstr ""
+
+#: virtManager/vmmenu.py:290
+#, python-format
+msgid ""
+"QEMU reported: %(error)s\n"
+"\n"
+"This usually means the host cannot start this graphics mode, or this guest/"
+"host combination does not support it yet.\n"
+"\n"
+"Switch to a graphics mode that is more likely to work?"
+msgstr ""
+
+#: virtManager/vmmenu.py:297
+msgid "Keep current settings"
+msgstr ""
+
+#: virtManager/vmmenu.py:298
+msgid "Disable 3D"
+msgstr ""
+
+#: virtManager/vmmenu.py:299
+msgid "Switch to VirGL"
+msgstr ""
+
+#: virtManager/vmmenu.py:309
+#, python-format
+msgid "Error starting domain: %s"
+msgstr ""
+
+#: virtManager/vmmenu.py:324
 #, python-format
 msgid "Are you sure you want to poweroff '%s'?"
 msgstr "Anda yakin ingin mematikan '%s'?"
 
-#: virtManager/vmmenu.py:279
+#: virtManager/vmmenu.py:336
 #, python-format
 msgid "Are you sure you want to reboot '%s'?"
 msgstr "Anda yakin ingin me-reboot '%s'?"
 
-#: virtManager/vmmenu.py:284
+#: virtManager/vmmenu.py:341
 msgid "Error rebooting domain"
 msgstr "Galat saat boot ulang domain"
 
-#: virtManager/vmmenu.py:291
+#: virtManager/vmmenu.py:348
 #, python-format
 msgid "Are you sure you want to force reset '%s'?"
 msgstr "Anda yakin ingin me-reset paksa '%s'?"
 
-#: virtManager/vmmenu.py:293
+#: virtManager/vmmenu.py:350
 msgid ""
 "This will immediately reset the VM without shutting down the OS and may "
 "cause data loss."
@@ -5033,52 +5946,102 @@ msgstr ""
 "Ini akan seketika me-reset VM tanpa mematikan OS dan dapat menyebabkan "
 "kehilangan data."
 
-#: virtManager/vmmenu.py:300
+#: virtManager/vmmenu.py:357
 msgid "Error resetting domain"
 msgstr "Galat saat menyetel ulang domain"
 
-#: virtManager/vmwindow.py:43
+#: virtManager/vmwindow.py:111
 #, python-format
 msgid "Error launching details: %s"
 msgstr "Galat saat meluncurkan detail: %s"
 
-#: virtManager/vmwindow.py:217
+#: virtManager/vmwindow.py:347
 msgid "This will abort the installation. Are you sure?"
 msgstr "Ini akan menggugurkan instalasi. Anda yakin?"
 
-#: virtManager/vmwindow.py:377
+#: virtManager/vmwindow.py:558
+msgid "Mouse captured. Press left-CTRL+left-ALT to release."
+msgstr ""
+
+#: virtManager/vmwindow.py:618
+#, fuzzy
+#| msgid "Send _Key"
+msgid "Send Key"
+msgstr "_Kirim Tombol"
+
+#: virtManager/vmwindow.py:620
+msgid "Capture Mouse"
+msgstr ""
+
+#: virtManager/vmwindow.py:1518
 #, python-format
 msgid "%(vm-name)s on %(connection-name)s"
 msgstr "%(vm-name)s pada %(connection-name)s"
 
-#: virtManager/vmwindow.py:420
-msgid "Manage VM snapshots"
-msgstr "Kelola snapshot VM"
-
-#: virtManager/vmwindow.py:497
+#: virtManager/vmwindow.py:1873
 #, python-format
 msgid "Error taking screenshot: %s"
 msgstr "Galat saat mengambil tangkapan layar: %s"
 
-#: virtManager/vmwindow.py:505
+#: virtManager/vmwindow.py:1881
 msgid "Error initializing spice USB device widget"
 msgstr "Galat saat menginisialisasi widget perangkat USB spice"
 
-#: virtManager/vmwindow.py:510
+#: virtManager/vmwindow.py:1886
 msgid "Select USB devices for redirection"
 msgstr "Pilih perangkat USB yang akan dialihkan"
 
-#: virtManager/vmwindow.py:545
+#: virtManager/vmwindow.py:1921
 msgid "Save Virtual Machine Screenshot"
 msgstr "Simpan Tangkapan Layar Mesin Virtual"
 
-#: virtManager/vmwindow.py:546
+#: virtManager/vmwindow.py:1922
 msgid "PNG files"
 msgstr "Berkas PNG"
 
-#: virtManager/vmwindow.py:548
+#: virtManager/vmwindow.py:1924
 msgid "_Save"
 msgstr "_Simpan"
+
+#: virtManager/vmwindow.py:1951 virtManager/vmwindow.py:1953
+msgid "Hard drive activity"
+msgstr ""
+
+#: virtManager/vmwindow.py:1952 virtManager/vmwindow.py:1954
+msgid "Network activity"
+msgstr ""
+
+#: virtManager/vmwindow.py:1975
+msgid "Disk: reading and writing"
+msgstr ""
+
+#: virtManager/vmwindow.py:1977
+msgid "Disk: reading"
+msgstr ""
+
+#: virtManager/vmwindow.py:1979
+msgid "Disk: writing"
+msgstr ""
+
+#: virtManager/vmwindow.py:1980
+msgid "Disk: idle"
+msgstr ""
+
+#: virtManager/vmwindow.py:1984
+msgid "Network: receiving and transmitting"
+msgstr ""
+
+#: virtManager/vmwindow.py:1986
+msgid "Network: receiving"
+msgstr ""
+
+#: virtManager/vmwindow.py:1988
+msgid "Network: transmitting"
+msgstr ""
+
+#: virtManager/vmwindow.py:1989
+msgid "Network: idle"
+msgstr ""
 
 #: virtManager/xmleditor.py:131 virtManager/xmleditor.py:144
 msgid "There are unapplied changes."
@@ -5140,17 +6103,17 @@ msgstr ""
 "Host tidak mendukung jenis domain %(domain)s untuk jenis virtualisasi "
 "'%(virttype)s' dengan arsitektur '%(arch)s'"
 
-#: virtinst/cli.py:115
+#: virtinst/cli.py:116
 msgid "See man page for examples and full option syntax."
 msgstr "Lihat halaman manual untuk contoh dan sintaks opsi lengkap."
 
-#: virtinst/cli.py:118
+#: virtinst/cli.py:119
 msgid "Use '--option=?' or '--option help' to see available suboptions"
 msgstr ""
 "Gunakan '--option=?' atau '--option help' untuk melihat sub opsi yang "
 "tersedia"
 
-#: virtinst/cli.py:295
+#: virtinst/cli.py:296
 #, python-format
 msgid ""
 "Domain installation does not appear to have been successful.\n"
@@ -5163,7 +6126,7 @@ msgstr ""
 "  %s\n"
 "jika tidak, silakan mulai ulang instalasi Anda."
 
-#: virtinst/cli.py:316
+#: virtinst/cli.py:317
 #, python-format
 msgid ""
 "%(path)s may not be accessible by the hypervisor. You will need to grant the "
@@ -5172,48 +6135,48 @@ msgstr ""
 "%(path)s mungkin tidak bisa diakses oleh hypervisor. Anda harus memberikan "
 "izin pencarian pengguna '%(user)s' bagi direktori berikut: %(dirs)s"
 
-#: virtinst/cli.py:329
+#: virtinst/cli.py:330
 #, python-format
 msgid " (Use --check %s=off or --check all=off to override)"
 msgstr " (Gunakan --check %s=off atau --check all=off untuk menimpa)"
 
-#: virtinst/cli.py:360
+#: virtinst/cli.py:361
 #, python-format
 msgid "This will overwrite the existing path '%s'"
 msgstr "Ini akan menimpa path yang ada '%s'"
 
-#: virtinst/cli.py:370
+#: virtinst/cli.py:371
 #, python-format
 msgid "Disk %(path)s is already in use by other guests %(names)s."
 msgstr "Disk %(path)s sudah digunakan oleh guest lain %(names)s."
 
-#: virtinst/cli.py:414
+#: virtinst/cli.py:415
 #, python-format
 msgid "Running graphical console command: %(command)s"
 msgstr "Menjalankan perintah konsol grafis: %(command)s"
 
-#: virtinst/cli.py:426
+#: virtinst/cli.py:427
 #, python-format
 msgid "Running text console command: %(command)s"
 msgstr "Menjalankan perintah konsol teks: %(command)s"
 
-#: virtinst/cli.py:470
+#: virtinst/cli.py:471
 #, python-format
 msgid "Could not find domain '%(domain)s': %(error)s"
 msgstr "Tidak bisa temukan domain '%(domain)s': %(error)s"
 
 #. translators: option1 and option2 are command line options,
 #. e.g. -a or --disk
-#: virtinst/cli.py:490
+#: virtinst/cli.py:491
 #, python-format
 msgid "Cannot use %(option1)s and %(option2)s at the same time"
 msgstr "Tidak bisa menggunakan %(option1)s dan %(option2)s secara bersamaan"
 
-#: virtinst/cli.py:608 virtinst/cli.py:612
+#: virtinst/cli.py:609 virtinst/cli.py:613
 msgid "Connect to hypervisor with libvirt URI"
 msgstr "Hubungkan ke hypervisor dengan URI libvirt"
 
-#: virtinst/cli.py:635
+#: virtinst/cli.py:636
 msgid ""
 "Configure guest console auto connect. Example:\n"
 "--autoconsole text\n"
@@ -5225,31 +6188,31 @@ msgstr ""
 "--autoconsole graphical\n"
 "--autoconsole none"
 
-#: virtinst/cli.py:646
+#: virtinst/cli.py:647
 msgid "Don't automatically try to connect to the guest console"
 msgstr "Jangan secara otomatis mencoba menyambung ke konsol guest"
 
-#: virtinst/cli.py:651
+#: virtinst/cli.py:652
 msgid "Don't boot guest after completing install."
 msgstr "Jangan boot guest setelah menyelesaikan instalasi."
 
-#: virtinst/cli.py:658
+#: virtinst/cli.py:659
 msgid "Don't check name collision, overwrite any guest with the same name."
 msgstr ""
 "Jangan periksa tabrakan nama, timpa sebarang guest dengan nama yang sama."
 
-#: virtinst/cli.py:665
+#: virtinst/cli.py:666
 msgid "Print the generated domain XML rather than create the guest."
 msgstr "Cetak XML domain yang dibuat daripada membuat guest."
 
-#: virtinst/cli.py:685
+#: virtinst/cli.py:686
 msgid ""
 "Run through install process, but do not create devices or define the guest."
 msgstr ""
 "Jalankan proses instalasi, tetapi jangan buat perangkat atau definisikan "
 "guest."
 
-#: virtinst/cli.py:693
+#: virtinst/cli.py:694
 msgid ""
 "Enable or disable validation checks. Example:\n"
 "--check path_in_use=off\n"
@@ -5259,15 +6222,15 @@ msgstr ""
 "--check path_in_use=off\n"
 "--check all=off"
 
-#: virtinst/cli.py:698
+#: virtinst/cli.py:699
 msgid "Suppress non-error output"
 msgstr "Sembunyikan keluaran non-error"
 
-#: virtinst/cli.py:699
+#: virtinst/cli.py:700
 msgid "Print debugging information"
 msgstr "Cetak informasi debugging"
 
-#: virtinst/cli.py:708
+#: virtinst/cli.py:709
 msgid ""
 "Configure guest metadata. Ex:\n"
 "--metadata name=foo,title=\"My pretty title\",uuid=...\n"
@@ -5277,7 +6240,7 @@ msgstr ""
 "--metadata name=foo,title=\"Judul-judulan\",uuid=...\n"
 "--metadata description=\"Keterangan panjang lebar\""
 
-#: virtinst/cli.py:721
+#: virtinst/cli.py:722
 msgid ""
 "Configure guest memory allocation. Ex:\n"
 "--memory 1024 (in MiB)\n"
@@ -5287,7 +6250,7 @@ msgstr ""
 "--memory 1024 (dalam MiB)\n"
 "--memory memory=1024,currentMemory=512\n"
 
-#: virtinst/cli.py:738
+#: virtinst/cli.py:739
 msgid ""
 "Number of vCPUs to configure for your guest. Ex:\n"
 "--vcpus 5\n"
@@ -5299,7 +6262,7 @@ msgstr ""
 "--vcpus 5,maxvcpus=10,cpuset=1-4,6,8\n"
 "--vcpus sockets=2,cores=4,threads=2"
 
-#: virtinst/cli.py:751
+#: virtinst/cli.py:752
 msgid ""
 "CPU model and features. Ex:\n"
 "--cpu coreduo,+x2apic\n"
@@ -5309,7 +6272,7 @@ msgstr ""
 "--cpu coreduo,+x2apic\n"
 "--cpu host-passthrough\n"
 
-#: virtinst/cli.py:766
+#: virtinst/cli.py:767
 msgid ""
 "Configure guest display settings. Ex:\n"
 "--graphics spice\n"
@@ -5321,7 +6284,7 @@ msgstr ""
 "--graphics vnc,port=5901,listen=0.0.0.0\n"
 "--graphics none\n"
 
-#: virtinst/cli.py:781
+#: virtinst/cli.py:782
 msgid ""
 "Configure a guest network interface. Ex:\n"
 "--network bridge=mybr0\n"
@@ -5337,7 +6300,7 @@ msgstr ""
 "--network none\n"
 "--network help"
 
-#: virtinst/cli.py:797
+#: virtinst/cli.py:798
 msgid ""
 "Configure a guest controller device. Ex:\n"
 "--controller type=usb,model=qemu-xhci\n"
@@ -5347,7 +6310,7 @@ msgstr ""
 "--controller type=usb,model=qemu-xhci\n"
 "--controller type=scsi,model=virtio-scsi\n"
 
-#: virtinst/cli.py:806
+#: virtinst/cli.py:807
 msgid ""
 "Configure a guest input device. Ex:\n"
 "--input tablet\n"
@@ -5357,29 +6320,29 @@ msgstr ""
 "--input tablet\n"
 "--input keyboard,bus=usb"
 
-#: virtinst/cli.py:809
+#: virtinst/cli.py:810
 msgid "Configure a guest serial device"
 msgstr "Mengonfigurasi perangkat serial guest"
 
-#: virtinst/cli.py:811
+#: virtinst/cli.py:812
 msgid "Configure a guest parallel device"
 msgstr "Mengonfigurasi perangkat paralel guest"
 
-#: virtinst/cli.py:814
+#: virtinst/cli.py:815
 msgid "Configure a guest communication channel"
 msgstr "Mengonfigurasikan kanal komunikasi guest"
 
-#: virtinst/cli.py:820
+#: virtinst/cli.py:821
 msgid "Configure a text console connection between the guest and host"
 msgstr "Mengonfigurasi koneksi konsol teks antara guest dan host"
 
-#: virtinst/cli.py:826
+#: virtinst/cli.py:827
 msgid "Configure physical USB/PCI/etc host devices to be shared with the guest"
 msgstr ""
 "Mengonfigurasi perangkat fisik host USB/PCI/dll untuk dipakai bersama dengan "
 "guest"
 
-#: virtinst/cli.py:836
+#: virtinst/cli.py:837
 msgid ""
 "Pass host directory to the guest. Ex: \n"
 "--filesystem /my/source/dir,/dir/in/guest\n"
@@ -5389,23 +6352,23 @@ msgstr ""
 "--filesystem /dir/sumber/saya,/dir/dalam/guest\n"
 "--filesystem template_name,/,type=template"
 
-#: virtinst/cli.py:846
+#: virtinst/cli.py:847
 msgid "Configure guest sound device emulation"
 msgstr "Konfigurasikan emulasi perangkat suara guest"
 
-#: virtinst/cli.py:856
+#: virtinst/cli.py:857
 msgid "Configure host audio backend for sound devices"
 msgstr "Mengonfigurasi backend audio host bagi perangkat suara"
 
-#: virtinst/cli.py:860
+#: virtinst/cli.py:861
 msgid "Configure a guest watchdog device"
 msgstr "Mengonfigurasi perangkat watchdog guest"
 
-#: virtinst/cli.py:862
+#: virtinst/cli.py:863
 msgid "Configure guest video hardware."
 msgstr "Mengonfigurasi perangkat keras video guest."
 
-#: virtinst/cli.py:867
+#: virtinst/cli.py:868
 msgid ""
 "Configure a guest smartcard device. Ex:\n"
 "--smartcard mode=passthrough"
@@ -5413,7 +6376,7 @@ msgstr ""
 "Mengonfigurasi perangkat smartcard guest. Mis:\n"
 "--smartcard mode=passthrough"
 
-#: virtinst/cli.py:874
+#: virtinst/cli.py:875
 msgid ""
 "Configure a guest redirection device. Ex:\n"
 "--redirdev usb,type=tcp,server=192.168.1.1:4000"
@@ -5421,7 +6384,7 @@ msgstr ""
 "Mengonfigurasi perangkat pengalihan guest. Mis:\n"
 "--redirdev usb,type=tcp,server=192.168.1.1:4000"
 
-#: virtinst/cli.py:882
+#: virtinst/cli.py:883
 msgid ""
 "Configure a guest memballoon device. Ex:\n"
 "--memballoon model=virtio"
@@ -5429,7 +6392,7 @@ msgstr ""
 "Mengonfigurasi perangkat memballoon guest. Mis:\n"
 "--memballoon model=virtio"
 
-#: virtinst/cli.py:886
+#: virtinst/cli.py:887
 msgid ""
 "Configure a guest TPM device. Ex:\n"
 "--tpm /dev/tpm"
@@ -5437,7 +6400,7 @@ msgstr ""
 "Mengonfigurasi perangkat TPM guest. Mis:\n"
 "--tpm /dev/tpm"
 
-#: virtinst/cli.py:890
+#: virtinst/cli.py:891
 msgid ""
 "Configure a guest RNG device. Ex:\n"
 "--rng /dev/urandom"
@@ -5445,7 +6408,7 @@ msgstr ""
 "Mengonfigurasi perangkat RNG guest. Mis:\n"
 "--rng /dev/urandom"
 
-#: virtinst/cli.py:896
+#: virtinst/cli.py:897
 msgid ""
 "Configure a guest panic device. Ex:\n"
 "--panic default"
@@ -5453,7 +6416,7 @@ msgstr ""
 "Konfigurasikan perangkat panic untuk guest. Contoh:\n"
 "--panic default"
 
-#: virtinst/cli.py:902
+#: virtinst/cli.py:903
 msgid ""
 "Configure a guest shared memory device. Ex:\n"
 "--shmem name=shmem0"
@@ -5461,7 +6424,7 @@ msgstr ""
 "Mengonfigurasi perangkat memori bersama guest. Mis:\n"
 "--shmem name=shmem0"
 
-#: virtinst/cli.py:908
+#: virtinst/cli.py:909
 msgid ""
 "Configure a guest memory device. Ex:\n"
 "--memdev dimm,target.size=1024"
@@ -5469,7 +6432,7 @@ msgstr ""
 "Mengkonfigurasi perangkat memori guest. Mis:\n"
 "--memdev dimm,target.size=1024"
 
-#: virtinst/cli.py:914
+#: virtinst/cli.py:915
 msgid ""
 "Configure guest vsock sockets. Ex:\n"
 "--vsock cid.auto=yes\n"
@@ -5479,7 +6442,7 @@ msgstr ""
 "--vsock cid.auto=yes\n"
 "--vsock cid.address=7"
 
-#: virtinst/cli.py:920
+#: virtinst/cli.py:921
 msgid ""
 "Configure an IOMMU device. Ex:\n"
 "--iommu model=intel,driver.aw_bits=48"
@@ -5487,7 +6450,7 @@ msgstr ""
 "Mengonfigurasikan perangkat IOMMU. Mis:\n"
 "--iommu model=intel,driver.aw_bits=48"
 
-#: virtinst/cli.py:927
+#: virtinst/cli.py:928
 msgid ""
 "Configure a nvram storage device.\n"
 "It's for guest kernel to record oops/panic logs. Ex:\n"
@@ -5497,35 +6460,35 @@ msgstr ""
 "Ini digunakan oleh kernel guest untuk merekam log oops/panic. Contoh:\n"
 "--pstore backend=acpi-erst,size=8"
 
-#: virtinst/cli.py:939
+#: virtinst/cli.py:940
 msgid "Set domain <iothreads> and <iothreadids> configuration."
 msgstr "Menetapkan domain <iothreads> dan konfigurasi <iothreadids>."
 
-#: virtinst/cli.py:944
+#: virtinst/cli.py:945
 msgid "Set domain seclabel configuration."
 msgstr "Menata konfigurasi seclabel domain."
 
-#: virtinst/cli.py:951
+#: virtinst/cli.py:952
 msgid "Set guest to perform the S390 cryptographic key management operations."
 msgstr "Atur guest untuk melakukan operasi manajemen kunci kriptografi S390."
 
-#: virtinst/cli.py:956
+#: virtinst/cli.py:957
 msgid "Tune CPU parameters for the domain process."
 msgstr "Tala parameter CPU untuk proses domain."
 
-#: virtinst/cli.py:961
+#: virtinst/cli.py:962
 msgid "Tune NUMA policy for the domain process."
 msgstr "Tala kebijakan NUMA untuk proses domain."
 
-#: virtinst/cli.py:966
+#: virtinst/cli.py:967
 msgid "Tune memory policy for the domain process."
 msgstr "Tala kebijakan memori untuk proses domain."
 
-#: virtinst/cli.py:971
+#: virtinst/cli.py:972
 msgid "Tune blkio policy for the domain process."
 msgstr "Tala kebijakan blkio untuk proses domain."
 
-#: virtinst/cli.py:979
+#: virtinst/cli.py:980
 msgid ""
 "Set memory backing policy for the domain process. Ex:\n"
 "--memorybacking hugepages=on"
@@ -5533,7 +6496,7 @@ msgstr ""
 "Tetapkan kebijakan dukungan memori untuk proses domain. Mis:\n"
 "--memorybacking hugepages=on"
 
-#: virtinst/cli.py:988
+#: virtinst/cli.py:989
 msgid ""
 "Set domain <features> XML. Ex:\n"
 "--features acpi=off\n"
@@ -5543,7 +6506,7 @@ msgstr ""
 "--features acpi=off\n"
 "--features apic=on,apic.eoi=on"
 
-#: virtinst/cli.py:998
+#: virtinst/cli.py:999
 msgid ""
 "Set domain <clock> XML. Ex:\n"
 "--clock offset=localtime,rtc_tickpolicy=catchup"
@@ -5551,19 +6514,19 @@ msgstr ""
 "Tetapkan XML <jam> domain. Mis:\n"
 "--clock offset=localtime,rtc_tickpolicy=catchup"
 
-#: virtinst/cli.py:1002
+#: virtinst/cli.py:1003
 msgid "Configure VM power management features"
 msgstr "Konfigurasikan fitur manajemen daya VM"
 
-#: virtinst/cli.py:1006
+#: virtinst/cli.py:1007
 msgid "Configure VM lifecycle management policy"
 msgstr "Konfigurasikan kebijakan manajemen siklus hidup VM"
 
-#: virtinst/cli.py:1011
+#: virtinst/cli.py:1012
 msgid "Configure VM resource partitioning (cgroups)"
 msgstr "Konfigurasikan partisi sumber daya VM (cgroups)"
 
-#: virtinst/cli.py:1019
+#: virtinst/cli.py:1020
 msgid ""
 "Configure SMBIOS System Information. Ex:\n"
 "--sysinfo host\n"
@@ -5573,7 +6536,7 @@ msgstr ""
 "--sysinfo host\n"
 "--sysinfo bios.vendor=MyVendor,bios.version=1.2.3,...\n"
 
-#: virtinst/cli.py:1030
+#: virtinst/cli.py:1031
 msgid ""
 "Pass arguments directly to the QEMU emulator. Ex:\n"
 "--qemu-commandline='-display gtk,gl=on'\n"
@@ -5583,7 +6546,7 @@ msgstr ""
 "--qemu-commandline='-display gtk,gl=on'\n"
 "--qemu-commandline env=DISPLAY=:0.1"
 
-#: virtinst/cli.py:1042
+#: virtinst/cli.py:1043
 msgid ""
 "Configure VM launch security (e.g. SEV memory encryption). Ex:\n"
 "--launchSecurity sev"
@@ -5591,7 +6554,7 @@ msgstr ""
 "Konfigurasikan keamanan peluncuran VM (mis. Enkripsi memori SEV). Mis.:\n"
 "--launchSecurity sev"
 
-#: virtinst/cli.py:1054
+#: virtinst/cli.py:1055
 msgid ""
 "Configure guest boot settings. Ex:\n"
 "--boot hd,cdrom,menu=on\n"
@@ -5601,7 +6564,7 @@ msgstr ""
 "--boot hd,cdrom,menu=on\n"
 "--boot init=/sbin/init (untuk kontainer)"
 
-#: virtinst/cli.py:1065
+#: virtinst/cli.py:1066
 msgid ""
 "Enable user namespace for LXC container. Ex:\n"
 "--idmap uid.start=0,uid.target=1000,uid.count=10"
@@ -5609,7 +6572,7 @@ msgstr ""
 "Aktifkan namespace pengguna untuk kontainer LXC. Mis.:\n"
 "--idmap uid.start=0,uid.target=1000,uid.count=10"
 
-#: virtinst/cli.py:1080
+#: virtinst/cli.py:1081
 msgid ""
 "Specify storage with various options. Ex.\n"
 "--disk size=10 (new 10GiB image in default location)\n"
@@ -5623,19 +6586,19 @@ msgstr ""
 "--disk device=cdrom,bus=scsi\n"
 "--disk=?"
 
-#: virtinst/cli.py:1091
+#: virtinst/cli.py:1092
 msgid "OS options"
 msgstr "Opsi OS"
 
-#: virtinst/cli.py:1094
+#: virtinst/cli.py:1095
 msgid "The OS being installed in the guest."
 msgstr "OS sedang yang sedang dipasang di guest."
 
-#: virtinst/cli.py:1096
+#: virtinst/cli.py:1097
 msgid "The OS installed in the guest."
 msgstr "OS yang dipasang dalam guest."
 
-#: virtinst/cli.py:1099
+#: virtinst/cli.py:1100
 msgid ""
 "This is used for deciding optimal defaults like VirtIO.\n"
 "Example values: fedora29, rhel7.0, win10, ...\n"
@@ -5645,7 +6608,7 @@ msgstr ""
 "Nilai contoh: fedora29, rhel7.0, win10, ...\n"
 "Lihat '--osinfo list' untuk daftar lengkapnya."
 
-#: virtinst/cli.py:1115
+#: virtinst/cli.py:1116
 msgid ""
 "Perform raw XML XPath options on the final XML. Example:\n"
 "--xml ./cpu/@mode=host-passthrough\n"
@@ -5657,12 +6620,12 @@ msgstr ""
 "--xml ./devices/disk[2]/serial=new-serial\n"
 "--xml xpath.delete=./clock"
 
-#: virtinst/cli.py:1148
+#: virtinst/cli.py:1149
 #, python-format
 msgid "%(key)s must be 'yes' or 'no'"
 msgstr "%(key)s harus berupa 'yes' atau 'no'"
 
-#: virtinst/cli.py:1343
+#: virtinst/cli.py:1344
 #, python-format
 msgid ""
 "Don't know how to match device type '%(device_type)s' property "
@@ -5671,21 +6634,21 @@ msgstr ""
 "Tidak tahu cara mencocokkan jenis perangkat '%(device_type)s' properti "
 "'%(property_name)s'"
 
-#: virtinst/cli.py:1673
+#: virtinst/cli.py:1674
 #, python-format
 msgid "Unknown %(optionflag)s options: %(string)s"
 msgstr "Opsi %(optionflag)s tidak dikenal: %(string)s"
 
-#: virtinst/cli.py:1729 virtinst/cli.py:1760
+#: virtinst/cli.py:1730 virtinst/cli.py:1761
 #, python-format
 msgid "Error: %(cli_flag_name)s %(options)s: %(err)s"
 msgstr "Galat: %(cli_flag_name)s %(options)s: %(err)s"
 
-#: virtinst/cli.py:2193
+#: virtinst/cli.py:2194
 msgid "No display detected. Not running virt-viewer."
 msgstr "Tidak ada tampilan terdeteksi. Tidak menjalankan virt-viewer."
 
-#: virtinst/cli.py:2199
+#: virtinst/cli.py:2200
 msgid ""
 "Unable to connect to graphical console: virt-viewer not installed. Please "
 "install the 'virt-viewer' package."
@@ -5693,45 +6656,45 @@ msgstr ""
 "Tidak bisa terhubung ke konsol grafis: virt-viewer tidak terpasang. Silakan "
 "pasang paket 'virt-viewer'."
 
-#: virtinst/cli.py:2213
+#: virtinst/cli.py:2214
 #, python-format
 msgid "Unknown autoconsole type '%s'"
 msgstr "Jenis konsol otomatis '%s' tidak dikenal"
 
-#: virtinst/cli.py:2615
+#: virtinst/cli.py:2616
 msgid "CPU model=host is deprecated, use model=host-model"
 msgstr "CPU model=host usang, gunakan model=host-model"
 
-#: virtinst/cli.py:3914
+#: virtinst/cli.py:3934
 #, python-format
 msgid "Improper value for 'size': %s"
 msgstr "Nilai yang tidak tepat untuk 'size': %s"
 
-#: virtinst/cli.py:3928
+#: virtinst/cli.py:3948
 #, python-format
 msgid "Unknown '%(optionname)s' value '%(string)s'"
 msgstr "'%(optionname)s' nilai '%(string)s' tidak dikenal"
 
-#: virtinst/cli.py:3944
+#: virtinst/cli.py:3964
 msgid "Storage volume must be specified as vol=poolname/volname"
 msgstr "Volume penyimpanan harus ditentukan sebagai vol=poolname/volname"
 
-#: virtinst/cli.py:4470
+#: virtinst/cli.py:4492
 #, python-format
 msgid "Expected PCI format string for '%s'"
 msgstr "Mengharapkan string format PCI untuk '%s'"
 
-#: virtinst/cli.py:5229
+#: virtinst/cli.py:5261
 #, python-format
 msgid "%s corresponds to multiple node devices"
 msgstr "%s sesuai dengan beberapa perangkat node"
 
-#: virtinst/cli.py:5231
+#: virtinst/cli.py:5263
 #, python-format
 msgid "Did not find a matching node device for '%s'"
 msgstr "Tidak menemukan perangkat simpul yang cocok untuk '%s'"
 
-#: virtinst/cli.py:5378
+#: virtinst/cli.py:5413
 msgid ""
 "You can see additional information with:\n"
 "\n"
@@ -5833,7 +6796,7 @@ msgstr ""
 "Harus menentukan parameter pembuatan penyimpanan untuk path '%s' yang belum "
 "ada."
 
-#: virtinst/devices/disk.py:982
+#: virtinst/devices/disk.py:1004
 #, python-format
 msgid "Only %(number)s disk for bus '%(bus)s' are supported"
 msgid_plural "Only %(number)s disks for bus '%(bus)s' are supported"
@@ -5854,15 +6817,19 @@ msgstr "%s harus di atas 5900, atau -1 untuk alokasi otomatis"
 msgid "Don't know how to generate nodedev for mdev type id '%s'"
 msgstr "Tidak tahu cara membuat nodedev untuk id tipe mdev'%s'"
 
-#: virtinst/devices/hostdev.py:93 virtinst/devices/interface.py:357
+#: virtinst/devices/hostdev.py:93 virtinst/devices/interface.py:358
 #, python-format
 msgid "Unsupported node device type '%s'"
 msgstr "Tipe perangkat simpul yang tidak didukung '%s'"
 
-#: virtinst/devices/interface.py:218
+#: virtinst/devices/interface.py:219
 #, python-format
 msgid "The MAC address '%s' is in use by another virtual machine."
 msgstr "Alamat MAC '%s' sedang digunakan oleh mesin virtual lain."
+
+#: virtinst/devices/sound.py:63
+msgid "No sound device model is supported for this guest"
+msgstr ""
 
 #: virtinst/diskbackend.py:108
 #, python-format
@@ -5930,25 +6897,31 @@ msgstr "Keamanan peluncuran SEV-SNP membutuhkan mesin UEFI Q35"
 msgid "TDX launch security requires a Q35 UEFI machine"
 msgstr "Keamanan peluncuran TDX memerlukan mesin Q35 UEFI"
 
-#: virtinst/domcapabilities.py:217
+#: virtinst/domain/os.py:231
+msgid ""
+"Changing secure-boot requires resetting NVRAM. This can be done using `virsh "
+"start VM --reset-nvram`."
+msgstr ""
+
+#: virtinst/domcapabilities.py:218
 #, python-format
 msgid "Failed to get expanded CPU XML: %s"
 msgstr "Gagal mendapatkan XML CPU yang diperluas: %s"
 
-#: virtinst/domcapabilities.py:346
+#: virtinst/domcapabilities.py:347
 msgid "BIOS"
 msgstr "BIOS"
 
-#: virtinst/domcapabilities.py:347
+#: virtinst/domcapabilities.py:348
 msgid "Default"
 msgstr "Baku"
 
-#: virtinst/domcapabilities.py:352
+#: virtinst/domcapabilities.py:353
 #, python-format
 msgid "UEFI %(arch)s: %(path)s"
 msgstr "UEFI %(arch)s: %(path)s"
 
-#: virtinst/domcapabilities.py:354
+#: virtinst/domcapabilities.py:355
 #, python-format
 msgid "Custom: %(path)s"
 msgstr "Ubahan: %(path)s"
@@ -5962,16 +6935,16 @@ msgstr "Guest"
 msgid "Guest name '%s' is already in use."
 msgstr "Nama guest '%s' sudah digunakan."
 
-#: virtinst/guest.py:1088
+#: virtinst/guest.py:1093
 msgid "Libvirt version does not support UEFI."
 msgstr "Versi Libvirt tidak mendukung UEFI."
 
-#: virtinst/guest.py:1092
+#: virtinst/guest.py:1097
 #, python-format
 msgid "Don't know how to setup UEFI for arch '%s'"
 msgstr "Tidak tahu cara menyiapkan UEFI untuk arsitektur '%s'"
 
-#: virtinst/guest.py:1097
+#: virtinst/guest.py:1102
 #, python-format
 msgid "Did not find any UEFI binary path for arch '%s'"
 msgstr "Tidak menemukan path biner UEFI untuk arsitektur '%s'"
@@ -5981,7 +6954,7 @@ msgstr "Tidak menemukan path biner UEFI untuk arsitektur '%s'"
 msgid "Removing disk '%s'"
 msgstr "Menghapus disk '%s'"
 
-#: virtinst/install/installer.py:286
+#: virtinst/install/installer.py:292
 #, python-format
 msgid ""
 "Overriding memory to %(number)s MiB needed for %(osname)s network install."
@@ -5989,11 +6962,11 @@ msgstr ""
 "Menimpa memori ke %(number)s MiB yang diperlukan untuk instalasi jaringan "
 "%(osname)s."
 
-#: virtinst/install/installer.py:652
+#: virtinst/install/installer.py:658
 msgid "Creating domain..."
 msgstr "Membuat domain ..."
 
-#: virtinst/install/installer.py:659
+#: virtinst/install/installer.py:665
 msgid "Domain type 'vz' doesn't support transient installs."
 msgstr "Jenis domain 'vz' tidak mendukung instalasi transien."
 
@@ -6135,12 +7108,12 @@ msgid "Unknown OS name '%s'. See `--osinfo list` for valid values."
 msgstr ""
 "Nama OS tidak dikenal '%s'. Lihat '--osinfo list' untuk nilai yang valid."
 
-#: virtinst/osdict.py:535
+#: virtinst/osdict.py:538
 #, python-format
 msgid "OS '%s' does not have a URL location"
 msgstr "OS '%s' tidak memiliki lokasi URL"
 
-#: virtinst/osdict.py:547
+#: virtinst/osdict.py:550
 #, python-format
 msgid ""
 "OS '%(osname)s' does not have a URL location for the architecture "
@@ -6226,7 +7199,14 @@ msgid ""
 msgstr ""
 "Diperlukan nama mesin asli, gunakan '--original nama_sumber' dan coba lagi."
 
-#: virtinst/virtclone.py:66
+#: virtinst/virtclone.py:34
+#, python-format
+msgid ""
+"Number of MAC addresses (%d) does not match the number of network interfaces "
+"in the original guest (%d)."
+msgstr ""
+
+#: virtinst/virtclone.py:77
 msgid ""
 "Duplicate a virtual machine, changing all the unique host side configuration "
 "like MAC address, name, etc. \n"
@@ -6245,42 +7225,42 @@ msgstr ""
 "seperti mengubah kata sandi, mengubah alamat IP statis, dll. adalah di luar "
 "lingkup alat ini. Untuk jenis perubahan ini, silakan lihat virt-sysprep(1)."
 
-#: virtinst/virtclone.py:77 virtinst/virtinstall.py:1056
+#: virtinst/virtclone.py:88 virtinst/virtinstall.py:1056
 msgid "General Options"
 msgstr "Opsi Umum"
 
-#: virtinst/virtclone.py:79
+#: virtinst/virtclone.py:90
 msgid "Name of the original guest to clone."
 msgstr "Nama asli guest yang akan digandakan."
 
-#: virtinst/virtclone.py:81
+#: virtinst/virtclone.py:92
 msgid "XML file to use as the original guest."
 msgstr "Berkas XML yang akan digunakan sebagai guest asli."
 
-#: virtinst/virtclone.py:85
+#: virtinst/virtclone.py:96
 msgid ""
 "Auto generate clone name and storage paths from the original guest "
 "configuration."
 msgstr ""
 "Buat otomatis nama klon dan path penyimpanan dari konfigurasi guest asli."
 
-#: virtinst/virtclone.py:87
+#: virtinst/virtclone.py:98
 msgid "Name for the new guest"
 msgstr "Nama untuk guest baru"
 
-#: virtinst/virtclone.py:89
+#: virtinst/virtclone.py:100
 msgid "use btrfs COW lightweight copy"
 msgstr "gunakan salin ringan COW btrfs"
 
-#: virtinst/virtclone.py:91
+#: virtinst/virtclone.py:102
 msgid "Storage Configuration"
 msgstr "Konfigurasi Penyimpanan"
 
-#: virtinst/virtclone.py:97
+#: virtinst/virtclone.py:108
 msgid "New file to use as the disk image for the new guest"
 msgstr "Berkas baru untuk digunakan sebagai image disk bagi guest baru"
 
-#: virtinst/virtclone.py:103
+#: virtinst/virtclone.py:114
 msgid ""
 "Force to copy devices (eg, if 'hdc' is a readonly cdrom device, --force-"
 "copy=hdc)"
@@ -6288,7 +7268,7 @@ msgstr ""
 "Paksa untuk menyalin perangkat (mis., jika 'hdc' adalah perangkat cdrom "
 "hanya-baca, --force-copy=hdc)"
 
-#: virtinst/virtclone.py:109
+#: virtinst/virtclone.py:120
 msgid ""
 "Skip copy of the device target. (eg, if 'vda' is a disk you don't want to "
 "copy and use the same path in the new VM, use --skip-copy=vda)"
@@ -6297,11 +7277,11 @@ msgstr ""
 "tidak ingin Anda salin dan menggunakan path yang sama di VM baru, gunakan --"
 "skip-copy=vda)"
 
-#: virtinst/virtclone.py:119
+#: virtinst/virtclone.py:130
 msgid "Do not use a sparse file for the clone's disk image"
 msgstr "Jangan gunakan berkas sparse untuk image disk klon"
 
-#: virtinst/virtclone.py:127
+#: virtinst/virtclone.py:138
 msgid ""
 "Do not clone storage contents to specified file paths, their contents will "
 "be left untouched. This requires specifying existing paths for every "
@@ -6311,15 +7291,15 @@ msgstr ""
 "akan dibiarkan tidak tersentuh. Ini memerlukan penentuan path yang ada untuk "
 "setiap image disk yang dapat diklon."
 
-#: virtinst/virtclone.py:134
+#: virtinst/virtclone.py:145
 msgid "New file to use as storage for nvram VARS"
 msgstr "Berkas baru untuk digunakan sebagai penyimpanan VARS nvram"
 
-#: virtinst/virtclone.py:137
+#: virtinst/virtclone.py:148
 msgid "Networking Configuration"
 msgstr "Konfigurasi Jaringan"
 
-#: virtinst/virtclone.py:143
+#: virtinst/virtclone.py:154
 msgid ""
 "New fixed MAC address for the clone guest. Default is a randomly generated "
 "MAC"
@@ -6327,12 +7307,12 @@ msgstr ""
 "Alamat MAC tetap yang baru untuk klon guest. Nilai baku adalah MAC yang "
 "dibuat secara acak"
 
-#: virtinst/virtclone.py:146 virtinst/virtinstall.py:1187
+#: virtinst/virtclone.py:157 virtinst/virtinstall.py:1187
 #: virtinst/virtxml.py:567
 msgid "Miscellaneous Options"
 msgstr "Opsi Lain-lain"
 
-#: virtinst/virtclone.py:179
+#: virtinst/virtclone.py:190
 msgid ""
 "Either --auto-clone or --file is required, use '--auto-clone or --file' and "
 "try again."
@@ -6340,7 +7320,7 @@ msgstr ""
 "Baik --auto-clone atau --file diperlukan, gunakan '--auto-clone atau --file' "
 "dan coba lagi."
 
-#: virtinst/virtclone.py:215
+#: virtinst/virtclone.py:226
 msgid ""
 "A name is required for the new virtual machine, use '--name NEW_VM_NAME' to "
 "specify one."
@@ -6348,12 +7328,12 @@ msgstr ""
 "Nama diperlukan untuk mesin virtual baru, gunakan '--name NAMA_VM_BARU' "
 "untuk menentukannya."
 
-#: virtinst/virtclone.py:234
+#: virtinst/virtclone.py:245
 #, python-format
 msgid "Clone '%s' created successfully."
 msgstr "Klon '%s' berhasil dibuat."
 
-#: virtinst/virtclone.py:245 virtinst/virtinstall.py:1313
+#: virtinst/virtclone.py:256 virtinst/virtinstall.py:1313
 msgid "Installation aborted at user request"
 msgstr "Pemasangan digugurkan atas permintaan pengguna"
 
@@ -7116,15 +8096,6 @@ msgstr ""
 msgid "Aborted at user request"
 msgstr "Digugurkan atas permintaan pengguna"
 
-#: virtinst/xmlapi.py:211
-#, python-format
-msgid ""
-"XML did not have expected root element name '%(expectname)s', found "
-"'%(foundname)s'"
-msgstr ""
-"XML tidak memiliki nama elemen root yang diharapkan '%(expectname)s', "
-"ditemukan '%(foundname)s'"
-
 #. translators: value is a generic object type name
 #: virtinst/xmlbuilder.py:517
 #, python-format
@@ -7135,6 +8106,68 @@ msgstr "Nama harus ditentukan untuk %s"
 #, python-format
 msgid "%(objecttype)s name '%(name)s' can not contain '%(char)s' character."
 msgstr "Nama %(objecttype)s '%(name)s' tidak boleh berisi karakter '%(char)s'."
+
+#~ msgid "Virtual Machine Manager"
+#~ msgstr "Manajer Mesin Virtual"
+
+#~ msgid "_3D acceleration:"
+#~ msgstr "Akselerasi _3D:"
+
+#~ msgid "_New Virtual Machine"
+#~ msgstr "Mesi_n Virtual Baru"
+
+#~ msgid "_Quit"
+#~ msgstr "_Keluar"
+
+#~ msgid "_Virtual Machine Details"
+#~ msgstr "Detail Mesin _Virtual"
+
+#~ msgid "_Graph"
+#~ msgstr "_Grafik"
+
+#~ msgid "_Run"
+#~ msgstr "_Jalankan"
+
+#~ msgid "_Console"
+#~ msgstr "_Konsol"
+
+#~ msgid "Sna_pshots"
+#~ msgstr "Sna_pshot"
+
+#~ msgid "_Fullscreen"
+#~ msgstr "Layar _Penuh"
+
+#~ msgid "_Resize to VM"
+#~ msgstr "Ubah uku_ran ke VM"
+
+#~ msgid "_Autoconnect"
+#~ msgstr "S_ambung otomatis"
+
+#~ msgid "Run"
+#~ msgstr "Jalankan"
+
+#~ msgid "Pause"
+#~ msgstr "Jeda"
+
+#~ msgid "Unpaused"
+#~ msgstr "Dilanjutkan"
+
+#~ msgid "Disabled in preferences dialog."
+#~ msgstr "Dinonaktifkan di dialog preferensi."
+
+#~ msgid "_Show Virtual Machine Manager"
+#~ msgstr "Tampilkan Manajer Me_sin Virtual"
+
+#~ msgid "Error unpausing domain"
+#~ msgstr "Galat saat membatalkan jeda domain"
+
+#, python-format
+#~ msgid ""
+#~ "XML did not have expected root element name '%(expectname)s', found "
+#~ "'%(foundname)s'"
+#~ msgstr ""
+#~ "XML tidak memiliki nama elemen root yang diharapkan '%(expectname)s', "
+#~ "ditemukan '%(foundname)s'"
 
 #~ msgid "vmm;"
 #~ msgstr "vmm;"
@@ -7222,7 +8255,6 @@ msgstr "Nama %(objecttype)s '%(name)s' tidak boleh berisi karakter '%(char)s'."
 #~ msgid "No graphical console available"
 #~ msgstr "Tidak ada konsol grafis yang tersedia"
 
-#, fuzzy
 #~ msgid ""
 #~ "The libvirtd service does not appear to be installed. Install and run the "
 #~ "libvirtd service to manage virtualization on this host."
@@ -7276,7 +8308,6 @@ msgstr "Nama %(objecttype)s '%(name)s' tidak boleh berisi karakter '%(char)s'."
 #~ msgstr ""
 #~ "Menggandakan jenis jaringan disk '%s' membutuhkan penyimpanan terkelola."
 
-#, fuzzy
 #~ msgid ""
 #~ "OS name '%(oldname)s' is deprecated, using '%(newname)s' instead. This "
 #~ "alias will be removed in the future."
