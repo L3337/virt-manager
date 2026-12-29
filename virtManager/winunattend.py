@@ -775,10 +775,26 @@ def eject_unattended_iso(vm, unattend_iso):
             return
 
 
+def _allow_qemu_search(guest, path):
+    """
+    Let the host QEMU user search the directories leading to generated media.
+    """
+    if not path:
+        return
+    try:
+        searchdata = virtinst.DeviceDisk.check_path_search(guest.conn, path)
+        if searchdata.fixlist:
+            virtinst.DeviceDisk.fix_path_search(searchdata)
+    except Exception:
+        log.debug("Could not adjust search permissions for %s", path, exc_info=True)
+
+
 def prepare_windows_install_media(guest, options, meter=None, cancel_check=None):
     virtio_iso = download_virtio_win(guest, meter=meter, cancel_check=cancel_check)
     _check_install_cancelled(cancel_check)
     xml_text = generate_autounattend_xml(options)
     unattend_iso = build_unattended_iso(guest, xml_text)
+    _allow_qemu_search(guest, virtio_iso)
+    _allow_qemu_search(guest, unattend_iso)
     attach_windows_install_media(guest, unattend_iso, virtio_iso)
     return unattend_iso, virtio_iso

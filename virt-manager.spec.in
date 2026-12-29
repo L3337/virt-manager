@@ -14,7 +14,7 @@ Version: @VERSION@
 Release: 1%{?dist}
 %global verrel %{version}-%{release}
 
-Summary: Alpha desktop tool for managing virtual machines via libvirt
+Summary: Desktop tool for managing virtual machines via libvirt
 License: GPL-2.0-or-later
 BuildArch: noarch
 URL: https://github.com/L3337/virt-manager
@@ -66,7 +66,7 @@ BuildRequires: meson
 
 
 %description
-L3337 virt-manager is an alpha fork of Virtual Machine Manager. It provides
+L3337 virt-manager is a fork of Virtual Machine Manager. It provides
 a graphical tool for administering virtual machines for KVM, Xen, and LXC.
 Start, stop, add or remove virtual devices, connect to a graphical or serial
 console, and see resource usage statistics for existing VMs on local or
@@ -151,5 +151,8 @@ Common files used by L3337 virt-manager.
 
 
 %changelog
+* Tue Dec 29 2026 L3337 <L3337@noreply.github.com> - 5.1.1-1
+- Stable release that continues the virt-manager 5.1.0 version line as 5.1.1
+
 * Mon Dec 28 2026 L3337 <L3337@noreply.github.com> - 0.99.0-1
-- Alpha package that installs beside distribution virt-manager
+- Package that installs beside distribution virt-manager

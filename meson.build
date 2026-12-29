@@ -1,5 +1,5 @@
 project('virt-manager',
-  version: '0.99.0',
+  version: '5.1.1',
   meson_version: '>=0.63.0',
 )
 
@@ -21,7 +21,13 @@ subdir('data')
 subdir('ui')
 
 install_data(
-  ['docs/easy-mode.md', 'docs/games-folder.md', 'docs/gaming.md', 'docs/windows-easy-mode.md'],
+  [
+    'docs/easy-mode.md',
+    'docs/flatpak.md',
+    'docs/games-folder.md',
+    'docs/gaming.md',
+    'docs/windows-easy-mode.md',
+  ],
   install_dir: pkgdir / 'docs',
 )
 subdir('virtinst')

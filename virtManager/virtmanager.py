@@ -198,6 +198,10 @@ def main():
     log.debug("virt-manager version: %s", BuildConfig.version)
     log.debug("virtManager import: %s", os.path.dirname(__file__))
 
+    from .lib import flatpak
+
+    flatpak.disable_gtk_portal()
+
     if BuildConfig.running_from_srcdir:
         _setup_gsettings_path(BuildConfig.gsettings_dir)
 
