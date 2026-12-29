@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: virt-manager\n"
 "Report-Msgid-Bugs-To: https://github.com/virt-manager/virt-manager/issues\n"
-"POT-Creation-Date: 2026-12-29 13:38-0700\n"
+"POT-Creation-Date: 2026-12-29 16:43-0700\n"
 "PO-Revision-Date: 2017-02-05 04:15+0000\n"
 "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
 "Language-Team: Bosnian (http://www.transifex.com/projects/p/virt-manager/"
@@ -34,7 +34,7 @@ msgid "Virtual machine viewer/manager"
 msgstr "Upravljač virtualnog računala"
 
 #: data/io.github.l3337.virt-manager.desktop.in:4
-msgid "Alpha build: manage virtual machines"
+msgid "Manage virtual machines"
 msgstr ""
 
 #: data/io.github.l3337.virt-manager.desktop.in:10
@@ -47,13 +47,13 @@ msgid "L3337"
 msgstr ""
 
 #: data/io.github.l3337.virt-manager.metainfo.xml.in:10
-msgid "Alpha build: graphically manage KVM, Xen, or LXC via libvirt"
+msgid "Graphically manage KVM, Xen, or LXC via libvirt"
 msgstr ""
 
 #: data/io.github.l3337.virt-manager.metainfo.xml.in:12
 msgid ""
-"L3337 virt-manager is an alpha fork of Virtual Machine Manager. It provides "
-"a graphical tool for administering virtual machines for KVM, Xen, and LXC. "
+"L3337 virt-manager is a fork of Virtual Machine Manager. It provides a "
+"graphical tool for administering virtual machines for KVM, Xen, and LXC. "
 "Start, stop, add or remove virtual devices, connect to a graphical or serial "
 "console, and see resource usage statistics for existing VMs on local or "
 "remote machines. Uses libvirt as the backend management API."

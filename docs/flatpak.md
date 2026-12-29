@@ -189,11 +189,9 @@ The local manifest is a development recipe. It builds from the working tree and 
 
 A later Flathub submission should be prepared and opened by a human. The submission repository needs:
 
-- The latest Freedesktop runtime at submission time
-- A git or archive source, not a local directory source
 - The Flathub shared-modules submodule
 - Screenshots of this application from a tag or commit URL
 - A note that host libvirt and QEMU are required
 - A lint-clean manifest, AppStream file, and built repository
 
-Stable Flathub also expects a stable release. The current tree is still the 0.99.0 alpha.
+Stable Flathub also expects a stable release. Version 5.1.1 is that stable release.

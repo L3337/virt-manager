@@ -7,10 +7,10 @@
   <developer id="io.github.l3337">
     <name>L3337</name>
   </developer>
-  <summary>Alpha build: graphically manage KVM, Xen, or LXC via libvirt</summary>
+  <summary>Graphically manage KVM, Xen, or LXC via libvirt</summary>
   <description>
     <p>
-   L3337 virt-manager is an alpha fork of Virtual Machine Manager. It provides
+   L3337 virt-manager is a fork of Virtual Machine Manager. It provides
    a graphical tool for administering virtual machines for KVM, Xen, and LXC.
    Start, stop, add or remove virtual devices, connect to a graphical or serial
    console, and see resource usage statistics for existing VMs on local or
@@ -40,10 +40,10 @@
   <url type="bugtracker">https://github.com/L3337/virt-manager/issues</url>
   <url type="vcs-browser">https://github.com/L3337/virt-manager</url>
   <translation type="gettext">virt-manager</translation>
-  <requires>
+  <recommends>
     <control>keyboard</control>
     <control>pointing</control>
-  </requires>
+  </recommends>
   <keywords>
     <keyword>virtualization</keyword>
     <keyword>libvirt</keyword>
@@ -56,6 +56,7 @@
   </provides>
   <launchable type="desktop-id">io.github.l3337.virt-manager.desktop</launchable>
   <releases>
+    <release version="5.1.1" date="2026-12-29"/>
     <release version="0.99.0" date="2026-12-28"/>
   </releases>
 </component>

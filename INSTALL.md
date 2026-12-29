@@ -85,11 +85,11 @@ sudo pacman -S \
   gcc pkgconf gobject-introspection cairo libvirt
 ```
 
-## Alpha tester packages
+## Packages
 
-This tree is an alpha fork named **L3337 virt-manager**. The public packages
+This tree is a fork named **L3337 virt-manager**. The public packages
 install beside distribution virt-manager. Local virtual machines still need
-host libvirt and QEMU, and testers should connect to `qemu:///system`.
+host libvirt and QEMU, and should connect to `qemu:///system`.
 
 ### Flatpak
 

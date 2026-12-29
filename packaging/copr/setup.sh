@@ -31,7 +31,7 @@ else
     --chroot fedora-45-aarch64 \
     --chroot fedora-rawhide-x86_64 \
     --chroot fedora-rawhide-aarch64 \
-    --description "Alpha builds of L3337 virt-manager, a UI fork that installs beside distribution virt-manager." \
+    --description "L3337 virt-manager, a UI fork that installs beside distribution virt-manager." \
     --instructions "sudo dnf copr enable $OWNER/$PROJECT && sudo dnf install $PACKAGE"
 fi
 
