@@ -79,6 +79,39 @@ def testDetailsHardwareSmokeTestAlternate(app):
     app.sleep(1)  # wait for polling to trigger perf updates
 
 
+def testDetailsPerformanceEnable(app):
+    # Default session leaves memory, disk, and network polling off.
+    app.open(keyfile="winsize.ini")
+    manager = app.topwin
+    win = app.manager_open_details("test")
+    _select_hw(app, win, "Performance", "performance-tab")
+
+    cpu_enable = win.find("Enable CPU polling", "push button")
+    mem_enable = win.find("Enable memory polling", "push button")
+    disk_enable = win.find("Enable disk polling", "push button")
+    net_enable = win.find("Enable network polling", "push button")
+    lib.utils.check(lambda: not cpu_enable.showing)
+    lib.utils.check(lambda: mem_enable.showing)
+    lib.utils.check(lambda: disk_enable.showing)
+    lib.utils.check(lambda: net_enable.showing)
+
+    mem_enable.click()
+    lib.utils.check(lambda: not mem_enable.showing)
+    lib.utils.check(lambda: win.find_fuzzy(" of ", "label").showing)
+
+    disk_enable.click()
+    lib.utils.check(lambda: not disk_enable.showing)
+    lib.utils.check(lambda: win.find_fuzzy("KiB/s read", "label").showing)
+
+    net_enable.click()
+    lib.utils.check(lambda: not net_enable.showing)
+    lib.utils.check(lambda: win.find_fuzzy("KiB/s in", "label").showing)
+
+    # Enabling polling from Performance must not show the overview column.
+    item = manager.find_fuzzy("Memory", "check menu item")
+    lib.utils.check(lambda: not item.checked)
+
+
 def _testRename(app, win, origname, newname):
     # Ensure the Overview page is the first selected
     win.find("Hypervisor Details", "label")
