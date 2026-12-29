@@ -122,3 +122,46 @@ pytest tests/test_inject.py     # Test live virt-install --initrd-inject
 
 To see full debug output from test runs, use
 `pytest --capture=no --log-level=debug ...`
+
+### UI tests
+
+The UI tests in `tests/uitests` drive virt-manager through the
+accessibility bus with dogtail. On Fedora, install the tools with:
+
+```sh
+sudo dnf install python3-dogtail xorg-x11-server-Xvfb openbox
+```
+
+`scripts/run-uitests.sh` runs the suite on a private 1920x1080 Xvfb
+display, so it does not take over your desktop. It starts its own D-Bus
+session, the AT-SPI services, and openbox, and it keeps settings in a
+temporary directory. Extra arguments are passed to `pytest --uitests`:
+
+```sh
+scripts/run-uitests.sh                                  # Full UI suite
+scripts/run-uitests.sh tests/uitests/test_manager.py    # One test file
+scripts/run-uitests.sh -k testManagerWindowCleanup      # One test
+```
+
+The script uses `python3` from your `PATH`. That interpreter needs
+PyGObject, libvirt-python, pytest, and dogtail. Set `PYTHON` to choose
+another interpreter, for example `PYTHON=/usr/bin/python3 scripts/run-uitests.sh`.
+
+The UI tests wait 0.4 seconds between input actions. Shorter delays make
+menu clicks unreliable. This delay is set in
+`tests/uitests/lib/_dogtailinit.py`.
+
+Most UI tests use libvirt's test driver. Tests that need real
+virtualization are skipped when their dependencies are missing:
+
+| Tests | Skipped without | Fedora packages |
+| --- | --- | --- |
+| `test_inspection.py` | libguestfs Python bindings | `python3-libguestfs` |
+| QEMU tests in `test_livetests.py` | A working `qemu:///system` connection with KVM | `libvirt-daemon-kvm` |
+| LXC tests in `test_livetests.py` | A working `lxc:///` connection | `libvirt-daemon-lxc` |
+| `testLiveHotplug`, `testLiveExternalSnapshots` | `qemu-img` | `qemu-img` |
+| `testFirmwareRename` | UEFI firmware and an emulated TPM | `edk2-ovmf`, `swtpm-tools` |
+
+For the live tests, enable the libvirt sockets with
+`sudo systemctl enable --now virtqemud.socket virtlxcd.socket` and make
+sure your user can manage those connections.

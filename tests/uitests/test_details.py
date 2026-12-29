@@ -9,7 +9,7 @@ from . import lib
 
 def _stop_vm(win):
     win.find("Power", "push button").click()
-    win.find("Shut Down", "menu item").click()
+    win.find("Shut Down", "menu item").scroll_on_screen().click()
     run = win.find("^Start$", "push button")
     lib.utils.check(lambda: run.sensitive)
 
@@ -414,6 +414,7 @@ def testDetailsEditDiskNet(app):
     conitem = textmenu.find("Serial 1")
     lib.utils.check(lambda: not conitem.sensitive)
     viewmenu.click()
+    app.rawinput.pressKey("Escape")
 
     _stop_vm(win)
 
@@ -845,6 +846,7 @@ def testDetailsConsoleChecksSSH(app):
         tmenu.point()
         tmenu.find(msg, ".*menu item.*")
         vmenu.click()
+        app.rawinput.pressKey("Escape")
 
     # Check initial state
     _checkcon("Graphical console not configured")
@@ -1057,9 +1059,10 @@ def testDetailsConsoleSerialSwitch(app):
     sitem = _find_textconsole_item("Serial 1")
     lib.utils.check(lambda: sitem.sensitive)
     lib.utils.check(lambda: sitem.checked)
+    app.rawinput.pressKey("Escape")
+    app.rawinput.pressKey("Escape")
 
     # Remove serial
-    detailsbtn.click()
     detailsbtn.click()
     _select_hw(app, win, "Serial 1", "char-tab")
     win.find("config-remove").click()
