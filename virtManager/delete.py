@@ -28,6 +28,12 @@ STORAGE_ROW_ICON_SHOW = 4
 STORAGE_ROW_ICON = 5
 STORAGE_ROW_ICON_SIZE = 6
 STORAGE_ROW_TOOLTIP = 7
+STORAGE_ROW_SIZE = 8
+STORAGE_ROW_SIZE_BYTES = 9
+
+_SIZE_MB = 1024 * 1024
+_SIZE_GB = 1024 * 1024 * 1024
+_SIZE_TB = 1024 * 1024 * 1024 * 1024
 
 
 class _vmmDeleteBase(vmmGObjectUI):
@@ -507,6 +513,7 @@ def _populate_storage_list(storage_list, vm, conn, diskdatas):
 
         icon = "dialog-warning"
         icon_size = Gtk.IconSize.LARGE_TOOLBAR
+        size_bytes = _storage_size_bytes(conn, vol, diskdata.path)
 
         row = [
             default,
@@ -517,14 +524,16 @@ def _populate_storage_list(storage_list, vm, conn, diskdatas):
             icon,
             icon_size,
             info,
+            _pretty_file_size(size_bytes),
+            -1 if size_bytes is None else size_bytes,
         ]
         model.append(row)
 
 
 def _prepare_storage_list(storage_list):
     # Checkbox, deletable?, storage path, target (hda), icon name,
-    # icon size, tooltip
-    model = Gtk.ListStore(bool, bool, str, str, bool, str, int, str)
+    # icon size, tooltip, pretty size, size in bytes
+    model = Gtk.ListStore(bool, bool, str, str, bool, str, int, str, str, object)
     storage_list.set_model(model)
     storage_list.set_tooltip_column(STORAGE_ROW_TOOLTIP)
 
@@ -534,9 +543,12 @@ def _prepare_storage_list(storage_list):
     pathCol = Gtk.TreeViewColumn(_("Storage Path"))
     pathCol.set_sizing(Gtk.TreeViewColumnSizing.AUTOSIZE)
     pathCol.set_expand(True)
+    sizeCol = Gtk.TreeViewColumn(_("Size"))
+    sizeCol.set_sizing(Gtk.TreeViewColumnSizing.AUTOSIZE)
 
     storage_list.append_column(confirmCol)
     storage_list.append_column(pathCol)
+    storage_list.append_column(sizeCol)
     storage_list.append_column(targetCol)
     storage_list.append_column(infoCol)
 
@@ -563,6 +575,13 @@ def _prepare_storage_list(storage_list):
     pathCol.set_sort_column_id(STORAGE_ROW_PATH)
     path_txt.set_property("ellipsize", Pango.EllipsizeMode.NONE)
 
+    size_txt = Gtk.CellRendererText()
+    size_txt.set_property("xalign", 1.0)
+    sizeCol.pack_start(size_txt, False)
+    sizeCol.add_attribute(size_txt, "text", STORAGE_ROW_SIZE)
+    sizeCol.set_sort_column_id(STORAGE_ROW_SIZE_BYTES)
+    sizeCol.set_alignment(1.0)
+
     target_txt = Gtk.CellRendererText()
     targetCol.pack_start(target_txt, False)
     targetCol.add_attribute(target_txt, "text", STORAGE_ROW_TARGET)
@@ -581,6 +600,72 @@ def _storage_item_toggled(src, index, storage_list):
 
     model = storage_list.get_model()
     model[index][STORAGE_ROW_CONFIRM] = not active
+
+
+def _pretty_file_size(size):
+    """
+    Format a file size as MB below 1 GB, GB below 1 TB, otherwise TB.
+    """
+    if size is None:
+        return ""
+
+    size = int(size)
+    if size < 0:
+        return ""
+    if size >= _SIZE_TB:
+        return "%.2f TB" % (size / float(_SIZE_TB))
+    if size >= _SIZE_GB:
+        return "%.2f GB" % (size / float(_SIZE_GB))
+
+    mb = size / float(_SIZE_MB)
+    if size > 0 and mb < 0.01:
+        return "< 0.01 MB"
+    return "%.2f MB" % mb
+
+
+def _local_path_size(path):
+    try:
+        st = os.stat(path)
+    except OSError:
+        return None
+
+    if stat.S_ISBLK(st.st_mode):
+        try:
+            fd = os.open(path, os.O_RDONLY)
+            try:
+                return os.lseek(fd, 0, os.SEEK_END)
+            finally:
+                os.close(fd)
+        except OSError:  # pragma: no cover
+            return None
+
+    if stat.S_ISREG(st.st_mode):
+        return st.st_size
+    return None
+
+
+def _volume_size_bytes(vol):
+    try:
+        xml = vol.get_xmlobj()
+    except Exception:  # pragma: no cover
+        log.debug("Failed to read storage volume size", exc_info=True)
+        return None
+
+    if xml.allocation is not None:
+        return int(xml.allocation)
+    if xml.capacity is not None:
+        return int(xml.capacity)
+    return None
+
+
+def _storage_size_bytes(conn, vol, path):
+    if path and not conn.is_remote():
+        size = _local_path_size(path)
+        if size is not None:
+            return size
+    if vol is not None:
+        return _volume_size_bytes(vol)
+    return None
 
 
 def _can_delete(conn, vol, path):

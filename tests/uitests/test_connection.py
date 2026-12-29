@@ -66,7 +66,7 @@ def testConnectionOpenauth(app):
     _run()
     dialog.find("OK", "push button").click()
     lib.utils.check(lambda: not dialog.showing)
-    manager = app.find_window("L3337 virt-manager")
+    manager = app.find_window("github.com/L3337/virt-manager")
     manager.find("^test testdriver.xml$", "table cell")
 
     # Disconnect and reconnect to trigger it again
@@ -81,7 +81,7 @@ def testConnectionOpenauth(app):
     _run()
     app.rawinput.pressKey("Enter")
     lib.utils.check(lambda: not dialog.showing)
-    manager = app.find_window("L3337 virt-manager")
+    manager = app.find_window("github.com/L3337/virt-manager")
     manager.find("^test testdriver.xml$", "table cell")
 
     _retrigger_connection()
