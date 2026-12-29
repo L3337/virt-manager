@@ -452,6 +452,10 @@ class vmmDetails(vmmGObjectUI):
                 "on_config_remove_clicked": self._config_remove_clicked_cb,
                 "on_add_hardware_button_clicked": self._addhw_clicked_cb,
                 "on_hw_list_button_press_event": self._popup_addhw_menu_cb,
+                "on_overview_cpu_usage_enable_clicked": self._enable_cpu_poll_clicked_cb,
+                "on_overview_memory_usage_enable_clicked": self._enable_memory_poll_clicked_cb,
+                "on_overview_disk_usage_enable_clicked": self._enable_disk_poll_clicked_cb,
+                "on_overview_network_traffic_enable_clicked": self._enable_net_poll_clicked_cb,
             }
         )
 
@@ -556,6 +560,37 @@ class vmmDetails(vmmGObjectUI):
             "rgb", [x / 255.0 for x in [0x82, 0x00, 0x3B, 0x29, 0x5C, 0x45]]
         )
         self.widget("overview-network-traffic-align").add(self._graph_network)
+
+        for widget_id, name in (
+            ("overview-cpu-usage-enable", _("Enable CPU polling")),
+            ("overview-memory-usage-enable", _("Enable memory polling")),
+            ("overview-disk-usage-enable", _("Enable disk polling")),
+            ("overview-network-traffic-enable", _("Enable network polling")),
+        ):
+            button = self.widget(widget_id)
+            button.set_no_show_all(True)
+            button.get_accessible().set_name(name)
+
+        for widget_id in (
+            "overview-cpu-usage-text",
+            "overview-memory-usage-text",
+            "overview-disk-usage-text",
+            "overview-network-traffic-text",
+        ):
+            self.widget(widget_id).set_no_show_all(True)
+
+        self.add_gsettings_handle(
+            self.config.on_stats_enable_cpu_poll_changed(self._stats_poll_changed_cb)
+        )
+        self.add_gsettings_handle(
+            self.config.on_stats_enable_memory_poll_changed(self._stats_poll_changed_cb)
+        )
+        self.add_gsettings_handle(
+            self.config.on_stats_enable_disk_poll_changed(self._stats_poll_changed_cb)
+        )
+        self.add_gsettings_handle(
+            self.config.on_stats_enable_net_poll_changed(self._stats_poll_changed_cb)
+        )
 
     def _init_details(self):
         # Hardware list
@@ -1800,32 +1835,47 @@ class vmmDetails(vmmGObjectUI):
                 _("%(received)d %(units)s in") % opts, _("%(transferred)d %(units)s out") % opts
             )
 
-        cpu_txt = _("Disabled")
-        mem_txt = _("Disabled")
-        dsk_txt = _("Disabled")
-        net_txt = _("Disabled")
+        def _show_metric(enabled, text_id, button_id):
+            self.widget(text_id).set_visible(enabled)
+            self.widget(button_id).set_visible(not enabled)
 
-        if self.config.get_stats_enable_cpu_poll():
-            cpu_txt = "%d %%" % self.vm.guest_cpu_time_percentage()
+        cpu_enabled = self.config.get_stats_enable_cpu_poll()
+        mem_enabled = self.config.get_stats_enable_memory_poll()
+        disk_enabled = self.config.get_stats_enable_disk_poll()
+        net_enabled = self.config.get_stats_enable_net_poll()
 
-        if self.config.get_stats_enable_memory_poll():
+        _show_metric(cpu_enabled, "overview-cpu-usage-text", "overview-cpu-usage-enable")
+        _show_metric(mem_enabled, "overview-memory-usage-text", "overview-memory-usage-enable")
+        _show_metric(disk_enabled, "overview-disk-usage-text", "overview-disk-usage-enable")
+        _show_metric(
+            net_enabled, "overview-network-traffic-text", "overview-network-traffic-enable"
+        )
+
+        if cpu_enabled:
+            self.widget("overview-cpu-usage-text").set_text(
+                "%d %%" % self.vm.guest_cpu_time_percentage()
+            )
+
+        if mem_enabled:
             cur_vm_memory = self.vm.stats_memory()
             vm_memory = self.vm.xmlobj.memory
-            mem_txt = _("%(current-memory)s of %(total-memory)s") % {
-                "current-memory": uiutil.pretty_mem(cur_vm_memory),
-                "total-memory": uiutil.pretty_mem(vm_memory),
-            }
+            self.widget("overview-memory-usage-text").set_text(
+                _("%(current-memory)s of %(total-memory)s")
+                % {
+                    "current-memory": uiutil.pretty_mem(cur_vm_memory),
+                    "total-memory": uiutil.pretty_mem(vm_memory),
+                }
+            )
 
-        if self.config.get_stats_enable_disk_poll():
-            dsk_txt = _dsk_rx_tx_text(self.vm.disk_read_rate(), self.vm.disk_write_rate(), "KiB/s")
+        if disk_enabled:
+            self.widget("overview-disk-usage-text").set_markup(
+                _dsk_rx_tx_text(self.vm.disk_read_rate(), self.vm.disk_write_rate(), "KiB/s")
+            )
 
-        if self.config.get_stats_enable_net_poll():
-            net_txt = _net_rx_tx_text(self.vm.network_rx_rate(), self.vm.network_tx_rate(), "KiB/s")
-
-        self.widget("overview-cpu-usage-text").set_text(cpu_txt)
-        self.widget("overview-memory-usage-text").set_text(mem_txt)
-        self.widget("overview-network-traffic-text").set_markup(net_txt)
-        self.widget("overview-disk-usage-text").set_markup(dsk_txt)
+        if net_enabled:
+            self.widget("overview-network-traffic-text").set_markup(
+                _net_rx_tx_text(self.vm.network_rx_rate(), self.vm.network_tx_rate(), "KiB/s")
+            )
 
         self._graph_cpu.set_property("data_array", self.vm.guest_cpu_time_vector())
         self._graph_memory.set_property("data_array", self.vm.stats_memory_vector())
@@ -1835,6 +1885,27 @@ class vmmDetails(vmmGObjectUI):
 
         n1, n2 = self.vm.network_traffic_vectors()
         self._graph_network.set_property("data_array", n1 + n2)
+
+    def _stats_poll_changed_cb(self, _ignore=None):
+        row = self._get_hw_row()
+        if row and row[HW_LIST_COL_TYPE] == HW_LIST_TYPE_STATS:
+            self._refresh_stats_page()
+
+    def _enable_cpu_poll_clicked_cb(self, _src):
+        self.config.set_stats_enable_cpu_poll(True)
+        self._refresh_stats_page()
+
+    def _enable_memory_poll_clicked_cb(self, _src):
+        self.config.set_stats_enable_memory_poll(True)
+        self._refresh_stats_page()
+
+    def _enable_disk_poll_clicked_cb(self, _src):
+        self.config.set_stats_enable_disk_poll(True)
+        self._refresh_stats_page()
+
+    def _enable_net_poll_clicked_cb(self, _src):
+        self.config.set_stats_enable_net_poll(True)
+        self._refresh_stats_page()
 
     def _cpu_secure_is_available(self):
         domcaps = self.vm.get_domain_capabilities()
