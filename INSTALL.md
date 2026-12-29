@@ -52,7 +52,7 @@ To create and run local virtual machines, also install libvirt and QEMU:
 
 ```sh
 sudo dnf install libvirt-daemon-kvm qemu-kvm libvirt-daemon-config-network
-sudo systemctl enable --now libvirtd
+sudo systemctl enable --now virtqemud.socket
 ```
 
 ### Debian / Ubuntu
@@ -85,17 +85,20 @@ sudo pacman -S \
   gcc pkgconf gobject-introspection cairo libvirt
 ```
 
-## Alpha tester packages
+## Packages
 
-This tree is an alpha fork named **L3337 virt-manager**. The public packages
+This tree is a fork named **L3337 virt-manager**. The public packages
 install beside distribution virt-manager. Local virtual machines still need
-host libvirt and QEMU, and testers should connect to `qemu:///system`.
+host libvirt and QEMU, and should connect to `qemu:///system`.
 
 ### Flatpak
 
 The Flatpak is the main public try-it path. It talks to the host
 `qemu:///system` libvirt instance and does not use the Flathub QEMU session
-extension.
+extension. Host setup, permissions, and troubleshooting are in
+[docs/flatpak.md](docs/flatpak.md).
+
+Build and install from this checkout:
 
 ```sh
 packaging/flatpak/build.sh
@@ -104,7 +107,7 @@ flatpak run io.github.l3337.virt-manager
 ```
 
 The local repo contains only this app. `install.sh` adds the Flathub remote
-if needed, installs `org.freedesktop.Platform` 25.08, and then installs
+if needed, installs `org.freedesktop.Platform` 26.08, and then installs
 `io.github.l3337.virt-manager`.
 
 A published Flatpak remote can replace the local repo path later. Until then,

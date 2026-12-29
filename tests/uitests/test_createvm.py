@@ -3,6 +3,8 @@
 
 import unittest.mock
 
+import dogtail.tree
+
 import tests
 from . import lib
 
@@ -55,15 +57,20 @@ def testNewVMMultiConnection(app):
     """
     manager = app.topwin
 
-    # Check the dialog shows 'no connection' error
+    # New VM must not open when there is no active connection
     app.sleep(1)  # give some time for the connection to connect
     manager.grab_focus()
     app.manager_conn_disconnect("test testdriver.xml")
-    newvm = app.manager_open_newvm()
-    newvm.find_fuzzy("No active connection to install on")
-    newvm.window_close()
+    manager.find("New", "push button").click()
+    app.click_alert_button("No active connection to install on", "Close")
     manager.grab_focus()
     lib.utils.check(lambda: manager.active)
+    try:
+        with lib.utils.dogtail_timeout(1):
+            newvm = app.find_window("New VM", check_active=False)
+        raise AssertionError("New VM dialog opened without an active connection: %s" % newvm)
+    except dogtail.tree.SearchError:
+        pass
 
     # Check the xen PV only startup warning
     def _capsopt(fname):

@@ -16,6 +16,7 @@ from virtinst import log
 from .baseclass import vmmGObject
 from .createconn import vmmCreateConn
 from .connmanager import vmmConnectionManager
+from .lib import flatpak
 from .lib.inspection import vmmInspection
 from .systray import vmmSystray
 
@@ -119,6 +120,23 @@ class vmmEngine(vmmGObject):
             manager = self._get_manager()
             manager.set_startup_error(_("Checking for virtualization packages..."))
             self.timeout_add(1000, self._add_default_conn)
+        elif not cliuri:
+            self.idle_add(self._check_flatpak_host_deps)
+
+    def _check_flatpak_host_deps(self):
+        """
+        On later Flatpak launches, report missing host packages or
+        permissions even when a connection URI is already saved.
+        """
+        from .lib import connectauth
+
+        msg = connectauth.flatpak_host_ready_error()
+        if not msg:
+            return
+
+        manager = self._get_manager()
+        manager.show()
+        manager.err.show_err(msg, title=_("L3337 virt-manager"))
 
     def _add_default_conn(self):
         """
@@ -161,7 +179,14 @@ class vmmEngine(vmmGObject):
             return  # pragma: no cover
 
         connections_queue = queue.Queue()
-        auto_conns = [conn.get_uri() for conn in self._connobjs.values() if conn.get_autoconnect()]
+        from .lib import connectauth
+
+        skip_local = bool(flatpak.in_flatpak() and connectauth.flatpak_host_ready_error())
+        auto_conns = [
+            conn.get_uri()
+            for conn in self._connobjs.values()
+            if conn.get_autoconnect() and not (skip_local and not conn.is_remote())
+        ]
 
         def add_next_to_queue():
             if not auto_conns:
@@ -169,11 +194,13 @@ class vmmEngine(vmmGObject):
             else:
                 connections_queue.put(auto_conns.pop(0))
 
-        def conn_open_completed(_conn, ConnectError):
-            # Explicitly ignore connection errors, we've done that
-            # for a while and it can be noisy
+        def conn_open_completed(conn, ConnectError):
+            # Native autostart stays quiet. Inside Flatpak, a failed local
+            # connection is a missing host dependency or permission problem.
             if ConnectError is not None:  # pragma: no cover
                 log.debug("Autostart connection error: %s", ConnectError.details)
+                if flatpak.in_flatpak() and not conn.is_remote():
+                    self._handle_conn_error(conn, ConnectError)
             add_next_to_queue()
 
         def handle_queue():

@@ -5,7 +5,6 @@
 
 import os
 import shutil
-import subprocess
 
 from virtinst import log
 
@@ -451,24 +450,53 @@ def match_drm_render_path(conn, rendernode):
     return None
 
 
-def _qemu_device_help(emulator):
+def _emulator_available(emulator):
     if not emulator:
+        return False
+    if flatpak.in_flatpak():
+        return flatpak.host_exists(emulator)
+    return os.path.exists(emulator)
+
+
+def _libvirt_qemu_graphics(vm):
+    """
+    Infer virtio-gpu features from libvirt and host files.
+
+    Domain capabilities report virtio video support. Blob and QEMU
+    overrides come from the libvirt version. That avoids running the
+    host emulator through flatpak-spawn.
+    """
+    emulator = vm.xmlobj.emulator
+    if not _emulator_available(emulator):
         return None
-    if not flatpak.in_flatpak() and not os.path.exists(emulator):
-        return None
-    if flatpak.in_flatpak() and not flatpak.host_exists(emulator):
-        return None
-    for dev in ["virtio-vga-gl", "virtio-gpu-gl", "virtio-gpu"]:
-        try:
-            out = flatpak.run_host_command(
-                [emulator, "-device", "%s,help" % dev],
-                stderr=subprocess.STDOUT,
-                timeout=5,
-            )
-            return out.decode("utf-8", "replace")
-        except Exception:
-            continue
-    return None
+
+    result = {
+        "virgl": STATUS_UNKNOWN,
+        "venus": STATUS_UNKNOWN,
+        "drm": STATUS_UNKNOWN,
+        "blob": STATUS_UNKNOWN,
+    }
+    try:
+        domcaps = vm.xmlobj.lookup_domcaps()
+        if domcaps.supports_video_virtio():
+            result["virgl"] = STATUS_AVAILABLE
+    except Exception:
+        log.debug("Could not read domain capabilities for graphics probe", exc_info=True)
+
+    if supports_video_blob(vm.conn):
+        result["blob"] = STATUS_AVAILABLE
+        if result["virgl"] == STATUS_UNKNOWN:
+            result["virgl"] = STATUS_AVAILABLE
+    elif _libvirt_version(vm.conn):
+        result["blob"] = STATUS_UNAVAILABLE
+
+    if supports_qemu_override(vm.conn):
+        result["venus"] = STATUS_EXPERIMENTAL
+        result["drm"] = STATUS_EXPERIMENTAL
+    elif _libvirt_version(vm.conn):
+        result["venus"] = STATUS_UNAVAILABLE
+        result["drm"] = STATUS_UNAVAILABLE
+    return result
 
 
 def probe_graphics(vm, rendernode=None):
@@ -500,24 +528,16 @@ def probe_graphics(vm, rendernode=None):
     elif _libvirt_version(conn):
         result["override"] = STATUS_UNAVAILABLE
 
-    qemu_help = None
-    emulator = guest.emulator
+    qemu_caps = None
     if local and not conn.is_test():
-        qemu_help = _qemu_device_help(emulator)
+        qemu_caps = _libvirt_qemu_graphics(vm)
 
-    if qemu_help:
-        if "accel3d" in qemu_help or "virgl" in qemu_help or "virtio-vga-gl" in qemu_help:
-            result["virgl"] = STATUS_AVAILABLE
-        if "venus" in qemu_help:
-            result["venus"] = STATUS_EXPERIMENTAL
-        else:
-            result["venus"] = STATUS_UNAVAILABLE
-        if "drm_native_context" in qemu_help:
-            result["drm"] = STATUS_EXPERIMENTAL
-        else:
-            result["drm"] = STATUS_UNAVAILABLE
-        if "blob" in qemu_help and result["blob"] != STATUS_UNAVAILABLE:
-            result["blob"] = STATUS_AVAILABLE
+    if qemu_caps:
+        result["virgl"] = qemu_caps["virgl"]
+        result["venus"] = qemu_caps["venus"]
+        result["drm"] = qemu_caps["drm"]
+        if qemu_caps["blob"] != STATUS_UNKNOWN:
+            result["blob"] = qemu_caps["blob"]
     elif local and conn.is_test():
         result["virgl"] = STATUS_UNKNOWN
         result["venus"] = STATUS_UNKNOWN
@@ -574,8 +594,8 @@ def probe_graphics(vm, rendernode=None):
     else:
         lines.append(_("Host GPU driver: unknown"))
 
-    if qemu_help:
-        lines.append(_("QEMU virtio-gpu properties were read from the emulator"))
+    if qemu_caps:
+        lines.append(_("QEMU virtio-gpu support was read from libvirt"))
     elif remote:
         lines.append(_("QEMU device properties: unknown on remote connections"))
     else:

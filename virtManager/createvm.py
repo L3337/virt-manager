@@ -176,7 +176,14 @@ class vmmCreateVM(vmmGObjectUI):
 
     @classmethod
     def show_advanced(cls, parent, uri=None, prefill=None):
+        from .easymode import has_active_install_connection
+        from .error import vmmErrorDialog
+
         try:
+            already_open = bool(cls._instance and cls._instance.is_visible())
+            if not already_open and not has_active_install_connection():
+                vmmErrorDialog(parent).show_err(_("No active connection to install on."))
+                return
             if not cls._instance:
                 cls._instance = vmmCreateVM()
             cls._instance.show(parent, uri=uri)

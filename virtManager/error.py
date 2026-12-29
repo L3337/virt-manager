@@ -14,6 +14,7 @@ from gi.repository import Gtk
 from virtinst import log
 
 from .baseclass import vmmGObject
+from .lib import flatpak
 
 
 def _launch_dialog(dialog, primary_text, secondary_text, title, widget=None, modal=True):
@@ -342,7 +343,7 @@ class vmmErrorDialog(vmmGObject):
         # Run the dialog and parse the response
         ret = None
         if fcdialog.run() == Gtk.ResponseType.ACCEPT:
-            ret = fcdialog.get_filename()
+            ret = flatpak.host_visible_path(fcdialog.get_filename())
         fcdialog.destroy()
 
         return ret
