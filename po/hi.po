@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: virt-manager\n"
 "Report-Msgid-Bugs-To: https://github.com/virt-manager/virt-manager/issues\n"
-"POT-Creation-Date: 2026-12-28 23:19-0700\n"
+"POT-Creation-Date: 2026-12-29 13:38-0700\n"
 "PO-Revision-Date: 2022-03-09 17:57+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Hindi <https://translate.fedoraproject.org/projects/virt-"
@@ -28,13 +28,12 @@ msgstr ""
 
 #: data/io.github.l3337.virt-manager.desktop.in:2
 #: data/io.github.l3337.virt-manager.metainfo.xml.in:6
-#: virtManager/systray.py:150
+#: virtManager/engine.py:139 virtManager/systray.py:150
 msgid "L3337 virt-manager"
 msgstr ""
 
 #: data/io.github.l3337.virt-manager.desktop.in:3
 #, fuzzy
-#| msgid "Virtual Machine Manager"
 msgid "Virtual machine viewer/manager"
 msgstr "वर्चुअल मशीन प्रबंधक"
 
@@ -64,33 +63,41 @@ msgid ""
 "remote machines. Uses libvirt as the backend management API."
 msgstr ""
 
-#: data/io.github.l3337.virt-manager.metainfo.xml.in:23
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:19
+msgid ""
+"Local virtual machines need libvirt and QEMU installed on the host. The "
+"Flatpak talks to the host qemu:///system connection and does not ship a "
+"hypervisor."
+msgstr ""
+
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:28
 msgid "Main manager window"
 msgstr ""
 
-#: data/io.github.l3337.virt-manager.metainfo.xml.in:27
-msgid "Virtual machine configuration screen"
-msgstr ""
-
-#: data/io.github.l3337.virt-manager.metainfo.xml.in:31
-msgid "Graphical console connection for a virtual machine"
-msgstr ""
-
-#: data/io.github.l3337.virt-manager.metainfo.xml.in:38
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:32
 #, fuzzy
-#| msgid "virtualization type '%s'"
+msgid "Easy Mode setup for a Linux virtual machine"
+msgstr "इस वर्चुअल मशीन के लिए भंडारण सक्रिय करें (_E)"
+
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:36
+#, fuzzy
+msgid "Linux desktop virtual machine console"
+msgstr "कोई वर्चुअल मशीन नहीं"
+
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:48
+#, fuzzy
 msgid "virtualization"
 msgstr "वर्चुअलाइजेशन प्रकार '%s'"
 
-#: data/io.github.l3337.virt-manager.metainfo.xml.in:39
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:49
 msgid "libvirt"
 msgstr ""
 
-#: data/io.github.l3337.virt-manager.metainfo.xml.in:40
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:50
 msgid "qemu"
 msgstr ""
 
-#: data/io.github.l3337.virt-manager.metainfo.xml.in:41
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:51
 msgid "kvm"
 msgstr ""
 
@@ -275,7 +282,7 @@ msgstr "कृपया थोड़ी देर प्रतीक्षा �
 msgid "Processing..."
 msgstr "प्रक्रमित कर रहा है..."
 
-#: ui/asyncjob.ui:188 ui/xmleditor.ui:26 virtManager/manager.py:318
+#: ui/asyncjob.ui:188 ui/xmleditor.ui:26 virtManager/manager.py:330
 msgid "_Details"
 msgstr "विवरण (_D)"
 
@@ -329,7 +336,6 @@ msgstr ""
 
 #: ui/clone.ui:434 ui/easymode.ui:550
 #, fuzzy
-#| msgid "C_onnection:"
 msgid "Connection:"
 msgstr "कनेक्शन:"
 
@@ -339,7 +345,6 @@ msgstr ""
 
 #: ui/clone.ui:582
 #, fuzzy
-#| msgid "Details..."
 msgid "_Details..."
 msgstr "विवरण..."
 
@@ -385,13 +390,11 @@ msgstr ""
 
 #: ui/console.ui:274
 #, fuzzy
-#| msgid "Error connecting to text console: %s"
 msgid "_Connect to console"
 msgstr "पाठ कंसोल को जोड़ने में त्रुटि: %s"
 
 #: ui/console.ui:291
 #, fuzzy
-#| msgid "Co_nnect"
 msgid "Connect"
 msgstr "जोड़ें (_n)"
 
@@ -612,7 +615,7 @@ msgid "Architecture options"
 msgstr ""
 
 #: ui/createvm.ui:748 virtManager/details/details.py:727
-#: virtManager/easymode.py:1267 virtManager/manager.py:344
+#: virtManager/easymode.py:1288 virtManager/manager.py:356
 #: virtManager/oslist.py:70
 msgid "Name"
 msgstr "नाम"
@@ -625,7 +628,7 @@ msgstr ""
 msgid "Bro_wse..."
 msgstr "ब्राउज़ करें (_w)...करें..."
 
-#: ui/createvm.ui:837 virtManager/easymode.py:1268
+#: ui/createvm.ui:837 virtManager/easymode.py:1289
 msgid "ISO"
 msgstr "ISO"
 
@@ -759,7 +762,7 @@ msgid "(Insert host mem)"
 msgstr "(मेजबान सदस्य घुसाएँ)"
 
 #: ui/createvm.ui:1987 virtManager/details/details.py:2419
-#: virtManager/easymode.py:1280
+#: virtManager/easymode.py:1301
 msgid "Memory"
 msgstr "स्मृति"
 
@@ -811,7 +814,6 @@ msgstr ""
 
 #: ui/createvm.ui:2431 ui/easymode.ui:3549
 #, fuzzy
-#| msgid "_Format:"
 msgid "_Forward"
 msgstr "प्रारूप (_F):"
 
@@ -841,13 +843,11 @@ msgstr ""
 
 #: ui/createvol.ui:320
 #, fuzzy
-#| msgid "Max Ca_pacity:"
 msgid "Ca_pacity:"
 msgstr "अधिकतम क्षमता (_p):"
 
 #: ui/createvol.ui:331
 #, fuzzy
-#| msgid "Locate directory volume"
 msgid "_Allocate entire volume now"
 msgstr "निर्देशिका खंड का पता लगाएँ"
 
@@ -975,7 +975,6 @@ msgstr "तार्किक मेजबान CPUs:"
 
 #: ui/details.ui:1385
 #, fuzzy
-#| msgid "_Allocation:"
 msgid "vCPU a_llocation:"
 msgstr "आबंटन (_A):"
 
@@ -1033,13 +1032,11 @@ msgstr ""
 
 #: ui/details.ui:1836
 #, fuzzy
-#| msgid "_Allocation:"
 msgid "Current a_llocation:"
 msgstr "आबंटन (_A):"
 
 #: ui/details.ui:1851
 #, fuzzy
-#| msgid "_Allocation:"
 msgid "Ma_ximum allocation:"
 msgstr "आबंटन (_A):"
 
@@ -1186,19 +1183,16 @@ msgstr "<b>ध्वनि युक्ति</b>"
 
 #: ui/details.ui:3608
 #, fuzzy
-#| msgid "label"
 msgid "label506"
 msgstr "लेबल"
 
 #: ui/details.ui:3621 ui/details.ui:3659
 #, fuzzy
-#| msgid "label"
 msgid "label508"
 msgstr "लेबल"
 
 #: ui/details.ui:3672 ui/details.ui:3685
 #, fuzzy
-#| msgid "label"
 msgid "label507"
 msgstr "लेबल"
 
@@ -1308,7 +1302,6 @@ msgstr ""
 
 #: ui/details.ui:4945
 #, fuzzy
-#| msgid "Removable"
 msgid "_Remove"
 msgstr "विस्थापनीय"
 
@@ -1342,7 +1335,6 @@ msgstr ""
 
 #: ui/easymode.ui:324
 #, fuzzy
-#| msgid "_Browse..."
 msgid "Browse..."
 msgstr "ब्रॉउज करें (_B)..."
 
@@ -1350,7 +1342,7 @@ msgstr "ब्रॉउज करें (_B)..."
 msgid "I will install the OS later"
 msgstr ""
 
-#: ui/easymode.ui:382 virtManager/easymode.py:403
+#: ui/easymode.ui:382 virtManager/easymode.py:424
 msgid "Choose an ISO to detect the operating system"
 msgstr ""
 
@@ -1372,7 +1364,6 @@ msgstr ""
 
 #: ui/easymode.ui:496
 #, fuzzy
-#| msgid "Virtual Machine"
 msgid "Virtual machine"
 msgstr "आभासी मशीन"
 
@@ -1398,8 +1389,8 @@ msgstr ""
 msgid "Advanced Mode"
 msgstr ""
 
-#: ui/easymode.ui:728 virtManager/easymode.py:807 virtManager/easymode.py:1288
-#: virtManager/easymode.py:1293 virtManager/easymode.py:1306
+#: ui/easymode.ui:728 virtManager/easymode.py:828 virtManager/easymode.py:1309
+#: virtManager/easymode.py:1314 virtManager/easymode.py:1327
 msgid "Windows install"
 msgstr ""
 
@@ -1432,11 +1423,11 @@ msgstr ""
 msgid "Edition:"
 msgstr ""
 
-#: ui/easymode.ui:927 virtManager/easymode.py:1295
+#: ui/easymode.ui:927 virtManager/easymode.py:1316
 msgid "Home"
 msgstr ""
 
-#: ui/easymode.ui:928 virtManager/easymode.py:1295
+#: ui/easymode.ui:928 virtManager/easymode.py:1316
 msgid "Pro"
 msgstr ""
 
@@ -1481,7 +1472,7 @@ msgstr ""
 msgid "How will you use this VM?"
 msgstr ""
 
-#: ui/easymode.ui:1259 virtManager/easymode.py:1273
+#: ui/easymode.ui:1259 virtManager/easymode.py:1294
 msgid "Desktop"
 msgstr ""
 
@@ -1489,7 +1480,7 @@ msgstr ""
 msgid "Web, office, and everyday apps. The desktop needs 3D."
 msgstr ""
 
-#: ui/easymode.ui:1322 virtManager/easymode.py:1274
+#: ui/easymode.ui:1322 virtManager/easymode.py:1295
 msgid "Gaming or 3D apps"
 msgstr ""
 
@@ -1497,7 +1488,7 @@ msgstr ""
 msgid "Games need 3D and a mouse that can look around."
 msgstr ""
 
-#: ui/easymode.ui:1385 virtManager/easymode.py:1275
+#: ui/easymode.ui:1385 virtManager/easymode.py:1296
 msgid "Server or text install"
 msgstr ""
 
@@ -1530,11 +1521,11 @@ msgid "Change folder..."
 msgstr ""
 
 #: ui/easymode.ui:1656 virtManager/addhardware.py:243
-#: virtManager/addhardware.py:1028 virtManager/easymode.py:1318
+#: virtManager/addhardware.py:1028 virtManager/easymode.py:1339
 msgid "Graphics"
 msgstr "चित्रादि"
 
-#: ui/easymode.ui:1746 virtManager/easymode.py:1234
+#: ui/easymode.ui:1746 virtManager/easymode.py:1255
 msgid "VirGL"
 msgstr ""
 
@@ -1542,7 +1533,7 @@ msgstr ""
 msgid "OpenGL only. Best default for a Linux desktop."
 msgstr ""
 
-#: ui/easymode.ui:1810 virtManager/easymode.py:1235 virtManager/vmmenu.py:279
+#: ui/easymode.ui:1810 virtManager/easymode.py:1256 virtManager/vmmenu.py:279
 msgid "Venus"
 msgstr ""
 
@@ -1559,8 +1550,8 @@ msgid ""
 "enough."
 msgstr ""
 
-#: ui/easymode.ui:1915 virtManager/easymode.py:1236
-#: virtManager/easymode.py:1257
+#: ui/easymode.ui:1915 virtManager/easymode.py:1257
+#: virtManager/easymode.py:1278
 msgid "Virtio 2D"
 msgstr ""
 
@@ -1569,7 +1560,7 @@ msgid "Use this for a server, or if 3D does not work."
 msgstr ""
 
 #: ui/easymode.ui:2009 virtManager/addhardware.py:606
-#: virtManager/details/details.py:189 virtManager/easymode.py:1319
+#: virtManager/details/details.py:189 virtManager/easymode.py:1340
 msgid "Mouse"
 msgstr "माउस"
 
@@ -1577,8 +1568,8 @@ msgstr "माउस"
 msgid "Open the gaming guide"
 msgstr ""
 
-#: ui/easymode.ui:2098 virtManager/easymode.py:1238
-#: virtManager/easymode.py:1259
+#: ui/easymode.ui:2098 virtManager/easymode.py:1259
+#: virtManager/easymode.py:1280
 msgid "Desktop mouse"
 msgstr ""
 
@@ -1586,8 +1577,8 @@ msgstr ""
 msgid "The pointer moves in and out of the VM like a normal window."
 msgstr ""
 
-#: ui/easymode.ui:2160 virtManager/easymode.py:1240
-#: virtManager/easymode.py:1261
+#: ui/easymode.ui:2160 virtManager/easymode.py:1261
+#: virtManager/easymode.py:1282
 msgid "Game mouse"
 msgstr ""
 
@@ -1597,7 +1588,7 @@ msgid ""
 "then left-CTRL+left-ALT to release."
 msgstr ""
 
-#: ui/easymode.ui:2236 virtManager/easymode.py:1320
+#: ui/easymode.ui:2236 virtManager/easymode.py:1341
 msgid "Window"
 msgstr ""
 
@@ -1667,7 +1658,7 @@ msgstr ""
 msgid "VM files will be stored in:"
 msgstr ""
 
-#: ui/easymode.ui:3059 virtManager/easymode.py:671
+#: ui/easymode.ui:3059 virtManager/easymode.py:692
 msgid "The disk file path will be shown here."
 msgstr ""
 
@@ -1793,7 +1784,6 @@ msgstr ""
 
 #: ui/gfxdetails.ui:261
 #, fuzzy
-#| msgid "_Open"
 msgid "Open_GL:"
 msgstr "खोलें (_O)"
 
@@ -1921,7 +1911,6 @@ msgstr ""
 
 #: ui/hoststorage.ui:170
 #, fuzzy
-#| msgid "Choose Storage Volume"
 msgid "Ch_oose Volume"
 msgstr "भंडार आयतन चुनें"
 
@@ -1960,7 +1949,6 @@ msgstr "संपादित करें (_E)"
 
 #: ui/manager.ui:65
 #, fuzzy
-#| msgid "Preferences"
 msgid "_Preferences"
 msgstr "वरीयता"
 
@@ -1978,7 +1966,6 @@ msgstr "संबंध विवरण(_C)"
 
 #: ui/manager.ui:109
 #, fuzzy
-#| msgid "Virtual Machine"
 msgid "_Virtual Machine"
 msgstr "आभासी मशीन"
 
@@ -2030,24 +2017,23 @@ msgstr "अपने आभासी मशीन कंसोल और वि�
 msgid "_Open"
 msgstr "खोलें (_O)"
 
-#: ui/manager.ui:290 ui/vmwindow.ui:428 virtManager/manager.py:776
-#: virtManager/vmwindow.py:1643
+#: ui/manager.ui:290 ui/vmwindow.ui:438 virtManager/manager.py:793
+#: virtManager/vmwindow.py:1644
 msgid "Start the virtual machine"
 msgstr ""
 
-#: ui/manager.ui:291 ui/vmwindow.ui:429 virtManager/manager.py:775
+#: ui/manager.ui:291 ui/vmwindow.ui:439 virtManager/manager.py:792
 #, fuzzy
-#| msgid "Start:"
 msgid "Start"
 msgstr "प्रारंभ:"
 
-#: ui/manager.ui:309 virtManager/manager.py:810 virtManager/vmwindow.py:1657
-#: virtManager/vmwindow.py:1664
+#: ui/manager.ui:309 virtManager/manager.py:827 virtManager/vmwindow.py:1658
+#: virtManager/vmwindow.py:1665
 msgid "Pause the virtual machine"
 msgstr "वर्चुअल मशीन ठहराएँ"
 
-#: ui/manager.ui:310 virtManager/manager.py:809 virtManager/vmmenu.py:90
-#: virtManager/vmwindow.py:1655 virtManager/vmwindow.py:1662
+#: ui/manager.ui:310 virtManager/manager.py:826 virtManager/vmmenu.py:90
+#: virtManager/vmwindow.py:1656 virtManager/vmwindow.py:1663
 msgid "_Pause"
 msgstr "ठहरें (_P)"
 
@@ -2164,7 +2150,6 @@ msgstr ""
 
 #: ui/netlist.ui:146
 #, fuzzy
-#| msgid "_Port:"
 msgid "_Portgroup:"
 msgstr "पोर्ट (_P):"
 
@@ -2318,7 +2303,6 @@ msgstr ""
 
 #: ui/preferences.ui:741
 #, fuzzy
-#| msgid "_Autoconnect:"
 msgid "Console autoconnec_t:"
 msgstr "स्वत सम्बन्ध स्थापित (_A)"
 
@@ -2453,7 +2437,6 @@ msgstr ""
 
 #: ui/snapshotsnew.ui:269
 #, fuzzy
-#| msgid "Memory:"
 msgid "Memory _State:"
 msgstr "स्मृतिः"
 
@@ -2471,7 +2454,6 @@ msgstr "संस्करण (_V):"
 
 #: ui/tpmdetails.ui:162
 #, fuzzy
-#| msgid "Advanced options"
 msgid "Adva_nced options"
 msgstr "उन्नत विकल्प"
 
@@ -2537,108 +2519,115 @@ msgstr "कभी नहीं (_N)"
 
 #: ui/vmwindow.ui:205
 #, fuzzy
-#| msgid "Console"
 msgid "Co_nsoles"
 msgstr "कंसोल"
 
-#: ui/vmwindow.ui:217
+#: ui/vmwindow.ui:213
+msgid "Disconnect and reconnect the graphical console."
+msgstr ""
+
+#: ui/vmwindow.ui:214
+msgid "_Reset Viewer"
+msgstr ""
+
+#: ui/vmwindow.ui:227
 msgid "_Global"
 msgstr ""
 
-#: ui/vmwindow.ui:226
+#: ui/vmwindow.ui:236
 msgid "Toolbar on _Top"
 msgstr ""
 
-#: ui/vmwindow.ui:236
+#: ui/vmwindow.ui:246
 msgid "Toolbar on _Left"
 msgstr ""
 
-#: ui/vmwindow.ui:248
+#: ui/vmwindow.ui:258
 msgid "Toolbar on _Right"
 msgstr ""
 
-#: ui/vmwindow.ui:259
+#: ui/vmwindow.ui:269
 msgid "Toolbar on _Bottom"
 msgstr ""
 
-#: ui/vmwindow.ui:276
+#: ui/vmwindow.ui:286
 msgid "Show _text on the side toolbar buttons"
 msgstr ""
 
-#: ui/vmwindow.ui:312
+#: ui/vmwindow.ui:322
 msgid "Window menu"
 msgstr ""
 
-#: ui/vmwindow.ui:350
+#: ui/vmwindow.ui:360
 msgid "Show the graphical console"
 msgstr "आलेखीय कंसोल दिखाएँ"
 
-#: ui/vmwindow.ui:351 virtManager/addhardware.py:272
+#: ui/vmwindow.ui:361 virtManager/addhardware.py:272
 msgid "Console"
 msgstr "कंसोल"
 
-#: ui/vmwindow.ui:369
+#: ui/vmwindow.ui:379
 msgid "Show virtual hardware details"
 msgstr "वर्चुअल हार्डवेयर विवरण दिखाएँ"
 
-#: ui/vmwindow.ui:370 virtManager/error.py:388
+#: ui/vmwindow.ui:380 virtManager/error.py:389
 msgid "Details"
 msgstr "विवरण"
 
-#: ui/vmwindow.ui:388 virtManager/vmwindow.py:1549
+#: ui/vmwindow.ui:398 virtManager/vmwindow.py:1550
 msgid "Manage VM snapshots"
 msgstr ""
 
-#: ui/vmwindow.ui:389
+#: ui/vmwindow.ui:399
 msgid "Snapshots"
 msgstr ""
 
-#: ui/vmwindow.ui:446
+#: ui/vmwindow.ui:456
 msgid "Power actions for the virtual machine"
 msgstr ""
 
-#: ui/vmwindow.ui:447
+#: ui/vmwindow.ui:457
 msgid "_Power"
 msgstr ""
 
-#: ui/vmwindow.ui:464 virtManager/details/console.py:182
+#: ui/vmwindow.ui:474 virtManager/details/console.py:182
 msgid "Send key combination"
 msgstr "कुंजी संयोजन भेजें"
 
-#: ui/vmwindow.ui:465
+#: ui/vmwindow.ui:475
 msgid "_Keys"
 msgstr ""
 
-#: ui/vmwindow.ui:487 virtManager/vmwindow.py:562
+#: ui/vmwindow.ui:497 virtManager/vmwindow.py:563
 msgid "Capture the mouse for games. Press left-CTRL+left-ALT to release."
 msgstr ""
 
-#: ui/vmwindow.ui:488 virtManager/vmwindow.py:554
+#: ui/vmwindow.ui:498 virtManager/vmwindow.py:555
 msgid "_Capture"
 msgstr ""
 
-#: ui/vmwindow.ui:527
+#: ui/vmwindow.ui:537
 msgid "Begin Installation"
 msgstr "संस्थापन प्रारंभ"
 
-#: ui/vmwindow.ui:528
+#: ui/vmwindow.ui:538
 msgid "_Begin Installation"
 msgstr "संस्थापन प्रारंभ (_B)"
 
-#: ui/vmwindow.ui:545
+#: ui/vmwindow.ui:555
 #, fuzzy
 msgid "_Cancel Installation"
 msgstr "संस्थापन प्रारंभ (_B)"
 
-#: ui/vmwindow.ui:587 virtManager/vmwindow.py:782
+#: ui/vmwindow.ui:597 virtManager/vmwindow.py:783
 msgid "Switch to fullscreen view"
 msgstr "पूर्णस्क्रीन दृश्य में जाएँ"
 
-#: ui/vmwindow.ui:613
+#: ui/vmwindow.ui:623
 msgid "Keep toolbar visible"
 msgstr ""
 
-#: ui/vmwindow.ui:642 virtManager/details/console.py:164
+#: ui/vmwindow.ui:652 virtManager/details/console.py:164
 msgid "Minimize window"
 msgstr ""
 
@@ -2665,7 +2654,7 @@ msgstr "संवाद 'के बारे में' शुभारंभ �
 msgid "Hardware"
 msgstr ""
 
-#: virtManager/addhardware.py:217 virtManager/createvm.py:527
+#: virtManager/addhardware.py:217 virtManager/createvm.py:534
 #: virtManager/device/addstorage.py:190
 msgid "Connection does not support storage management."
 msgstr "कनेक्शन स्टोरेज प्रबंधन का समर्थन नहीं करता है."
@@ -2725,7 +2714,6 @@ msgstr ""
 
 #: virtManager/addhardware.py:300
 #, fuzzy
-#| msgid "Host _Device:"
 msgid "MDEV Host Device"
 msgstr "होस्ट युक्ति (_D)"
 
@@ -3012,7 +3000,6 @@ msgstr "%s युक्ति"
 
 #: virtManager/addhardware.py:1058
 #, fuzzy
-#| msgid "%s Device"
 msgid "MDEV Device"
 msgstr "%s युक्ति"
 
@@ -3093,13 +3080,11 @@ msgstr ""
 
 #: virtManager/clone.py:121
 #, fuzzy, python-format
-#| msgid "Deleting path '%s'"
 msgid "New path: %s"
 msgstr "पथ '%s' मिटा रहा है"
 
 #: virtManager/clone.py:125
 #, fuzzy, python-format
-#| msgid "Storage is marked as shareable."
 msgid "Storage is safe to share: %(reason)s"
 msgstr "भंडार को साझा करने योग्य चिह्नित किया गया है."
 
@@ -3114,7 +3099,6 @@ msgstr ""
 
 #: virtManager/clone.py:141
 #, fuzzy
-#| msgid "No storage to clone."
 msgid "No storage."
 msgstr "क्लोन के लिए कोई भंडार नहीं."
 
@@ -3134,7 +3118,6 @@ msgstr ""
 
 #: virtManager/clone.py:278
 #, fuzzy
-#| msgid "C_lone"
 msgid "Clone"
 msgstr "क्लोन करें (_l)"
 
@@ -3152,17 +3135,11 @@ msgstr ""
 
 #: virtManager/clone.py:483
 #, fuzzy
-#| msgid "Skipping disks may cause data to be overwritten."
 msgid "Sharing storage may cause data to be overwritten."
 msgstr "डिस्क छोड़ना आँकड़ा को अधिलिखित करने का कारण बनेगा."
 
 #: virtManager/clone.py:485
 #, fuzzy, python-format
-#| msgid ""
-#| "The following disk devices will not be cloned:\n"
-#| "\n"
-#| "%s\n"
-#| "Running the new guest could overwrite data in these disk images."
 msgid ""
 "The following disk devices will be shared with %(vmname)s:\n"
 "\n"
@@ -3176,13 +3153,11 @@ msgstr ""
 
 #: virtManager/clone.py:502
 #, fuzzy, python-format
-#| msgid "Error creating virtual machine clone '%s': %s"
 msgid "Error creating virtual machine clone '%(vm)s': %(error)s"
 msgstr "वर्चुअल मशीन क्लोन बनाने में त्रुटि '%s': %s"
 
 #: virtManager/clone.py:562
 #, fuzzy, python-format
-#| msgid "Error continue install: %s"
 msgid "Error with clone settings: %s"
 msgstr "त्रुटि की जारी रखने के लिए स्थापित करें: %s"
 
@@ -3193,7 +3168,6 @@ msgstr "वर्चुअल मशीन क्लोन बना रहा �
 
 #: virtManager/clone.py:573
 #, fuzzy, python-format
-#| msgid " and selected storage (this may take a while)"
 msgid ""
 "Creating virtual machine clone '%s' and selected storage (this may take a "
 "while)"
@@ -3221,24 +3195,24 @@ msgid ""
 "Recover error: %(recovererror)s"
 msgstr ""
 
-#: virtManager/createconn.py:54
+#: virtManager/createconn.py:48
 #, python-format
 msgid "Error launching connect dialog: %s"
 msgstr "कनेक्ट संवाद शुभारंभ में त्रुटि:%s"
 
-#: virtManager/createconn.py:117
+#: virtManager/createconn.py:111
 msgid "user session"
 msgstr ""
 
-#: virtManager/createconn.py:123
+#: virtManager/createconn.py:117
 msgid "Custom URI..."
 msgstr ""
 
-#: virtManager/createconn.py:241
+#: virtManager/createconn.py:235
 msgid "A hostname is required for remote connections."
 msgstr "मेजबाननाम दूरस्थ के कनेक्शन के लिए आवश्यक है."
 
-#: virtManager/createconn.py:254
+#: virtManager/createconn.py:248
 msgid "Would you still like to remember this connection?"
 msgstr ""
 
@@ -3345,64 +3319,70 @@ msgstr "स्रोत पथ चुनें"
 msgid "Choose target directory"
 msgstr "लक्ष्य निर्देशिका चुनें"
 
-#: virtManager/createvm.py:66 virtManager/easymode.py:1282
+#: virtManager/createvm.py:66 virtManager/easymode.py:1303
 #, python-format
 msgid "%.1f GiB"
 msgstr ""
 
-#: virtManager/createvm.py:70 virtManager/easymode.py:1280
-#: virtManager/easymode.py:1868
+#: virtManager/createvm.py:70 virtManager/easymode.py:1301
+#: virtManager/easymode.py:1889
 #, python-format
 msgid "%d MiB"
 msgstr ""
 
-#: virtManager/createvm.py:186 virtManager/easymode.py:217
+#: virtManager/createvm.py:185 virtManager/createvm.py:697
+#: virtManager/easymode.py:217 virtManager/easymode.py:221
+#: virtManager/easymode.py:461 virtManager/easymode.py:739
+#: virtManager/easymode.py:765 virtManager/easymode.py:936
+#: virtManager/manager.py:493
+msgid "No active connection to install on."
+msgstr "कोई सक्रिय कनेक्शन संस्थापित नहीं किया जाना है."
+
+#: virtManager/createvm.py:193 virtManager/easymode.py:238
 #, python-format
 msgid "Error launching create dialog: %s"
 msgstr ""
 
-#: virtManager/createvm.py:322
+#: virtManager/createvm.py:329
 #, fuzzy, python-format
-#| msgid "Error"
 msgid "Error: %s"
 msgstr "त्रुटि"
 
-#: virtManager/createvm.py:327 virtManager/createvm.py:331
+#: virtManager/createvm.py:334 virtManager/createvm.py:338
 #, python-format
 msgid "<span size='small'>Warning: %s</span>"
 msgstr ""
 
-#: virtManager/createvm.py:503
+#: virtManager/createvm.py:510
 #, python-format
 msgid ""
 "Failed to setup UEFI: %s\n"
 "Install options are limited."
 msgstr ""
 
-#: virtManager/createvm.py:525
+#: virtManager/createvm.py:532
 msgid "Libvirt version does not support remote URL installs."
 msgstr "Libvirt संस्करण रिमोट URL संस्थापन का समर्थन नहीं करता है."
 
-#: virtManager/createvm.py:531
+#: virtManager/createvm.py:538
 #, fuzzy
-#| msgid "%s installs not available for paravirt guests."
 msgid "CDROM/ISO installs not available for paravirt guests."
 msgstr "%s संस्थापन पैरावर्ट अतिथि के लिए उपलब्ध नहीं है."
 
-#: virtManager/createvm.py:534
+#: virtManager/createvm.py:541
 #, python-format
 msgid "Architecture '%s' is not installable"
 msgstr ""
 
-#: virtManager/createvm.py:546
+#: virtManager/createvm.py:553
 msgid "No install methods available for this connection."
 msgstr "इस कनेक्शन के लिए कोई संस्थापन विधि उपलब्ध नहीं है."
 
-#: virtManager/createvm.py:574
+#: virtManager/createvm.py:581
 msgid "No hypervisor options were found for this connection."
 msgstr "इस संबंधन के लिए कोई हाइपरविजर विकल्प नहीं  पाए गए."
 
-#: virtManager/createvm.py:579
+#: virtManager/createvm.py:586
 msgid ""
 "This usually means that QEMU or KVM is not installed on your machine, or the "
 "KVM kernel modules are not loaded."
@@ -3410,7 +3390,7 @@ msgstr ""
 "यह आमतौर पर मतलब QEMU या KVM आपकी मशीन पर स्थापित नहीं है, या KVM कर्नेल मॉड्यूल "
 "लोड नहीं कर रहे हैं."
 
-#: virtManager/createvm.py:604
+#: virtManager/createvm.py:611
 msgid ""
 "KVM is not available. This may mean the KVM package is not installed, or the "
 "KVM kernel modules are not loaded. Your virtual machines may perform poorly."
@@ -3418,186 +3398,178 @@ msgstr ""
 "KVM उपलब्ध नहीं है.इसका मतलब यह हो सकता है वी एम पैकेज स्थापित नहीं है,या KVM कर्नेल "
 "मॉड्यूल लोड नहीं कर रहे हैं.आपका वर्चुअल मशीन खराब प्रदर्शन कर सकते हैं."
 
-#: virtManager/createvm.py:647
+#: virtManager/createvm.py:654
 #, python-format
 msgid "Up to %(maxmem)s available on the host"
 msgstr "%(maxmem)s तक मेजबान पर उपलब्ध"
 
-#: virtManager/createvm.py:655
+#: virtManager/createvm.py:662
 #, fuzzy, python-format
-#| msgid "Up to %(numcpus)d available"
 msgid "Up to %(numcpus)d available"
 msgid_plural "Up to %(numcpus)d available"
 msgstr[0] "%(numcpus)d तक उपलब्ध"
 msgstr[1] "%(numcpus)d तक उपलब्ध"
 
-#: virtManager/createvm.py:690 virtManager/easymode.py:440
-#: virtManager/easymode.py:718 virtManager/easymode.py:744
-#: virtManager/easymode.py:915
-msgid "No active connection to install on."
-msgstr "कोई सक्रिय कनेक्शन संस्थापित नहीं किया जाना है."
-
-#: virtManager/createvm.py:942 virtManager/details/details.py:1747
+#: virtManager/createvm.py:949 virtManager/details/details.py:1747
 #: virtManager/device/gfxdetails.py:99
 msgid "None"
 msgstr "कोई नहीं"
 
-#: virtManager/createvm.py:956
+#: virtManager/createvm.py:963
 msgid "Local CDROM/ISO"
 msgstr "स्थानीय CDROM/ISO"
 
-#: virtManager/createvm.py:958
+#: virtManager/createvm.py:965
 msgid "URL Install Tree"
 msgstr "URL संस्थापन तरू"
 
-#: virtManager/createvm.py:960
+#: virtManager/createvm.py:967
 msgid "Import existing OS image"
 msgstr "मौजूदा ओएस छवि आयात करें"
 
-#: virtManager/createvm.py:962
+#: virtManager/createvm.py:969
 msgid "Manual install"
 msgstr ""
 
-#: virtManager/createvm.py:964
+#: virtManager/createvm.py:971
 msgid "Application container"
 msgstr "आवेदन संग्राहक"
 
-#: virtManager/createvm.py:966
+#: virtManager/createvm.py:973
 msgid "Operating system container"
 msgstr "संचालन प्रणाली संग्राहक"
 
-#: virtManager/createvm.py:968
+#: virtManager/createvm.py:975
 msgid "Virtuozzo container"
 msgstr ""
 
-#: virtManager/createvm.py:1107
+#: virtManager/createvm.py:1114
 msgid "Removing disk images"
 msgstr ""
 
-#: virtManager/createvm.py:1108
+#: virtManager/createvm.py:1115
 msgid "Removing disk images we created for this virtual machine."
 msgstr ""
 
-#: virtManager/createvm.py:1306
+#: virtManager/createvm.py:1313
 #, python-format
 msgid "Step %(current_page)d of %(max_page)d"
 msgstr "चरण %(current_page)d, %(max_page)d का"
 
-#: virtManager/createvm.py:1316
+#: virtManager/createvm.py:1323
 msgid "Waiting for install media / source"
 msgstr ""
 
-#: virtManager/createvm.py:1386
+#: virtManager/createvm.py:1393
 #, python-format
 msgid "Error populating summary page: %s"
 msgstr ""
 
-#: virtManager/createvm.py:1428
+#: virtManager/createvm.py:1435
 #, python-format
 msgid "Uncaught error validating install parameters: %s"
 msgstr "नहीं पकड़ा त्रुटि वैधीकरण संस्थापन पैरामीटर: %s"
 
-#: virtManager/createvm.py:1438
+#: virtManager/createvm.py:1445
 msgid "Source URL is required"
 msgstr ""
 
-#: virtManager/createvm.py:1443
+#: virtManager/createvm.py:1450
 msgid "Please specify password for accessing source registry"
 msgstr ""
 
-#: virtManager/createvm.py:1451
+#: virtManager/createvm.py:1458
 #, python-format
 msgid "Destination path is not directory: %s"
 msgstr ""
 
-#: virtManager/createvm.py:1454
+#: virtManager/createvm.py:1461
 #, python-format
 msgid "No write permissions for directory path: %s"
 msgstr ""
 
-#: virtManager/createvm.py:1461
+#: virtManager/createvm.py:1468
 msgid "OS root directory is not empty"
 msgstr ""
 
-#: virtManager/createvm.py:1463
+#: virtManager/createvm.py:1470
 msgid ""
 "Creating root file system in a non-empty directory might fail due to file "
 "conflicts.\n"
 "Would you like to continue?"
 msgstr ""
 
-#: virtManager/createvm.py:1484
+#: virtManager/createvm.py:1491
 msgid "An install media selection is required."
 msgstr "एक संस्थापन मीडिया चयन जरूरी है."
 
-#: virtManager/createvm.py:1492
+#: virtManager/createvm.py:1499
 msgid "An install tree is required."
 msgstr "एक संस्थापन तरू जरूरी है."
 
-#: virtManager/createvm.py:1500
+#: virtManager/createvm.py:1507
 msgid "A storage path to import is required."
 msgstr "भंडारण आयात करने के लिए पथ की आवश्यकता है."
 
-#: virtManager/createvm.py:1504
+#: virtManager/createvm.py:1511
 msgid "The import path must point to an existing storage."
 msgstr ""
 
-#: virtManager/createvm.py:1510
+#: virtManager/createvm.py:1517
 msgid "An application path is required."
 msgstr "आवेदन पथ की आवश्यकता है."
 
-#: virtManager/createvm.py:1515
+#: virtManager/createvm.py:1522
 msgid "An OS directory path is required."
 msgstr "ओएस निर्देशिका पथ की आवश्यकता है."
 
-#: virtManager/createvm.py:1528
+#: virtManager/createvm.py:1535
 msgid "A template name is required."
 msgstr ""
 
-#: virtManager/createvm.py:1531
+#: virtManager/createvm.py:1538
 msgid "You must select an OS."
 msgstr ""
 
-#: virtManager/createvm.py:1561
+#: virtManager/createvm.py:1568
 msgid "Error setting installer parameters."
 msgstr "संस्थापक पैरामीटर सेट करने में त्रुटि."
 
-#: virtManager/createvm.py:1569
+#: virtManager/createvm.py:1576
 msgid "Error setting default name."
 msgstr ""
 
-#: virtManager/createvm.py:1664
+#: virtManager/createvm.py:1671
 msgid "Storage parameter error."
 msgstr "भंडार पैरामीटर त्रुटि."
 
-#: virtManager/createvm.py:1685
+#: virtManager/createvm.py:1692
 msgid "Invalid guest name"
 msgstr ""
 
-#: virtManager/createvm.py:1771
+#: virtManager/createvm.py:1778
 msgid "Detecting..."
 msgstr ""
 
-#: virtManager/createvm.py:1833
+#: virtManager/createvm.py:1840
 msgid "None detected"
 msgstr ""
 
-#: virtManager/createvm.py:1869
+#: virtManager/createvm.py:1876
 #, fuzzy, python-format
-#| msgid "Error starting installation: "
 msgid "Error starting installation: %s"
 msgstr "संस्थापन शुरू करने में त्रुटि: "
 
-#: virtManager/createvm.py:1925 virtManager/easymode.py:1843
+#: virtManager/createvm.py:1932 virtManager/easymode.py:1864
 #, python-format
 msgid "Unable to complete install: '%s'"
 msgstr "संस्थापन पूर्ण करने में असमर्थ: '%s'"
 
-#: virtManager/createvm.py:1966 virtManager/easymode.py:1557
+#: virtManager/createvm.py:1973 virtManager/easymode.py:1578
 msgid "Creating Virtual Machine"
 msgstr "वर्चुअल मशीन बना रहा है"
 
-#: virtManager/createvm.py:1968
+#: virtManager/createvm.py:1975
 msgid ""
 "The virtual machine is now being created. Allocation of disk storage and "
 "retrieval of the installation images may take a few minutes to complete."
@@ -3605,24 +3577,22 @@ msgstr ""
 "वर्चुअल मशीन बनाया जा रहा है. डिस्क भंडार का आबंटन और संस्थापन छवि की वापसी पूरा होने "
 "में कुछ समय ले सकता है."
 
-#: virtManager/createvm.py:2011 virtManager/easymode.py:1788
+#: virtManager/createvm.py:2018 virtManager/easymode.py:1809
 msgid "Virtual machine creation was cancelled."
 msgstr ""
 
-#: virtManager/createvm.py:2032
+#: virtManager/createvm.py:2039
 #, python-format
 msgid "VM '%s' didn't show up after expected time."
 msgstr ""
 
-#: virtManager/createvm.py:2084 virtManager/easymode.py:1834
+#: virtManager/createvm.py:2091 virtManager/easymode.py:1855
 #, fuzzy, python-format
-#| msgid "Error continue install: %s"
 msgid "Error continuing install: %s"
 msgstr "त्रुटि की जारी रखने के लिए स्थापित करें: %s"
 
-#: virtManager/createvm.py:2100
+#: virtManager/createvm.py:2107
 #, fuzzy
-#| msgid "Application container"
 msgid "Bootstrapping container"
 msgstr "आवेदन संग्राहक"
 
@@ -3655,7 +3625,6 @@ msgstr "क्या आपको यकीन है कि आप स्था
 
 #: virtManager/delete.py:203
 #, fuzzy, python-format
-#| msgid "Error deleting virtual machine '%s': %s"
 msgid "Error deleting virtual machine '%(vm)s': %(error)s"
 msgstr "वर्चुअल मशीन '%s' मिटाने में त्रुटि: %s"
 
@@ -3743,7 +3712,6 @@ msgstr "आकार"
 
 #: virtManager/delete.py:679
 #, fuzzy
-#| msgid "Cannot delete iscsi share."
 msgid "Cannot delete iSCSI share."
 msgstr "iscsi शेयर नहीं मिटा सकता है."
 
@@ -3785,9 +3753,6 @@ msgstr ""
 
 #: virtManager/delete.py:728
 #, fuzzy
-#| msgid ""
-#| "Storage is in use by the following virtual machines:\n"
-#| "- %s "
 msgid "Storage is in use by the following virtual machines"
 msgstr ""
 "भंडार प्रयोग में निम्नलिखित वर्चुअल मशीन के द्वारा:\n"
@@ -3803,11 +3768,10 @@ msgstr ""
 
 #: virtManager/details/console.py:172
 #, fuzzy
-#| msgid "Leave fullscreen"
 msgid "Leave Fullscreen"
 msgstr "पूर्ण स्क्रीन छोड़ दें"
 
-#: virtManager/details/console.py:174 virtManager/vmwindow.py:782
+#: virtManager/details/console.py:174 virtManager/vmwindow.py:783
 msgid "Leave fullscreen"
 msgstr "पूर्ण स्क्रीन छोड़ दें"
 
@@ -3860,7 +3824,6 @@ msgstr "अतिथि के लिए आलेखी कंसोल मे�
 
 #: virtManager/details/console.py:1126
 #, fuzzy, python-format
-#| msgid "Error connecting to graphical console"
 msgid ""
 "Error connecting to graphical console:\n"
 "%s"
@@ -3892,7 +3855,7 @@ msgstr ""
 msgid "Viewer window closed."
 msgstr ""
 
-#: virtManager/details/console.py:1400
+#: virtManager/details/console.py:1408
 #, python-format
 msgid "Mouse captured. Press %s to release."
 msgstr ""
@@ -3904,19 +3867,16 @@ msgstr ""
 
 #: virtManager/details/details.py:166
 #, fuzzy, python-format
-#| msgid "USB Redirection"
 msgid "%(bus)s CDROM %(index)d"
 msgstr "यूएसबी पुनर्निर्देशन"
 
 #: virtManager/details/details.py:171
 #, fuzzy, python-format
-#| msgid "USB Redirection"
 msgid "%(bus)s Disk %(index)d"
 msgstr "यूएसबी पुनर्निर्देशन"
 
 #: virtManager/details/details.py:175
 #, fuzzy, python-format
-#| msgid "USB Redirection"
 msgid "%(bus)s %(device)s %(index)d"
 msgstr "यूएसबी पुनर्निर्देशन"
 
@@ -3937,19 +3897,16 @@ msgstr ""
 
 #: virtManager/details/details.py:204
 #, fuzzy, python-format
-#| msgid "Console"
 msgid "Console %(num)d"
 msgstr "कंसोल"
 
 #: virtManager/details/details.py:212
 #, fuzzy, python-format
-#| msgid "Channel Device"
 msgid "Channel (%(name)s)"
 msgstr "चैनल युक्ति"
 
 #: virtManager/details/details.py:213
 #, fuzzy, python-format
-#| msgid "Channel Device"
 msgid "Channel %(type)s"
 msgstr "चैनल युक्ति"
 
@@ -3960,7 +3917,6 @@ msgstr "%s प्रदर्शित करें"
 
 #: virtManager/details/details.py:219
 #, fuzzy, python-format
-#| msgid "USB Redirection"
 msgid "%(bus)s Redirector %(index)d"
 msgstr "यूएसबी पुनर्निर्देशन"
 
@@ -3976,7 +3932,6 @@ msgstr "वीडियो %s"
 
 #: virtManager/details/details.py:230
 #, fuzzy, python-format
-#| msgid "Filesystem %s"
 msgid "Filesystem %(path)s"
 msgstr "फ़ाइलतंत्र %s"
 
@@ -4241,7 +4196,7 @@ msgstr ""
 msgid "Performance"
 msgstr ""
 
-#: virtManager/details/details.py:2418 virtManager/easymode.py:1281
+#: virtManager/details/details.py:2418 virtManager/easymode.py:1302
 msgid "CPUs"
 msgstr ""
 
@@ -4606,7 +4561,6 @@ msgstr "आभासी संजाल '%s' सक्रिय नहीं ह
 
 #: virtManager/device/netlist.py:217
 #, fuzzy, python-format
-#| msgid "Could not start virtual network '%s': %s"
 msgid "Could not start virtual network '%(device)s': %(error)s"
 msgstr "वर्चुअल संजाल '%s' आरंभ नहीं कर सका: %s"
 
@@ -4624,7 +4578,6 @@ msgstr ""
 
 #: virtManager/device/tpmdetails.py:72
 #, fuzzy
-#| msgid "Emulator:"
 msgid "Emulated"
 msgstr "इमेल्यूटर:"
 
@@ -4632,344 +4585,344 @@ msgstr "इमेल्यूटर:"
 msgid "CID"
 msgstr ""
 
-#: virtManager/easymode.py:458
+#: virtManager/easymode.py:479
 #, python-format
 msgid "Host has %s"
 msgstr ""
 
-#: virtManager/easymode.py:462
+#: virtManager/easymode.py:483
 #, python-format
 msgid "This computer has %(cores)d cores and %(threads)d threads."
 msgstr ""
 
-#: virtManager/easymode.py:499
+#: virtManager/easymode.py:520
 #, python-format
 msgid ""
 "Using more than %(cores)d processors can slow down this computer and the VM. "
 "Prefer at most %(cores)d."
 msgstr ""
 
-#: virtManager/easymode.py:508
+#: virtManager/easymode.py:529
 #, python-format
 msgid "Prefer at most %(cores)d processors, one for each core."
 msgstr ""
 
-#: virtManager/easymode.py:636
+#: virtManager/easymode.py:657
 msgid "Free space could not be checked yet."
 msgstr ""
 
-#: virtManager/easymode.py:638
+#: virtManager/easymode.py:659
 #, python-format
 msgid "%.1f GiB free on this disk"
 msgstr ""
 
-#: virtManager/easymode.py:669
+#: virtManager/easymode.py:690
 #, python-format
 msgid "Disk file: %s"
 msgstr ""
 
-#: virtManager/easymode.py:680
+#: virtManager/easymode.py:701
 msgid "Free space for the games folder could not be checked yet."
 msgstr ""
 
-#: virtManager/easymode.py:684
+#: virtManager/easymode.py:705
 #, python-format
 msgid "%.1f GiB free for downloaded games"
 msgstr ""
 
-#: virtManager/easymode.py:694
+#: virtManager/easymode.py:715
 msgid "Windows Easy Mode uses Virtio 2D."
 msgstr ""
 
-#: virtManager/easymode.py:706
+#: virtManager/easymode.py:727
 msgid "This computer cannot run VirGL, so Virtio 2D will be used."
 msgstr ""
 
-#: virtManager/easymode.py:711
+#: virtManager/easymode.py:732
 msgid "VirGL is available. Venus needs extra setup on this computer."
 msgstr ""
 
-#: virtManager/easymode.py:714
+#: virtManager/easymode.py:735
 msgid "VirGL is available."
 msgstr ""
 
-#: virtManager/easymode.py:726
+#: virtManager/easymode.py:747
 msgid ""
 "This computer is set up for a simple remote display, so VirGL is not "
 "available."
 msgstr ""
 
-#: virtManager/easymode.py:731
+#: virtManager/easymode.py:752
 msgid "No graphics device was found for VirGL."
 msgstr ""
 
-#: virtManager/easymode.py:748
+#: virtManager/easymode.py:769
 msgid "This computer is missing the helper needed to share a games folder."
 msgstr ""
 
-#: virtManager/easymode.py:756
+#: virtManager/easymode.py:777
 msgid "This computer cannot share a folder with the virtual machine."
 msgstr ""
 
-#: virtManager/easymode.py:774
+#: virtManager/easymode.py:795
 msgid "This computer cannot share a games folder with the VM."
 msgstr ""
 
-#: virtManager/easymode.py:806
+#: virtManager/easymode.py:827
 msgid "System"
 msgstr ""
 
-#: virtManager/easymode.py:808
+#: virtManager/easymode.py:829
 msgid "Setup"
 msgstr ""
 
-#: virtManager/easymode.py:809
+#: virtManager/easymode.py:830
 msgid "Review"
 msgstr ""
 
-#: virtManager/easymode.py:834
+#: virtManager/easymode.py:855
 #, python-format
 msgid "Step %(current)d of %(total)d: %(name)s"
 msgstr ""
 
-#: virtManager/easymode.py:917
+#: virtManager/easymode.py:938
 msgid "Easy Mode currently works with a local connection."
 msgstr ""
 
-#: virtManager/easymode.py:922
+#: virtManager/easymode.py:943
 msgid "Choose an ISO file, or install the OS later."
 msgstr ""
 
-#: virtManager/easymode.py:924
+#: virtManager/easymode.py:945
 msgid "The ISO file could not be found."
 msgstr ""
 
-#: virtManager/easymode.py:928
+#: virtManager/easymode.py:949
 msgid "Choose the operating system you are installing."
 msgstr ""
 
-#: virtManager/easymode.py:933
+#: virtManager/easymode.py:954
 msgid ""
 "Easy Mode supports Linux, Windows 10, and Windows 11. Continue in Advanced "
 "Mode to install this operating system."
 msgstr ""
 
-#: virtManager/easymode.py:951
+#: virtManager/easymode.py:972
 msgid "That path is not a folder."
 msgstr ""
 
-#: virtManager/easymode.py:963
+#: virtManager/easymode.py:984
 msgid "Choose a folder for the virtual machine files."
 msgstr ""
 
-#: virtManager/easymode.py:964
+#: virtManager/easymode.py:985
 msgid "The VM folder could not be created. Choose a different folder."
 msgstr ""
 
-#: virtManager/easymode.py:972
+#: virtManager/easymode.py:993
 msgid "The VM folder could not be prepared. Choose a different folder."
 msgstr ""
 
-#: virtManager/easymode.py:979
+#: virtManager/easymode.py:1000
 msgid "Choose a folder for downloaded games."
 msgstr ""
 
-#: virtManager/easymode.py:980
+#: virtManager/easymode.py:1001
 msgid "The games folder could not be created. Choose a different folder."
 msgstr ""
 
-#: virtManager/easymode.py:994 virtManager/easymode.py:1199
+#: virtManager/easymode.py:1015 virtManager/easymode.py:1220
 msgid "Venus is not ready on this computer. VirGL will be used instead."
 msgstr ""
 
-#: virtManager/easymode.py:1001
+#: virtManager/easymode.py:1022
 msgid "Open Advanced Mode now?"
 msgstr ""
 
-#: virtManager/easymode.py:1032
+#: virtManager/easymode.py:1053
 msgid "Choose an ISO file"
 msgstr ""
 
-#: virtManager/easymode.py:1040
+#: virtManager/easymode.py:1061
 msgid "Choose a folder for VM files"
 msgstr ""
 
-#: virtManager/easymode.py:1050
+#: virtManager/easymode.py:1071
 msgid "Choose a folder for downloaded games"
 msgstr ""
 
-#: virtManager/easymode.py:1071
+#: virtManager/easymode.py:1092
 msgid "Choose the operating system you will install later."
 msgstr ""
 
-#: virtManager/easymode.py:1079
+#: virtManager/easymode.py:1100
 msgid "Detecting the operating system..."
 msgstr ""
 
-#: virtManager/easymode.py:1108
+#: virtManager/easymode.py:1129
 #, python-format
 msgid "%(os)s (detected from ISO)"
 msgstr ""
 
-#: virtManager/easymode.py:1113
+#: virtManager/easymode.py:1134
 msgid "The operating system could not be detected. Choose it below."
 msgstr ""
 
-#: virtManager/easymode.py:1159
+#: virtManager/easymode.py:1180
 msgid "Downloaded games will be stored on the VM disk."
 msgstr ""
 
-#: virtManager/easymode.py:1208
+#: virtManager/easymode.py:1229
 msgid ""
 "Venus can make some games run better, but this computer is not ready for it "
 "yet. VirGL can still be used."
 msgstr ""
 
-#: virtManager/easymode.py:1241
+#: virtManager/easymode.py:1262
 msgid "Follows the window"
 msgstr ""
 
-#: virtManager/easymode.py:1243
+#: virtManager/easymode.py:1264
 msgid "Scaled to fit"
 msgstr ""
 
-#: virtManager/easymode.py:1255
+#: virtManager/easymode.py:1276
 msgid "VirGL (OpenGL)"
 msgstr ""
 
-#: virtManager/easymode.py:1256
+#: virtManager/easymode.py:1277
 msgid "Venus (OpenGL and Vulkan)"
 msgstr ""
 
-#: virtManager/easymode.py:1262
+#: virtManager/easymode.py:1283
 msgid "Screen follows the window"
 msgstr ""
 
-#: virtManager/easymode.py:1264
+#: virtManager/easymode.py:1285
 msgid "Screen is scaled to fit"
 msgstr ""
 
-#: virtManager/easymode.py:1265
+#: virtManager/easymode.py:1286
 msgid "Install later"
 msgstr ""
 
-#: virtManager/easymode.py:1269
+#: virtManager/easymode.py:1290
 msgid "OS"
 msgstr ""
 
-#: virtManager/easymode.py:1277
+#: virtManager/easymode.py:1298
 msgid "Use"
 msgstr ""
 
-#: virtManager/easymode.py:1282
+#: virtManager/easymode.py:1303
 msgid "Disk"
 msgstr ""
 
-#: virtManager/easymode.py:1283
+#: virtManager/easymode.py:1304
 msgid "Disk file"
 msgstr ""
 
-#: virtManager/easymode.py:1288
+#: virtManager/easymode.py:1309
 msgid "Later"
 msgstr ""
 
-#: virtManager/easymode.py:1294
+#: virtManager/easymode.py:1315
 #, python-format
 msgid "Automatic, %(edition)s"
 msgstr ""
 
-#: virtManager/easymode.py:1299
+#: virtManager/easymode.py:1320
 msgid "Create during setup"
 msgstr ""
 
-#: virtManager/easymode.py:1301
+#: virtManager/easymode.py:1322
 #, python-format
 msgid "Local user %s"
 msgstr ""
 
-#: virtManager/easymode.py:1304
+#: virtManager/easymode.py:1325
 msgid "Windows account"
 msgstr ""
 
-#: virtManager/easymode.py:1306
+#: virtManager/easymode.py:1327
 msgid "Click through Setup"
 msgstr ""
 
-#: virtManager/easymode.py:1307
+#: virtManager/easymode.py:1328
 msgid "Windows drivers"
 msgstr ""
 
-#: virtManager/easymode.py:1307
+#: virtManager/easymode.py:1328
 msgid "virtio-win guest tools after first sign-in"
 msgstr ""
 
-#: virtManager/easymode.py:1312
+#: virtManager/easymode.py:1333
 msgid "Games folder on this computer"
 msgstr ""
 
-#: virtManager/easymode.py:1349
+#: virtManager/easymode.py:1370
 msgid "The Easy Mode help file could not be opened."
 msgstr ""
 
-#: virtManager/easymode.py:1429
+#: virtManager/easymode.py:1450
 msgid ""
 "Enter a Windows product key, or use a generic install key. A generic key "
 "does not activate Windows."
 msgstr ""
 
-#: virtManager/easymode.py:1437
+#: virtManager/easymode.py:1458
 msgid "Enter a Windows username, or create the account during setup."
 msgstr ""
 
-#: virtManager/easymode.py:1501 virtManager/easymode.py:1520
+#: virtManager/easymode.py:1522 virtManager/easymode.py:1541
 msgid "The virtual machine could not be prepared."
 msgstr ""
 
-#: virtManager/easymode.py:1559
+#: virtManager/easymode.py:1580
 msgid ""
 "The virtual machine is now being created. Creating the disk may take a few "
 "minutes."
 msgstr ""
 
-#: virtManager/easymode.py:1635
+#: virtManager/easymode.py:1656
 msgid "The disk file already exists. Choose a different VM name."
 msgstr ""
 
-#: virtManager/easymode.py:1867
+#: virtManager/easymode.py:1888
 #, python-format
 msgid "%.0f GiB"
 msgstr ""
 
-#: virtManager/engine.py:120
+#: virtManager/engine.py:121
 msgid "Checking for virtualization packages..."
 msgstr ""
 
-#: virtManager/error.py:146
+#: virtManager/error.py:147
 msgid "Input Error"
 msgstr "इनपुट त्रुटि"
 
-#: virtManager/error.py:147
+#: virtManager/error.py:148
 #, python-format
 msgid "Validation Error: %s"
 msgstr ""
 
-#: virtManager/error.py:187
+#: virtManager/error.py:188
 msgid "There are unapplied changes. Would you like to apply them now?"
 msgstr "अप्रयुक्त बदलाव आ जाते हैं. आप उन्हें लागू करना चाहते हैं?"
 
-#: virtManager/error.py:188
+#: virtManager/error.py:189
 msgid "Don't warn me again."
 msgstr "मुझे फिर चेतावनी नहीं दी है."
 
-#: virtManager/error.py:213 virtManager/error.py:270
+#: virtManager/error.py:214 virtManager/error.py:271
 msgid "Don't ask me again"
 msgstr "फिर से नहीं पूछो "
 
-#: virtManager/error.py:282
+#: virtManager/error.py:283
 msgid "The following paths will be deleted:"
 msgstr ""
 
-#: virtManager/error.py:404
+#: virtManager/error.py:405
 msgid "_Copy details"
 msgstr ""
 
@@ -4985,7 +4938,6 @@ msgstr "%(currentmem)s %(maxmem)s का"
 
 #: virtManager/host.py:175
 #, fuzzy, python-format
-#| msgid "Connecting..."
 msgid "%(connection)s - Connection Details"
 msgstr "सम्बन्ध स्थापित हो रहा है......   "
 
@@ -5156,29 +5108,44 @@ msgstr ""
 msgid "Error changing pool settings: %s"
 msgstr ""
 
-#: virtManager/lib/connectauth.py:54
+#: virtManager/lib/connectauth.py:28
+#, python-format
+msgid ""
+"This Flatpak needs libvirt and QEMU installed on the host, and permission to "
+"reach the system libvirt socket. Those packages or permissions are missing, "
+"unavailable, or not working.\n"
+"\n"
+"Setup steps are in the Flatpak guide:\n"
+"%s"
+msgstr ""
+
+#: virtManager/lib/connectauth.py:48 virtManager/lib/connectauth.py:264
+msgid ""
+"A virtualization connection can be manually added via Host->Add Connection"
+msgstr ""
+
+#: virtManager/lib/connectauth.py:82
 msgid "Authentication required"
 msgstr ""
 
-#: virtManager/lib/connectauth.py:159
+#: virtManager/lib/connectauth.py:187
 msgid ""
 "The remote host requires a version of netcat/nc which supports the -U option."
 msgstr ""
 
-#: virtManager/lib/connectauth.py:165
+#: virtManager/lib/connectauth.py:193
 msgid ""
 "Configure SSH key access for the remote host, or install an SSH askpass "
 "package locally."
 msgstr ""
 
-#: virtManager/lib/connectauth.py:170
+#: virtManager/lib/connectauth.py:198
 #, fuzzy
-#| msgid "Verify that the 'libvirtd' daemon is running."
 msgid ""
 "Verify that an appropriate libvirt daemon is running on the remote host."
 msgstr "सत्यापित करें कि 'libvirtd' डेमॉन चल रहा है."
 
-#: virtManager/lib/connectauth.py:174
+#: virtManager/lib/connectauth.py:202
 msgid ""
 "Verify that:\n"
 " - A Xen host kernel was booted\n"
@@ -5188,40 +5155,33 @@ msgstr ""
 "-Xen मेजबान कर्नेल बूट किया गया था\n"
 "-Xen सेवा शुरू कर दिया गया है  "
 
-#: virtManager/lib/connectauth.py:182
+#: virtManager/lib/connectauth.py:213
 msgid ""
 "Could not detect a local session: if you are running virt-manager over ssh "
 "-X or VNC, you may not be able to connect to libvirt as a regular user. Try "
 "running as root."
 msgstr ""
 
-#: virtManager/lib/connectauth.py:189
+#: virtManager/lib/connectauth.py:220
 #, fuzzy
-#| msgid "Verify that the 'libvirtd' daemon is running."
 msgid "Verify that an appropriate libvirt daemon is running."
 msgstr "सत्यापित करें कि 'libvirtd' डेमॉन चल रहा है."
 
-#: virtManager/lib/connectauth.py:192
+#: virtManager/lib/connectauth.py:223
 #, python-format
 msgid "Unable to connect to libvirt %s."
 msgstr ""
 
-#: virtManager/lib/connectauth.py:204
+#: virtManager/lib/connectauth.py:235
 #, fuzzy
-#| msgid "Virtual Machine Manager Connection Failure"
 msgid "L3337 virt-manager Connection Failure"
 msgstr "वर्चुअल मशीन प्रबंधक संबंधन विफलता"
 
-#: virtManager/lib/connectauth.py:219
+#: virtManager/lib/connectauth.py:256
 msgid ""
 "Could not detect a default hypervisor. Make sure the appropriate QEMU/KVM "
 "virtualization and libvirt packages are installed to manage virtualization "
 "on this host."
-msgstr ""
-
-#: virtManager/lib/connectauth.py:227
-msgid ""
-"A virtualization connection can be manually added via Host->Add Connection"
 msgstr ""
 
 #: virtManager/lib/inspection.py:77
@@ -5340,54 +5300,51 @@ msgstr ""
 msgid "Panicked"
 msgstr ""
 
-#: virtManager/manager.py:84
+#: virtManager/manager.py:86
 #, python-format
 msgid "Error launching manager: %s"
 msgstr "प्रबंधक शुभारम्भ करने में त्रुटि:%s"
 
-#: virtManager/manager.py:312
+#: virtManager/manager.py:324
 msgid "_New"
 msgstr ""
 
-#: virtManager/manager.py:313
+#: virtManager/manager.py:325
 #, fuzzy
-#| msgid "Co_nnect"
 msgid "_Connect"
 msgstr "जोड़ें (_n)"
 
-#: virtManager/manager.py:314
+#: virtManager/manager.py:326
 #, fuzzy
-#| msgid "Disconnected"
 msgid "Dis_connect"
 msgstr "डिस्कनेक्टेड"
 
-#: virtManager/manager.py:316
+#: virtManager/manager.py:328
 #, fuzzy
-#| msgid "_Delete"
 msgid "De_lete"
 msgstr "हटा दें (_D)  "
 
-#: virtManager/manager.py:400
+#: virtManager/manager.py:412
 msgid "CPU usage"
 msgstr "CPU प्रयोग"
 
-#: virtManager/manager.py:403
+#: virtManager/manager.py:415
 msgid "Host CPU usage"
 msgstr "मेजबान CPU उपयोग"
 
-#: virtManager/manager.py:406
+#: virtManager/manager.py:418
 msgid "Memory usage"
 msgstr ""
 
-#: virtManager/manager.py:408
+#: virtManager/manager.py:420
 msgid "Disk I/O"
 msgstr "डिस्क I/O"
 
-#: virtManager/manager.py:409
+#: virtManager/manager.py:421
 msgid "Network I/O"
 msgstr "डिस्क I/O"
 
-#: virtManager/manager.py:525
+#: virtManager/manager.py:542
 #, python-format
 msgid ""
 "This will remove the connection:\n"
@@ -5402,41 +5359,36 @@ msgstr ""
 "\n"
 "क्या आप निश्चित हैं?"
 
-#: virtManager/manager.py:591
+#: virtManager/manager.py:608
 #, fuzzy, python-format
-#| msgid "Double click to connect"
 msgid "%(uri)s (Double click to connect)"
 msgstr "कनेक्ट करने के लिए दोहरा क्लिक करें"
 
-#: virtManager/manager.py:598
+#: virtManager/manager.py:615
 #, fuzzy, python-format
-#| msgid "Connection not active."
 msgid "%(connection)s - Not Connected"
 msgstr "संबंध सक्रिय नहीं है."
 
-#: virtManager/manager.py:600
+#: virtManager/manager.py:617
 #, fuzzy, python-format
-#| msgid "Connecting..."
 msgid "%(connection)s - Connecting..."
 msgstr "सम्बन्ध स्थापित हो रहा है......   "
 
-#: virtManager/manager.py:772
+#: virtManager/manager.py:789
 #, fuzzy
-#| msgid "_Restore"
 msgid "Restore"
 msgstr "पुनर्स्थापित करें (_R)"
 
-#: virtManager/manager.py:773 virtManager/vmwindow.py:1641
+#: virtManager/manager.py:790 virtManager/vmwindow.py:1642
 msgid "Restore the virtual machine"
 msgstr ""
 
-#: virtManager/manager.py:805 virtManager/vmwindow.py:1648
+#: virtManager/manager.py:822 virtManager/vmwindow.py:1649
 #, fuzzy
-#| msgid "R_esume"
 msgid "_Resume"
 msgstr "पुनर्बहाल करें (_e)"
 
-#: virtManager/manager.py:806 virtManager/vmwindow.py:1650
+#: virtManager/manager.py:823 virtManager/vmwindow.py:1651
 msgid "Resume the virtual machine"
 msgstr ""
 
@@ -5476,7 +5428,6 @@ msgstr ""
 
 #: virtManager/migrate.py:289
 #, fuzzy, python-format
-#| msgid "Disconnected"
 msgid "%(uri)s (Disconnected)"
 msgstr "डिस्कनेक्टेड"
 
@@ -5660,7 +5611,6 @@ msgstr ""
 
 #: virtManager/preferences.py:210
 #, fuzzy
-#| msgid "Hypervisor default"
 msgid "System default"
 msgstr "हाइपरविजर तयशुदा"
 
@@ -5734,7 +5684,6 @@ msgstr ""
 
 #: virtManager/virtmanager.py:43
 #, fuzzy
-#| msgid "Error starting Virtual Machine Manager"
 msgid "Error starting L3337 virt-manager"
 msgstr "वर्चुअल मशीन प्रबंधक आरंभ करने में त्रुटि"
 
@@ -5760,9 +5709,8 @@ msgid "Sa_ve"
 msgstr "सहेजे (_v) "
 
 #: virtManager/vmmenu.py:89 virtManager/vmmenu.py:109
-#: virtManager/vmwindow.py:1638
+#: virtManager/vmwindow.py:1639
 #, fuzzy
-#| msgid "Start:"
 msgid "S_tart"
 msgstr "प्रारंभ:"
 
@@ -5770,7 +5718,7 @@ msgstr "प्रारंभ:"
 msgid "R_esume"
 msgstr "पुनर्बहाल करें (_e)"
 
-#: virtManager/vmmenu.py:109 virtManager/vmwindow.py:1638
+#: virtManager/vmmenu.py:109 virtManager/vmwindow.py:1639
 msgid "_Restore"
 msgstr "पुनर्स्थापित करें (_R)"
 
@@ -5827,7 +5775,6 @@ msgstr ""
 
 #: virtManager/vmmenu.py:235
 #, fuzzy, python-format
-#| msgid "Error restoring domain"
 msgid "Error restoring domain: %s"
 msgstr "डोमेन फिर जमा करने में त्रुटि"
 
@@ -5928,7 +5875,7 @@ msgstr "त्रुटि डोमेन रीसेट करने"
 msgid "Error launching details: %s"
 msgstr " शुभारंभ विवरण में त्रुटि:%s"
 
-#: virtManager/vmwindow.py:347
+#: virtManager/vmwindow.py:348
 #, fuzzy
 msgid "This will abort the installation. Are you sure?"
 msgstr ""
@@ -5938,89 +5885,87 @@ msgstr ""
 "\n"
 "क्या आप निश्चित हैं?"
 
-#: virtManager/vmwindow.py:558
+#: virtManager/vmwindow.py:559
 msgid "Mouse captured. Press left-CTRL+left-ALT to release."
 msgstr ""
 
-#: virtManager/vmwindow.py:618
+#: virtManager/vmwindow.py:619
 #, fuzzy
-#| msgid "Send _Key"
 msgid "Send Key"
 msgstr "प्रेषण कुंजी (_K)"
 
-#: virtManager/vmwindow.py:620
+#: virtManager/vmwindow.py:621
 msgid "Capture Mouse"
 msgstr ""
 
-#: virtManager/vmwindow.py:1518
+#: virtManager/vmwindow.py:1519
 #, python-format
 msgid "%(vm-name)s on %(connection-name)s"
 msgstr ""
 
-#: virtManager/vmwindow.py:1873
+#: virtManager/vmwindow.py:1874
 #, python-format
 msgid "Error taking screenshot: %s"
 msgstr "स्क्रीनशॉट लेने में त्रुटि:%s"
 
-#: virtManager/vmwindow.py:1881
+#: virtManager/vmwindow.py:1882
 msgid "Error initializing spice USB device widget"
 msgstr "spice यूएसबी डिवाइस विजेट सक्रिय करने में त्रुटि"
 
-#: virtManager/vmwindow.py:1886
+#: virtManager/vmwindow.py:1887
 msgid "Select USB devices for redirection"
 msgstr "पुनर्निर्देशन के लिए यूएसबी उपकरणों का चयन करें"
 
-#: virtManager/vmwindow.py:1921
+#: virtManager/vmwindow.py:1922
 msgid "Save Virtual Machine Screenshot"
 msgstr "वर्चुअल मशीन स्क्रीनशॉट सहेजें"
 
-#: virtManager/vmwindow.py:1922
+#: virtManager/vmwindow.py:1923
 msgid "PNG files"
 msgstr ""
 
-#: virtManager/vmwindow.py:1924
+#: virtManager/vmwindow.py:1925
 #, fuzzy
-#| msgid "Saved"
 msgid "_Save"
 msgstr "सहेजा गया"
 
-#: virtManager/vmwindow.py:1951 virtManager/vmwindow.py:1953
+#: virtManager/vmwindow.py:1952 virtManager/vmwindow.py:1954
 msgid "Hard drive activity"
 msgstr ""
 
-#: virtManager/vmwindow.py:1952 virtManager/vmwindow.py:1954
+#: virtManager/vmwindow.py:1953 virtManager/vmwindow.py:1955
 msgid "Network activity"
 msgstr ""
 
-#: virtManager/vmwindow.py:1975
+#: virtManager/vmwindow.py:1976
 msgid "Disk: reading and writing"
 msgstr ""
 
-#: virtManager/vmwindow.py:1977
+#: virtManager/vmwindow.py:1978
 msgid "Disk: reading"
 msgstr ""
 
-#: virtManager/vmwindow.py:1979
+#: virtManager/vmwindow.py:1980
 msgid "Disk: writing"
 msgstr ""
 
-#: virtManager/vmwindow.py:1980
+#: virtManager/vmwindow.py:1981
 msgid "Disk: idle"
 msgstr ""
 
-#: virtManager/vmwindow.py:1984
+#: virtManager/vmwindow.py:1985
 msgid "Network: receiving and transmitting"
 msgstr ""
 
-#: virtManager/vmwindow.py:1986
+#: virtManager/vmwindow.py:1987
 msgid "Network: receiving"
 msgstr ""
 
-#: virtManager/vmwindow.py:1988
+#: virtManager/vmwindow.py:1989
 msgid "Network: transmitting"
 msgstr ""
 
-#: virtManager/vmwindow.py:1989
+#: virtManager/vmwindow.py:1990
 msgid "Network: idle"
 msgstr ""
 
@@ -6039,9 +5984,6 @@ msgstr ""
 
 #: virtinst/capabilities.py:300
 #, fuzzy, python-format
-#| msgid ""
-#| "Host does not support domain type %(domain)s%(machine)s for "
-#| "virtualization type '%(virttype)s' arch '%(arch)s'"
 msgid ""
 "Host does not support virtualization type '%(virttype)s' for architecture "
 "'%(arch)s'"
@@ -6051,9 +5993,6 @@ msgstr ""
 
 #: virtinst/capabilities.py:305
 #, fuzzy, python-format
-#| msgid ""
-#| "Host does not support domain type %(domain)s%(machine)s for "
-#| "virtualization type '%(virttype)s' arch '%(arch)s'"
 msgid ""
 "Host does not support any virtualization options for architecture '%(arch)s'"
 msgstr ""
@@ -6062,21 +6001,16 @@ msgstr ""
 
 #: virtinst/capabilities.py:309
 #, fuzzy, python-format
-#| msgid "Host does not support %(virttype)s %(arch)s"
 msgid "Host does not support virtualization type '%(virttype)s'"
 msgstr "होस्ट समर्थन नहीं करता है. %(virttype)s %(arch)s"
 
 #: virtinst/capabilities.py:313
 #, fuzzy
-#| msgid "any virtualization options"
 msgid "Host does not support any virtualization options"
 msgstr "कोई भी वर्चुअलाइजेशन विकल्प"
 
 #: virtinst/capabilities.py:320
 #, fuzzy, python-format
-#| msgid ""
-#| "Host does not support domain type %(domain)s%(machine)s for "
-#| "virtualization type '%(virttype)s' arch '%(arch)s'"
 msgid ""
 "Host does not support domain type %(domain)s with machine '%(machine)s' for "
 "virtualization type '%(virttype)s' with architecture '%(arch)s'"
@@ -6086,9 +6020,6 @@ msgstr ""
 
 #: virtinst/capabilities.py:331
 #, fuzzy, python-format
-#| msgid ""
-#| "Host does not support domain type %(domain)s%(machine)s for "
-#| "virtualization type '%(virttype)s' arch '%(arch)s'"
 msgid ""
 "Host does not support domain type %(domain)s for virtualization type "
 "'%(virttype)s' with architecture '%(arch)s'"
@@ -6141,7 +6072,6 @@ msgstr ""
 
 #: virtinst/cli.py:415
 #, fuzzy, python-format
-#| msgid "Connecting to graphical console for guest"
 msgid "Running graphical console command: %(command)s"
 msgstr "अतिथि के लिए आलेखी कंसोल में जोड़ रहा है"
 
@@ -6152,7 +6082,6 @@ msgstr ""
 
 #: virtinst/cli.py:471
 #, fuzzy, python-format
-#| msgid "Could not remove old vm '%s': %s"
 msgid "Could not find domain '%(domain)s': %(error)s"
 msgstr "पुराने वीएम '%s' को दूर नहीं किया जा सका: %s"
 
@@ -6310,7 +6239,6 @@ msgstr "अतिथि ध्वनि उपकरण अनुकरण व�
 
 #: virtinst/cli.py:857
 #, fuzzy
-#| msgid "Configure a guest watchdog device"
 msgid "Configure host audio backend for sound devices"
 msgstr "एक अतिथि प्रहरी युक्ति विन्यस्त"
 
@@ -6366,9 +6294,6 @@ msgstr ""
 
 #: virtinst/cli.py:903
 #, fuzzy
-#| msgid ""
-#| "Configure a guest smartcard device. Ex:\n"
-#| "--smartcard mode=passthrough"
 msgid ""
 "Configure a guest shared memory device. Ex:\n"
 "--shmem name=shmem0"
@@ -6580,7 +6505,6 @@ msgstr "'आकार' के लिए अनुचित मान: %s"
 
 #: virtinst/cli.py:3948
 #, fuzzy, python-format
-#| msgid "Unknown '%s' value '%s'"
 msgid "Unknown '%(optionname)s' value '%(string)s'"
 msgstr "अज्ञात '%s' मान '%s'"
 
@@ -6612,7 +6536,6 @@ msgstr ""
 
 #: virtinst/cloner.py:46
 #, fuzzy, python-format
-#| msgid "Could not remove old vm '%s': %s"
 msgid "Could not remove old vm '%(vm)s': %(error)s"
 msgstr "पुराने वीएम '%s' को दूर नहीं किया जा सका: %s"
 
@@ -6633,7 +6556,6 @@ msgstr ""
 
 #: virtinst/cloner.py:191
 #, fuzzy
-#| msgid "Clone onto existing storage volume is not currently supported: '%s'"
 msgid "Cloning rbd volumes is not yet supported."
 msgstr "मौजूदा भंडारण की मात्रा पर क्लोन वर्तमान में समर्थित नहीं है: '%s'"
 
@@ -6648,13 +6570,11 @@ msgstr "केवल पठनीय"
 
 #: virtinst/cloner.py:203
 #, fuzzy
-#| msgid "Storage is marked as shareable."
 msgid "Marked as shareable"
 msgstr "भंडार को साझा करने योग्य चिह्नित किया गया है."
 
 #: virtinst/cloner.py:277
 #, fuzzy, python-format
-#| msgid "Could not use path '%s' for cloning: %s"
 msgid "Could not use path '%(path)s' for cloning: %(error)s"
 msgstr "क्लोनिंग के लिए पथ '%s' का प्रयोग नहीं किया जा सका: %s"
 
@@ -6881,7 +6801,6 @@ msgstr ""
 
 #: virtinst/install/installertreemedia.py:128
 #, fuzzy
-#| msgid "An init path must be specified"
 msgid "location kernel/initrd must be specified as a pair"
 msgstr "init पथ निर्दिष्ट करना अनिवार्य है"
 
@@ -6964,13 +6883,11 @@ msgstr ""
 
 #: virtinst/install/urlfetcher.py:101
 #, fuzzy, python-format
-#| msgid "Couldn't acquire file %s: %s"
 msgid "Couldn't acquire file %(url)s: %(error)s"
 msgstr "फाइल प्राप्त नहीं कर सका %s: %s"
 
 #: virtinst/install/urlfetcher.py:105
 #, fuzzy, python-format
-#| msgid "Retrieving file %s..."
 msgid "Retrieving '%(filename)s'"
 msgstr "फ़ाइल %s को पुन: प्राप्त कर रहा है..."
 
@@ -6981,7 +6898,6 @@ msgstr ""
 
 #: virtinst/install/volumeupload.py:107
 #, fuzzy, python-format
-#| msgid "Transferring %s"
 msgid "Transferring '%(filename)s'"
 msgstr "%s के हस्तांतरण"
 
@@ -7013,7 +6929,6 @@ msgstr ""
 
 #: virtinst/storage.py:162
 #, fuzzy, python-format
-#| msgid "Couldn't create default storage pool '%s': %s"
 msgid "Couldn't create default storage pool '%(path)s': %(error)s"
 msgstr "तयशुदा स्टोरेज पुल '%s' बना नहीं सका: %s"
 
@@ -7681,7 +7596,6 @@ msgstr ""
 
 #: virtinst/virtxml.py:359 virtinst/virtxml.py:671
 #, fuzzy, python-format
-#| msgid "Error starting domain"
 msgid "Failed starting domain '%(domain)s': %(error)s"
 msgstr "डोमेन शुरू करने में त्रुटि"
 
@@ -7704,7 +7618,6 @@ msgstr ""
 
 #: virtinst/virtxml.py:374
 #, fuzzy, python-format
-#| msgid "Error adding device: %s"
 msgid "Error attempting device hotplug: %(error)s"
 msgstr "युक्ति बदलने में त्रुटि: %s"
 
@@ -7722,7 +7635,6 @@ msgstr ""
 
 #: virtinst/virtxml.py:378
 #, fuzzy, python-format
-#| msgid "Error adding device: %s"
 msgid "Error attempting device hotunplug: %(error)s"
 msgstr "युक्ति बदलने में त्रुटि: %s"
 
@@ -7736,13 +7648,11 @@ msgstr ""
 
 #: virtinst/virtxml.py:381
 #, fuzzy
-#| msgid "Clone '%s' created successfully."
 msgid "Device update successful."
 msgstr "क्लोन '%s' को सफलतापूर्वक बनाया गया."
 
 #: virtinst/virtxml.py:382
 #, fuzzy, python-format
-#| msgid "Error adding device: %s"
 msgid "Error attempting device update: %(error)s"
 msgstr "युक्ति बदलने में त्रुटि: %s"
 
@@ -7830,7 +7740,6 @@ msgstr ""
 
 #: virtinst/virtxml.py:535
 #, fuzzy
-#| msgid "Connection Details"
 msgid "Conversion options"
 msgstr "संबंध विवरण"
 
@@ -7906,9 +7815,6 @@ msgstr ""
 
 #~ msgid "_Fullscreen"
 #~ msgstr "पूर्ण स्क्रीन (_F)"
-
-#~ msgid "_Resize to VM"
-#~ msgstr "VM में आकार बदलें (_R)"
 
 #, fuzzy
 #~| msgid "_Autoconnect:"
@@ -8077,9 +7983,6 @@ msgstr ""
 
 #~ msgid "Heads:"
 #~ msgstr "शीर्ष:"
-
-#~ msgid "No virtual machines"
-#~ msgstr "कोई वर्चुअल मशीन नहीं"
 
 #~ msgid "MAC address:"
 #~ msgstr "MAC पता:"

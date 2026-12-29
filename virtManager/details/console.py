@@ -1394,6 +1394,14 @@ class vmmConsolePages(vmmGObjectUI):
     def vmwindow_close(self):
         return self._activate_vm_unavailable_page(_("Viewer window closed."))
 
+    def vmwindow_reset_viewer(self):
+        # Serial consoles stay as they are unless the graphical viewer is showing.
+        if not self._viewer_is_visible():
+            return
+        log.debug("Resetting graphical viewer")
+        self._close_viewer()
+        self._toggle_first_console_menu_item()
+
     def vmwindow_get_title_message(self):
         if self._pointer_is_grabbed and self._viewer:
             keystr = self._format_grab_keys(self._viewer.console_get_grab_keys())

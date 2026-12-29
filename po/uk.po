@@ -18,7 +18,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: virt-manager\n"
 "Report-Msgid-Bugs-To: https://github.com/virt-manager/virt-manager/issues\n"
-"POT-Creation-Date: 2026-12-28 23:19-0700\n"
+"POT-Creation-Date: 2026-12-29 13:38-0700\n"
 "PO-Revision-Date: 2025-08-26 16:53+0000\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <https://translate.fedoraproject.org/projects/virt-"
@@ -33,7 +33,7 @@ msgstr ""
 
 #: data/io.github.l3337.virt-manager.desktop.in:2
 #: data/io.github.l3337.virt-manager.metainfo.xml.in:6
-#: virtManager/systray.py:150
+#: virtManager/engine.py:139 virtManager/systray.py:150
 msgid "L3337 virt-manager"
 msgstr ""
 
@@ -43,13 +43,11 @@ msgstr "Інструмент перегляд віртуальних машин 
 
 #: data/io.github.l3337.virt-manager.desktop.in:4
 #, fuzzy
-#| msgid "Manage virtual machines"
 msgid "Alpha build: manage virtual machines"
 msgstr "Керування віртуальними машинами"
 
 #: data/io.github.l3337.virt-manager.desktop.in:10
 #, fuzzy
-#| msgid "virtualization;libvirt;vm;vmm;qemu;xen;lxc;kvm;"
 msgid ""
 "virtualization;libvirt;vm;vmm;qemu;xen;lxc;kvm;virt-manager;virtmanager;"
 msgstr "virtualization;libvirt;vm;vmm;qemu;xen;lxc;kvm;віртуалізація;лібвірт;вм;кему;ксен;кавеем;"
@@ -60,7 +58,6 @@ msgstr ""
 
 #: data/io.github.l3337.virt-manager.metainfo.xml.in:10
 #, fuzzy
-#| msgid "Graphically manage KVM, Xen, or LXC via libvirt"
 msgid "Alpha build: graphically manage KVM, Xen, or LXC via libvirt"
 msgstr "Графічний засіб керування KVM, Xen або LXC за допомогою libvirt"
 
@@ -73,37 +70,45 @@ msgid ""
 "remote machines. Uses libvirt as the backend management API."
 msgstr ""
 
-#: data/io.github.l3337.virt-manager.metainfo.xml.in:23
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:19
+msgid ""
+"Local virtual machines need libvirt and QEMU installed on the host. The "
+"Flatpak talks to the host qemu:///system connection and does not ship a "
+"hypervisor."
+msgstr ""
+
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:28
 msgid "Main manager window"
 msgstr "Головне вікно засобу керування"
 
-#: data/io.github.l3337.virt-manager.metainfo.xml.in:27
-msgid "Virtual machine configuration screen"
-msgstr "Вікно налаштовування віртуальної машини"
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:32
+#, fuzzy
+msgid "Easy Mode setup for a Linux virtual machine"
+msgstr "_Увімкнути сховища для цієї віртуальної машини"
 
-#: data/io.github.l3337.virt-manager.metainfo.xml.in:31
-msgid "Graphical console connection for a virtual machine"
-msgstr "Графічний засіб з'єднання з консоллю віртуальної машини"
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:36
+#, fuzzy
+msgid "Linux desktop virtual machine console"
+msgstr "Немає віртуальних машин"
 
-#: data/io.github.l3337.virt-manager.metainfo.xml.in:38
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:48
 msgid "virtualization"
 msgstr "віртуалізація"
 
-#: data/io.github.l3337.virt-manager.metainfo.xml.in:39
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:49
 msgid "libvirt"
 msgstr "libvirt"
 
-#: data/io.github.l3337.virt-manager.metainfo.xml.in:40
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:50
 msgid "qemu"
 msgstr "qemu"
 
-#: data/io.github.l3337.virt-manager.metainfo.xml.in:41
+#: data/io.github.l3337.virt-manager.metainfo.xml.in:51
 msgid "kvm"
 msgstr "kvm"
 
 #: ui/about.ui:10
 #, fuzzy
-#| msgid "Copyright (C) 2006-2020 Red Hat Inc."
 msgid ""
 "Copyright (C) 2006-2020 Red Hat Inc.\n"
 "Copyright (C) 2026-2027 The Authors"
@@ -163,7 +168,6 @@ msgstr "П_ристрій осн. системи:"
 
 #: ui/addhardware.ui:717 ui/details.ui:3917
 #, fuzzy
-#| msgid "Startup Policy:"
 msgid "_Startup Policy:"
 msgstr "Правило запуску:"
 
@@ -286,7 +290,7 @@ msgstr "Будь ласка, трохи зачекайте…"
 msgid "Processing..."
 msgstr "Обробка…"
 
-#: ui/asyncjob.ui:188 ui/xmleditor.ui:26 virtManager/manager.py:318
+#: ui/asyncjob.ui:188 ui/xmleditor.ui:26 virtManager/manager.py:330
 msgid "_Details"
 msgstr "По_дробиці"
 
@@ -625,7 +629,7 @@ msgid "Architecture options"
 msgstr "Параметри архітектури"
 
 #: ui/createvm.ui:748 virtManager/details/details.py:727
-#: virtManager/easymode.py:1267 virtManager/manager.py:344
+#: virtManager/easymode.py:1288 virtManager/manager.py:356
 #: virtManager/oslist.py:70
 msgid "Name"
 msgstr "Назва"
@@ -638,7 +642,7 @@ msgstr "Ви_беріть образ ISO або CDROM для встановле�
 msgid "Bro_wse..."
 msgstr "В_ибрати…"
 
-#: ui/createvm.ui:837 virtManager/easymode.py:1268
+#: ui/createvm.ui:837 virtManager/easymode.py:1289
 msgid "ISO"
 msgstr "ISO"
 
@@ -786,7 +790,7 @@ msgid "(Insert host mem)"
 msgstr "(Вкажіть об'єм пам'яті основної системи)"
 
 #: ui/createvm.ui:1987 virtManager/details/details.py:2419
-#: virtManager/easymode.py:1280
+#: virtManager/easymode.py:1301
 msgid "Memory"
 msgstr "Пам'ять"
 
@@ -1262,7 +1266,6 @@ msgstr "<b>Відео</b>"
 
 #: ui/details.ui:4259
 #, fuzzy
-#| msgid "Seria_l:"
 msgid "Serial:"
 msgstr "Пос_лідовний:"
 
@@ -1362,7 +1365,7 @@ msgstr "Вибрати…"
 msgid "I will install the OS later"
 msgstr ""
 
-#: ui/easymode.ui:382 virtManager/easymode.py:403
+#: ui/easymode.ui:382 virtManager/easymode.py:424
 msgid "Choose an ISO to detect the operating system"
 msgstr ""
 
@@ -1384,7 +1387,6 @@ msgstr ""
 
 #: ui/easymode.ui:496
 #, fuzzy
-#| msgid "_Virtual machine"
 msgid "Virtual machine"
 msgstr "_Віртуальна машина"
 
@@ -1410,8 +1412,8 @@ msgstr ""
 msgid "Advanced Mode"
 msgstr ""
 
-#: ui/easymode.ui:728 virtManager/easymode.py:807 virtManager/easymode.py:1288
-#: virtManager/easymode.py:1293 virtManager/easymode.py:1306
+#: ui/easymode.ui:728 virtManager/easymode.py:828 virtManager/easymode.py:1309
+#: virtManager/easymode.py:1314 virtManager/easymode.py:1327
 msgid "Windows install"
 msgstr ""
 
@@ -1444,11 +1446,11 @@ msgstr ""
 msgid "Edition:"
 msgstr ""
 
-#: ui/easymode.ui:927 virtManager/easymode.py:1295
+#: ui/easymode.ui:927 virtManager/easymode.py:1316
 msgid "Home"
 msgstr ""
 
-#: ui/easymode.ui:928 virtManager/easymode.py:1295
+#: ui/easymode.ui:928 virtManager/easymode.py:1316
 msgid "Pro"
 msgstr ""
 
@@ -1493,7 +1495,7 @@ msgstr ""
 msgid "How will you use this VM?"
 msgstr ""
 
-#: ui/easymode.ui:1259 virtManager/easymode.py:1273
+#: ui/easymode.ui:1259 virtManager/easymode.py:1294
 msgid "Desktop"
 msgstr ""
 
@@ -1501,7 +1503,7 @@ msgstr ""
 msgid "Web, office, and everyday apps. The desktop needs 3D."
 msgstr ""
 
-#: ui/easymode.ui:1322 virtManager/easymode.py:1274
+#: ui/easymode.ui:1322 virtManager/easymode.py:1295
 msgid "Gaming or 3D apps"
 msgstr ""
 
@@ -1509,7 +1511,7 @@ msgstr ""
 msgid "Games need 3D and a mouse that can look around."
 msgstr ""
 
-#: ui/easymode.ui:1385 virtManager/easymode.py:1275
+#: ui/easymode.ui:1385 virtManager/easymode.py:1296
 msgid "Server or text install"
 msgstr ""
 
@@ -1542,11 +1544,11 @@ msgid "Change folder..."
 msgstr ""
 
 #: ui/easymode.ui:1656 virtManager/addhardware.py:243
-#: virtManager/addhardware.py:1028 virtManager/easymode.py:1318
+#: virtManager/addhardware.py:1028 virtManager/easymode.py:1339
 msgid "Graphics"
 msgstr "Графіка"
 
-#: ui/easymode.ui:1746 virtManager/easymode.py:1234
+#: ui/easymode.ui:1746 virtManager/easymode.py:1255
 msgid "VirGL"
 msgstr ""
 
@@ -1554,7 +1556,7 @@ msgstr ""
 msgid "OpenGL only. Best default for a Linux desktop."
 msgstr ""
 
-#: ui/easymode.ui:1810 virtManager/easymode.py:1235 virtManager/vmmenu.py:279
+#: ui/easymode.ui:1810 virtManager/easymode.py:1256 virtManager/vmmenu.py:279
 msgid "Venus"
 msgstr ""
 
@@ -1571,8 +1573,8 @@ msgid ""
 "enough."
 msgstr ""
 
-#: ui/easymode.ui:1915 virtManager/easymode.py:1236
-#: virtManager/easymode.py:1257
+#: ui/easymode.ui:1915 virtManager/easymode.py:1257
+#: virtManager/easymode.py:1278
 msgid "Virtio 2D"
 msgstr ""
 
@@ -1581,7 +1583,7 @@ msgid "Use this for a server, or if 3D does not work."
 msgstr ""
 
 #: ui/easymode.ui:2009 virtManager/addhardware.py:606
-#: virtManager/details/details.py:189 virtManager/easymode.py:1319
+#: virtManager/details/details.py:189 virtManager/easymode.py:1340
 msgid "Mouse"
 msgstr "Миша"
 
@@ -1589,8 +1591,8 @@ msgstr "Миша"
 msgid "Open the gaming guide"
 msgstr ""
 
-#: ui/easymode.ui:2098 virtManager/easymode.py:1238
-#: virtManager/easymode.py:1259
+#: ui/easymode.ui:2098 virtManager/easymode.py:1259
+#: virtManager/easymode.py:1280
 msgid "Desktop mouse"
 msgstr ""
 
@@ -1598,8 +1600,8 @@ msgstr ""
 msgid "The pointer moves in and out of the VM like a normal window."
 msgstr ""
 
-#: ui/easymode.ui:2160 virtManager/easymode.py:1240
-#: virtManager/easymode.py:1261
+#: ui/easymode.ui:2160 virtManager/easymode.py:1261
+#: virtManager/easymode.py:1282
 msgid "Game mouse"
 msgstr ""
 
@@ -1609,7 +1611,7 @@ msgid ""
 "then left-CTRL+left-ALT to release."
 msgstr ""
 
-#: ui/easymode.ui:2236 virtManager/easymode.py:1320
+#: ui/easymode.ui:2236 virtManager/easymode.py:1341
 msgid "Window"
 msgstr ""
 
@@ -1665,7 +1667,6 @@ msgstr ""
 
 #: ui/easymode.ui:2820
 #, fuzzy
-#| msgid "Disk"
 msgid "Disk:"
 msgstr "Диск"
 
@@ -1681,7 +1682,7 @@ msgstr ""
 msgid "VM files will be stored in:"
 msgstr ""
 
-#: ui/easymode.ui:3059 virtManager/easymode.py:671
+#: ui/easymode.ui:3059 virtManager/easymode.py:692
 msgid "The disk file path will be shown here."
 msgstr ""
 
@@ -1976,7 +1977,6 @@ msgstr "_Параметри"
 
 #: ui/manager.ui:78
 #, fuzzy
-#| msgid "Host"
 msgid "_Host"
 msgstr "Вузол"
 
@@ -1990,7 +1990,6 @@ msgstr "П_араметри з'єднання"
 
 #: ui/manager.ui:109
 #, fuzzy
-#| msgid "Virtual Machine"
 msgid "_Virtual Machine"
 msgstr "Віртуальна машина"
 
@@ -2042,24 +2041,23 @@ msgstr "Показати консоль віртуальної машини та
 msgid "_Open"
 msgstr "_Відкрити"
 
-#: ui/manager.ui:290 ui/vmwindow.ui:428 virtManager/manager.py:776
-#: virtManager/vmwindow.py:1643
+#: ui/manager.ui:290 ui/vmwindow.ui:438 virtManager/manager.py:793
+#: virtManager/vmwindow.py:1644
 msgid "Start the virtual machine"
 msgstr ""
 
-#: ui/manager.ui:291 ui/vmwindow.ui:429 virtManager/manager.py:775
+#: ui/manager.ui:291 ui/vmwindow.ui:439 virtManager/manager.py:792
 #, fuzzy
-#| msgid "Start:"
 msgid "Start"
 msgstr "Початок:"
 
-#: ui/manager.ui:309 virtManager/manager.py:810 virtManager/vmwindow.py:1657
-#: virtManager/vmwindow.py:1664
+#: ui/manager.ui:309 virtManager/manager.py:827 virtManager/vmwindow.py:1658
+#: virtManager/vmwindow.py:1665
 msgid "Pause the virtual machine"
 msgstr "Призупинити роботу віртуальної машини"
 
-#: ui/manager.ui:310 virtManager/manager.py:809 virtManager/vmmenu.py:90
-#: virtManager/vmwindow.py:1655 virtManager/vmwindow.py:1662
+#: ui/manager.ui:310 virtManager/manager.py:826 virtManager/vmmenu.py:90
+#: virtManager/vmwindow.py:1656 virtManager/vmwindow.py:1663
 msgid "_Pause"
 msgstr "П_ризупинити"
 
@@ -2584,103 +2582,111 @@ msgstr "_Ніколи"
 msgid "Co_nsoles"
 msgstr "Ко_нсолі"
 
-#: ui/vmwindow.ui:217
+#: ui/vmwindow.ui:213
+msgid "Disconnect and reconnect the graphical console."
+msgstr ""
+
+#: ui/vmwindow.ui:214
+msgid "_Reset Viewer"
+msgstr ""
+
+#: ui/vmwindow.ui:227
 msgid "_Global"
 msgstr ""
 
-#: ui/vmwindow.ui:226
+#: ui/vmwindow.ui:236
 msgid "Toolbar on _Top"
 msgstr ""
 
-#: ui/vmwindow.ui:236
+#: ui/vmwindow.ui:246
 msgid "Toolbar on _Left"
 msgstr ""
 
-#: ui/vmwindow.ui:248
+#: ui/vmwindow.ui:258
 msgid "Toolbar on _Right"
 msgstr ""
 
-#: ui/vmwindow.ui:259
+#: ui/vmwindow.ui:269
 msgid "Toolbar on _Bottom"
 msgstr ""
 
-#: ui/vmwindow.ui:276
+#: ui/vmwindow.ui:286
 msgid "Show _text on the side toolbar buttons"
 msgstr ""
 
-#: ui/vmwindow.ui:312
+#: ui/vmwindow.ui:322
 msgid "Window menu"
 msgstr ""
 
-#: ui/vmwindow.ui:350
+#: ui/vmwindow.ui:360
 msgid "Show the graphical console"
 msgstr "Показати графічну консоль"
 
-#: ui/vmwindow.ui:351 virtManager/addhardware.py:272
+#: ui/vmwindow.ui:361 virtManager/addhardware.py:272
 msgid "Console"
 msgstr "Консоль"
 
-#: ui/vmwindow.ui:369
+#: ui/vmwindow.ui:379
 msgid "Show virtual hardware details"
 msgstr "Показати параметри віртуального обладнання"
 
-#: ui/vmwindow.ui:370 virtManager/error.py:388
+#: ui/vmwindow.ui:380 virtManager/error.py:389
 msgid "Details"
 msgstr "Подробиці"
 
-#: ui/vmwindow.ui:388 virtManager/vmwindow.py:1549
+#: ui/vmwindow.ui:398 virtManager/vmwindow.py:1550
 msgid "Manage VM snapshots"
 msgstr "Керування знімками віртуальної машини"
 
-#: ui/vmwindow.ui:389
+#: ui/vmwindow.ui:399
 msgid "Snapshots"
 msgstr "Знімки"
 
-#: ui/vmwindow.ui:446
+#: ui/vmwindow.ui:456
 msgid "Power actions for the virtual machine"
 msgstr ""
 
-#: ui/vmwindow.ui:447
+#: ui/vmwindow.ui:457
 msgid "_Power"
 msgstr ""
 
-#: ui/vmwindow.ui:464 virtManager/details/console.py:182
+#: ui/vmwindow.ui:474 virtManager/details/console.py:182
 msgid "Send key combination"
 msgstr "Надіслати комбінацію ключів"
 
-#: ui/vmwindow.ui:465
+#: ui/vmwindow.ui:475
 msgid "_Keys"
 msgstr ""
 
-#: ui/vmwindow.ui:487 virtManager/vmwindow.py:562
+#: ui/vmwindow.ui:497 virtManager/vmwindow.py:563
 msgid "Capture the mouse for games. Press left-CTRL+left-ALT to release."
 msgstr ""
 
-#: ui/vmwindow.ui:488 virtManager/vmwindow.py:554
+#: ui/vmwindow.ui:498 virtManager/vmwindow.py:555
 msgid "_Capture"
 msgstr ""
 
-#: ui/vmwindow.ui:527
+#: ui/vmwindow.ui:537
 msgid "Begin Installation"
 msgstr "Почати встановлення"
 
-#: ui/vmwindow.ui:528
+#: ui/vmwindow.ui:538
 msgid "_Begin Installation"
 msgstr "_Почати встановлення"
 
-#: ui/vmwindow.ui:545
+#: ui/vmwindow.ui:555
 msgid "_Cancel Installation"
 msgstr "Ск_асувати встановлення"
 
-#: ui/vmwindow.ui:587 virtManager/vmwindow.py:782
+#: ui/vmwindow.ui:597 virtManager/vmwindow.py:783
 msgid "Switch to fullscreen view"
 msgstr "Перемкнутися у повноекранний режим"
 
-#: ui/vmwindow.ui:613
+#: ui/vmwindow.ui:623
 msgid "Keep toolbar visible"
 msgstr ""
 
-#: ui/vmwindow.ui:642 virtManager/details/console.py:164
+#: ui/vmwindow.ui:652 virtManager/details/console.py:164
 msgid "Minimize window"
 msgstr ""
 
@@ -2709,7 +2715,7 @@ msgstr "Помилка під час спроби відкриття діало�
 msgid "Hardware"
 msgstr "Обладнання"
 
-#: virtManager/addhardware.py:217 virtManager/createvm.py:527
+#: virtManager/addhardware.py:217 virtManager/createvm.py:534
 #: virtManager/device/addstorage.py:190
 msgid "Connection does not support storage management."
 msgstr "Керування сховищами даних не підтримується з'єднанням."
@@ -3259,24 +3265,24 @@ msgstr ""
 "\n"
 "Повідомлення про помилку під час спроби відновлення: %(recovererror)s"
 
-#: virtManager/createconn.py:54
+#: virtManager/createconn.py:48
 #, python-format
 msgid "Error launching connect dialog: %s"
 msgstr "Помилка під час спроби відкриття діалогового вікна з'єднання: %s"
 
-#: virtManager/createconn.py:117
+#: virtManager/createconn.py:111
 msgid "user session"
 msgstr "сеанс користувача"
 
-#: virtManager/createconn.py:123
+#: virtManager/createconn.py:117
 msgid "Custom URI..."
 msgstr "Нетипова адреса…"
 
-#: virtManager/createconn.py:241
+#: virtManager/createconn.py:235
 msgid "A hostname is required for remote connections."
 msgstr "Для встановлення віддалених з'єднань слід вказати назву вузла."
 
-#: virtManager/createconn.py:254
+#: virtManager/createconn.py:248
 msgid "Would you still like to remember this connection?"
 msgstr "Ви все ще хочете запам'ятати це з'єднання?"
 
@@ -3383,33 +3389,41 @@ msgstr "Виберіть каталог джерела"
 msgid "Choose target directory"
 msgstr "Виберіть каталог призначення"
 
-#: virtManager/createvm.py:66 virtManager/easymode.py:1282
+#: virtManager/createvm.py:66 virtManager/easymode.py:1303
 #, python-format
 msgid "%.1f GiB"
 msgstr "%.1f ГіБ"
 
-#: virtManager/createvm.py:70 virtManager/easymode.py:1280
-#: virtManager/easymode.py:1868
+#: virtManager/createvm.py:70 virtManager/easymode.py:1301
+#: virtManager/easymode.py:1889
 #, python-format
 msgid "%d MiB"
 msgstr "%d МіБ"
 
-#: virtManager/createvm.py:186 virtManager/easymode.py:217
+#: virtManager/createvm.py:185 virtManager/createvm.py:697
+#: virtManager/easymode.py:217 virtManager/easymode.py:221
+#: virtManager/easymode.py:461 virtManager/easymode.py:739
+#: virtManager/easymode.py:765 virtManager/easymode.py:936
+#: virtManager/manager.py:493
+msgid "No active connection to install on."
+msgstr "Немає активних з'єднань для встановлення."
+
+#: virtManager/createvm.py:193 virtManager/easymode.py:238
 #, python-format
 msgid "Error launching create dialog: %s"
 msgstr "Помилка під час спроби відкриття діалогового вікна створення: %s"
 
-#: virtManager/createvm.py:322
+#: virtManager/createvm.py:329
 #, python-format
 msgid "Error: %s"
 msgstr "Помилка: %s"
 
-#: virtManager/createvm.py:327 virtManager/createvm.py:331
+#: virtManager/createvm.py:334 virtManager/createvm.py:338
 #, python-format
 msgid "<span size='small'>Warning: %s</span>"
 msgstr "<span size='small'>Попередження: %s</span>"
 
-#: virtManager/createvm.py:503
+#: virtManager/createvm.py:510
 #, python-format
 msgid ""
 "Failed to setup UEFI: %s\n"
@@ -3418,31 +3432,31 @@ msgstr ""
 "Не вдалося налаштувати UEFI: %s\n"
 "Перелік параметрів встановлення обмежено."
 
-#: virtManager/createvm.py:525
+#: virtManager/createvm.py:532
 msgid "Libvirt version does not support remote URL installs."
 msgstr ""
 "У поточній версії libvirt не передбачено підтримки встановлення з віддалених "
 "адрес."
 
-#: virtManager/createvm.py:531
+#: virtManager/createvm.py:538
 msgid "CDROM/ISO installs not available for paravirt guests."
 msgstr ""
 "Варіант встановлення з CDROM/ISO недоступний для гостьової паравіртуалізації."
 
-#: virtManager/createvm.py:534
+#: virtManager/createvm.py:541
 #, python-format
 msgid "Architecture '%s' is not installable"
 msgstr "Архітектура «%s» є непридатною до встановлення"
 
-#: virtManager/createvm.py:546
+#: virtManager/createvm.py:553
 msgid "No install methods available for this connection."
 msgstr "Немає доступних способів встановлення для цього з'єднання."
 
-#: virtManager/createvm.py:574
+#: virtManager/createvm.py:581
 msgid "No hypervisor options were found for this connection."
 msgstr "Для цього з'єднання не було знайдено жодного параметра гіпервізора."
 
-#: virtManager/createvm.py:579
+#: virtManager/createvm.py:586
 msgid ""
 "This usually means that QEMU or KVM is not installed on your machine, or the "
 "KVM kernel modules are not loaded."
@@ -3450,7 +3464,7 @@ msgstr ""
 "Це зазвичай означає, що QEMU або KVM не встановлено у вашій системі або що "
 "модулі ядра KVM не завантажено."
 
-#: virtManager/createvm.py:604
+#: virtManager/createvm.py:611
 msgid ""
 "KVM is not available. This may mean the KVM package is not installed, or the "
 "KVM kernel modules are not loaded. Your virtual machines may perform poorly."
@@ -3459,12 +3473,12 @@ msgstr ""
 "модулі ядра KVM не завантажено. Швидкодія ваших віртуальних машин може бути "
 "доволі низькою."
 
-#: virtManager/createvm.py:647
+#: virtManager/createvm.py:654
 #, python-format
 msgid "Up to %(maxmem)s available on the host"
 msgstr "На основній системі доступно до %(maxmem)s"
 
-#: virtManager/createvm.py:655
+#: virtManager/createvm.py:662
 #, python-format
 msgid "Up to %(numcpus)d available"
 msgid_plural "Up to %(numcpus)d available"
@@ -3472,96 +3486,90 @@ msgstr[0] "Максимальна к-ть — %(numcpus)d"
 msgstr[1] "Максимальна к-ть — %(numcpus)d"
 msgstr[2] "Максимальна к-ть — %(numcpus)d"
 
-#: virtManager/createvm.py:690 virtManager/easymode.py:440
-#: virtManager/easymode.py:718 virtManager/easymode.py:744
-#: virtManager/easymode.py:915
-msgid "No active connection to install on."
-msgstr "Немає активних з'єднань для встановлення."
-
-#: virtManager/createvm.py:942 virtManager/details/details.py:1747
+#: virtManager/createvm.py:949 virtManager/details/details.py:1747
 #: virtManager/device/gfxdetails.py:99
 msgid "None"
 msgstr "Немає"
 
-#: virtManager/createvm.py:956
+#: virtManager/createvm.py:963
 msgid "Local CDROM/ISO"
 msgstr "Локальний CDROM/ISO"
 
-#: virtManager/createvm.py:958
+#: virtManager/createvm.py:965
 msgid "URL Install Tree"
 msgstr "Ієрархія встановлення URL"
 
-#: virtManager/createvm.py:960
+#: virtManager/createvm.py:967
 msgid "Import existing OS image"
 msgstr "Імпорт вже створеного образу ОС"
 
-#: virtManager/createvm.py:962
+#: virtManager/createvm.py:969
 msgid "Manual install"
 msgstr "Встановлення вручну"
 
-#: virtManager/createvm.py:964
+#: virtManager/createvm.py:971
 msgid "Application container"
 msgstr "Контейнер програми"
 
-#: virtManager/createvm.py:966
+#: virtManager/createvm.py:973
 msgid "Operating system container"
 msgstr "Контейнер операційної системи"
 
-#: virtManager/createvm.py:968
+#: virtManager/createvm.py:975
 msgid "Virtuozzo container"
 msgstr "Контейнер Virtuozzo"
 
-#: virtManager/createvm.py:1107
+#: virtManager/createvm.py:1114
 msgid "Removing disk images"
 msgstr "Вилучаємо образи дисків"
 
-#: virtManager/createvm.py:1108
+#: virtManager/createvm.py:1115
 msgid "Removing disk images we created for this virtual machine."
 msgstr ""
 "Вилучаємо образи дисків, які було створено для цієї віртуальної машини."
 
-#: virtManager/createvm.py:1306
+#: virtManager/createvm.py:1313
 #, python-format
 msgid "Step %(current_page)d of %(max_page)d"
 msgstr "Крок %(current_page)d з %(max_page)d"
 
-#: virtManager/createvm.py:1316
+#: virtManager/createvm.py:1323
 msgid "Waiting for install media / source"
 msgstr "Очікуємо на носій або джерело пакунків для встановлення"
 
-#: virtManager/createvm.py:1386
+#: virtManager/createvm.py:1393
 #, python-format
 msgid "Error populating summary page: %s"
 msgstr "Помилка під час заповнення сторінки резюме: %s"
 
-#: virtManager/createvm.py:1428
+#: virtManager/createvm.py:1435
 #, python-format
 msgid "Uncaught error validating install parameters: %s"
 msgstr "Під час перевірки параметрів встановлення сталася невідома помилка: %s"
 
-#: virtManager/createvm.py:1438
+#: virtManager/createvm.py:1445
 msgid "Source URL is required"
 msgstr "Слід вказати адресу джерела"
 
-#: virtManager/createvm.py:1443
+#: virtManager/createvm.py:1450
 msgid "Please specify password for accessing source registry"
 msgstr "Будь ласка, вкажіть пароль для доступу до реєстру джерела"
 
-#: virtManager/createvm.py:1451
+#: virtManager/createvm.py:1458
 #, python-format
 msgid "Destination path is not directory: %s"
 msgstr "Шлях призначення не є каталогом: %s"
 
-#: virtManager/createvm.py:1454
+#: virtManager/createvm.py:1461
 #, python-format
 msgid "No write permissions for directory path: %s"
 msgstr "Немає дозволів на запис до шляху до каталогу: %s"
 
-#: virtManager/createvm.py:1461
+#: virtManager/createvm.py:1468
 msgid "OS root directory is not empty"
 msgstr "Коренева тека операційної системи не є порожньою"
 
-#: virtManager/createvm.py:1463
+#: virtManager/createvm.py:1470
 msgid ""
 "Creating root file system in a non-empty directory might fail due to file "
 "conflicts.\n"
@@ -3571,77 +3579,77 @@ msgstr ""
 "непорожньому каталозі може призвести до помилок.\n"
 "Хочете створити її попри це?"
 
-#: virtManager/createvm.py:1484
+#: virtManager/createvm.py:1491
 msgid "An install media selection is required."
 msgstr "Слід вибрати носій для встановлення."
 
-#: virtManager/createvm.py:1492
+#: virtManager/createvm.py:1499
 msgid "An install tree is required."
 msgstr "Слід вказати ієрархію встановлення."
 
-#: virtManager/createvm.py:1500
+#: virtManager/createvm.py:1507
 msgid "A storage path to import is required."
 msgstr "Слід вказати шлях до сховища для імпортування."
 
-#: virtManager/createvm.py:1504
+#: virtManager/createvm.py:1511
 msgid "The import path must point to an existing storage."
 msgstr "Шлях імпортування має вказувати на наявне сховище даних."
 
-#: virtManager/createvm.py:1510
+#: virtManager/createvm.py:1517
 msgid "An application path is required."
 msgstr "Слід вказати шлях до програми."
 
-#: virtManager/createvm.py:1515
+#: virtManager/createvm.py:1522
 msgid "An OS directory path is required."
 msgstr "Слід вказати шлях до каталогу з ОС."
 
-#: virtManager/createvm.py:1528
+#: virtManager/createvm.py:1535
 msgid "A template name is required."
 msgstr "Слід вказати назву шаблона."
 
-#: virtManager/createvm.py:1531
+#: virtManager/createvm.py:1538
 msgid "You must select an OS."
 msgstr "Вам слід вибрати операційну систему."
 
-#: virtManager/createvm.py:1561
+#: virtManager/createvm.py:1568
 msgid "Error setting installer parameters."
 msgstr "Помилка під час спроби визначення параметрів програми встановлення."
 
-#: virtManager/createvm.py:1569
+#: virtManager/createvm.py:1576
 msgid "Error setting default name."
 msgstr "Помилка під час спроби встановити типову назву."
 
-#: virtManager/createvm.py:1664
+#: virtManager/createvm.py:1671
 msgid "Storage parameter error."
 msgstr "Помилка у параметрах сховища."
 
-#: virtManager/createvm.py:1685
+#: virtManager/createvm.py:1692
 msgid "Invalid guest name"
 msgstr "Некоректна назва гостьової системи"
 
-#: virtManager/createvm.py:1771
+#: virtManager/createvm.py:1778
 msgid "Detecting..."
 msgstr "Виявляємо…"
 
-#: virtManager/createvm.py:1833
+#: virtManager/createvm.py:1840
 msgid "None detected"
 msgstr "Не виявлено жодного"
 
-#: virtManager/createvm.py:1869
+#: virtManager/createvm.py:1876
 #, python-format
 msgid "Error starting installation: %s"
 msgstr "Помилка під час спроби розпочати встановлення: %s"
 
-#: virtManager/createvm.py:1925 virtManager/easymode.py:1843
+#: virtManager/createvm.py:1932 virtManager/easymode.py:1864
 #, python-format
 msgid "Unable to complete install: '%s'"
 msgstr "Не вдалося завершити встановлення: «%s»"
 
-#: virtManager/createvm.py:1966 virtManager/easymode.py:1557
+#: virtManager/createvm.py:1973 virtManager/easymode.py:1578
 msgid "Creating Virtual Machine"
 msgstr "Створення віртуальної машини"
 
-#: virtManager/createvm.py:1968
+#: virtManager/createvm.py:1975
 msgid ""
 "The virtual machine is now being created. Allocation of disk storage and "
 "retrieval of the installation images may take a few minutes to complete."
@@ -3649,21 +3657,21 @@ msgstr ""
 "Зараз створюється віртуальна машина. Розміщення дискового сховища і "
 "отримання образів для встановлення може виконуватися декілька хвилин."
 
-#: virtManager/createvm.py:2011 virtManager/easymode.py:1788
+#: virtManager/createvm.py:2018 virtManager/easymode.py:1809
 msgid "Virtual machine creation was cancelled."
 msgstr ""
 
-#: virtManager/createvm.py:2032
+#: virtManager/createvm.py:2039
 #, python-format
 msgid "VM '%s' didn't show up after expected time."
 msgstr "ВМ «%s» не дала про себе знати у очікуваний проміжок часу."
 
-#: virtManager/createvm.py:2084 virtManager/easymode.py:1834
+#: virtManager/createvm.py:2091 virtManager/easymode.py:1855
 #, python-format
 msgid "Error continuing install: %s"
 msgstr "Помилка під час спроби продовження встановлення: %s"
 
-#: virtManager/createvm.py:2100
+#: virtManager/createvm.py:2107
 msgid "Bootstrapping container"
 msgstr "Перебудовуємо контейнер"
 
@@ -3844,7 +3852,7 @@ msgstr ""
 msgid "Leave Fullscreen"
 msgstr "Вийти з повноекранного режиму"
 
-#: virtManager/details/console.py:174 virtManager/vmwindow.py:782
+#: virtManager/details/console.py:174 virtManager/vmwindow.py:783
 msgid "Leave fullscreen"
 msgstr "Вийти з повноекранного режиму"
 
@@ -3931,7 +3939,7 @@ msgstr "Засіб перегляду перебуває у стані від'є
 msgid "Viewer window closed."
 msgstr "Вікно засобу перегляду закрито."
 
-#: virtManager/details/console.py:1400
+#: virtManager/details/console.py:1408
 #, python-format
 msgid "Mouse captured. Press %s to release."
 msgstr ""
@@ -4277,7 +4285,7 @@ msgstr "Інформація щодо ОС"
 msgid "Performance"
 msgstr "Швидкодія"
 
-#: virtManager/details/details.py:2418 virtManager/easymode.py:1281
+#: virtManager/details/details.py:2418 virtManager/easymode.py:1302
 msgid "CPUs"
 msgstr "Процесори"
 
@@ -4701,348 +4709,346 @@ msgstr "Емульовано"
 msgid "CID"
 msgstr "CID"
 
-#: virtManager/easymode.py:458
+#: virtManager/easymode.py:479
 #, python-format
 msgid "Host has %s"
 msgstr ""
 
-#: virtManager/easymode.py:462
+#: virtManager/easymode.py:483
 #, python-format
 msgid "This computer has %(cores)d cores and %(threads)d threads."
 msgstr ""
 
-#: virtManager/easymode.py:499
+#: virtManager/easymode.py:520
 #, python-format
 msgid ""
 "Using more than %(cores)d processors can slow down this computer and the VM. "
 "Prefer at most %(cores)d."
 msgstr ""
 
-#: virtManager/easymode.py:508
+#: virtManager/easymode.py:529
 #, python-format
 msgid "Prefer at most %(cores)d processors, one for each core."
 msgstr ""
 
-#: virtManager/easymode.py:636
+#: virtManager/easymode.py:657
 msgid "Free space could not be checked yet."
 msgstr ""
 
-#: virtManager/easymode.py:638
+#: virtManager/easymode.py:659
 #, python-format
 msgid "%.1f GiB free on this disk"
 msgstr ""
 
-#: virtManager/easymode.py:669
+#: virtManager/easymode.py:690
 #, python-format
 msgid "Disk file: %s"
 msgstr ""
 
-#: virtManager/easymode.py:680
+#: virtManager/easymode.py:701
 msgid "Free space for the games folder could not be checked yet."
 msgstr ""
 
-#: virtManager/easymode.py:684
+#: virtManager/easymode.py:705
 #, python-format
 msgid "%.1f GiB free for downloaded games"
 msgstr ""
 
-#: virtManager/easymode.py:694
+#: virtManager/easymode.py:715
 msgid "Windows Easy Mode uses Virtio 2D."
 msgstr ""
 
-#: virtManager/easymode.py:706
+#: virtManager/easymode.py:727
 msgid "This computer cannot run VirGL, so Virtio 2D will be used."
 msgstr ""
 
-#: virtManager/easymode.py:711
+#: virtManager/easymode.py:732
 msgid "VirGL is available. Venus needs extra setup on this computer."
 msgstr ""
 
-#: virtManager/easymode.py:714
+#: virtManager/easymode.py:735
 msgid "VirGL is available."
 msgstr ""
 
-#: virtManager/easymode.py:726
+#: virtManager/easymode.py:747
 msgid ""
 "This computer is set up for a simple remote display, so VirGL is not "
 "available."
 msgstr ""
 
-#: virtManager/easymode.py:731
+#: virtManager/easymode.py:752
 msgid "No graphics device was found for VirGL."
 msgstr ""
 
-#: virtManager/easymode.py:748
+#: virtManager/easymode.py:769
 msgid "This computer is missing the helper needed to share a games folder."
 msgstr ""
 
-#: virtManager/easymode.py:756
+#: virtManager/easymode.py:777
 msgid "This computer cannot share a folder with the virtual machine."
 msgstr ""
 
-#: virtManager/easymode.py:774
+#: virtManager/easymode.py:795
 msgid "This computer cannot share a games folder with the VM."
 msgstr ""
 
-#: virtManager/easymode.py:806
+#: virtManager/easymode.py:827
 msgid "System"
 msgstr ""
 
-#: virtManager/easymode.py:808
+#: virtManager/easymode.py:829
 msgid "Setup"
 msgstr ""
 
-#: virtManager/easymode.py:809
+#: virtManager/easymode.py:830
 msgid "Review"
 msgstr ""
 
-#: virtManager/easymode.py:834
+#: virtManager/easymode.py:855
 #, python-format
 msgid "Step %(current)d of %(total)d: %(name)s"
 msgstr ""
 
-#: virtManager/easymode.py:917
+#: virtManager/easymode.py:938
 msgid "Easy Mode currently works with a local connection."
 msgstr ""
 
-#: virtManager/easymode.py:922
+#: virtManager/easymode.py:943
 msgid "Choose an ISO file, or install the OS later."
 msgstr ""
 
-#: virtManager/easymode.py:924
+#: virtManager/easymode.py:945
 msgid "The ISO file could not be found."
 msgstr ""
 
-#: virtManager/easymode.py:928
+#: virtManager/easymode.py:949
 #, fuzzy
-#| msgid "C_hoose the operating system you are installing:"
 msgid "Choose the operating system you are installing."
 msgstr "В_иберіть операційну систему, яку ви встановлюєте:"
 
-#: virtManager/easymode.py:933
+#: virtManager/easymode.py:954
 msgid ""
 "Easy Mode supports Linux, Windows 10, and Windows 11. Continue in Advanced "
 "Mode to install this operating system."
 msgstr ""
 
-#: virtManager/easymode.py:951
+#: virtManager/easymode.py:972
 msgid "That path is not a folder."
 msgstr ""
 
-#: virtManager/easymode.py:963
+#: virtManager/easymode.py:984
 msgid "Choose a folder for the virtual machine files."
 msgstr ""
 
-#: virtManager/easymode.py:964
+#: virtManager/easymode.py:985
 msgid "The VM folder could not be created. Choose a different folder."
 msgstr ""
 
-#: virtManager/easymode.py:972
+#: virtManager/easymode.py:993
 msgid "The VM folder could not be prepared. Choose a different folder."
 msgstr ""
 
-#: virtManager/easymode.py:979
+#: virtManager/easymode.py:1000
 msgid "Choose a folder for downloaded games."
 msgstr ""
 
-#: virtManager/easymode.py:980
+#: virtManager/easymode.py:1001
 msgid "The games folder could not be created. Choose a different folder."
 msgstr ""
 
-#: virtManager/easymode.py:994 virtManager/easymode.py:1199
+#: virtManager/easymode.py:1015 virtManager/easymode.py:1220
 msgid "Venus is not ready on this computer. VirGL will be used instead."
 msgstr ""
 
-#: virtManager/easymode.py:1001
+#: virtManager/easymode.py:1022
 msgid "Open Advanced Mode now?"
 msgstr ""
 
-#: virtManager/easymode.py:1032
+#: virtManager/easymode.py:1053
 msgid "Choose an ISO file"
 msgstr ""
 
-#: virtManager/easymode.py:1040
+#: virtManager/easymode.py:1061
 msgid "Choose a folder for VM files"
 msgstr ""
 
-#: virtManager/easymode.py:1050
+#: virtManager/easymode.py:1071
 msgid "Choose a folder for downloaded games"
 msgstr ""
 
-#: virtManager/easymode.py:1071
+#: virtManager/easymode.py:1092
 msgid "Choose the operating system you will install later."
 msgstr ""
 
-#: virtManager/easymode.py:1079
+#: virtManager/easymode.py:1100
 msgid "Detecting the operating system..."
 msgstr ""
 
-#: virtManager/easymode.py:1108
+#: virtManager/easymode.py:1129
 #, python-format
 msgid "%(os)s (detected from ISO)"
 msgstr ""
 
-#: virtManager/easymode.py:1113
+#: virtManager/easymode.py:1134
 msgid "The operating system could not be detected. Choose it below."
 msgstr ""
 
-#: virtManager/easymode.py:1159
+#: virtManager/easymode.py:1180
 msgid "Downloaded games will be stored on the VM disk."
 msgstr ""
 
-#: virtManager/easymode.py:1208
+#: virtManager/easymode.py:1229
 msgid ""
 "Venus can make some games run better, but this computer is not ready for it "
 "yet. VirGL can still be used."
 msgstr ""
 
-#: virtManager/easymode.py:1241
+#: virtManager/easymode.py:1262
 msgid "Follows the window"
 msgstr ""
 
-#: virtManager/easymode.py:1243
+#: virtManager/easymode.py:1264
 msgid "Scaled to fit"
 msgstr ""
 
-#: virtManager/easymode.py:1255
+#: virtManager/easymode.py:1276
 msgid "VirGL (OpenGL)"
 msgstr ""
 
-#: virtManager/easymode.py:1256
+#: virtManager/easymode.py:1277
 msgid "Venus (OpenGL and Vulkan)"
 msgstr ""
 
-#: virtManager/easymode.py:1262
+#: virtManager/easymode.py:1283
 msgid "Screen follows the window"
 msgstr ""
 
-#: virtManager/easymode.py:1264
+#: virtManager/easymode.py:1285
 msgid "Screen is scaled to fit"
 msgstr ""
 
-#: virtManager/easymode.py:1265
+#: virtManager/easymode.py:1286
 msgid "Install later"
 msgstr ""
 
-#: virtManager/easymode.py:1269
+#: virtManager/easymode.py:1290
 #, fuzzy
-#| msgid "OS:"
 msgid "OS"
 msgstr "ОС:"
 
-#: virtManager/easymode.py:1277
+#: virtManager/easymode.py:1298
 msgid "Use"
 msgstr ""
 
-#: virtManager/easymode.py:1282
+#: virtManager/easymode.py:1303
 msgid "Disk"
 msgstr "Диск"
 
-#: virtManager/easymode.py:1283
+#: virtManager/easymode.py:1304
 msgid "Disk file"
 msgstr ""
 
-#: virtManager/easymode.py:1288
+#: virtManager/easymode.py:1309
 msgid "Later"
 msgstr ""
 
-#: virtManager/easymode.py:1294
+#: virtManager/easymode.py:1315
 #, python-format
 msgid "Automatic, %(edition)s"
 msgstr ""
 
-#: virtManager/easymode.py:1299
+#: virtManager/easymode.py:1320
 msgid "Create during setup"
 msgstr ""
 
-#: virtManager/easymode.py:1301
+#: virtManager/easymode.py:1322
 #, python-format
 msgid "Local user %s"
 msgstr ""
 
-#: virtManager/easymode.py:1304
+#: virtManager/easymode.py:1325
 msgid "Windows account"
 msgstr ""
 
-#: virtManager/easymode.py:1306
+#: virtManager/easymode.py:1327
 msgid "Click through Setup"
 msgstr ""
 
-#: virtManager/easymode.py:1307
+#: virtManager/easymode.py:1328
 msgid "Windows drivers"
 msgstr ""
 
-#: virtManager/easymode.py:1307
+#: virtManager/easymode.py:1328
 msgid "virtio-win guest tools after first sign-in"
 msgstr ""
 
-#: virtManager/easymode.py:1312
+#: virtManager/easymode.py:1333
 msgid "Games folder on this computer"
 msgstr ""
 
-#: virtManager/easymode.py:1349
+#: virtManager/easymode.py:1370
 msgid "The Easy Mode help file could not be opened."
 msgstr ""
 
-#: virtManager/easymode.py:1429
+#: virtManager/easymode.py:1450
 msgid ""
 "Enter a Windows product key, or use a generic install key. A generic key "
 "does not activate Windows."
 msgstr ""
 
-#: virtManager/easymode.py:1437
+#: virtManager/easymode.py:1458
 msgid "Enter a Windows username, or create the account during setup."
 msgstr ""
 
-#: virtManager/easymode.py:1501 virtManager/easymode.py:1520
+#: virtManager/easymode.py:1522 virtManager/easymode.py:1541
 msgid "The virtual machine could not be prepared."
 msgstr ""
 
-#: virtManager/easymode.py:1559
+#: virtManager/easymode.py:1580
 msgid ""
 "The virtual machine is now being created. Creating the disk may take a few "
 "minutes."
 msgstr ""
 
-#: virtManager/easymode.py:1635
+#: virtManager/easymode.py:1656
 msgid "The disk file already exists. Choose a different VM name."
 msgstr ""
 
-#: virtManager/easymode.py:1867
+#: virtManager/easymode.py:1888
 #, python-format
 msgid "%.0f GiB"
 msgstr ""
 
-#: virtManager/engine.py:120
+#: virtManager/engine.py:121
 msgid "Checking for virtualization packages..."
 msgstr "Шукаємо пакунки для віртуалізації…"
 
-#: virtManager/error.py:146
+#: virtManager/error.py:147
 msgid "Input Error"
 msgstr "Помилка введення даних"
 
-#: virtManager/error.py:147
+#: virtManager/error.py:148
 #, python-format
 msgid "Validation Error: %s"
 msgstr "Помилка під час перевірки чинності: %s"
 
-#: virtManager/error.py:187
+#: virtManager/error.py:188
 msgid "There are unapplied changes. Would you like to apply them now?"
 msgstr "Деякі зміни не були застосовані, бажаєте застосувати їх зараз?"
 
-#: virtManager/error.py:188
+#: virtManager/error.py:189
 msgid "Don't warn me again."
 msgstr "Більше не попереджати."
 
-#: virtManager/error.py:213 virtManager/error.py:270
+#: virtManager/error.py:214 virtManager/error.py:271
 msgid "Don't ask me again"
 msgstr "Більше не питати"
 
-#: virtManager/error.py:282
+#: virtManager/error.py:283
 msgid "The following paths will be deleted:"
 msgstr ""
 
-#: virtManager/error.py:404
+#: virtManager/error.py:405
 msgid "_Copy details"
 msgstr ""
 
@@ -5229,18 +5235,34 @@ msgstr "Помилка під час спроби вилучення тому «
 msgid "Error changing pool settings: %s"
 msgstr "Помилка під час спроби змінити параметри резервного сховища: %s"
 
-#: virtManager/lib/connectauth.py:54
+#: virtManager/lib/connectauth.py:28
+#, python-format
+msgid ""
+"This Flatpak needs libvirt and QEMU installed on the host, and permission to "
+"reach the system libvirt socket. Those packages or permissions are missing, "
+"unavailable, or not working.\n"
+"\n"
+"Setup steps are in the Flatpak guide:\n"
+"%s"
+msgstr ""
+
+#: virtManager/lib/connectauth.py:48 virtManager/lib/connectauth.py:264
+msgid ""
+"A virtualization connection can be manually added via Host->Add Connection"
+msgstr ""
+
+#: virtManager/lib/connectauth.py:82
 msgid "Authentication required"
 msgstr "Слід пройти розпізнавання"
 
-#: virtManager/lib/connectauth.py:159
+#: virtManager/lib/connectauth.py:187
 msgid ""
 "The remote host requires a version of netcat/nc which supports the -U option."
 msgstr ""
 "Для роботи з віддаленим вузлом потрібна версія netcat/nc з підтримкою "
 "параметра -U."
 
-#: virtManager/lib/connectauth.py:165
+#: virtManager/lib/connectauth.py:193
 msgid ""
 "Configure SSH key access for the remote host, or install an SSH askpass "
 "package locally."
@@ -5248,13 +5270,13 @@ msgstr ""
 "Налаштуйте доступ до віддаленого вузла за допомогою ключа SSH або встановіть "
 "пакунок askpass SSH локально."
 
-#: virtManager/lib/connectauth.py:170
+#: virtManager/lib/connectauth.py:198
 msgid ""
 "Verify that an appropriate libvirt daemon is running on the remote host."
 msgstr ""
 "Перевірте, чи запущено на віддаленому вузлі відповідну фонову службу libvirt."
 
-#: virtManager/lib/connectauth.py:174
+#: virtManager/lib/connectauth.py:202
 msgid ""
 "Verify that:\n"
 " - A Xen host kernel was booted\n"
@@ -5264,7 +5286,7 @@ msgstr ""
 " - завантажено на вузлі ядро з підтримкою Xen;\n"
 " - запущено службу Xen."
 
-#: virtManager/lib/connectauth.py:182
+#: virtManager/lib/connectauth.py:213
 msgid ""
 "Could not detect a local session: if you are running virt-manager over ssh "
 "-X or VNC, you may not be able to connect to libvirt as a regular user. Try "
@@ -5275,22 +5297,21 @@ msgstr ""
 "libvirt від імені звичайного користувача. Спробуйте віддати команди від "
 "імені адміністратора (root)."
 
-#: virtManager/lib/connectauth.py:189
+#: virtManager/lib/connectauth.py:220
 msgid "Verify that an appropriate libvirt daemon is running."
 msgstr "Перевірте, чи запущено відповідну фонову службу libvirt."
 
-#: virtManager/lib/connectauth.py:192
+#: virtManager/lib/connectauth.py:223
 #, python-format
 msgid "Unable to connect to libvirt %s."
 msgstr "Не вдалося з'єднатися з libvirt %s."
 
-#: virtManager/lib/connectauth.py:204
+#: virtManager/lib/connectauth.py:235
 #, fuzzy
-#| msgid "Virtual Machine Manager Connection Failure"
 msgid "L3337 virt-manager Connection Failure"
 msgstr "Помилка з'єднання з інструментом керування віртуальними машинами"
 
-#: virtManager/lib/connectauth.py:219
+#: virtManager/lib/connectauth.py:256
 msgid ""
 "Could not detect a default hypervisor. Make sure the appropriate QEMU/KVM "
 "virtualization and libvirt packages are installed to manage virtualization "
@@ -5299,11 +5320,6 @@ msgstr ""
 "Не вдалося визначити типовий гіпервізор. Переконайтеся, що встановлено "
 "належні пакунки віртуалізації QEMU/KVM та libvirt для керування "
 "віртуалізацією на цій системі."
-
-#: virtManager/lib/connectauth.py:227
-msgid ""
-"A virtualization connection can be manually added via Host->Add Connection"
-msgstr ""
 
 #: virtManager/lib/inspection.py:77
 #, python-format
@@ -5421,48 +5437,48 @@ msgstr "Помилка"
 msgid "Panicked"
 msgstr "Паніка"
 
-#: virtManager/manager.py:84
+#: virtManager/manager.py:86
 #, python-format
 msgid "Error launching manager: %s"
 msgstr "Помилка під час спроби запуску засобу керування: %s"
 
-#: virtManager/manager.py:312
+#: virtManager/manager.py:324
 msgid "_New"
 msgstr "С_творити"
 
-#: virtManager/manager.py:313
+#: virtManager/manager.py:325
 msgid "_Connect"
 msgstr "З'_єднати"
 
-#: virtManager/manager.py:314
+#: virtManager/manager.py:326
 msgid "Dis_connect"
 msgstr "Р_оз'єднати"
 
-#: virtManager/manager.py:316
+#: virtManager/manager.py:328
 msgid "De_lete"
 msgstr "В_илучити"
 
-#: virtManager/manager.py:400
+#: virtManager/manager.py:412
 msgid "CPU usage"
 msgstr "Використання процесора"
 
-#: virtManager/manager.py:403
+#: virtManager/manager.py:415
 msgid "Host CPU usage"
 msgstr "Використання процесора основною системою"
 
-#: virtManager/manager.py:406
+#: virtManager/manager.py:418
 msgid "Memory usage"
 msgstr "Використання пам'яті"
 
-#: virtManager/manager.py:408
+#: virtManager/manager.py:420
 msgid "Disk I/O"
 msgstr "Дисковий ввід/вивід"
 
-#: virtManager/manager.py:409
+#: virtManager/manager.py:421
 msgid "Network I/O"
 msgstr "Мережний ввід/вивід"
 
-#: virtManager/manager.py:525
+#: virtManager/manager.py:542
 #, python-format
 msgid ""
 "This will remove the connection:\n"
@@ -5477,36 +5493,35 @@ msgstr ""
 "\n"
 "Ви справді цього бажаєте?"
 
-#: virtManager/manager.py:591
+#: virtManager/manager.py:608
 #, python-format
 msgid "%(uri)s (Double click to connect)"
 msgstr "%(uri)s (двічі клацніть для встановлення з'єднання)"
 
-#: virtManager/manager.py:598
+#: virtManager/manager.py:615
 #, python-format
 msgid "%(connection)s - Not Connected"
 msgstr "%(connection)s — не з'єднано"
 
-#: virtManager/manager.py:600
+#: virtManager/manager.py:617
 #, python-format
 msgid "%(connection)s - Connecting..."
 msgstr "%(connection)s — встановлення з'єднання…"
 
-#: virtManager/manager.py:772
+#: virtManager/manager.py:789
 msgid "Restore"
 msgstr ""
 
-#: virtManager/manager.py:773 virtManager/vmwindow.py:1641
+#: virtManager/manager.py:790 virtManager/vmwindow.py:1642
 msgid "Restore the virtual machine"
 msgstr ""
 
-#: virtManager/manager.py:805 virtManager/vmwindow.py:1648
+#: virtManager/manager.py:822 virtManager/vmwindow.py:1649
 #, fuzzy
-#| msgid "R_esume"
 msgid "_Resume"
 msgstr "П_оновити"
 
-#: virtManager/manager.py:806 virtManager/vmwindow.py:1650
+#: virtManager/manager.py:823 virtManager/vmwindow.py:1651
 msgid "Resume the virtual machine"
 msgstr "Відновити віртуальну машину"
 
@@ -5811,13 +5826,11 @@ msgstr ""
 
 #: virtManager/virtmanager.py:43
 #, fuzzy
-#| msgid "Error starting Virtual Machine Manager"
 msgid "Error starting L3337 virt-manager"
 msgstr "Помилка під час спроби запуску керування віртуальними машинами"
 
 #: virtManager/virtmanager.py:44
 #, fuzzy, python-format
-#| msgid "Error starting Virtual Machine Manager: %(error)s"
 msgid "Error starting L3337 virt-manager: %(error)s"
 msgstr ""
 "Помилка під час спроби запуску керування віртуальними машинами: %(error)s"
@@ -5839,9 +5852,8 @@ msgid "Sa_ve"
 msgstr "З_берегти"
 
 #: virtManager/vmmenu.py:89 virtManager/vmmenu.py:109
-#: virtManager/vmwindow.py:1638
+#: virtManager/vmwindow.py:1639
 #, fuzzy
-#| msgid "Start:"
 msgid "S_tart"
 msgstr "Початок:"
 
@@ -5849,7 +5861,7 @@ msgstr "Початок:"
 msgid "R_esume"
 msgstr "П_оновити"
 
-#: virtManager/vmmenu.py:109 virtManager/vmwindow.py:1638
+#: virtManager/vmmenu.py:109 virtManager/vmwindow.py:1639
 msgid "_Restore"
 msgstr "Від_новити"
 
@@ -6011,91 +6023,90 @@ msgstr "Помилка під час скидання домену"
 msgid "Error launching details: %s"
 msgstr "Помилка під час спроби відкриття вікна подробиць: %s"
 
-#: virtManager/vmwindow.py:347
+#: virtManager/vmwindow.py:348
 msgid "This will abort the installation. Are you sure?"
 msgstr "Це призведе до переривання встановлення. Ви справді цього хочете?"
 
-#: virtManager/vmwindow.py:558
+#: virtManager/vmwindow.py:559
 msgid "Mouse captured. Press left-CTRL+left-ALT to release."
 msgstr ""
 
-#: virtManager/vmwindow.py:618
+#: virtManager/vmwindow.py:619
 #, fuzzy
-#| msgid "Send _Key"
 msgid "Send Key"
 msgstr "Надіслати _комбінацію клавіш"
 
-#: virtManager/vmwindow.py:620
+#: virtManager/vmwindow.py:621
 msgid "Capture Mouse"
 msgstr ""
 
-#: virtManager/vmwindow.py:1518
+#: virtManager/vmwindow.py:1519
 #, python-format
 msgid "%(vm-name)s on %(connection-name)s"
 msgstr "%(vm-name)s на %(connection-name)s"
 
-#: virtManager/vmwindow.py:1873
+#: virtManager/vmwindow.py:1874
 #, python-format
 msgid "Error taking screenshot: %s"
 msgstr "Помилка під час спроби створення знімка вікна: %s"
 
-#: virtManager/vmwindow.py:1881
+#: virtManager/vmwindow.py:1882
 msgid "Error initializing spice USB device widget"
 msgstr "Помилка під час спроби ініціалізувати віджет пристрою USB spice"
 
-#: virtManager/vmwindow.py:1886
+#: virtManager/vmwindow.py:1887
 msgid "Select USB devices for redirection"
 msgstr "Виберіть пристрої USB для переспрямування"
 
-#: virtManager/vmwindow.py:1921
+#: virtManager/vmwindow.py:1922
 msgid "Save Virtual Machine Screenshot"
 msgstr "Збереження знімка вікна віртуальної машини"
 
-#: virtManager/vmwindow.py:1922
+#: virtManager/vmwindow.py:1923
 msgid "PNG files"
 msgstr "файли PNG"
 
-#: virtManager/vmwindow.py:1924
+#: virtManager/vmwindow.py:1925
 msgid "_Save"
 msgstr "_Зберегти"
 
-#: virtManager/vmwindow.py:1951 virtManager/vmwindow.py:1953
+#: virtManager/vmwindow.py:1952 virtManager/vmwindow.py:1954
 msgid "Hard drive activity"
 msgstr ""
 
-#: virtManager/vmwindow.py:1952 virtManager/vmwindow.py:1954
+#: virtManager/vmwindow.py:1953 virtManager/vmwindow.py:1955
 msgid "Network activity"
 msgstr ""
 
-#: virtManager/vmwindow.py:1975
+#: virtManager/vmwindow.py:1976
 msgid "Disk: reading and writing"
 msgstr ""
 
-#: virtManager/vmwindow.py:1977
+#: virtManager/vmwindow.py:1978
 msgid "Disk: reading"
 msgstr ""
 
-#: virtManager/vmwindow.py:1979
+#: virtManager/vmwindow.py:1980
 msgid "Disk: writing"
 msgstr ""
 
-#: virtManager/vmwindow.py:1980
+#: virtManager/vmwindow.py:1981
 msgid "Disk: idle"
 msgstr ""
 
-#: virtManager/vmwindow.py:1984
+#: virtManager/vmwindow.py:1985
 msgid "Network: receiving and transmitting"
 msgstr ""
 
-#: virtManager/vmwindow.py:1986
+#: virtManager/vmwindow.py:1987
 msgid "Network: receiving"
 msgstr ""
 
-#: virtManager/vmwindow.py:1988
+#: virtManager/vmwindow.py:1989
 msgid "Network: transmitting"
 msgstr ""
 
-#: virtManager/vmwindow.py:1989
+#: virtManager/vmwindow.py:1990
 msgid "Network: idle"
 msgstr ""
 
@@ -8230,6 +8241,12 @@ msgid "%(objecttype)s name '%(name)s' can not contain '%(char)s' character."
 msgstr ""
 "У %(objecttype)s назва «%(name)s» не повинна містити символу «%(char)s»."
 
+#~ msgid "Virtual machine configuration screen"
+#~ msgstr "Вікно налаштовування віртуальної машини"
+
+#~ msgid "Graphical console connection for a virtual machine"
+#~ msgstr "Графічний засіб з'єднання з консоллю віртуальної машини"
+
 #~ msgid "Virtual Machine Manager"
 #~ msgstr "Інструмент керування віртуальними машинами"
 
@@ -8259,9 +8276,6 @@ msgstr ""
 
 #~ msgid "_Fullscreen"
 #~ msgstr "На весь _екран"
-
-#~ msgid "_Resize to VM"
-#~ msgstr "З_мінити розмір за ВМ"
 
 #~ msgid "_Autoconnect"
 #~ msgstr "_Автоз'єднання"
@@ -8632,9 +8646,6 @@ msgstr ""
 
 #~ msgid "Graphics listen type does not support spice GL."
 #~ msgstr "Тип очікування графіки не передбачає підтримки spice GL."
-
-#~ msgid "No virtual machines"
-#~ msgstr "Немає віртуальних машин"
 
 #~ msgid "<small>Selected CPU model does not support Hyper-Threading</small>"
 #~ msgstr ""
