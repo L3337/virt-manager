@@ -5,6 +5,8 @@ subdir('22x22')
 subdir('24x24')
 subdir('32x32')
 subdir('48x48')
+subdir('64x64')
+subdir('128x128')
 subdir('256x256')
 subdir('scalable')
 
