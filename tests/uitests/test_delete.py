@@ -43,8 +43,7 @@ def _create_testdriver_path(fn):
 
 
 def _open_storage_browser(app):
-    app.root.find("New", "push button").click()
-    newvm = app.find_window("New VM")
+    newvm = app.manager_open_newvm()
     newvm.find_fuzzy("Local install media", "radio").click()
     newvm.find_fuzzy("Forward", "button").click()
     newvm.find_fuzzy("install-iso-browse", "button").click()
@@ -93,7 +92,23 @@ def _get_all_rows(delete):
 ################################################
 
 
-def _testDeleteManyDevices(app, nondefault_path=None, delete_nondefault=False, skip_finish=False):
+def _toggle_row(delete, rows, path):
+    found = [r for r in rows if r.path == path]
+    assert len(found) == 1
+    chkcell = found[0].chkcell
+    expected = not chkcell.checked
+    slist = delete.find("storage-list")
+    slist.click()
+    chkcell.bring_on_screen()
+    chkcell.click()
+    chkcell.click()
+    chkcell.click()
+    lib.utils.check(lambda: chkcell.checked == expected)
+
+
+def _testDeleteManyDevices(
+    app, unmanaged_path=None, keep_unmanaged=False, delete_nondefault=False, skip_finish=False
+):
     delete = _open_delete(app, "test-many-devices")
 
     rows = _get_all_rows(delete)
@@ -102,32 +117,23 @@ def _testDeleteManyDevices(app, nondefault_path=None, delete_nondefault=False, s
     notdefault_rows = [r.path for r in rows if r.notdefault]
 
     defpath = "/pool-dir/overlay.img"
-    nondefault_path2 = "/pool-dir/sharevol.img"
+    nondefault_path = "/pool-dir/sharevol.img"
 
-    assert selected_rows == [defpath]
-    if nondefault_path:
-        assert nondefault_path in notdefault_rows
-    assert nondefault_path2 in notdefault_rows
+    paths = [defpath]
+    if unmanaged_path:
+        paths.insert(0, unmanaged_path)
+    assert selected_rows == paths
+    assert nondefault_path in notdefault_rows
     assert "/dev/fda" in undeletable_rows
 
-    if delete_nondefault:
-        # Click the selector for the nondefault path
-        found = [r for r in rows if r.path == nondefault_path]
-        assert len(found) == 1
-        slist = delete.find("storage-list")
-        slist.click()
-        chkcell = found[0].chkcell
-        chkcell.bring_on_screen()
-        chkcell.click()
-        chkcell.click()
-        chkcell.click()
-        lib.utils.check(lambda: chkcell.checked)
+    if keep_unmanaged:
+        _toggle_row(delete, rows, unmanaged_path)
+        paths.remove(unmanaged_path)
 
-    paths = []
-    if defpath:
-        paths.append(defpath)
     if delete_nondefault:
+        _toggle_row(delete, rows, nondefault_path)
         paths.append(nondefault_path)
+
     if skip_finish:
         return paths
     _finish(app, delete, paths)
@@ -137,25 +143,29 @@ def _testDeleteManyDevices(app, nondefault_path=None, delete_nondefault=False, s
     browser.find_fuzzy("pool-dir", "table cell").click()
     browser.find("vol-refresh", "push button").click()
     lib.utils.check(lambda: "overlay.img" not in browser.fmt_nodes())
-    browser.find("sharevol.img", "table cell")
+    if delete_nondefault:
+        lib.utils.check(lambda: "sharevol.img" not in browser.fmt_nodes())
+    else:
+        browser.find("sharevol.img", "table cell")
 
 
 @_create_testdriver_path
 def testDeleteManyDevices(app, tmppath):
     """
-    Hit a specific case of a path not selected by default
-    because the permissions are readonly
+    A path without write access is still selected by default.
+    Deselect it so it is kept.
     """
-    _testDeleteManyDevices(app, nondefault_path=tmppath)
+    _testDeleteManyDevices(app, unmanaged_path=tmppath, keep_unmanaged=True)
+    assert os.path.exists(tmppath)
 
 
 @_create_testdriver_path
 def testDeleteNondefaultOverride(app, tmppath):
     """
-    Path not selected by default, but we select it,
-    which will cause it to be manually unlinked
+    Select a path that is not selected by default, and let the
+    unmanaged path be manually unlinked
     """
-    _testDeleteManyDevices(app, nondefault_path=tmppath, delete_nondefault=True)
+    _testDeleteManyDevices(app, unmanaged_path=tmppath, delete_nondefault=True)
     assert not os.path.exists(tmppath)
 
 
@@ -165,9 +175,7 @@ def testDeleteFailure(app, tmppath):
     After launching the wizard we change permissions to make
     file deletion fail
     """
-    paths = _testDeleteManyDevices(
-        app, nondefault_path=tmppath, delete_nondefault=True, skip_finish=True
-    )
+    paths = _testDeleteManyDevices(app, unmanaged_path=tmppath, skip_finish=True)
     os.chmod(os.path.dirname(tmppath), 0o555)
     delete = app.find_window("Delete")
     _finish(app, delete, paths, expect_fail=True, click_no=True)

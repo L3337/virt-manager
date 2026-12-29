@@ -21,9 +21,10 @@ import dogtail.utils
 dogtail.config.config.searchBackoffDuration = 0.1
 dogtail.config.config.searchCutoffCount = 20
 
-# Use .1 second delay between each action (default 1)
-dogtail.config.config.actionDelay = 0.1
-dogtail.config.config.defaultDelay = 0.1
+# Use .4 second delay between each action (default 1). Shorter delays
+# make menu item clicks unreliable.
+dogtail.config.config.actionDelay = 0.4
+dogtail.config.config.defaultDelay = 0.4
 
 # Turn off needlessly noisy debugging
 DOGTAIL_DEBUG = False

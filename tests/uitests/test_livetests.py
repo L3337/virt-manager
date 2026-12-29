@@ -2,10 +2,13 @@
 # See the COPYING file in the top-level directory.
 
 import os
+import shutil
 import tempfile
+import xml.etree.ElementTree as ET
 
 import libvirt
 import pytest
+from gi.repository import GLib
 
 import virtinst
 from virtinst import log
@@ -14,16 +17,63 @@ import tests
 from . import lib
 
 
-def _vm_wrapper(vmname, uri="qemu:///system", opts=None):
+_uri_skip_reasons = {}
+
+
+def _probe_uri(uri):
+    """
+    Return a skip reason if the live connection is unusable, else None
+    """
+    try:
+        conn = libvirt.open(uri)
+    except libvirt.libvirtError as e:
+        return f"Cannot connect to {uri}: {e}"
+
+    try:
+        if uri.startswith("qemu"):
+            caps = ET.fromstring(conn.getCapabilities())
+            if not caps.findall("./guest/arch/domain[@type='kvm']"):
+                return f"{uri} does not support KVM"
+    finally:
+        conn.close()
+    return None
+
+
+def _skip_if_uri_unavailable(uri):
+    if uri not in _uri_skip_reasons:
+        _uri_skip_reasons[uri] = _probe_uri(uri)
+    reason = _uri_skip_reasons[uri]
+    if reason:
+        pytest.skip(reason)
+
+
+def _skip_if_no_efi_tpm(conn):
+    domcaps = ET.fromstring(conn.getDomainCapabilities(None, "x86_64", None, "kvm"))
+    firmware = [v.text for v in domcaps.findall("./os/enum[@name='firmware']/value")]
+    tpm_backends = [
+        v.text for v in domcaps.findall("./devices/tpm/enum[@name='backendModel']/value")
+    ]
+    if "efi" not in firmware:
+        conn.close()
+        pytest.skip("UEFI firmware is not available")
+    if "emulator" not in tpm_backends:
+        conn.close()
+        pytest.skip("Emulated TPM is not available")
+
+
+def _vm_wrapper(vmname, uri="qemu:///system", opts=None, needs_efi_tpm=False):
     """
     Decorator to define+start a VM and clean it up on exit
     """
 
     def wrap1(fn):
         def wrapper(app, *args, **kwargs):
+            _skip_if_uri_unavailable(uri)
             app.error_if_already_running()
             xmlfile = "%s/live/%s.xml" % (tests.utils.UITESTDATADIR, vmname)
             conn = libvirt.open(uri)
+            if needs_efi_tpm:
+                _skip_if_no_efi_tpm(conn)
             dom = conn.defineXML(open(xmlfile).read())
             try:
                 dom.create()
@@ -59,6 +109,8 @@ def _vm_wrapper(vmname, uri="qemu:///system", opts=None):
 
 def _create_qcow2_file(fn):
     def wrapper(app, *args, **kwargs):
+        if not shutil.which("qemu-img"):
+            pytest.skip("qemu-img is not installed")
         tmpdir = tempfile.TemporaryDirectory(prefix="uitests-tmp")
         dname = tmpdir.name
         try:
@@ -95,7 +147,6 @@ def _checkConsoleStandard(app, dom):
     """
     Shared logic for general console handling
     """
-    ignore = dom
     win = app.topwin
     con = win.find("console-gfx-viewport")
     lib.utils.check(lambda: con.showing)
@@ -103,7 +154,10 @@ def _checkConsoleStandard(app, dom):
     app.details_open_window_menu(win)
     win.find("Take Screenshot", "menu item").click()
     chooser = app.root.find(None, "file chooser")
-    fname = chooser.find("Name", "text").text
+    pictures = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_PICTURES)
+    if not pictures:
+        pictures = os.path.expanduser("~/Pictures")
+    fname = os.path.join(pictures, "Screenshots", chooser.find("Name", "text").text)
     app.rawinput.pressKey("Enter")
     lib.utils.check(lambda: os.path.exists(fname))
     os.unlink(fname)
@@ -124,8 +178,9 @@ def _checkConsoleStandard(app, dom):
     scalemenu.find("Never", "radio menu item").click()
     app.details_open_menu(win, "^View$")
     win.find("Fit window to VM", "menu item").click()
+    lib.utils.check(lambda: oldsize != win.size)
+    app.sleep(0.5)
     newsize = win.size
-    lib.utils.check(lambda: oldsize != newsize)
 
     # Fullscreen testing
     win.find("Fullscreen", "toggle button").click()
@@ -135,7 +190,8 @@ def _checkConsoleStandard(app, dom):
     lib.utils.check(lambda: win.find("Fullscreen Minimize").showing)
     lib.utils.check(lambda: win.size != newsize)
 
-    # Wait for toolbar to hide, then reveal it again
+    # Move off the toolbar and wait for it to hide, then reveal it again
+    win.point()
     lib.utils.check(lambda: not sendkey.showing, timeout=5)
     app.rawinput.point(win.position[0], win.position[1] + win.size[1] / 2)
     lib.utils.check(lambda: sendkey.showing)
@@ -152,8 +208,13 @@ def _checkConsoleStandard(app, dom):
     lib.utils.check(lambda: win.size == newsize)
 
     # Trigger pointer grab, verify title was updated
-    win.click()
-    lib.utils.check(lambda: "left-CTRL" in win.name)
+    if "spice" in dom.name():
+        # SPICE only captures the pointer through the Capture Mouse button
+        win.find("Capture Mouse", "push button").click()
+        con.point()
+    else:
+        win.click()
+    lib.utils.check(lambda: "left-CTRL" in win.name, timeout=5)
     # Ungrab
     win.keyCombo("<ctrl><alt>")
     lib.utils.check(lambda: "left-CTRL" not in win.name)
@@ -173,8 +234,7 @@ def _checkConsoleStandard(app, dom):
     oldsize = win.size
     app.details_open_menu(win, "^View$")
     win.find("Fit window to VM", "menu item").click()
-    newsize = win.size
-    lib.utils.check(lambda: oldsize != newsize)
+    lib.utils.check(lambda: oldsize != win.size)
 
     win.window_close()
 
@@ -189,6 +249,32 @@ def testConsoleSpiceStandard(app, dom):
     return _checkConsoleStandard(app, dom)
 
 
+def _check_mnemonic_ignored(app, win, dom):
+    """
+    Alt+P is shared by the Pause and Power buttons. While the console
+    holds the keyboard it must not reach either of them.
+    """
+    power = win.find("Power", "push button")
+    pause = win.find("^Pause$", "push button")
+    shutdown = win.find("Shut Down", "menu item")
+    win.keyCombo("<alt>p")
+    app.sleep(0.5)
+    assert not power.focused
+    assert not pause.focused
+    assert not shutdown.showing
+    assert not [c for c in app.root.children if c.roleName == "alert" and c.showing]
+    assert dom.state()[0] == libvirt.VIR_DOMAIN_RUNNING
+
+
+def _check_mnemonic_works(win, dom):
+    """
+    Once the guest is stopped, the Start button's Alt+T mnemonic
+    should start it again.
+    """
+    win.keyCombo("<alt>t")
+    lib.utils.check(lambda: bool(dom.isActive()), timeout=5)
+
+
 def _checkConsoleFocus(app, dom):
     """
     Shared logic for console keyboard grab handling
@@ -200,14 +286,12 @@ def _checkConsoleFocus(app, dom):
     # Check that modifiers don't work when console grabs pointer
     win.click()
     app.sleep(0.5)  # make sure window code has time to adjust modifiers
-    win.keyCombo("<ctrl><shift>w")
-    lib.utils.check(lambda: win.showing)
+    _check_mnemonic_ignored(app, win, dom)
     dom.destroy()
     win.find("Guest is not running.")
     win.grab_focus()
     app.sleep(0.5)  # make sure window code has time to adjust modifiers
-    win.keyCombo("<ctrl><shift>w")
-    lib.utils.check(lambda: not win.showing)
+    _check_mnemonic_works(win, dom)
 
 
 @_vm_wrapper("uitests-vnc-standard")
@@ -387,17 +471,16 @@ def testConsoleLXCSerial(app, dom):
     term = win.find("Serial Terminal")
     lib.utils.check(lambda: term.showing)
 
-    # Ensure ctrl+w doesn't close the window, modifiers are disabled
+    # Ensure Alt+P is ignored while the terminal has focus
     term.click()
-    win.keyCombo("<ctrl><shift>w")
-    lib.utils.check(lambda: win.showing)
-    # Shut it down, ensure accelerator works again
+    app.sleep(0.5)
+    _check_mnemonic_ignored(app, win, dom)
+    # Shut it down, ensure mnemonics work again
     _destroy(app, win)
     lib.utils.check(lambda: not dom.isActive())
     win.click_title()
     app.sleep(0.3)  # make sure window code has time to adjust modifiers
-    win.keyCombo("<ctrl><shift>w")
-    lib.utils.check(lambda: not win.showing)
+    _check_mnemonic_works(win, dom)
 
 
 @_vm_wrapper("uitests-spice-specific")
@@ -435,6 +518,7 @@ def testConsoleSpiceSpecific(app, dom):
 
     _click_auto()
     win.click_title()
+    win.window_restore()
     win.window_maximize()
     _click_auto()
     win.click_title()
@@ -460,6 +544,7 @@ def testVNCSpecific(app, dom):
 
     _click_auto()
     win.click_title()
+    win.window_restore()
     win.window_maximize()
     _click_auto()
     win.click_title()
@@ -610,7 +695,7 @@ def testLiveExternalSnapshots(fname, app, dom):
     lib.utils.check(lambda: newwin2.find("external", "radio button").isChecked)
 
 
-@_vm_wrapper("uitests-firmware-efi")
+@_vm_wrapper("uitests-firmware-efi", needs_efi_tpm=True)
 def testFirmwareRename(app, dom):
     from virtinst import cli, DeviceDisk
 

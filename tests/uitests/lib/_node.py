@@ -285,13 +285,45 @@ class _VMMDogtailNode(dogtail.tree.Node):
                 raise RuntimeError("Could not bring widget on screen")
         return self
 
-    def window_maximize(self):
+    def scroll_on_screen(self, max_tries=20):
+        """
+        Scroll a menu item into view when it extends past the screen
+        """
+        screen = Gdk.Screen.get_default()
+        height = screen.get_height()
+        cur_try = 0
+        while self.position[1] + self.size[1] >= height:
+            dogtail.rawinput.click(self.position[0] + 5, height - 10, button=5)
+            cur_try += 1
+            if cur_try > max_tries:
+                raise RuntimeError("Could not scroll widget on screen")
+        return self
+
+    @property
+    def window_is_maximized(self):
+        screen = Gdk.Screen.get_default()
+        w, h = self.size
+        return w >= screen.get_width() - 2 and h >= screen.get_height() * 0.9
+
+    def _window_toggle_maximize(self):
         assert self.roleName in ["frame", "dialog"]
         self.grab_focus()
         s1 = self.size
         self.keyCombo("<alt>F10")
         utils.check(lambda: self.size != s1)
         self.grab_focus()
+
+    def window_maximize(self):
+        assert self.roleName in ["frame", "dialog"]
+        if self.window_is_maximized:
+            return
+        self._window_toggle_maximize()
+
+    def window_restore(self):
+        assert self.roleName in ["frame", "dialog"]
+        if not self.window_is_maximized:
+            return
+        self._window_toggle_maximize()
 
     def window_close(self):
         assert self.roleName in ["frame", "alert", "dialog", "file chooser"]

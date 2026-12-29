@@ -1150,11 +1150,12 @@ class SpiceViewer(Viewer):
                     "password is already set. Assuming authentication failed."
                 )
                 self.emit("auth-error", channel.get_error().message, False)
-        elif "ERROR" in str(event):
-            # SpiceClientGLib.ChannelEvent.ERROR_CONNECT
-            # SpiceClientGLib.ChannelEvent.ERROR_IO
-            # SpiceClientGLib.ChannelEvent.ERROR_LINK
-            # SpiceClientGLib.ChannelEvent.ERROR_TLS
+        elif event in (
+            SpiceClientGLib.ChannelEvent.ERROR_CONNECT,
+            SpiceClientGLib.ChannelEvent.ERROR_IO,
+            SpiceClientGLib.ChannelEvent.ERROR_LINK,
+            SpiceClientGLib.ChannelEvent.ERROR_TLS,
+        ):
             error = None
             if channel.get_error():
                 error = channel.get_error().message

@@ -31,6 +31,10 @@ The other git wrappers, `./virt-install`, `./virt-clone`, and `./virt-xml`,
 work the same way. See [CONTRIBUTING.md](CONTRIBUTING.md) for more debug
 and test tips.
 
+The automated UI tests need additional distro packages, including dogtail,
+Xvfb, and openbox. See the
+[UI tests section of CONTRIBUTING.md](CONTRIBUTING.md#ui-tests).
+
 ### Fedora
 
 Install the system libraries pip cannot provide, plus the compiler and

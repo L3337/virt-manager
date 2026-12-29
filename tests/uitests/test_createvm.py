@@ -12,17 +12,6 @@ from . import lib
 ###################
 
 
-def _open_newvm(app):
-    button = app.root.find("New", "push button")
-    # Launching the dialog can be very flakey without this explicit
-    # point() call, not sure why
-    button.point()
-    button.click()
-    easy = app.find_window("New VM")
-    easy.find("Advanced Mode", "push button").click()
-    return app.find_window("New VM")
-
-
 def _nav(newvm, forward, back, check):
     pagenumlabel = newvm.find("pagenum-label")
     oldtext = pagenumlabel.text
@@ -70,9 +59,10 @@ def testNewVMMultiConnection(app):
     app.sleep(1)  # give some time for the connection to connect
     manager.grab_focus()
     app.manager_conn_disconnect("test testdriver.xml")
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
     newvm.find_fuzzy("No active connection to install on")
     newvm.window_close()
+    manager.grab_focus()
     lib.utils.check(lambda: manager.active)
 
     # Check the xen PV only startup warning
@@ -85,13 +75,13 @@ def testNewVMMultiConnection(app):
 
     # Test empty qemu connection
     _add_conn(tests.utils.URIs.kvm_x86 + _capsopt("test-empty.xml"))
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
     newvm.find(".*No hypervisor options were found.*KVM kernel modules.*")
     newvm.window_close()
     app.manager_conn_disconnect("QEMU/KVM")
 
     _add_conn(tests.utils.URIs.kvm_x86_session + _capsopt("test-qemu-no-kvm.xml"))
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
     newvm.find(".*KVM is not available.*")
     newvm.window_close()
 
@@ -100,7 +90,7 @@ def testNewVMMultiConnection(app):
     _add_conn(tests.utils.URIs.test_default)
 
     # Open the new VM wizard, select a connection
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
     newvm.combo_select("create-conn", ".*testdriver.xml.*")
     _forward(newvm)
 
@@ -120,7 +110,7 @@ def testNewVMMultiConnection(app):
 
     # Back up, select test:///default, verify media-combo is now empty
     newvm.window_close()
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
     newvm.combo_select("create-conn", ".*test default.*")
     _forward(newvm)
     cdrom.click_combo_entry()
@@ -136,7 +126,7 @@ def testNewVMManualDefault(app):
     Click through the New VM wizard with default values + manual, then
     delete the VM
     """
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
 
     newvm.find_fuzzy("Manual", "radio").click()
     _forward(newvm)
@@ -177,7 +167,7 @@ def testNewVMManualDefault(app):
     vmwindow = app.find_details_window("vm1")
     vmwindow.window_close()
     manager = app.get_manager()
-    manager.find("vm-list").find("vm1", "table cell").click()
+    app.manager_scroll_to_vm(manager.find("vm-list").find("vm1", "table cell")).click()
     manager.find("Virtual Machine", "menu").click()
     manager.find("Delete", "menu item").click()
 
@@ -193,7 +183,7 @@ def testNewVMStorage(app):
     """
     Test some storage specific paths
     """
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
 
     newvm.find_fuzzy("Manual", "radio").click()
     _forward(newvm)
@@ -233,7 +223,7 @@ def testNewVMCDROMRegular(app):
     Create a new CDROM VM, choosing distro win8, and do some basic
     'Customize before install' before exiting
     """
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
 
     newvm.find_fuzzy("Local install media", "radio").click()
     _forward(newvm)
@@ -364,7 +354,7 @@ def testNewVMCDROMDetect(app):
     CDROM with detection
     """
     cdrom = tests.utils.DATADIR + "/fakemedia/fake-win7.iso"
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
     newvm.find_fuzzy("Local install media", "radio").click()
     _forward(newvm)
     newvm.find("media-entry").click()
@@ -385,7 +375,7 @@ def testNewVMURL(app):
     """
     # Also test default UEFI from prefs
     app.open(keyfile="uefi.ini", uri=tests.utils.URIs.kvm_x86)
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
 
     newvm.find_fuzzy("Network Install", "radio").click()
     _forward(newvm)
@@ -447,7 +437,7 @@ def testNewVMURL(app):
 
     # Re-run the newvm wizard, check that URL was remembered
     details.window_close()
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
     newvm.find_fuzzy("Network Install", "radio").click()
     _forward(newvm)
     urlcombo = newvm.find("install-url-combo")
@@ -460,7 +450,7 @@ def testNewKVMQ35Tweaks(app):
     New VM that should default to Q35, but tweak things a bunch
     """
     app.uri = tests.utils.URIs.kvm_x86
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
 
     newvm.find_fuzzy("Import", "radio").click()
     _forward(newvm)
@@ -538,7 +528,7 @@ def testNewKVMQ35UEFI(app):
     New VM that should default to Q35, and set UEFI
     """
     app.uri = tests.utils.URIs.kvm_x86
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
 
     newvm.find_fuzzy("Import", "radio").click()
     _forward(newvm)
@@ -586,7 +576,7 @@ def testNewPPC64(app):
     New PPC64 VM to test architecture selection
     """
     app.uri = tests.utils.URIs.kvm_x86
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
 
     newvm.find_fuzzy("Architecture options", "toggle").click()
     newvm.combo_select("Architecture", ".*ppc64.*")
@@ -647,7 +637,7 @@ def testNewVMAArch64UEFI(app):
     Test aarch64 UEFI usage
     """
     app.uri = tests.utils.URIs.kvm_aarch64
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
 
     newvm.find_fuzzy("Local install media", "radio").click()
     _forward(newvm)
@@ -672,7 +662,7 @@ def testNewVMArmKernel(app):
     New arm VM that requires kernel/initrd/dtb
     """
     app.uri = tests.utils.URIs.kvm_armv7l_nodomcaps
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
 
     newvm.find_fuzzy("Architecture options", "toggle").click_expander()
     newvm.find_fuzzy("Virt Type", "combo").click()
@@ -717,7 +707,7 @@ def testNewVMContainerApp(app):
     """
     app.uri = tests.utils.URIs.lxc
 
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
     newvm.find_fuzzy("Application", "radio").click()
     _forward(newvm)
 
@@ -779,7 +769,7 @@ def testNewVMCustomizeCancel(app):
     """
     Test cancelling out of the customize wizard
     """
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
     newvm.find_fuzzy("Manual", "radio").click()
     _forward(newvm)
     newvm.find("oslist-entry").set_text("generic")
@@ -807,7 +797,7 @@ def testNewVMCustomizeMisc(app):
     Some specific customize logic paths
     """
     app.open(keyfile="rawdefault.ini")
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
     newvm.find_fuzzy("Manual", "radio").click()
     _forward(newvm)
     newvm.find("oslist-entry").set_text("generic")
@@ -857,7 +847,7 @@ def testNewVMContainerTree(app):
     """
     app.uri = tests.utils.URIs.lxc
 
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
     newvm.find_fuzzy("Operating system", "radio").click()
     _forward(newvm)
 
@@ -885,7 +875,7 @@ def testNewVMContainerVZ(app):
     """
     app.uri = tests.utils.URIs.vz
 
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
     newvm.find_fuzzy("Container", "radio").click()
     newvm.find_fuzzy("Virtual machine", "radio").click()
     newvm.find_fuzzy("Container", "radio").click()
@@ -908,7 +898,7 @@ def testNewVMContainerVZ(app):
 def testNewVMContainerBootstrap(app):
     app.open(uri=tests.utils.URIs.lxc, extra_opts=["--test-options=fake-virtbootstrap"])
 
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
     newvm.find_fuzzy("Operating system", "radio").click()
     _forward(newvm)
 
@@ -968,7 +958,7 @@ def testNewVMXenPV(app):
     Test the create wizard with a fake xen PV install
     """
     app.uri = tests.utils.URIs.xen
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
 
     newvm.find_fuzzy("Architecture options", "toggle").click()
     newvm.combo_select("Xen Type", ".*paravirt.*")
@@ -990,7 +980,7 @@ def testNewVMInstallFail(app):
     app.open(extra_opts=["--test-options=disable-name-validation"])
 
     def dofail():
-        _newvm = _open_newvm(app)
+        _newvm = app.manager_open_newvm()
         _newvm.find_fuzzy("Manual", "radio").click()
         _forward(_newvm)
         _newvm.find("oslist-entry").set_text("generic")
@@ -1036,7 +1026,7 @@ def testNewVMCustomizeXMLEdit(app):
     Test new VM with raw XML editing via customize wizard
     """
     app.open(xmleditor_enabled=True)
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
 
     # Create a custom named VM, using CDROM media, and default storage
     vmname = "fooxmleditvm"
@@ -1139,7 +1129,7 @@ def testNewVMRemote(app):
     Hit some is_remote code paths
     """
     app.uri = tests.utils.URIs.test_remote
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
 
     newvm.find_fuzzy("Import", "radio").click()
     _forward(newvm)
@@ -1194,7 +1184,7 @@ def testNewVMSession(app):
     Test with fake qemu session
     """
     app.uri = tests.utils.URIs.test_empty + ",fakeuri=qemu:///session"
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
 
     newvm.find_fuzzy("Import", "radio").click()
     _forward(newvm)
@@ -1211,7 +1201,7 @@ def testNewVMSession(app):
     details.window_close()
 
     # Ensure disconnecting will close the dialog
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
     app.manager_test_conn_window_cleanup(".*session.*", newvm)
 
 
@@ -1220,7 +1210,7 @@ def testNewVMEmptyConn(app):
     Test with an empty connection
     """
     app.uri = tests.utils.URIs.test_empty
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
 
     newvm.find_fuzzy("Import", "radio").click()
     _forward(newvm)
@@ -1270,7 +1260,7 @@ def testNewVMInactiveNetwork(app):
     hostwin.find("net-stop").click()
     hostwin.keyCombo("<ctrl>w")
 
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
 
     newvm.find_fuzzy("Import", "radio").click()
     _forward(newvm)
@@ -1292,7 +1282,7 @@ def testNewVMDefaultBridge(app):
     sets a fake bridge in interface.py
     """
     app.uri = tests.utils.URIs.test_empty
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
 
     newvm.find_fuzzy("Import", "radio").click()
     _forward(newvm)
@@ -1313,7 +1303,7 @@ def testNewVMDefaultBridge(app):
 
 @unittest.mock.patch.dict("os.environ", {"VIRTINST_TEST_SUITE_FAKE_NO_SPICE": "1"})
 def testCreateVMMissingSpice(app):
-    newvm = _open_newvm(app)
+    newvm = app.manager_open_newvm()
 
     newvm.find_fuzzy("Import", "radio").click()
     _forward(newvm)
