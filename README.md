@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="data/icons/scalable/apps/io.github.l3337.virt-manager.svg" width="112" height="112" alt="Cyborg pig logo for L3337 virt-manager">
+</p>
+
 # L3337 Virtual Machine Manager
 
 A fork of [virt-manager](https://github.com/virt-manager/virt-manager) with
@@ -7,6 +11,20 @@ functionality and workflows of virt-manager are still available.
 Note that this project can be installed alongside the original virt-manager,
 but that you should not have them both open at the same time making changes to
 the same VMs, for obvious reasons.
+
+## Contents
+
+- [Gallery](#gallery)
+  - [Manage your virtual machines](#manage-your-virtual-machines)
+  - [Create a Linux VM](#create-a-linux-vm)
+  - [Use a Linux desktop VM](#use-a-linux-desktop-vm)
+  - [Play games in a Linux VM](#play-games-in-a-linux-vm)
+  - [Create a Windows VM](#create-a-windows-vm)
+- [Key Differences](#key-differences)
+- [Installation](#installation)
+  - [Flatpak](#flatpak)
+  - [Fedora COPR](#fedora-copr)
+- [Project Non-Goals](#project-non-goals)
 
 ## Gallery
 
