@@ -109,17 +109,8 @@ using it as a desktop, for games, or for Windows.
 ## Flatpak
 
 The Flatpak is the public install path. It needs libvirt and QEMU on the
-host.
-
-```sh
-flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install --user --from https://l3337.github.io/virt-manager/io.github.l3337.virt-manager.flatpakref
-flatpak run io.github.l3337.virt-manager
-```
-
-The published app branch is `stable`. Later updates arrive through
-`flatpak update`. See [docs/flatpak.md](docs/flatpak.md) for host setup,
-permissions, and troubleshooting.
+host. Setup for each supported distribution, including host packages,
+install, and updates, is in [docs/flatpak.md](docs/flatpak.md).
 
 ## Fedora RPM
 

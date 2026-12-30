@@ -17,12 +17,10 @@
     <a href="https://github.com/L3337/virt-manager">L3337 virt-manager</a>.
     Local virtual machines still need host libvirt and QEMU.
   </p>
-  <p>Install Flatpak, add Flathub for the Freedesktop runtime, then install this app:</p>
-  <pre>flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install --user --from https://l3337.github.io/virt-manager/io.github.l3337.virt-manager.flatpakref
-flatpak run io.github.l3337.virt-manager</pre>
   <p>
-    Host setup, permissions, and troubleshooting are in
+    Install host libvirt and QEMU first, then install this app.
+    Setup for each supported distribution, including host packages,
+    install, and updates, is in
     <a href="https://github.com/L3337/virt-manager/blob/main/docs/flatpak.md">docs/flatpak.md</a>.
   </p>
   <p>

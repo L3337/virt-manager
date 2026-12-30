@@ -95,19 +95,8 @@ host libvirt and QEMU, and should connect to `qemu:///system`.
 
 The Flatpak is the main public install path. It talks to the host
 `qemu:///system` libvirt instance and does not use the Flathub QEMU session
-extension. Host setup, permissions, and troubleshooting are in
-[docs/flatpak.md](docs/flatpak.md).
-
-Install the published build:
-
-```sh
-flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install --user --from https://l3337.github.io/virt-manager/io.github.l3337.virt-manager.flatpakref
-flatpak run io.github.l3337.virt-manager
-```
-
-The published app branch is `stable`. Updates arrive through
-`flatpak update`. The Freedesktop runtime still comes from Flathub.
+extension. Host setup, install, updates, permissions, and troubleshooting
+are in [docs/flatpak.md](docs/flatpak.md).
 
 Build and install from this checkout:
 
