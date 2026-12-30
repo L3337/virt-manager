@@ -18,6 +18,9 @@
 /packaging/flatpak/repo
 /packaging/flatpak/flatpak-builder
 /packaging/flatpak/.flatpak-builder
+/packaging/flatpak/site
+/packaging/flatpak/signing
+/packaging/flatpak/published-repo
 
 /packaging/rpm/build
 /packaging/rpm/out

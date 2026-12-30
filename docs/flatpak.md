@@ -2,7 +2,14 @@
 
 The L3337 virt-manager Flatpak is a client for virtual machines on this computer. It does not include QEMU or libvirt. Install those host packages, start the system libvirt sockets, and connect to `qemu:///system`.
 
-This guide covers Ubuntu 26.04, Arch Linux, Fedora 45, AlmaLinux 10, openSUSE Leap 16, and Debian 13.
+This guide covers Fedora 45, Ubuntu 26.04, Debian 13, Arch Linux, AlmaLinux 10, and openSUSE Leap 16. Open the section for your distribution and follow it from top to bottom.
+
+- [Fedora 45](#fedora-45)
+- [Ubuntu 26.04](#ubuntu-2604)
+- [Debian 13](#debian-13)
+- [Arch Linux](#arch-linux)
+- [AlmaLinux 10](#almalinux-10)
+- [openSUSE Leap 16](#opensuse-leap-16)
 
 ## What the Flatpak includes
 
@@ -14,20 +21,55 @@ The Flatpak ships the L3337 virt-manager application and the GTK libraries it ne
 
 The Flatpak does not use the Flathub QEMU session extension. `qemu:///session` is unsupported.
 
-## Install Flatpak and Flathub
+The published app branch is `stable`. Installing from the `.flatpakref` adds the L3337 virt-manager remote. The Freedesktop runtime comes from Flathub.
 
-Fedora 45 usually already has Flatpak. The other releases need Flatpak, and every release needs the Flathub remote before a published build can be installed.
+## Fedora 45
 
-### Fedora 45
+### One-time setup
+
+Fedora 45 usually already has Flatpak. Install it if needed, then add Flathub for the Freedesktop runtime:
 
 ```sh
 sudo dnf install flatpak
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 ```
 
-### Ubuntu 26.04
+Install host QEMU and libvirt, start the system socket, and add your user to the `libvirt` group:
 
-Ubuntu does not install Flatpak by default.
+```sh
+sudo dnf install qemu-kvm libvirt-daemon-kvm libvirt-daemon-config-network
+sudo systemctl enable --now virtqemud.socket
+sudo usermod -aG libvirt "$USER"
+```
+
+Log out and back in after the group change. Fedora uses modular libvirt sockets. If the socket is enabled but not active, reboot or start `virtqemud.socket`. Fedora 45 typically uses `/run/libvirt/virtqemud-sock`.
+
+A desktop session can also authorize `qemu:///system` through polkit. SSH sessions and sessions without a polkit agent still need `libvirt` group membership.
+
+### Install
+
+```sh
+flatpak install --user --from https://l3337.github.io/virt-manager/io.github.l3337.virt-manager.flatpakref
+flatpak run io.github.l3337.virt-manager
+```
+
+### Update
+
+```sh
+flatpak update --user io.github.l3337.virt-manager
+```
+
+GNOME Software can also update the Flatpak. Restart L3337 virt-manager after an update if it is already running. To see the installed version:
+
+```sh
+flatpak info io.github.l3337.virt-manager
+```
+
+## Ubuntu 26.04
+
+### One-time setup
+
+Ubuntu does not install Flatpak by default. Install Flatpak, then add Flathub for the Freedesktop runtime:
 
 ```sh
 sudo apt install flatpak
@@ -36,61 +78,87 @@ flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.f
 
 Log out and back in if the desktop does not show Flatpak apps yet.
 
-### Debian 13
+Install host QEMU and libvirt, start the system daemon, and add your user to the `libvirt` and `kvm` groups:
+
+```sh
+sudo apt install qemu-system-x86 libvirt-daemon-system libvirt-clients
+sudo systemctl enable --now libvirtd
+sudo usermod -aG libvirt,kvm "$USER"
+```
+
+Log out and back in after the group change. Ubuntu 26.04 typically uses `/run/libvirt/libvirt-sock`.
+
+### Install
+
+```sh
+flatpak install --user --from https://l3337.github.io/virt-manager/io.github.l3337.virt-manager.flatpakref
+flatpak run io.github.l3337.virt-manager
+```
+
+### Update
+
+```sh
+flatpak update --user io.github.l3337.virt-manager
+```
+
+The desktop software center can also update the Flatpak. Restart L3337 virt-manager after an update if it is already running. To see the installed version:
+
+```sh
+flatpak info io.github.l3337.virt-manager
+```
+
+## Debian 13
+
+### One-time setup
+
+Install Flatpak, then add Flathub for the Freedesktop runtime:
 
 ```sh
 sudo apt install flatpak
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 ```
 
-### Arch Linux
+Install host QEMU and libvirt, start the system daemon, and add your user to the `libvirt` and `kvm` groups:
+
+```sh
+sudo apt install qemu-system-x86 libvirt-daemon-system libvirt-clients
+sudo systemctl enable --now libvirtd
+sudo usermod -aG libvirt,kvm "$USER"
+```
+
+Log out and back in after the group change. Debian 13 typically uses `/run/libvirt/libvirt-sock`.
+
+### Install
+
+```sh
+flatpak install --user --from https://l3337.github.io/virt-manager/io.github.l3337.virt-manager.flatpakref
+flatpak run io.github.l3337.virt-manager
+```
+
+### Update
+
+```sh
+flatpak update --user io.github.l3337.virt-manager
+```
+
+The desktop software center can also update the Flatpak. Restart L3337 virt-manager after an update if it is already running. To see the installed version:
+
+```sh
+flatpak info io.github.l3337.virt-manager
+```
+
+## Arch Linux
+
+### One-time setup
+
+Install Flatpak, then add Flathub for the Freedesktop runtime:
 
 ```sh
 sudo pacman -S flatpak
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 ```
 
-### AlmaLinux 10
-
-GNOME installs often already include Flatpak. Add Flathub if it is missing:
-
-```sh
-sudo dnf install flatpak
-flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-```
-
-### openSUSE Leap 16
-
-```sh
-sudo zypper install flatpak
-flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-```
-
-Until a Flathub build is published, build and install from a source checkout with `packaging/flatpak/build.sh` and `packaging/flatpak/install.sh`. See [INSTALL.md](../INSTALL.md).
-
-## Install host libvirt and QEMU
-
-Install the host packages, start the system sockets, then add your user to the `libvirt` group. Log out and back in after the group change.
-
-### Fedora 45
-
-```sh
-sudo dnf install qemu-kvm libvirt-daemon-kvm libvirt-daemon-config-network
-sudo systemctl enable --now virtqemud.socket
-sudo usermod -aG libvirt "$USER"
-```
-
-Fedora uses modular libvirt sockets. If the socket is enabled but not active, reboot or start `virtqemud.socket`.
-
-### AlmaLinux 10
-
-```sh
-sudo dnf install qemu-kvm libvirt-daemon-kvm libvirt-daemon-config-network
-sudo systemctl enable --now virtqemud.socket
-sudo usermod -aG libvirt "$USER"
-```
-
-### Arch Linux
+Install host QEMU and libvirt, start the system socket, and add your user to the `libvirt` group:
 
 ```sh
 sudo pacman -S qemu-full libvirt dnsmasq
@@ -98,7 +166,83 @@ sudo systemctl enable --now virtqemud.socket
 sudo usermod -aG libvirt "$USER"
 ```
 
-### openSUSE Leap 16
+Log out and back in after the group change. Arch Linux typically uses `/run/libvirt/virtqemud-sock`.
+
+A desktop session can also authorize `qemu:///system` through polkit. SSH sessions and sessions without a polkit agent still need `libvirt` group membership.
+
+### Install
+
+```sh
+flatpak install --user --from https://l3337.github.io/virt-manager/io.github.l3337.virt-manager.flatpakref
+flatpak run io.github.l3337.virt-manager
+```
+
+### Update
+
+```sh
+flatpak update --user io.github.l3337.virt-manager
+```
+
+The desktop software center can also update the Flatpak. Restart L3337 virt-manager after an update if it is already running. To see the installed version:
+
+```sh
+flatpak info io.github.l3337.virt-manager
+```
+
+## AlmaLinux 10
+
+### One-time setup
+
+GNOME installs often already include Flatpak. Install it if needed, then add Flathub for the Freedesktop runtime:
+
+```sh
+sudo dnf install flatpak
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+```
+
+Install host QEMU and libvirt, start the system socket, and add your user to the `libvirt` group:
+
+```sh
+sudo dnf install qemu-kvm libvirt-daemon-kvm libvirt-daemon-config-network
+sudo systemctl enable --now virtqemud.socket
+sudo usermod -aG libvirt "$USER"
+```
+
+Log out and back in after the group change. AlmaLinux 10 typically uses `/run/libvirt/virtqemud-sock`.
+
+A desktop session can also authorize `qemu:///system` through polkit. SSH sessions and sessions without a polkit agent still need `libvirt` group membership.
+
+### Install
+
+```sh
+flatpak install --user --from https://l3337.github.io/virt-manager/io.github.l3337.virt-manager.flatpakref
+flatpak run io.github.l3337.virt-manager
+```
+
+### Update
+
+```sh
+flatpak update --user io.github.l3337.virt-manager
+```
+
+GNOME Software can also update the Flatpak. Restart L3337 virt-manager after an update if it is already running. To see the installed version:
+
+```sh
+flatpak info io.github.l3337.virt-manager
+```
+
+## openSUSE Leap 16
+
+### One-time setup
+
+Install Flatpak, then add Flathub for the Freedesktop runtime:
+
+```sh
+sudo zypper install flatpak
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+```
+
+Install host QEMU and libvirt, start the system socket, and add your user to the `libvirt` group:
 
 ```sh
 sudo zypper install qemu-kvm libvirt
@@ -106,23 +250,26 @@ sudo systemctl enable --now virtqemud.socket
 sudo usermod -aG libvirt "$USER"
 ```
 
-### Ubuntu 26.04
+Log out and back in after the group change. Leap 16 typically uses `/run/libvirt/virtqemud-sock`.
+
+### Install
 
 ```sh
-sudo apt install qemu-system-x86 libvirt-daemon-system libvirt-clients
-sudo systemctl enable --now libvirtd
-sudo usermod -aG libvirt,kvm "$USER"
+flatpak install --user --from https://l3337.github.io/virt-manager/io.github.l3337.virt-manager.flatpakref
+flatpak run io.github.l3337.virt-manager
 ```
 
-### Debian 13
+### Update
 
 ```sh
-sudo apt install qemu-system-x86 libvirt-daemon-system libvirt-clients
-sudo systemctl enable --now libvirtd
-sudo usermod -aG libvirt,kvm "$USER"
+flatpak update --user io.github.l3337.virt-manager
 ```
 
-On Fedora, AlmaLinux, and Arch, a desktop session can also authorize `qemu:///system` through polkit. SSH sessions and sessions without a polkit agent still need `libvirt` group membership.
+The desktop software center can also update the Flatpak. Restart L3337 virt-manager after an update if it is already running. To see the installed version:
+
+```sh
+flatpak info io.github.l3337.virt-manager
+```
 
 ## If the app reports missing host packages
 
@@ -178,20 +325,10 @@ SELinux on Fedora and AlmaLinux, and AppArmor on Ubuntu, Debian, and Leap, can s
 From a source checkout:
 
 ```sh
+git submodule update --init --recursive
 packaging/flatpak/build.sh
 packaging/flatpak/install.sh
 flatpak run io.github.l3337.virt-manager
 ```
 
-The local manifest is a development recipe. It builds from the working tree and is not the Flathub submission manifest.
-
-## Flathub submission checklist
-
-A later Flathub submission should be prepared and opened by a human. The submission repository needs:
-
-- The Flathub shared-modules submodule
-- Screenshots of this application from a tag or commit URL
-- A note that host libvirt and QEMU are required
-- A lint-clean manifest, AppStream file, and built repository
-
-Stable Flathub also expects a stable release. Version 5.1.1 is that stable release.
+The local manifest is a development recipe. It builds from the working tree and exports the `stable` branch. See [INSTALL.md](../INSTALL.md).

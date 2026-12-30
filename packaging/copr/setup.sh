@@ -66,3 +66,4 @@ echo "  sudo dnf install $PACKAGE"
 echo
 echo "Add the GitHub webhook from the COPR project Settings > Integrations page"
 echo "so pushes to $COMMIT rebuild the package automatically."
+echo "Webhook rebuild is already enabled on the COPR package."
