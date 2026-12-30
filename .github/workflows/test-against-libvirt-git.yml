@@ -48,7 +48,6 @@ jobs:
         meson dist -C build
         rpmbuild -tb build/meson-dist/virt-manager*.tar.xz
         dnf install -y \
-          ~/rpmbuild/RPMS/noarch/l3337-virt-manager-common*.rpm \
           ~/rpmbuild/RPMS/noarch/l3337-virt-manager-[0-9]*.rpm
 
     - name: checkout and build libvirt

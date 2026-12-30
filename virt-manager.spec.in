@@ -11,7 +11,7 @@
 
 Name: l3337-virt-manager
 Version: @VERSION@
-Release: 1%{?dist}
+Release: 2%{?dist}
 %global verrel %{version}-%{release}
 
 Summary: Desktop tool for managing virtual machines via libvirt
@@ -20,7 +20,9 @@ BuildArch: noarch
 URL: https://github.com/L3337/virt-manager
 Source0: virt-manager-%{version}.tar.xz
 
-Requires: %{name}-common = %{verrel}
+Obsoletes: %{name}-common <= %{verrel}
+Provides: %{name}-common = %{verrel}
+
 Requires: python3-gobject >= 3.31.3
 Requires: gtk3 >= 3.22.0
 Requires: libvirt-glib >= 0.0.9
@@ -28,6 +30,15 @@ Requires: gtk-vnc2
 %if %{have_spice}
 Requires: spice-gtk3
 %endif
+Requires: python3-argcomplete
+Requires: python3-libvirt
+Requires: python3-libxml2
+Requires: python3-requests
+Requires: libosinfo >= 0.2.10
+# Required for gobject-introspection infrastructure
+Requires: python3-gobject-base
+# Required for pulling files from iso media
+Requires: xorriso
 
 # virt-manager is one of those apps that people will often install onto
 # a headless machine for use over SSH. This means the virt-manager dep
@@ -75,23 +86,6 @@ remote machines. Uses libvirt as the backend management API.
 This package installs beside the distribution virt-manager package.
 
 
-%package common
-Summary: Common files used by L3337 virt-manager
-
-Requires: python3-argcomplete
-Requires: python3-libvirt
-Requires: python3-libxml2
-Requires: python3-requests
-Requires: libosinfo >= 0.2.10
-# Required for gobject-introspection infrastructure
-Requires: python3-gobject-base
-# Required for pulling files from iso media
-Requires: xorriso
-
-%description common
-Common files used by L3337 virt-manager.
-
-
 %prep
 %autosetup -n virt-manager-%{version} -p1
 
@@ -123,12 +117,18 @@ Common files used by L3337 virt-manager.
 
 
 %files
+%license COPYING
+%doc README.md NEWS.md
+
 %{_bindir}/%{app_command}
 
 %{_mandir}/man1/%{app_command}.1*
 
+%dir %{_datadir}/%{pkgdatadir}
 %{_datadir}/%{pkgdatadir}/ui
 %{_datadir}/%{pkgdatadir}/virtManager
+%{_datadir}/%{pkgdatadir}/virtinst
+%{_datadir}/%{pkgdatadir}/locale
 %{_datadir}/%{pkgdatadir}/docs
 
 %{_datadir}/%{pkgdatadir}/icons
@@ -141,16 +141,10 @@ Common files used by L3337 virt-manager.
 %{_datadir}/metainfo/io.github.l3337.virt-manager.metainfo.xml
 
 
-%files common
-%license COPYING
-%doc README.md NEWS.md
-
-%dir %{_datadir}/%{pkgdatadir}
-%{_datadir}/%{pkgdatadir}/locale
-%{_datadir}/%{pkgdatadir}/virtinst
-
-
 %changelog
+* Wed Dec 30 2026 L3337 <L3337@noreply.github.com> - 5.1.1-2
+- Merge l3337-virt-manager-common into l3337-virt-manager
+
 * Tue Dec 29 2026 L3337 <L3337@noreply.github.com> - 5.1.1-1
 - Stable release that continues the virt-manager 5.1.0 version line as 5.1.1
 

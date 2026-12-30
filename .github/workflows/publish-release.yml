@@ -158,8 +158,7 @@ jobs:
         mkdir -p "$GITHUB_WORKSPACE/srpm-out" "$GITHUB_WORKSPACE/rpm-out"
         make -f .copr/Makefile srpm outdir="$GITHUB_WORKSPACE/srpm-out"
         rpmbuild --rebuild "$GITHUB_WORKSPACE"/srpm-out/l3337-virt-manager-*.src.rpm
-        files=$(rpm -qlp ~/rpmbuild/RPMS/noarch/l3337-virt-manager-[0-9]*.rpm \
-          ~/rpmbuild/RPMS/noarch/l3337-virt-manager-common-*.rpm)
+        files=$(rpm -qlp ~/rpmbuild/RPMS/noarch/l3337-virt-manager-[0-9]*.rpm)
         if printf '%s\n' "$files" | grep -E '/usr/bin/virt-manager$|/usr/share/virt-manager|/usr/share/locale/'; then
           echo "RPM owns stock virt-manager paths" >&2
           exit 1
