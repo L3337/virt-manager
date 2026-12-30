@@ -14,6 +14,18 @@ The Flatpak ships the L3337 virt-manager application and the GTK libraries it ne
 
 The Flatpak does not use the Flathub QEMU session extension. `qemu:///session` is unsupported.
 
+## Install the published Flatpak
+
+Install Flatpak, add Flathub for the Freedesktop runtime, then install L3337 virt-manager from the project remote:
+
+```sh
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak install --user --from https://l3337.github.io/virt-manager/io.github.l3337.virt-manager.flatpakref
+flatpak run io.github.l3337.virt-manager
+```
+
+The published app branch is `stable`. Later updates arrive through `flatpak update` or the desktop software center.
+
 ## Install Flatpak and Flathub
 
 Fedora 45 usually already has Flatpak. The other releases need Flatpak, and every release needs the Flathub remote before a published build can be installed.
@@ -66,7 +78,7 @@ sudo zypper install flatpak
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 ```
 
-Until a Flathub build is published, build and install from a source checkout with `packaging/flatpak/build.sh` and `packaging/flatpak/install.sh`. See [INSTALL.md](../INSTALL.md).
+A source checkout can also build and install the Flatpak with `packaging/flatpak/build.sh` and `packaging/flatpak/install.sh`. See [INSTALL.md](../INSTALL.md).
 
 ## Install host libvirt and QEMU
 
@@ -178,20 +190,10 @@ SELinux on Fedora and AlmaLinux, and AppArmor on Ubuntu, Debian, and Leap, can s
 From a source checkout:
 
 ```sh
+git submodule update --init --recursive
 packaging/flatpak/build.sh
 packaging/flatpak/install.sh
 flatpak run io.github.l3337.virt-manager
 ```
 
-The local manifest is a development recipe. It builds from the working tree and is not the Flathub submission manifest.
-
-## Flathub submission checklist
-
-A later Flathub submission should be prepared and opened by a human. The submission repository needs:
-
-- The Flathub shared-modules submodule
-- Screenshots of this application from a tag or commit URL
-- A note that host libvirt and QEMU are required
-- A lint-clean manifest, AppStream file, and built repository
-
-Stable Flathub also expects a stable release. Version 5.1.1 is that stable release.
+The local manifest is a development recipe. It builds from the working tree and exports the `stable` branch.

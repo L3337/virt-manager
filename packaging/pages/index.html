@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L3337 virt-manager Flatpak</title>
+  <style>
+    body { font-family: sans-serif; line-height: 1.5; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; }
+    code, pre { font-family: ui-monospace, monospace; }
+    pre { background: #f4f4f4; padding: 0.75rem 1rem; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>L3337 virt-manager Flatpak</h1>
+  <p>
+    This site is the Flatpak remote for
+    <a href="https://github.com/L3337/virt-manager">L3337 virt-manager</a>.
+    Local virtual machines still need host libvirt and QEMU.
+  </p>
+  <p>Install Flatpak, add Flathub for the Freedesktop runtime, then install this app:</p>
+  <pre>flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak install --user --from https://l3337.github.io/virt-manager/io.github.l3337.virt-manager.flatpakref
+flatpak run io.github.l3337.virt-manager</pre>
+  <p>
+    Host setup, permissions, and troubleshooting are in
+    <a href="https://github.com/L3337/virt-manager/blob/main/docs/flatpak.md">docs/flatpak.md</a>.
+  </p>
+  <p>
+    Repository file:
+    <a href="l3337-virt-manager.flatpakrepo">l3337-virt-manager.flatpakrepo</a>
+  </p>
+</body>
+</html>

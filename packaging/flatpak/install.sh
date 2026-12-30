@@ -24,6 +24,6 @@ fi
 flatpak remote-add --user --if-not-exists flathub "$FLATHUB_REPO"
 
 flatpak install --user --or-update -y flathub "$RUNTIME"
-flatpak install --user --or-update -y "$REPO_DIR" "$APP_ID"
+flatpak install --user --or-update -y "$REPO_DIR" "$APP_ID//stable"
 
 echo "Run with: flatpak run $APP_ID"

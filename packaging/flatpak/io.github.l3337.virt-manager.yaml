@@ -2,6 +2,7 @@ app-id: io.github.l3337.virt-manager
 runtime: org.freedesktop.Platform
 runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
+branch: stable
 command: virt-manager
 finish-args:
   # USB device redirection

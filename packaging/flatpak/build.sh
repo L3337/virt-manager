@@ -14,6 +14,10 @@ if ! command -v flatpak-builder >/dev/null 2>&1; then
   echo "flatpak-builder is required to build the Flatpak." >&2
   exit 1
 fi
+if [ ! -f "$FLATPAK_DIR/shared-modules/intltool/intltool-0.51.json" ]; then
+  echo "Flatpak shared-modules are missing. Run: git submodule update --init --recursive" >&2
+  exit 1
+fi
 
 rm -rf "$SOURCE_DIR"
 mkdir -p "$SOURCE_DIR"
@@ -28,6 +32,9 @@ tar -C "$ROOT" \
   --exclude='./packaging/flatpak/repo' \
   --exclude='./packaging/flatpak/flatpak-builder' \
   --exclude='./packaging/flatpak/.flatpak-builder' \
+  --exclude='./packaging/flatpak/site' \
+  --exclude='./packaging/flatpak/signing' \
+  --exclude='./packaging/flatpak/published-repo' \
   -cf - . | tar -C "$SOURCE_DIR" -xf -
 
 # CI containers can set FLATPAK_BUILDER_ARGS, for example
@@ -35,6 +42,7 @@ tar -C "$ROOT" \
 # shellcheck disable=SC2086
 flatpak-builder \
   --force-clean \
+  --default-branch=stable \
   ${FLATPAK_BUILDER_ARGS:-} \
   --state-dir="$STATE_DIR" \
   --repo="$REPO_DIR" \

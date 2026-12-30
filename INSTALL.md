@@ -93,14 +93,26 @@ host libvirt and QEMU, and should connect to `qemu:///system`.
 
 ### Flatpak
 
-The Flatpak is the main public try-it path. It talks to the host
+The Flatpak is the main public install path. It talks to the host
 `qemu:///system` libvirt instance and does not use the Flathub QEMU session
 extension. Host setup, permissions, and troubleshooting are in
 [docs/flatpak.md](docs/flatpak.md).
 
+Install the published build:
+
+```sh
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak install --user --from https://l3337.github.io/virt-manager/io.github.l3337.virt-manager.flatpakref
+flatpak run io.github.l3337.virt-manager
+```
+
+The published app branch is `stable`. Updates arrive through
+`flatpak update`. The Freedesktop runtime still comes from Flathub.
+
 Build and install from this checkout:
 
 ```sh
+git submodule update --init --recursive
 packaging/flatpak/build.sh
 packaging/flatpak/install.sh
 flatpak run io.github.l3337.virt-manager
@@ -108,10 +120,7 @@ flatpak run io.github.l3337.virt-manager
 
 The local repo contains only this app. `install.sh` adds the Flathub remote
 if needed, installs `org.freedesktop.Platform` 26.08, and then installs
-`io.github.l3337.virt-manager`.
-
-A published Flatpak remote can replace the local repo path later. Until then,
-build from this checkout.
+`io.github.l3337.virt-manager//stable`.
 
 ### Fedora RPM
 
@@ -126,7 +135,7 @@ sudo dnf install packaging/rpm/out/l3337-virt-manager-*.rpm
 l3337-virt-manager
 ```
 
-After the COPR project exists:
+A COPR repository is not published yet. When it is, install with:
 
 ```sh
 sudo dnf copr enable l3337/virt-manager
@@ -137,7 +146,29 @@ l3337-virt-manager
 COPR builds this tree with `.copr/Makefile`, because Meson generates the
 RPM spec file. Create or update the project with `packaging/copr/setup.sh`
 after installing `copr-cli` and saving a token from
-https://copr.fedorainfracloud.org/api/ to `~/.config/copr`.
+https://copr.fedorainfracloud.org/api/ to `~/.config/copr`. After the
+project exists, add the GitHub webhook from the COPR project
+Settings > Integrations page so pushes to `main` rebuild the package.
+
+## Publishing a release
+
+Push a `v*` tag that matches `meson.build`, for example `v5.1.1`.
+`.github/workflows/publish-release.yml` then builds the Flatpak and RPMs,
+publishes the Flatpak remote to GitHub Pages, and creates the GitHub
+Release.
+
+One-time setup before the first publish:
+
+1. Enable GitHub Pages for this repository and set Source to GitHub Actions.
+2. Run `packaging/flatpak/generate-signing-key.sh`.
+3. Add repository secrets `FLATPAK_GPG_PRIVATE_KEY` and
+   `FLATPAK_GPG_KEY_ID` from that key.
+4. After a COPR project exists, optionally add `COPR_LOGIN` and
+   `COPR_TOKEN` repository secrets so a release tag also starts a COPR
+   rebuild.
+
+To publish an existing tag again, run the Publish release workflow and
+enter the tag name.
 
 ## Install with Meson
 
