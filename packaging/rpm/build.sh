@@ -55,6 +55,9 @@ tar -C "$ROOT" \
   --exclude='./packaging/flatpak/repo' \
   --exclude='./packaging/flatpak/flatpak-builder' \
   --exclude='./packaging/flatpak/.flatpak-builder' \
+  --exclude='./packaging/flatpak/site' \
+  --exclude='./packaging/flatpak/signing' \
+  --exclude='./packaging/flatpak/published-repo' \
   --exclude='./packaging/rpm/build' \
   --exclude='./packaging/rpm/out' \
   --exclude='./packaging/rpm/rpmbuild' \

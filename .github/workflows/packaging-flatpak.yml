@@ -14,6 +14,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@v7
+      with:
+        submodules: recursive
 
     - name: Prepare Flatpak builder environment
       run: |
@@ -32,7 +34,8 @@ jobs:
           --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \
           packaging/flatpak/repo \
           io.github.l3337.virt-manager.flatpak \
-          io.github.l3337.virt-manager
+          io.github.l3337.virt-manager \
+          stable
 
     - name: Upload Flatpak bundle
       uses: actions/upload-artifact@v4

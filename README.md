@@ -22,7 +22,7 @@ should not have both open at the same time while changing the same VMs.
 - [Key Differences](#key-differences)
 - [Installation](#installation)
   - [Flatpak](#flatpak)
-  - [Fedora COPR](#fedora-copr)
+  - [Fedora RPM](#fedora-rpm)
 - [Project Non-Goals](#project-non-goals)
 
 ## Gallery
@@ -109,12 +109,14 @@ using it as a desktop, for games, or for Windows.
 ## Flatpak
 
 The Flatpak is the public install path. It needs libvirt and QEMU on the
-host. See [docs/flatpak.md](docs/flatpak.md) for install, host setup,
-permissions, and troubleshooting.
+host. Setup for each supported distribution, including host packages,
+install, and updates, is in [docs/flatpak.md](docs/flatpak.md).
 
-## Fedora COPR
+## Fedora RPM
 
-TODO
+The Fedora package installs beside distribution virt-manager. Build it
+from a checkout with `packaging/rpm/build.sh`. A COPR repository is not
+published yet. See [INSTALL.md](INSTALL.md).
 
 # Project Non-Goals
 
