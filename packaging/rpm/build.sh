@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build the renamed L3337 virt-manager RPMs from this checkout.
+# Build the renamed L3337 virt-manager RPM from this checkout.
 set -eu
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname "$0")" && pwd)

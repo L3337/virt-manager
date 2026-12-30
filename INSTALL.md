@@ -116,7 +116,7 @@ if needed, installs `org.freedesktop.Platform` 26.08, and then installs
 The Fedora package is named `l3337-virt-manager` and installs
 `/usr/bin/l3337-virt-manager`. It does not replace `/usr/bin/virt-manager`.
 
-Build the RPMs from this checkout:
+Build the RPM from this checkout:
 
 ```sh
 packaging/rpm/build.sh
