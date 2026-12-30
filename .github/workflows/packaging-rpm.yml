@@ -8,12 +8,37 @@ on:
 jobs:
   rpm:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: fedora:44
+            artifact: fedora-44
+            expected_dist: .fc44
+            expect_spice: "1"
+            enable_crb: "0"
+          - image: fedora:45
+            artifact: fedora-45
+            expected_dist: .fc45
+            expect_spice: "1"
+            enable_crb: "0"
+          - image: almalinux:10
+            artifact: el-10
+            expected_dist: .el10
+            expect_spice: "0"
+            enable_crb: "1"
     container:
-      image: fedora:latest
+      image: ${{ matrix.image }}
 
     steps:
     - name: Install RPM build tools
+      env:
+        ENABLE_CRB: ${{ matrix.enable_crb }}
       run: |
+        if [ "$ENABLE_CRB" = "1" ]; then
+          dnf install -y dnf-plugins-core
+          dnf config-manager --set-enabled crb || dnf config-manager --enable crb
+        fi
         dnf install -y \
           git-core \
           rpm-build \
@@ -28,23 +53,15 @@ jobs:
     - uses: actions/checkout@v7
 
     - name: Build renamed RPM
-      run: |
-        git config --global --add safe.directory $PWD
-        mkdir -p "$GITHUB_WORKSPACE/srpm-out" "$GITHUB_WORKSPACE/rpm-out"
-        make -f .copr/Makefile srpm outdir="$GITHUB_WORKSPACE/srpm-out"
-        rpmbuild --rebuild "$GITHUB_WORKSPACE"/srpm-out/l3337-virt-manager-*.src.rpm
-        rpm -qip ~/rpmbuild/RPMS/noarch/l3337-virt-manager-[0-9]*.rpm
-        rpm -qlp ~/rpmbuild/RPMS/noarch/l3337-virt-manager-[0-9]*.rpm
-        files=$(rpm -qlp ~/rpmbuild/RPMS/noarch/l3337-virt-manager-[0-9]*.rpm)
-        if printf '%s\n' "$files" | grep -E '/usr/bin/virt-manager$|/usr/share/virt-manager|/usr/share/locale/'; then
-          echo "RPM owns stock virt-manager paths" >&2
-          exit 1
-        fi
-        cp ~/rpmbuild/RPMS/noarch/*.rpm "$GITHUB_WORKSPACE/rpm-out/"
-        cp "$GITHUB_WORKSPACE"/srpm-out/*.src.rpm "$GITHUB_WORKSPACE/rpm-out/"
+      env:
+        EXPECTED_DIST: ${{ matrix.expected_dist }}
+        EXPECT_SPICE: ${{ matrix.expect_spice }}
+        ENABLE_CRB: ${{ matrix.enable_crb }}
+        OUT_DIR: ${{ github.workspace }}/rpm-out
+      run: packaging/rpm/ci-build.sh
 
     - name: Upload RPM artifacts
       uses: actions/upload-artifact@v7
       with:
-        name: l3337-virt-manager-rpm
+        name: l3337-virt-manager-rpm-${{ matrix.artifact }}
         path: rpm-out/*
