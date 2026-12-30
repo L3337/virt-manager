@@ -30,6 +30,18 @@ def main():
         dst_dir = os.path.join(dst_root, lang, "LC_MESSAGES")
         os.makedirs(dst_dir, exist_ok=True)
         shutil.move(src, os.path.join(dst_dir, "virt-manager.mo"))
+        lc_messages = os.path.dirname(src)
+        lang_dir = os.path.dirname(lc_messages)
+        for path in (lc_messages, lang_dir):
+            try:
+                os.rmdir(path)
+            except OSError:
+                pass
+
+    try:
+        os.rmdir(src_root)
+    except OSError:
+        pass
 
 
 if __name__ == "__main__":

@@ -1,0 +1,47 @@
+Source: l3337-virt-manager
+Section: admin
+Priority: optional
+Maintainer: L3337 <L3337@noreply.github.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-python,
+ gettext,
+ meson,
+ ninja-build,
+ python3,
+ python3-docutils,
+Standards-Version: 4.7.2
+Homepage: https://github.com/L3337/virt-manager
+Rules-Requires-Root: no
+
+Package: l3337-virt-manager
+Architecture: all
+Depends:
+ gir1.2-gtk-3.0,
+ gir1.2-gtk-vnc-2.0,
+ gir1.2-gtksource-4,
+ gir1.2-libosinfo-1.0,
+ gir1.2-libvirt-glib-1.0,
+ gir1.2-spiceclientgtk-3.0,
+ gir1.2-vte-2.91,
+ python3-gi (>= 3.31.3~),
+ python3-gi-cairo,
+ python3-libvirt (>= 0.7.1),
+ python3-libxml2,
+ python3-requests,
+ xorriso,
+ dconf-gsettings-backend | gsettings-backend,
+ ${misc:Depends},
+ ${python3:Depends},
+Recommends:
+ libvirt-daemon-system,
+Suggests:
+ python3-guestfs,
+Description: desktop application for managing virtual machines
+ L3337 virt-manager is a fork of Virtual Machine Manager. It provides
+ a graphical tool for administering virtual machines for KVM, Xen, and LXC.
+ Start, stop, add or remove virtual devices, connect to a graphical or serial
+ console, and see resource usage statistics for existing VMs on local or
+ remote machines. Uses libvirt as the backend management API.
+ .
+ This package installs beside the distribution virt-manager package.

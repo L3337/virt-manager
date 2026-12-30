@@ -1,0 +1,132 @@
+# Copyright (C) 2026
+#
+# This work is licensed under the GNU GPLv2 or later.
+# See the COPYING file in the top-level directory.
+
+import builtins
+import os
+import tempfile
+
+import pytest
+
+from tests.utils import TOPDIR
+
+
+if not hasattr(builtins, "_"):
+    builtins._ = lambda message: message
+
+# Gio caches schema sources on first use, so point at the in-tree schemas
+# before GTK or virt-manager modules are imported.
+os.environ["GSETTINGS_SCHEMA_DIR"] = os.path.join(TOPDIR, "data")
+os.environ.setdefault("GSETTINGS_BACKEND", "memory")
+
+
+def _gtk_display_available():
+    try:
+        import gi
+
+        gi.require_version("Gtk", "3.0")
+        gi.require_version("Gdk", "3.0")
+        from gi.repository import Gtk
+    except (ImportError, ValueError):
+        return False
+    return bool(Gtk.init_check()[0])
+
+
+pytestmark = pytest.mark.skipif(
+    not _gtk_display_available(), reason="Easy Mode needs a GTK display"
+)
+
+
+def _easy_mode():
+    import gi
+
+    gi.require_version("LibvirtGLib", "1.0")
+    from gi.repository import Gtk
+    from gi.repository import LibvirtGLib
+
+    from virtinst import BuildConfig
+    from virtManager import config
+    from virtManager.connmanager import vmmConnectionManager
+    from virtManager.easymode import vmmEasyMode
+    from virtManager.engine import vmmEngine
+    from virtManager.lib.testmock import CLITestOptionsClass
+
+    if not config.vmmConfig.is_initialized():
+        keyfile = tempfile.NamedTemporaryFile(prefix="easy-mode-", suffix=".ini", delete=False)
+        keyfile.close()
+        config.vmmConfig.get_instance(
+            BuildConfig,
+            CLITestOptionsClass(["first-run", "gsettings-keyfile=%s" % keyfile.name]),
+        )
+        LibvirtGLib.init(None)
+        LibvirtGLib.event_register()
+
+        uri = "test:///default"
+        engine = vmmEngine.get_instance()
+        engine._default_startup(True, uri)
+        conn = vmmConnectionManager.get_instance().add_conn(uri)
+        conn.open()
+        for _ in range(50):
+            while Gtk.events_pending():
+                Gtk.main_iteration_do(False)
+            if conn.is_active():
+                break
+        assert conn.is_active()
+
+    easy = vmmEasyMode()
+    easy.show(None, "test:///default")
+    easy.widget("easy-install-later").set_active(True)
+    return easy
+
+
+def _select_os(easy, name):
+    from virtinst.osdict import OSDB
+
+    osobj = OSDB.lookup_os(name)
+    assert osobj is not None
+    easy._os_list.select_os(osobj)
+    easy.widget("easy-name").set_text("%s-disk-size" % name)
+    return osobj
+
+
+def test_easy_mode_keeps_user_disk_size_on_create():
+    easy = _easy_mode()
+    from virtManager.easymode import PAGE_FINISH, PAGE_HW, PAGE_NAME
+
+    try:
+        _select_os(easy, "debian13")
+        assert easy._validate(PAGE_NAME)
+        assert easy.widget("easy-disk").get_value() == 20
+
+        easy.widget("easy-pages").set_current_page(PAGE_HW)
+        easy.widget("easy-disk").set_value(50)
+        easy.widget("easy-pages").set_current_page(PAGE_FINISH)
+        assert easy.widget("easy-disk").get_value() == 50
+
+        # Create re-validates the first page. That used to reapply Debian's
+        # 20 GiB recommendation and ignore the size chosen on Setup.
+        assert easy._validate(PAGE_NAME)
+        assert easy.widget("easy-disk").get_value() == 50
+
+        guest, _installer = easy._build_guest()
+        disk = guest.devices.disk[0]
+        assert disk.get_vol_install().capacity == 50 * 1024 * 1024 * 1024
+    finally:
+        easy._close()
+
+
+def test_easy_mode_updates_unedited_disk_when_os_changes():
+    easy = _easy_mode()
+    from virtManager.easymode import PAGE_NAME
+
+    try:
+        _select_os(easy, "debian13")
+        assert easy._validate(PAGE_NAME)
+        assert easy.widget("easy-disk").get_value() == 20
+
+        _select_os(easy, "ubuntu24.04")
+        assert easy._validate(PAGE_NAME)
+        assert easy.widget("easy-disk").get_value() == 25
+    finally:
+        easy._close()

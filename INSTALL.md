@@ -139,12 +139,53 @@ https://copr.fedorainfracloud.org/api/ to `~/.config/copr`. After the
 project exists, add the GitHub webhook from the COPR project
 Settings > Integrations page so pushes to `main` rebuild the package.
 
+### Debian 13
+
+The Debian package is named `l3337-virt-manager` and installs
+`/usr/bin/l3337-virt-manager`. It does not replace `/usr/bin/virt-manager`.
+The same package and APT repository also install on Ubuntu 26.04.
+
+Build the package from this checkout:
+
+```sh
+sudo apt install debhelper dh-python gettext meson ninja-build python3-docutils dpkg-dev
+packaging/debian/build.sh
+sudo apt install ./packaging/debian/out/l3337-virt-manager_*.deb
+l3337-virt-manager
+```
+
+After a signed release is published, install from the APT repository.
+`curl` may not be installed by default on Ubuntu.
+
+```sh
+curl -fsSL https://l3337.github.io/virt-manager/debian/l3337-virt-manager.gpg \
+  | sudo tee /usr/share/keyrings/l3337-virt-manager.gpg >/dev/null
+echo "deb [signed-by=/usr/share/keyrings/l3337-virt-manager.gpg] https://l3337.github.io/virt-manager/debian stable main" \
+  | sudo tee /etc/apt/sources.list.d/l3337-virt-manager.list
+sudo apt update
+sudo apt install l3337-virt-manager
+l3337-virt-manager
+```
+
+To manage local virtual machines without a sudo password, install host
+QEMU and libvirt if needed, start the system daemon, and add your user
+to the `libvirt` and `kvm` groups:
+
+```sh
+sudo apt install qemu-system-x86 libvirt-daemon-system libvirt-clients
+sudo systemctl enable --now libvirtd
+sudo usermod -aG libvirt,kvm "$USER"
+```
+
+Log out and back in after the group change. Then connect to
+`qemu:///system`.
+
 ## Publishing a release
 
 Push a `v*` tag that matches `meson.build`, for example `v5.1.1`.
-`.github/workflows/publish-release.yml` then builds the Flatpak and RPMs,
-publishes the Flatpak remote to GitHub Pages, and creates the GitHub
-Release.
+`.github/workflows/publish-release.yml` then builds the Flatpak, RPMs, and
+Debian package, publishes the Flatpak remote and Debian APT repository to
+GitHub Pages, and creates the GitHub Release.
 
 One-time setup before the first publish:
 
@@ -152,7 +193,11 @@ One-time setup before the first publish:
 2. Run `packaging/flatpak/generate-signing-key.sh`.
 3. Add repository secrets `FLATPAK_GPG_PRIVATE_KEY` and
    `FLATPAK_GPG_KEY_ID` from that key.
-4. After a COPR project exists, optionally add `COPR_LOGIN` and
+4. Run `packaging/debian/generate-signing-key.sh`.
+5. Add repository secret `DEBIAN_GPG_PRIVATE_KEY` with the contents of
+   `packaging/debian/signing/private.asc`, and secret `DEBIAN_GPG_KEY_ID`
+   with the fingerprint printed by that script.
+6. After a COPR project exists, optionally add `COPR_LOGIN` and
    `COPR_TOKEN` repository secrets so a release tag also starts a COPR
    rebuild.
 
