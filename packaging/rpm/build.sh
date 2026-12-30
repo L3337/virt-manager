@@ -61,6 +61,9 @@ tar -C "$ROOT" \
   --exclude='./packaging/rpm/build' \
   --exclude='./packaging/rpm/out' \
   --exclude='./packaging/rpm/rpmbuild' \
+  --exclude='./packaging/rpm/repo' \
+  --exclude='./packaging/rpm/signing' \
+  --exclude='./packaging/rpm/site' \
   --exclude='./packaging/debian/build' \
   --exclude='./packaging/debian/out' \
   --exclude='./packaging/debian/repo' \

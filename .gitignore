@@ -25,6 +25,9 @@
 /packaging/rpm/build
 /packaging/rpm/out
 /packaging/rpm/rpmbuild
+/packaging/rpm/repo
+/packaging/rpm/signing
+/packaging/rpm/site
 
 /packaging/debian/build
 /packaging/debian/out

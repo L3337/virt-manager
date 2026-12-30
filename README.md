@@ -23,6 +23,7 @@ should not have both open at the same time while changing the same VMs.
 - [Installation](#installation)
   - [Flatpak](#flatpak)
   - [Fedora RPM](#fedora-rpm)
+  - [Enterprise Linux 10](#enterprise-linux-10)
   - [Debian 13](#debian-13)
 - [Project Non-Goals](#project-non-goals)
 
@@ -116,8 +117,16 @@ install, and updates, is in [docs/flatpak.md](docs/flatpak.md).
 ## Fedora RPM
 
 The Fedora package installs beside distribution virt-manager. Build it
-from a checkout with `packaging/rpm/build.sh`. A COPR repository is not
-published yet. See [INSTALL.md](INSTALL.md).
+from a checkout with `packaging/rpm/build.sh`. After a signed release is
+published, Fedora 44 and Fedora 45 can also install it from the RPM
+repository on GitHub Pages. See [INSTALL.md](INSTALL.md).
+
+## Enterprise Linux 10
+
+The el10 package installs beside distribution virt-manager. After a
+signed release is published, AlmaLinux 10, Rocky Linux 10, RHEL 10, and
+CentOS Stream 10 can install it from the RPM repository on GitHub Pages.
+New VMs on el10 default to VNC. See [INSTALL.md](INSTALL.md).
 
 ## Debian 13
 

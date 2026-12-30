@@ -115,6 +115,7 @@ if needed, installs `org.freedesktop.Platform` 26.08, and then installs
 
 The Fedora package is named `l3337-virt-manager` and installs
 `/usr/bin/l3337-virt-manager`. It does not replace `/usr/bin/virt-manager`.
+Fedora 44 and Fedora 45 are published in the RPM repository.
 
 Build the RPM from this checkout:
 
@@ -124,20 +125,55 @@ sudo dnf install packaging/rpm/out/l3337-virt-manager-*.rpm
 l3337-virt-manager
 ```
 
-A COPR repository is not published yet. When it is, install with:
+After a signed release is published, install from the RPM repository:
 
 ```sh
-sudo dnf copr enable l3337/virt-manager
+curl -fsSL https://l3337.github.io/virt-manager/rpm/l3337-virt-manager-fedora.repo \
+  | sudo tee /etc/yum.repos.d/l3337-virt-manager.repo
 sudo dnf install l3337-virt-manager
 l3337-virt-manager
 ```
 
-COPR builds this tree with `.copr/Makefile`, because Meson generates the
-RPM spec file. Create or update the project with `packaging/copr/setup.sh`
-after installing `copr-cli` and saving a token from
-https://copr.fedorainfracloud.org/api/ to `~/.config/copr`. After the
-project exists, add the GitHub webhook from the COPR project
-Settings > Integrations page so pushes to `main` rebuild the package.
+To create and run local virtual machines, also install libvirt and QEMU:
+
+```sh
+sudo dnf install libvirt-daemon-kvm qemu-kvm libvirt-daemon-config-network
+sudo systemctl enable --now virtqemud.socket
+sudo usermod -aG libvirt "$USER"
+```
+
+Log out and back in after the group change. Then connect to
+`qemu:///system`.
+
+### Enterprise Linux 10
+
+The el10 package is named `l3337-virt-manager` and installs
+`/usr/bin/l3337-virt-manager`. It does not replace `/usr/bin/virt-manager`.
+The same package and RPM repository install on AlmaLinux 10, Rocky Linux 10,
+RHEL 10, and CentOS Stream 10.
+
+New VMs on el10 default to VNC. AlmaLinux 10 can still use SPICE when
+`spice-gtk3` is installed. RHEL 10 does not ship `spice-gtk3`.
+
+After a signed release is published, install from the RPM repository:
+
+```sh
+curl -fsSL https://l3337.github.io/virt-manager/rpm/l3337-virt-manager-el10.repo \
+  | sudo tee /etc/yum.repos.d/l3337-virt-manager.repo
+sudo dnf install l3337-virt-manager
+l3337-virt-manager
+```
+
+To create and run local virtual machines, also install libvirt and QEMU:
+
+```sh
+sudo dnf install qemu-kvm libvirt-daemon-kvm libvirt-daemon-config-network
+sudo systemctl enable --now virtqemud.socket
+sudo usermod -aG libvirt "$USER"
+```
+
+Log out and back in after the group change. Then connect to
+`qemu:///system`.
 
 ### Debian 13
 
@@ -184,8 +220,8 @@ Log out and back in after the group change. Then connect to
 
 Push a `v*` tag that matches `meson.build`, for example `v5.1.1`.
 `.github/workflows/publish-release.yml` then builds the Flatpak, RPMs, and
-Debian package, publishes the Flatpak remote and Debian APT repository to
-GitHub Pages, and creates the GitHub Release.
+Debian package, publishes the Flatpak remote, Debian APT repository, and
+RPM repositories to GitHub Pages, and creates the GitHub Release.
 
 One-time setup before the first publish:
 
@@ -197,7 +233,11 @@ One-time setup before the first publish:
 5. Add repository secret `DEBIAN_GPG_PRIVATE_KEY` with the contents of
    `packaging/debian/signing/private.asc`, and secret `DEBIAN_GPG_KEY_ID`
    with the fingerprint printed by that script.
-6. After a COPR project exists, optionally add `COPR_LOGIN` and
+6. Run `packaging/rpm/generate-signing-key.sh`.
+7. Add repository secret `RPM_GPG_PRIVATE_KEY` with the contents of
+   `packaging/rpm/signing/private.asc`, and secret `RPM_GPG_KEY_ID`
+   with the fingerprint printed by that script.
+8. After a COPR project exists, optionally add `COPR_LOGIN` and
    `COPR_TOKEN` repository secrets so a release tag also starts a COPR
    rebuild.
 

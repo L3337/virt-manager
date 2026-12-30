@@ -122,8 +122,27 @@ jobs:
 
   rpm:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: fedora:44
+            artifact: fedora-44
+            expected_dist: .fc44
+            expect_spice: "1"
+            enable_crb: "0"
+          - image: fedora:45
+            artifact: fedora-45
+            expected_dist: .fc45
+            expect_spice: "1"
+            enable_crb: "0"
+          - image: almalinux:10
+            artifact: el-10
+            expected_dist: .el10
+            expect_spice: "0"
+            enable_crb: "1"
     container:
-      image: fedora:latest
+      image: ${{ matrix.image }}
     steps:
     - name: Resolve release tag
       id: meta
@@ -136,7 +155,13 @@ jobs:
         echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
     - name: Install RPM build tools
+      env:
+        ENABLE_CRB: ${{ matrix.enable_crb }}
       run: |
+        if [ "$ENABLE_CRB" = "1" ]; then
+          dnf install -y dnf-plugins-core
+          dnf config-manager --set-enabled crb || dnf config-manager --enable crb
+        fi
         dnf install -y \
           git-core \
           rpm-build \
@@ -152,24 +177,27 @@ jobs:
       with:
         ref: ${{ steps.meta.outputs.tag }}
 
-    - name: Build renamed RPM
+    - name: Check tag matches the application version
       run: |
-        git config --global --add safe.directory "$PWD"
-        mkdir -p "$GITHUB_WORKSPACE/srpm-out" "$GITHUB_WORKSPACE/rpm-out"
-        make -f .copr/Makefile srpm outdir="$GITHUB_WORKSPACE/srpm-out"
-        rpmbuild --rebuild "$GITHUB_WORKSPACE"/srpm-out/l3337-virt-manager-*.src.rpm
-        files=$(rpm -qlp ~/rpmbuild/RPMS/noarch/l3337-virt-manager-[0-9]*.rpm)
-        if printf '%s\n' "$files" | grep -E '/usr/bin/virt-manager$|/usr/share/virt-manager|/usr/share/locale/'; then
-          echo "RPM owns stock virt-manager paths" >&2
+        version=$(python3 -c "import re, pathlib; print(re.search(r\"version: '([^']+)'\", pathlib.Path('meson.build').read_text()).group(1))")
+        tag="${{ steps.meta.outputs.tag }}"
+        if [ "$tag" != "v$version" ]; then
+          echo "Tag $tag does not match meson.build version $version" >&2
           exit 1
         fi
-        cp ~/rpmbuild/RPMS/noarch/*.rpm "$GITHUB_WORKSPACE/rpm-out/"
-        cp "$GITHUB_WORKSPACE"/srpm-out/*.src.rpm "$GITHUB_WORKSPACE/rpm-out/"
+
+    - name: Build renamed RPM
+      env:
+        EXPECTED_DIST: ${{ matrix.expected_dist }}
+        EXPECT_SPICE: ${{ matrix.expect_spice }}
+        ENABLE_CRB: ${{ matrix.enable_crb }}
+        OUT_DIR: ${{ github.workspace }}/rpm-out
+      run: packaging/rpm/ci-build.sh
 
     - name: Upload RPM release assets
       uses: actions/upload-artifact@v7
       with:
-        name: rpm-release-assets
+        name: rpm-${{ matrix.artifact }}-release-assets
         path: rpm-out/*
 
   deb:
@@ -262,7 +290,7 @@ jobs:
         echo "Started COPR rebuild for $TAG"
 
   pages:
-    needs: [flatpak, deb]
+    needs: [flatpak, deb, rpm]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -284,10 +312,22 @@ jobs:
         name: deb-release-assets
         path: deb-out
 
-    - name: Install Debian repository tools
+    - name: Download RPM packages
+      uses: actions/download-artifact@v8
+      with:
+        pattern: rpm-*-release-assets
+        path: rpm-out
+        merge-multiple: true
+
+    - name: Install Debian and RPM repository tools
       run: |
         sudo apt-get update
-        sudo DEBIAN_FRONTEND=noninteractive apt-get install -y reprepro gnupg
+        sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
+          reprepro \
+          gnupg \
+          gnupg2 \
+          rpm \
+          createrepo-c
 
     - name: Sign APT repo and merge it into the Pages site
       env:
@@ -300,6 +340,17 @@ jobs:
         DEB_PATH=$(ls -1 deb-out/l3337-virt-manager_*.deb)
         export DEB_PATH
         packaging/debian/publish.sh
+
+    - name: Sign RPM repos and merge them into the Pages site
+      env:
+        REQUIRE_GPG: "1"
+        RPM_GPG_PRIVATE_KEY: ${{ secrets.RPM_GPG_PRIVATE_KEY }}
+        RPM_GPG_KEY_ID: ${{ secrets.RPM_GPG_KEY_ID }}
+        RPM_GPG_PASSPHRASE: ${{ secrets.RPM_GPG_PASSPHRASE }}
+        RPM_DIR: ${{ github.workspace }}/rpm-out
+        SITE_DIR: ${{ github.workspace }}/site
+        PAGES_URL: ${{ env.PAGES_URL }}
+      run: packaging/rpm/publish.sh
 
     - name: Keep GitHub Pages from running Jekyll
       run: touch site/.nojekyll

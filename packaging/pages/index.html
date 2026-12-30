@@ -30,6 +30,71 @@
     <a href="l3337-virt-manager.flatpakrepo">l3337-virt-manager.flatpakrepo</a>
   </p>
 
+  <h2>Fedora</h2>
+  <p>
+    The Fedora package installs beside distribution virt-manager.
+    These commands work on Fedora 44 and Fedora 45.
+    Add the signed RPM repository, then install
+    <code>l3337-virt-manager</code>.
+  </p>
+  <pre>curl -fsSL https://l3337.github.io/virt-manager/rpm/l3337-virt-manager-fedora.repo \
+  | sudo tee /etc/yum.repos.d/l3337-virt-manager.repo
+sudo dnf install l3337-virt-manager</pre>
+  <p>
+    To manage local virtual machines without a sudo password, install
+    host QEMU and libvirt if needed, start the system socket, and add
+    your user to the <code>libvirt</code> group:
+  </p>
+  <pre>sudo dnf install libvirt-daemon-kvm qemu-kvm libvirt-daemon-config-network
+sudo systemctl enable --now virtqemud.socket
+sudo usermod -aG libvirt "$USER"</pre>
+  <p>
+    Log out and back in after the group change, then connect to
+    <code>qemu:///system</code>.
+  </p>
+  <p>
+    Repository file:
+    <a href="rpm/l3337-virt-manager-fedora.repo">rpm/l3337-virt-manager-fedora.repo</a>
+  </p>
+  <p>
+    Signing key:
+    <a href="rpm/l3337-virt-manager.asc">rpm/l3337-virt-manager.asc</a>
+  </p>
+
+  <h2>Enterprise Linux 10</h2>
+  <p>
+    The el10 package installs beside distribution virt-manager.
+    These commands work on AlmaLinux 10, Rocky Linux 10, RHEL 10, and
+    CentOS Stream 10.
+    Add the signed RPM repository, then install
+    <code>l3337-virt-manager</code>.
+    New VMs on el10 default to VNC. AlmaLinux 10 can still use SPICE
+    when <code>spice-gtk3</code> is installed.
+  </p>
+  <pre>curl -fsSL https://l3337.github.io/virt-manager/rpm/l3337-virt-manager-el10.repo \
+  | sudo tee /etc/yum.repos.d/l3337-virt-manager.repo
+sudo dnf install l3337-virt-manager</pre>
+  <p>
+    To manage local virtual machines without a sudo password, install
+    host QEMU and libvirt if needed, start the system socket, and add
+    your user to the <code>libvirt</code> group:
+  </p>
+  <pre>sudo dnf install qemu-kvm libvirt-daemon-kvm libvirt-daemon-config-network
+sudo systemctl enable --now virtqemud.socket
+sudo usermod -aG libvirt "$USER"</pre>
+  <p>
+    Log out and back in after the group change, then connect to
+    <code>qemu:///system</code>.
+  </p>
+  <p>
+    Repository file:
+    <a href="rpm/l3337-virt-manager-el10.repo">rpm/l3337-virt-manager-el10.repo</a>
+  </p>
+  <p>
+    Signing key:
+    <a href="rpm/l3337-virt-manager.asc">rpm/l3337-virt-manager.asc</a>
+  </p>
+
   <h2>Debian 13</h2>
   <p>
     The Debian package installs beside distribution virt-manager.
