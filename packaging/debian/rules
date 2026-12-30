@@ -1,0 +1,18 @@
+#!/usr/bin/make -f
+
+export PYBUILD_NAME = l3337-virt-manager
+
+%:
+	dh $@ --buildsystem=meson --with python3
+
+override_dh_auto_configure:
+	dh_auto_configure -- \
+		-Dapp-command=l3337-virt-manager \
+		-Dpkgdatadir=l3337-virt-manager \
+		-Dinstall-cli=false \
+		-Dupdate-icon-cache=false \
+		-Dcompile-schemas=false \
+		-Dtests=disabled
+
+override_dh_auto_test:
+	# The test suite needs extra packages and is run separately from packaging.

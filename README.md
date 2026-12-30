@@ -23,6 +23,7 @@ should not have both open at the same time while changing the same VMs.
 - [Installation](#installation)
   - [Flatpak](#flatpak)
   - [Fedora RPM](#fedora-rpm)
+  - [Debian 13](#debian-13)
 - [Project Non-Goals](#project-non-goals)
 
 ## Gallery
@@ -117,6 +118,15 @@ install, and updates, is in [docs/flatpak.md](docs/flatpak.md).
 The Fedora package installs beside distribution virt-manager. Build it
 from a checkout with `packaging/rpm/build.sh`. A COPR repository is not
 published yet. See [INSTALL.md](INSTALL.md).
+
+## Debian 13
+
+The Debian package installs beside distribution virt-manager. Build it
+from a checkout with `packaging/debian/build.sh`. After a signed release
+is published, Debian 13 and Ubuntu 26.04 can also install it from the
+APT repository on GitHub Pages. Managing local VMs without a sudo
+password needs membership in the `libvirt` and `kvm` groups. See
+[INSTALL.md](INSTALL.md).
 
 # Project Non-Goals
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>L3337 virt-manager Flatpak</title>
+  <title>L3337 virt-manager packages</title>
   <style>
     body { font-family: sans-serif; line-height: 1.5; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; }
     code, pre { font-family: ui-monospace, monospace; }
@@ -11,13 +11,15 @@
   </style>
 </head>
 <body>
-  <h1>L3337 virt-manager Flatpak</h1>
+  <h1>L3337 virt-manager packages</h1>
   <p>
-    This site is the Flatpak remote for
+    This site publishes install sources for
     <a href="https://github.com/L3337/virt-manager">L3337 virt-manager</a>.
-    Local virtual machines still need host libvirt and QEMU.
   </p>
+
+  <h2>Flatpak</h2>
   <p>
+    Local virtual machines still need host libvirt and QEMU.
     Install host libvirt and QEMU first, then install this app.
     Setup for each supported distribution, including host packages,
     install, and updates, is in
@@ -26,6 +28,39 @@
   <p>
     Repository file:
     <a href="l3337-virt-manager.flatpakrepo">l3337-virt-manager.flatpakrepo</a>
+  </p>
+
+  <h2>Debian 13</h2>
+  <p>
+    The Debian package installs beside distribution virt-manager.
+    These commands also work on Ubuntu 26.04.
+    Add the signed APT repository, then install
+    <code>l3337-virt-manager</code>.
+  </p>
+  <p>
+    <code>curl</code> may not be installed by default on Ubuntu.
+  </p>
+  <pre>curl -fsSL https://l3337.github.io/virt-manager/debian/l3337-virt-manager.gpg \
+  | sudo tee /usr/share/keyrings/l3337-virt-manager.gpg &gt;/dev/null
+echo "deb [signed-by=/usr/share/keyrings/l3337-virt-manager.gpg] https://l3337.github.io/virt-manager/debian stable main" \
+  | sudo tee /etc/apt/sources.list.d/l3337-virt-manager.list
+sudo apt update
+sudo apt install l3337-virt-manager</pre>
+  <p>
+    To manage local virtual machines without a sudo password, install
+    host QEMU and libvirt if needed, start the system daemon, and add
+    your user to the <code>libvirt</code> and <code>kvm</code> groups:
+  </p>
+  <pre>sudo apt install qemu-system-x86 libvirt-daemon-system libvirt-clients
+sudo systemctl enable --now libvirtd
+sudo usermod -aG libvirt,kvm "$USER"</pre>
+  <p>
+    Log out and back in after the group change, then connect to
+    <code>qemu:///system</code>.
+  </p>
+  <p>
+    Signing key:
+    <a href="debian/l3337-virt-manager.asc">debian/l3337-virt-manager.asc</a>
   </p>
 </body>
 </html>

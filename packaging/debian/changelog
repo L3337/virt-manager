@@ -1,0 +1,6 @@
+l3337-virt-manager (5.1.1-1) unstable; urgency=medium
+
+  * Initial Debian package of L3337 virt-manager 5.1.1.
+  * Install beside the distribution virt-manager package.
+
+ -- L3337 <L3337@noreply.github.com>  Wed, 30 Dec 2026 18:22:43 +0000

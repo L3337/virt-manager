@@ -1,0 +1,57 @@
+name: Build Debian package
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+jobs:
+  deb:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:trixie
+
+    steps:
+    - name: Install Debian build tools
+      run: |
+        apt-get update
+        DEBIAN_FRONTEND=noninteractive apt-get install -y \
+          git \
+          ca-certificates \
+          debhelper \
+          dh-python \
+          gettext \
+          meson \
+          ninja-build \
+          python3 \
+          python3-docutils \
+          dpkg-dev \
+          fakeroot
+
+    - uses: actions/checkout@v7
+
+    - name: Build renamed Debian package
+      run: |
+        git config --global --add safe.directory "$PWD"
+        packaging/debian/build.sh
+        deb=$(ls packaging/debian/out/l3337-virt-manager_*.deb)
+        dpkg-deb -I "$deb"
+        dpkg-deb -c "$deb"
+        files=$(dpkg-deb -c "$deb" | awk '{ print $6 }')
+        if printf '%s\n' "$files" | grep -E '(^|/)usr/bin/virt-manager$|(^|/)usr/share/virt-manager(/|$)|(^|/)usr/bin/virt-install$|(^|/)usr/bin/virt-clone$|(^|/)usr/bin/virt-xml$|(^|/)usr/share/locale/'; then
+          echo "Debian package owns stock virt-manager paths" >&2
+          exit 1
+        fi
+
+    - name: Test install Debian package
+      run: |
+        # apt treats a relative path without ./ as a package name.
+        deb=$(ls "$PWD"/packaging/debian/out/l3337-virt-manager_*.deb)
+        DEBIAN_FRONTEND=noninteractive apt-get install -y "$deb"
+        l3337-virt-manager --help
+
+    - name: Upload Debian artifacts
+      uses: actions/upload-artifact@v7
+      with:
+        name: l3337-virt-manager-deb
+        path: packaging/debian/out/l3337-virt-manager_*.deb

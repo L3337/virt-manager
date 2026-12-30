@@ -25,6 +25,11 @@
 /packaging/rpm/build
 /packaging/rpm/out
 /packaging/rpm/rpmbuild
+
+/packaging/debian/build
+/packaging/debian/out
+/packaging/debian/repo
+/packaging/debian/signing
 /.copr-build
 
 TODO

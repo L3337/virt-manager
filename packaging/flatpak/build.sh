@@ -35,6 +35,10 @@ tar -C "$ROOT" \
   --exclude='./packaging/flatpak/site' \
   --exclude='./packaging/flatpak/signing' \
   --exclude='./packaging/flatpak/published-repo' \
+  --exclude='./packaging/debian/build' \
+  --exclude='./packaging/debian/out' \
+  --exclude='./packaging/debian/repo' \
+  --exclude='./packaging/debian/signing' \
   -cf - . | tar -C "$SOURCE_DIR" -xf -
 
 # CI containers can set FLATPAK_BUILDER_ARGS, for example

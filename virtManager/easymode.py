@@ -253,6 +253,7 @@ class vmmEasyMode(vmmGObjectUI):
         self._gfx_lock = False
         self._mem_edited = False
         self._cpu_edited = False
+        self._disk_edited = False
         self._gfx_edited = False
         self._pending_console = None
         self._customize_window = None
@@ -370,6 +371,7 @@ class vmmEasyMode(vmmGObjectUI):
         self.widget("easy-pages").connect("switch-page", self._page_changed)
         self.widget("easy-mem").connect("value-changed", self._mem_changed)
         self.widget("easy-cpus").connect("value-changed", self._cpu_changed)
+        self.widget("easy-disk").connect("value-changed", self._disk_changed)
         self.widget("easy-name").connect("changed", self._refresh_disk_path)
         self.bind_escape_key_close()
 
@@ -420,7 +422,13 @@ class vmmEasyMode(vmmGObjectUI):
         self._detected_for_iso = None
         self._mem_edited = False
         self._cpu_edited = False
+        self._disk_edited = False
         self._gfx_edited = False
+        self._hw_lock = True
+        try:
+            self.widget("easy-disk").set_value(20)
+        finally:
+            self._hw_lock = False
         self.widget("easy-os-status").set_text(_("Choose an ISO to detect the operating system"))
         self.widget("easy-use-desktop").set_active(True)
         self._refresh_os_mode()
@@ -568,6 +576,10 @@ class vmmEasyMode(vmmGObjectUI):
         if not self._hw_lock:
             self._cpu_edited = True
         self._refresh_cpu_warning()
+
+    def _disk_changed(self, src_ignore):
+        if not self._hw_lock:
+            self._disk_edited = True
 
     def _home_vm_folder(self):
         return os.path.join(os.path.expanduser("~"), "VMs")
@@ -1031,8 +1043,12 @@ class vmmEasyMode(vmmGObjectUI):
         except Exception:
             log.debug("Could not read recommended resources", exc_info=True)
             return
-        if storage:
-            self.widget("easy-disk").set_value(max(storage // (1024**3), 1))
+        if storage and not self._disk_edited:
+            self._hw_lock = True
+            try:
+                self.widget("easy-disk").set_value(max(storage // (1024**3), 1))
+            finally:
+                self._hw_lock = False
 
     def _ensure_folder_pool(self, folder):
         folder = os.path.abspath(folder)
