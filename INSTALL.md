@@ -203,9 +203,27 @@ sudo apt install l3337-virt-manager
 l3337-virt-manager
 ```
 
-To manage local virtual machines without a sudo password, install host
-QEMU and libvirt if needed, start the system daemon, and add your user
-to the `libvirt` and `kvm` groups:
+Start `l3337-virt-manager` from the desktop or a normal terminal.
+Do not start the GUI with `sudo`. `sudo` drops the desktop session
+bus, and viewing a VM then fails.
+
+Local virtual machines need host QEMU and libvirt. `apt` normally
+installs `libvirt-daemon-system` as a Recommend of
+`l3337-virt-manager`. If this is a live USB, the package was
+installed with `--no-install-recommends`, or `apt` skipped that
+Recommend, install the daemon explicitly:
+
+```sh
+sudo apt install libvirt-daemon-system
+```
+
+On Ubuntu, installing `libvirt-daemon-system` adds `sudo` users to
+the `libvirt` group. Log out and back in after that install so the
+current session picks up the new group membership.
+
+On Debian, and on Ubuntu if you still need group membership, install
+host QEMU and libvirt if needed, start the system daemon, and add
+your user to the `libvirt` and `kvm` groups:
 
 ```sh
 sudo apt install qemu-system-x86 libvirt-daemon-system libvirt-clients
@@ -213,8 +231,12 @@ sudo systemctl enable --now libvirtd
 sudo usermod -aG libvirt,kvm "$USER"
 ```
 
-Log out and back in after the group change. Then connect to
-`qemu:///system`.
+Log out and back in after the group change. `newgrp` is not enough
+for a GUI session. Then connect to `qemu:///system`.
+
+A desktop session can also authorize `qemu:///system` through polkit.
+SSH sessions and sessions without a polkit agent still need `libvirt`
+group membership.
 
 ## Publishing a release
 
