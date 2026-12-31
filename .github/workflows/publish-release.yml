@@ -51,6 +51,16 @@ jobs:
         ref: ${{ steps.meta.outputs.tag }}
         submodules: recursive
 
+    - name: Restore Flatpak builder cache
+      uses: actions/cache/restore@v6
+      with:
+        path: |
+          packaging/flatpak/flatpak-builder
+          !packaging/flatpak/flatpak-builder/build
+        key: flatpak-builder-x86_64-26.08-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: |
+          flatpak-builder-x86_64-26.08-
+
     - name: Check tag matches the application version
       id: version
       run: |
@@ -85,6 +95,15 @@ jobs:
 
     - name: Build Flatpak
       run: FLATPAK_BUILDER_ARGS=--disable-rofiles-fuse packaging/flatpak/build.sh
+
+    - name: Save Flatpak builder cache
+      if: ${{ !cancelled() }}
+      uses: actions/cache/save@v6
+      with:
+        path: |
+          packaging/flatpak/flatpak-builder
+          !packaging/flatpak/flatpak-builder/build
+        key: flatpak-builder-x86_64-26.08-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
 
     - name: Sign repo and stage GitHub Pages site
       env:
