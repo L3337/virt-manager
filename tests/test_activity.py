@@ -3,6 +3,8 @@
 # This work is licensed under the GNU GPLv2 or later.
 # See the COPYING file in the top-level directory.
 
+import time
+
 import libvirt
 
 from virtManager.lib.activitysampler import ActivityHold
@@ -233,8 +235,18 @@ def test_sample_device_counters_from_test_driver():
 
     vm = _TestVM()
     first, _supported = sample_connection_counters(vm.conn, [vm], True)
-    second, _supported = sample_connection_counters(vm.conn, [vm], True)
     assert first[vm][0] > 0
+
+    # The test driver derives these counters from the current time, so two
+    # samples taken in the same timer tick can be equal.
+    deadline = time.monotonic() + 1.0
+    second = first
+    while time.monotonic() < deadline:
+        second, _supported = sample_connection_counters(vm.conn, [vm], True)
+        if second[vm][0] > first[vm][0] and second[vm][2] > first[vm][2]:
+            break
+        time.sleep(0.001)
+
     assert second[vm][0] > first[vm][0]
     assert second[vm][2] > first[vm][2]
 
