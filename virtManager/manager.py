@@ -284,8 +284,50 @@ class vmmManager(vmmGObjectUI):
             button.connect_after("clicked", self._toolbar_button_clicked)
         self.widget("vm-shutdown-menu").set_focus_on_click(False)
         self.shutdownmenu.connect_after("deactivate", self._toolbar_button_clicked)
+        self._bind_toolbar_hover_release()
 
         self.topwin.connect("key-press-event", self._window_key_press)
+
+    def _toolbar_hover_widgets(self):
+        return [
+            self.widget(widget_id)
+            for widget_id in (
+                "vm-new",
+                "vm-open",
+                "vm-run",
+                "vm-pause",
+                "vm-shutdown",
+                "vm-shutdown-menu",
+            )
+        ]
+
+    def _bind_toolbar_hover_release(self):
+        # Menus and clicks can leave a toolbar button in the hover state after
+        # the pointer has moved away. Clear that state once the pointer is gone.
+        for widget in self._toolbar_hover_widgets():
+            widget.connect("button-release-event", self._toolbar_button_released)
+            widget.connect("leave-notify-event", self._toolbar_button_left)
+        self.shutdownmenu.connect("deactivate", self._toolbar_menu_deactivated)
+
+    def _toolbar_button_released(self, widget, event):
+        ignore = event
+        GLib.idle_add(self._release_toolbar_hover, widget)
+        return False
+
+    def _toolbar_button_left(self, widget, event):
+        ignore = event
+        widget.unset_state_flags(Gtk.StateFlags.PRELIGHT)
+        return False
+
+    def _toolbar_menu_deactivated(self, menu):
+        ignore = menu
+        GLib.idle_add(self._release_toolbar_hover, self.widget("vm-shutdown-menu"))
+        GLib.idle_add(self._release_toolbar_hover, self.widget("vm-shutdown"))
+
+    def _release_toolbar_hover(self, widget):
+        if self.shutdownmenu is None or widget is None:
+            return False
+        return uiutil.release_widget_hover(widget)
 
     def _focus_vmlist(self):
         if self.widget("vm-notebook").get_current_page() == 0:

@@ -18,6 +18,7 @@ from .details.console import vmmConsolePages
 from .details.details import vmmDetails
 from .details.snapshots import vmmSnapshotPage
 from .details.viewers import grab_modifiers_held
+from .lib import uiutil
 from .lib.activitymonitor import vmmActivityMonitor
 from .lib.activitysampler import IDLE_STATE
 from .lib.activitywidgets import VMMActivityMeter
@@ -519,30 +520,7 @@ class vmmVMWindow(vmmGObjectUI):
     def _release_toolbar_hover(self, widget):
         if self.vm is None or widget is None:
             return False
-        if self._pointer_inside_widget(widget):
-            return False
-        widget.unset_state_flags(Gtk.StateFlags.PRELIGHT)
-        if self.topwin.get_focus() is widget:
-            self.topwin.set_focus(None)
-        return False
-
-    def _pointer_inside_widget(self, widget):
-        if widget is None or not widget.get_mapped():
-            return False
-        toplevel = widget.get_toplevel()
-        if toplevel is None or toplevel.get_window() is None:
-            return False
-        root = self._pointer_root_position()
-        coords = widget.translate_coordinates(toplevel, 0, 0)
-        if root is None or coords is None:
-            return False
-        origin_x, origin_y = self._window_origin(toplevel.get_window())
-        widget_x, widget_y = coords
-        pointer_x, pointer_y = root
-        alloc = widget.get_allocation()
-        left = origin_x + widget_x
-        top = origin_y + widget_y
-        return left <= pointer_x < left + alloc.width and top <= pointer_y < top + alloc.height
+        return uiutil.release_widget_hover(widget, self.topwin, drop_focus=True)
 
     def _button_label(self, button):
         label = getattr(button, "_vmm_label", None)
@@ -1347,18 +1325,10 @@ class vmmVMWindow(vmmGObjectUI):
         return False
 
     def _pointer_root_position(self):
-        seat = self.topwin.get_display().get_default_seat()
-        pointer = seat.get_pointer() if seat is not None else None
-        if pointer is None:
-            return None
-        _screen, x, y = pointer.get_position()
-        return x, y
+        return uiutil.pointer_root_position(self.topwin)
 
     def _window_origin(self, window):
-        origin = window.get_origin()
-        if len(origin) == 3:
-            return origin[1], origin[2]
-        return origin[0], origin[1]
+        return uiutil.window_origin(window)
 
     def _pointer_over_widget(self, widget):
         if widget is None or not widget.get_visible() or not widget.get_mapped():

@@ -56,6 +56,38 @@
     min-width: 40px;
 }
 
+/* Theme hover is only a few RGB points, so toolbar buttons get a clearer fill. */
+.vmm-actionbar button:hover:not(:disabled),
+.vmm-actionbar button:active:not(:disabled) {
+    background-image: none;
+}
+
+.vmm-actionbar button:hover:not(:disabled) {
+    background-color: alpha(@theme_fg_color, 0.12);
+    border-color: alpha(@theme_fg_color, 0.28);
+}
+
+.vmm-actionbar button:active:not(:disabled) {
+    background-color: alpha(@theme_fg_color, 0.18);
+    border-color: alpha(@theme_fg_color, 0.34);
+}
+
+.vmm-actionbar button.suggested-action:hover:not(:disabled),
+.vmm-actionbar button.suggested-action:active:not(:disabled) {
+    background-image: none;
+    color: @theme_selected_fg_color;
+}
+
+.vmm-actionbar button.suggested-action:hover:not(:disabled) {
+    background-color: shade(@theme_selected_bg_color, 1.12);
+    border-color: shade(@theme_selected_bg_color, 1.12);
+}
+
+.vmm-actionbar button.suggested-action:active:not(:disabled) {
+    background-color: shade(@theme_selected_bg_color, 0.92);
+    border-color: shade(@theme_selected_bg_color, 0.92);
+}
+
 .vmm-activity-lights {
     padding: 2px;
 }
@@ -97,6 +129,21 @@
     border-left-color: @theme_selected_bg_color;
 }
 
+/* Checked views keep the selected border and pick up a hover wash. */
+.vmm-view-switcher button:checked:hover,
+.vmm-view-switcher .radio:checked:hover {
+    background-image: none;
+    background-color: alpha(@theme_selected_bg_color, 0.18);
+    border-color: @theme_selected_bg_color;
+}
+
+.vmm-view-switcher button:checked:active,
+.vmm-view-switcher .radio:checked:active {
+    background-image: none;
+    background-color: alpha(@theme_selected_bg_color, 0.26);
+    border-color: @theme_selected_bg_color;
+}
+
 /* Pin and mouse capture stay marked while that mode is on. */
 .vmm-vm-actionbar button.vmm-toolbar-pin:checked,
 .vmm-vm-actionbar button.vmm-toolbar-pin:checked:hover,
@@ -106,6 +153,20 @@
 .vmm-vm-actionbar button.vmm-latched:hover,
 .vmm-vm-actionbar button.vmm-latched:focus,
 .vmm-vm-actionbar button.vmm-latched:active {
+    border-color: @theme_selected_bg_color;
+}
+
+.vmm-vm-actionbar button.vmm-toolbar-pin:checked:hover,
+.vmm-vm-actionbar button.vmm-latched:hover {
+    background-image: none;
+    background-color: alpha(@theme_selected_bg_color, 0.18);
+    border-color: @theme_selected_bg_color;
+}
+
+.vmm-vm-actionbar button.vmm-toolbar-pin:checked:active,
+.vmm-vm-actionbar button.vmm-latched:active {
+    background-image: none;
+    background-color: alpha(@theme_selected_bg_color, 0.26);
     border-color: @theme_selected_bg_color;
 }
 

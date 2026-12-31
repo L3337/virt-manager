@@ -172,6 +172,70 @@ def init_combo_text_column(combo, col):
     return None
 
 
+def window_origin(window):
+    """
+    Return the root coordinates of a Gdk window. GTK 3 may report
+    either (x, y) or (success, x, y).
+    """
+    origin = window.get_origin()
+    if len(origin) == 3:
+        return origin[1], origin[2]
+    return origin[0], origin[1]
+
+
+def pointer_root_position(widget):
+    """
+    Return the pointer position in root coordinates, or None.
+    """
+    if widget is None:
+        return None
+    display = widget.get_display()
+    if display is None:
+        return None
+    seat = display.get_default_seat()
+    pointer = seat.get_pointer() if seat is not None else None
+    if pointer is None:
+        return None
+    _screen, x, y = pointer.get_position()
+    return x, y
+
+
+def pointer_inside_widget(widget):
+    """
+    True when the pointer is over the widget's allocation.
+    """
+    if widget is None or not widget.get_mapped():
+        return False
+    toplevel = widget.get_toplevel()
+    if toplevel is None or toplevel.get_window() is None:
+        return False
+    root = pointer_root_position(widget)
+    coords = widget.translate_coordinates(toplevel, 0, 0)
+    if root is None or coords is None:
+        return False
+    origin_x, origin_y = window_origin(toplevel.get_window())
+    widget_x, widget_y = coords
+    pointer_x, pointer_y = root
+    alloc = widget.get_allocation()
+    left = origin_x + widget_x
+    top = origin_y + widget_y
+    return left <= pointer_x < left + alloc.width and top <= pointer_y < top + alloc.height
+
+
+def release_widget_hover(widget, topwin=None, drop_focus=False):
+    """
+    Clear a leftover hover highlight after the pointer has left.
+    """
+    if widget is None:
+        return False
+    if pointer_inside_widget(widget):
+        return False
+    widget.unset_state_flags(Gtk.StateFlags.PRELIGHT)
+    if drop_focus and topwin is not None and topwin.get_focus() is widget:
+        topwin.set_focus(None)
+    return False
+
+
 def pretty_mem(val):
     val = int(val)
     if val > (10 * 1024 * 1024):
