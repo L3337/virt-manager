@@ -229,6 +229,12 @@ class vmmVMWindow(vmmGObjectUI):
                 "on_details_menu_global_toolbar_right_toggled": self._global_toolbar_position_cb,
                 "on_details_menu_global_toolbar_bottom_toggled": self._global_toolbar_position_cb,
                 "on_details_menu_global_side_labels_toggled": self._global_side_labels_cb,
+                "on_details_menu_global_disk_activity_light_toggled": (
+                    self._global_disk_activity_light_cb
+                ),
+                "on_details_menu_global_network_activity_light_toggled": (
+                    self._global_network_activity_light_cb
+                ),
             }
         )
 
@@ -773,6 +779,7 @@ class vmmVMWindow(vmmGObjectUI):
             toolbar_box.get_style_context().remove_class(side_class)
         self._place_toolbar_box(position)
         self._place_chrome_controls(side, fsactive)
+        self._sync_activity_lights()
 
         pin = self.widget("control-fullscreen-pin")
         minimize = self.widget("control-minimize")
@@ -794,6 +801,7 @@ class vmmVMWindow(vmmGObjectUI):
             toolbar.set_visible(True)
             toolbar_box.set_visible(True)
             self._sync_fullscreen_overlay(position)
+            self._sync_activity_lights()
             self._sync_action_labels()
             self._sync_pause_presentation()
             return
@@ -813,6 +821,7 @@ class vmmVMWindow(vmmGObjectUI):
         toolbar.set_visible(show_toolbar)
         toolbar_box.set_visible(True)
         self._place_toolbar_box(position)
+        self._sync_activity_lights()
         self._sync_action_labels()
         self._sync_pause_presentation()
 
@@ -1584,6 +1593,12 @@ class vmmVMWindow(vmmGObjectUI):
             labels.set_visible(True)
             labels.set_active(self.config.get_details_toolbar_side_labels())
             self.widget("details-menu-global-labels-separator").set_visible(True)
+            self.widget("details-menu-global-disk-activity-light").set_active(
+                self.config.get_details_show_disk_activity_light()
+            )
+            self.widget("details-menu-global-network-activity-light").set_active(
+                self.config.get_details_show_network_activity_light()
+            )
         finally:
             self._syncing_global_menu = False
 
@@ -1605,6 +1620,16 @@ class vmmVMWindow(vmmGObjectUI):
         if self._syncing_global_menu:
             return
         self.config.set_details_toolbar_side_labels(src.get_active())
+
+    def _global_disk_activity_light_cb(self, src):
+        if self._syncing_global_menu:
+            return
+        self.config.set_details_show_disk_activity_light(src.get_active())
+
+    def _global_network_activity_light_cb(self, src):
+        if self._syncing_global_menu:
+            return
+        self.config.set_details_show_network_activity_light(src.get_active())
 
     def activate_default_console_page(self):
         self._console.vmwindow_activate_default_console_page()
@@ -1947,18 +1972,32 @@ class vmmVMWindow(vmmGObjectUI):
         self._net_activity = VMMActivityMeter(VMMActivityMeter.KIND_NETWORK)
         box.pack_start(self._disk_activity, False, False, 0)
         box.pack_start(self._net_activity, False, False, 0)
-        self._disk_activity.show()
-        self._net_activity.show()
         self._disk_activity.set_tooltip_text(_("Hard drive activity"))
         self._net_activity.set_tooltip_text(_("Network activity"))
         self._disk_activity.get_accessible().set_name(_("Hard drive activity"))
         self._net_activity.get_accessible().set_name(_("Network activity"))
+        self._sync_activity_lights()
+        self.vmwindow_set_activity(IDLE_STATE)
+
+    def _set_activity_meter_visible(self, meter, visible):
+        meter.set_no_show_all(not visible)
+        meter.set_visible(visible)
+
+    def _sync_activity_lights(self):
+        if self._disk_activity is None or self._net_activity is None:
+            return
+        box = self.widget("activity-lights")
         if self.is_customize_dialog:
             box.set_no_show_all(True)
             box.hide()
-        else:
-            box.show()
-        self.vmwindow_set_activity(IDLE_STATE)
+            return
+        show_disk = self.config.get_details_show_disk_activity_light()
+        show_net = self.config.get_details_show_network_activity_light()
+        self._set_activity_meter_visible(self._disk_activity, show_disk)
+        self._set_activity_meter_visible(self._net_activity, show_net)
+        show_box = show_disk or show_net
+        box.set_no_show_all(not show_box)
+        box.set_visible(show_box)
 
     def vmwindow_set_activity(self, state):
         if self.is_customize_dialog or self._disk_activity is None:

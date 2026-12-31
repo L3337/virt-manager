@@ -45,6 +45,7 @@ class vmmPreferences(vmmGObjectUI):
         self.refresh_console_autoconnect()
         self.refresh_details_toolbar_position()
         self.refresh_details_toolbar_side_labels()
+        self.refresh_details_activity_lights()
         self.refresh_graphics_type()
         self.refresh_storage_format()
         self.refresh_cpu_default()
@@ -75,6 +76,12 @@ class vmmPreferences(vmmGObjectUI):
                 "on_prefs_console_autoconnect_toggled": self.change_console_autoconnect,
                 "on_prefs_details_toolbar_position_changed": self.change_details_toolbar_position,
                 "on_prefs_details_toolbar_labels_toggled": self.change_details_toolbar_side_labels,
+                "on_prefs_details_disk_activity_light_toggled": (
+                    self.change_details_disk_activity_light
+                ),
+                "on_prefs_details_network_activity_light_toggled": (
+                    self.change_details_network_activity_light
+                ),
                 "on_prefs_graphics_type_changed": self.change_graphics_type,
                 "on_prefs_storage_format_changed": self.change_storage_format,
                 "on_prefs_cpu_default_changed": self.change_cpu_default,
@@ -106,6 +113,7 @@ class vmmPreferences(vmmGObjectUI):
         log.debug("Showing preferences")
         self.refresh_details_toolbar_position()
         self.refresh_details_toolbar_side_labels()
+        self.refresh_details_activity_lights()
         # Polling can change from Meters or Performance while this dialog is hidden.
         self.refresh_update_interval()
         self.refresh_cpu_poll()
@@ -284,6 +292,14 @@ class vmmPreferences(vmmGObjectUI):
         self.widget("label-toolbar-labels").set_visible(side)
         self.widget("prefs-details-toolbar-labels").set_visible(side)
 
+    def refresh_details_activity_lights(self):
+        self.widget("prefs-details-disk-activity-light").set_active(
+            self.config.get_details_show_disk_activity_light()
+        )
+        self.widget("prefs-details-network-activity-light").set_active(
+            self.config.get_details_show_network_activity_light()
+        )
+
     def refresh_graphics_type(self):
         combo = self.widget("prefs-graphics-type")
         gtype = self.config.get_graphics_type(raw=True)
@@ -449,6 +465,12 @@ class vmmPreferences(vmmGObjectUI):
 
     def change_details_toolbar_side_labels(self, src):
         self.config.set_details_toolbar_side_labels(src.get_active())
+
+    def change_details_disk_activity_light(self, src):
+        self.config.set_details_show_disk_activity_light(src.get_active())
+
+    def change_details_network_activity_light(self, src):
+        self.config.set_details_show_network_activity_light(src.get_active())
 
     def change_graphics_type(self, src):
         val = uiutil.get_list_selection(src)

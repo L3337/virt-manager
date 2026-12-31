@@ -789,7 +789,7 @@ identical CPUs in order to migrate the VM.</property>
                     <property name="label-xalign">0</property>
                     <property name="shadow-type">none</property>
                     <child>
-                      <!-- n-columns=2 n-rows=2 -->
+                      <!-- n-columns=2 n-rows=4 -->
                       <object class="GtkGrid" id="table-vmwindow-controls">
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
@@ -851,6 +851,70 @@ identical CPUs in order to migrate the VM.</property>
                           <packing>
                             <property name="left-attach">1</property>
                             <property name="top-attach">1</property>
+                          </packing>
+                        </child>
+                        <child>
+                          <object class="GtkLabel" id="label-disk-activity-light">
+                            <property name="visible">True</property>
+                            <property name="can-focus">False</property>
+                            <property name="halign">start</property>
+                            <property name="label" translatable="yes">Show _hard drive indicator light</property>
+                            <property name="use-underline">True</property>
+                            <property name="mnemonic-widget">prefs-details-disk-activity-light</property>
+                          </object>
+                          <packing>
+                            <property name="left-attach">0</property>
+                            <property name="top-attach">2</property>
+                          </packing>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="prefs-details-disk-activity-light">
+                            <property name="visible">True</property>
+                            <property name="can-focus">True</property>
+                            <property name="receives-default">False</property>
+                            <property name="draw-indicator">True</property>
+                            <signal name="toggled" handler="on_prefs_details_disk_activity_light_toggled" swapped="no"/>
+                            <child internal-child="accessible">
+                              <object class="AtkObject" id="prefs-details-disk-activity-light-accessible">
+                                <property name="AtkObject::accessible-name">Show hard drive indicator light</property>
+                              </object>
+                            </child>
+                          </object>
+                          <packing>
+                            <property name="left-attach">1</property>
+                            <property name="top-attach">2</property>
+                          </packing>
+                        </child>
+                        <child>
+                          <object class="GtkLabel" id="label-network-activity-light">
+                            <property name="visible">True</property>
+                            <property name="can-focus">False</property>
+                            <property name="halign">start</property>
+                            <property name="label" translatable="yes">Show _network indicator light</property>
+                            <property name="use-underline">True</property>
+                            <property name="mnemonic-widget">prefs-details-network-activity-light</property>
+                          </object>
+                          <packing>
+                            <property name="left-attach">0</property>
+                            <property name="top-attach">3</property>
+                          </packing>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="prefs-details-network-activity-light">
+                            <property name="visible">True</property>
+                            <property name="can-focus">True</property>
+                            <property name="receives-default">False</property>
+                            <property name="draw-indicator">True</property>
+                            <signal name="toggled" handler="on_prefs_details_network_activity_light_toggled" swapped="no"/>
+                            <child internal-child="accessible">
+                              <object class="AtkObject" id="prefs-details-network-activity-light-accessible">
+                                <property name="AtkObject::accessible-name">Show network indicator light</property>
+                              </object>
+                            </child>
+                          </object>
+                          <packing>
+                            <property name="left-attach">1</property>
+                            <property name="top-attach">3</property>
                           </packing>
                         </child>
                       </object>

@@ -259,6 +259,16 @@
       <summary>Show words on the side toolbar</summary>
       <description>Whether the left and right VM window toolbars show a word under each icon.</description>
     </key>
+    <key name="show-disk-activity-light" type="b">
+      <default>true</default>
+      <summary>Show the hard drive activity light</summary>
+      <description>Whether the VM window toolbar shows the hard drive activity light.</description>
+    </key>
+    <key name="show-network-activity-light" type="b">
+      <default>true</default>
+      <summary>Show the network activity light</summary>
+      <description>Whether the VM window toolbar shows the network activity light.</description>
+    </key>
     <key name="menu-style" type="s">
       <default>'hamburger'</default>
       <summary>VM window menu style</summary>

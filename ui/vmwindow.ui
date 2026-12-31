@@ -230,47 +230,95 @@
                   <object class="GtkMenu" id="details-menu-global-menu">
                     <property name="can-focus">False</property>
                     <child>
-                      <object class="GtkRadioMenuItem" id="details-menu-global-toolbar-top">
+                      <object class="GtkMenuItem" id="details-menu-global-toolbar-position">
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
-                        <property name="label" translatable="yes">Toolbar on _Top</property>
+                        <property name="label" translatable="yes">Toolbar _Position</property>
                         <property name="use-underline">True</property>
-                        <property name="draw-as-radio">True</property>
-                        <signal name="toggled" handler="on_details_menu_global_toolbar_top_toggled" swapped="no"/>
+                        <child type="submenu">
+                          <object class="GtkMenu" id="details-menu-global-toolbar-position-menu">
+                            <property name="visible">True</property>
+                            <property name="can-focus">False</property>
+                            <child>
+                              <object class="GtkRadioMenuItem" id="details-menu-global-toolbar-top">
+                                <property name="visible">True</property>
+                                <property name="can-focus">False</property>
+                                <property name="label" translatable="yes">_Top</property>
+                                <property name="use-underline">True</property>
+                                <property name="draw-as-radio">True</property>
+                                <signal name="toggled" handler="on_details_menu_global_toolbar_top_toggled" swapped="no"/>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkRadioMenuItem" id="details-menu-global-toolbar-left">
+                                <property name="visible">True</property>
+                                <property name="can-focus">False</property>
+                                <property name="label" translatable="yes">_Left</property>
+                                <property name="use-underline">True</property>
+                                <property name="active">True</property>
+                                <property name="draw-as-radio">True</property>
+                                <property name="group">details-menu-global-toolbar-top</property>
+                                <signal name="toggled" handler="on_details_menu_global_toolbar_left_toggled" swapped="no"/>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkRadioMenuItem" id="details-menu-global-toolbar-right">
+                                <property name="visible">True</property>
+                                <property name="can-focus">False</property>
+                                <property name="label" translatable="yes">_Right</property>
+                                <property name="use-underline">True</property>
+                                <property name="draw-as-radio">True</property>
+                                <property name="group">details-menu-global-toolbar-top</property>
+                                <signal name="toggled" handler="on_details_menu_global_toolbar_right_toggled" swapped="no"/>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkRadioMenuItem" id="details-menu-global-toolbar-bottom">
+                                <property name="visible">True</property>
+                                <property name="can-focus">False</property>
+                                <property name="label" translatable="yes">_Bottom</property>
+                                <property name="use-underline">True</property>
+                                <property name="draw-as-radio">True</property>
+                                <property name="group">details-menu-global-toolbar-top</property>
+                                <signal name="toggled" handler="on_details_menu_global_toolbar_bottom_toggled" swapped="no"/>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
                       </object>
                     </child>
                     <child>
-                      <object class="GtkRadioMenuItem" id="details-menu-global-toolbar-left">
+                      <object class="GtkMenuItem" id="details-menu-global-indicator-lights">
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
-                        <property name="label" translatable="yes">Toolbar on _Left</property>
+                        <property name="label" translatable="yes">_Indicator Lights</property>
                         <property name="use-underline">True</property>
-                        <property name="active">True</property>
-                        <property name="draw-as-radio">True</property>
-                        <property name="group">details-menu-global-toolbar-top</property>
-                        <signal name="toggled" handler="on_details_menu_global_toolbar_left_toggled" swapped="no"/>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkRadioMenuItem" id="details-menu-global-toolbar-right">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="label" translatable="yes">Toolbar on _Right</property>
-                        <property name="use-underline">True</property>
-                        <property name="draw-as-radio">True</property>
-                        <property name="group">details-menu-global-toolbar-top</property>
-                        <signal name="toggled" handler="on_details_menu_global_toolbar_right_toggled" swapped="no"/>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkRadioMenuItem" id="details-menu-global-toolbar-bottom">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="label" translatable="yes">Toolbar on _Bottom</property>
-                        <property name="use-underline">True</property>
-                        <property name="draw-as-radio">True</property>
-                        <property name="group">details-menu-global-toolbar-top</property>
-                        <signal name="toggled" handler="on_details_menu_global_toolbar_bottom_toggled" swapped="no"/>
+                        <child type="submenu">
+                          <object class="GtkMenu" id="details-menu-global-indicator-lights-menu">
+                            <property name="visible">True</property>
+                            <property name="can-focus">False</property>
+                            <child>
+                              <object class="GtkCheckMenuItem" id="details-menu-global-disk-activity-light">
+                                <property name="visible">True</property>
+                                <property name="can-focus">False</property>
+                                <property name="label" translatable="yes">Hard _Drive</property>
+                                <property name="use-underline">True</property>
+                                <property name="active">True</property>
+                                <signal name="toggled" handler="on_details_menu_global_disk_activity_light_toggled" swapped="no"/>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkCheckMenuItem" id="details-menu-global-network-activity-light">
+                                <property name="visible">True</property>
+                                <property name="can-focus">False</property>
+                                <property name="label" translatable="yes">_Network</property>
+                                <property name="use-underline">True</property>
+                                <property name="active">True</property>
+                                <signal name="toggled" handler="on_details_menu_global_network_activity_light_toggled" swapped="no"/>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
                       </object>
                     </child>
                     <child>
