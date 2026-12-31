@@ -21,10 +21,10 @@ should not have both open at the same time while changing the same VMs.
   - [Create a Windows VM](#create-a-windows-vm)
 - [Key Differences](#key-differences)
 - [Installation](#installation)
-  - [Flatpak](#flatpak)
-  - [Fedora RPM](#fedora-rpm)
+  - [Fedora](#fedora)
   - [Enterprise Linux 10](#enterprise-linux-10)
   - [Debian 13](#debian-13)
+  - [Flatpak](#flatpak)
 - [Project Non-Goals](#project-non-goals)
 
 ## Gallery
@@ -108,36 +108,26 @@ using it as a desktop, for games, or for Windows.
 
 # Installation
 
-## Flatpak
+## Fedora
 
-The Flatpak is the public install path. It needs libvirt and QEMU on the
-host. Setup for each supported distribution, including host packages,
-install, and updates, is in [docs/flatpak.md](docs/flatpak.md).
-
-## Fedora RPM
-
-The Fedora package installs beside distribution virt-manager. Build it
-from a checkout with `packaging/rpm/build.sh`. After a signed release is
-published, Fedora 44 and Fedora 45 can also install it from the RPM
-repository on GitHub Pages. See [INSTALL.md](INSTALL.md).
+See [INSTALL.md](INSTALL.md#fedora).
 
 ## Enterprise Linux 10
 
-The el10 package installs beside distribution virt-manager. After a
-signed release is published, AlmaLinux 10, Rocky Linux 10, RHEL 10, and
-CentOS Stream 10 can install it from the RPM repository on GitHub Pages.
-New VMs on el10 default to VNC. See [INSTALL.md](INSTALL.md).
+Including RHEL, CentOS, Rocky, Alma, Oracle, etc...
+
+See [INSTALL.md](INSTALL.md#enterprise-linux).
 
 ## Debian 13
 
-The Debian package installs beside distribution virt-manager. Build it
-from a checkout with `packaging/debian/build.sh`. After a signed release
-is published, Debian 13 and Ubuntu 26.04 can also install it from the
-APT repository on GitHub Pages. Start the GUI without `sudo`. Local VMs
-need `libvirt-daemon-system`, which `apt` normally installs as a
-Recommend. Managing local VMs without a sudo password needs membership
-in the `libvirt` and `kvm` groups, or desktop polkit. See
-[INSTALL.md](INSTALL.md).
+See [INSTALL.md](INSTALL.md#debian-and-ubuntu).
+
+## Flatpak
+
+The Flatpak is intended for systems without a distro package manager package.
+It needs libvirt and QEMU installed on the host. Setup for each supported
+distribution, including host packages, install, and updates, is in
+[docs/flatpak.md](docs/flatpak.md).
 
 # Project Non-Goals
 
