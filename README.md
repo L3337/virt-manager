@@ -133,8 +133,10 @@ New VMs on el10 default to VNC. See [INSTALL.md](INSTALL.md).
 The Debian package installs beside distribution virt-manager. Build it
 from a checkout with `packaging/debian/build.sh`. After a signed release
 is published, Debian 13 and Ubuntu 26.04 can also install it from the
-APT repository on GitHub Pages. Managing local VMs without a sudo
-password needs membership in the `libvirt` and `kvm` groups. See
+APT repository on GitHub Pages. Start the GUI without `sudo`. Local VMs
+need `libvirt-daemon-system`, which `apt` normally installs as a
+Recommend. Managing local VMs without a sudo password needs membership
+in the `libvirt` and `kvm` groups, or desktop polkit. See
 [INSTALL.md](INSTALL.md).
 
 # Project Non-Goals
