@@ -1,6 +1,6 @@
 # Easy Mode: create a virtual machine
 
-Easy Mode is the short path for creating a Linux virtual machine, or a Windows 10 or Windows 11 virtual machine, from an ISO file. Linux Easy Mode asks how you will use the VM, then chooses memory, processors, disk size, and a few display choices. Linux Easy Mode has three steps: **System**, **Setup**, and **Review**. Windows Easy Mode adds a **Windows install** step and uses Virtio 2D, a desktop mouse, and a screen that can follow the window.
+Easy Mode is the short path for creating a Linux virtual machine, or a Windows 10 or Windows 11 virtual machine, from an ISO file. Linux Easy Mode asks how you will use the VM, then chooses memory, processors, disk size, and a few display choices. Linux Easy Mode has three steps: **System**, **Setup**, and **Review**. Windows Easy Mode adds a **Windows install** step and uses Virtio 2D, a desktop mouse, and a screen that is scaled to fit the window.
 
 For a full Linux gaming setup, follow [gaming.md](gaming.md). For Windows, follow [windows-easy-mode.md](windows-easy-mode.md).
 
@@ -34,7 +34,7 @@ Linux Easy Mode asks how you will use the VM.
 
 This choice sets the starting memory, processor count, graphics, mouse, and window behavior. You can still change those on the same **Setup** step. Expand **Display and input** to change graphics, mouse, or window behavior.
 
-Windows Easy Mode skips that question. Windows 10 and Windows 11 use Virtio 2D, a desktop mouse, and a screen that can follow the window after the guest tools are installed.
+Windows Easy Mode skips that question. Windows 10 and Windows 11 use Virtio 2D, a desktop mouse, and a screen that is scaled to fit the window. After the guest tools are installed, the Windows screen can also follow the window.
 
 ## Memory and processors
 
@@ -88,7 +88,7 @@ Venus is not DRM native context. DRM native context is a different graphics driv
 
 Starting a VM with Venus can make another already running VM lose its picture, including a VM that is using VirGL. Restarting the guest is not enough. Shut the affected VM completely off, then start it again.
 
-**Virtio 2D** is the Virtio display with 3D turned off. It is enough for a server or text install. Use it if 3D does not work on this computer.
+**Virtio 2D** is the Virtio display with 3D turned off. It is enough for a server or text install. Use it if 3D does not work on this computer. Easy Mode scales a Virtio 2D display to fit the VM window, so a guest screen that is larger than the window stays fully visible.
 
 If this computer cannot run VirGL, Easy Mode uses Virtio 2D and explains why.
 
@@ -108,7 +108,9 @@ Linux Easy Mode asks which mouse the VM should use. Windows Easy Mode uses the d
 
 **Keep the VM screen size and scale it to fit the window** leaves the guest resolution alone and stretches the picture. Use this when the desktop does not resize, or when you want a fixed guest resolution.
 
-Windows can follow the window after the guest tools and VioGpu Resolution Service are installed. See [windows-easy-mode.md](windows-easy-mode.md).
+Virtio 2D Easy Mode VMs scale the display to fit the window even when **Make the VM screen follow the window size** is selected. If the guest later changes resolution to match the window, the picture stays the same size as the window.
+
+Windows can follow the window after the guest tools and VioGpu Resolution Service are installed. Windows Easy Mode also scales the Virtio 2D display to fit the window. See [windows-easy-mode.md](windows-easy-mode.md).
 
 ## Venus host setup
 

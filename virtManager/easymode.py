@@ -47,6 +47,29 @@ GFX_2D = "2d"
 GAMES_MOUNT_TAG = "games"
 CPU_CAP = 8
 RAM_CAP_MIB = 16 * 1024
+
+
+def easy_console_display_settings(gfx, follow):
+    """
+    Return (scaling, resizeguest) for a newly created Easy Mode VM.
+
+    A None value means leave the VM or global default unchanged.
+    Virtio 2D always scales the display to fit the window. Follow-window
+    still asks the guest to resize when that option is selected.
+    """
+    from .config import vmmConfig
+
+    scaling = None
+    resizeguest = None
+    if gfx == GFX_2D:
+        scaling = vmmConfig.CONSOLE_SCALE_ALWAYS
+    elif follow:
+        scaling = vmmConfig.CONSOLE_SCALE_NEVER
+    if follow:
+        resizeguest = 1
+    return scaling, resizeguest
+
+
 USE_RESOURCES = {
     USE_DESKTOP: {"share": 0.25, "cpu_floor": 2, "ram_floor": 4 * 1024},
     USE_GAMING: {"share": 0.50, "cpu_floor": 4, "ram_floor": 8 * 1024},
@@ -1266,6 +1289,15 @@ class vmmEasyMode(vmmGObjectUI):
             return GFX_2D
         return GFX_VIRGL
 
+    def _pending_console_from_ui(self):
+        if self._windows_selected():
+            return {"follow": True, "game_mouse": False, "gfx": GFX_2D}
+        return {
+            "follow": self.widget("easy-win-follow").get_active(),
+            "game_mouse": self.widget("easy-mouse-game").get_active(),
+            "gfx": self._selected_gfx(),
+        }
+
     def _refresh_display_summary(self, *ignore):
         gfx = {
             GFX_VIRGL: _("VirGL"),
@@ -1538,13 +1570,7 @@ class vmmEasyMode(vmmGObjectUI):
             self.err.show_err(_("The virtual machine could not be prepared."), e)
             return
 
-        if self._windows_selected():
-            self._pending_console = {"follow": True, "game_mouse": False}
-        else:
-            self._pending_console = {
-                "follow": self.widget("easy-win-follow").get_active(),
-                "game_mouse": self.widget("easy-mouse-game").get_active(),
-            }
+        self._pending_console = self._pending_console_from_ui()
         self._pending_windows = None
         if self._windows_selected() and not self.widget("easy-install-later").get_active():
             if self.widget("easy-iso").get_text().strip():
@@ -1886,9 +1912,14 @@ class vmmEasyMode(vmmGObjectUI):
                 foundvm = vm
                 break
         if foundvm and self._pending_console:
-            if self._pending_console.get("follow"):
-                foundvm.set_console_scaling(self.config.CONSOLE_SCALE_NEVER)
-                foundvm.set_console_resizeguest(1)
+            scaling, resizeguest = easy_console_display_settings(
+                self._pending_console.get("gfx"),
+                self._pending_console.get("follow"),
+            )
+            if scaling is not None:
+                foundvm.set_console_scaling(scaling)
+            if resizeguest is not None:
+                foundvm.set_console_resizeguest(resizeguest)
             foundvm.set_easy_game_mouse(self._pending_console.get("game_mouse"))
 
         self._close()

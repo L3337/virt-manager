@@ -6,6 +6,7 @@
 import builtins
 import os
 import tempfile
+import time
 
 import pytest
 
@@ -42,6 +43,7 @@ def _easy_mode():
     import gi
 
     gi.require_version("LibvirtGLib", "1.0")
+    from gi.repository import GLib
     from gi.repository import Gtk
     from gi.repository import LibvirtGLib
 
@@ -67,11 +69,15 @@ def _easy_mode():
         engine._default_startup(True, uri)
         conn = vmmConnectionManager.get_instance().add_conn(uri)
         conn.open()
+        ctx = GLib.MainContext.default()
         for _ in range(50):
             while Gtk.events_pending():
                 Gtk.main_iteration_do(False)
+            while ctx.pending():
+                ctx.iteration(False)
             if conn.is_active():
                 break
+            time.sleep(0.05)
         assert conn.is_active()
 
     easy = vmmEasyMode()
@@ -128,5 +134,112 @@ def test_easy_mode_updates_unedited_disk_when_os_changes():
         _select_os(easy, "ubuntu24.04")
         assert easy._validate(PAGE_NAME)
         assert easy.widget("easy-disk").get_value() == 25
+    finally:
+        easy._close()
+
+
+def test_easy_console_display_settings_for_2d_and_follow():
+    from virtManager.config import vmmConfig
+    from virtManager.easymode import GFX_2D, GFX_VENUS, GFX_VIRGL, easy_console_display_settings
+
+    always = vmmConfig.CONSOLE_SCALE_ALWAYS
+    never = vmmConfig.CONSOLE_SCALE_NEVER
+
+    assert easy_console_display_settings(GFX_2D, True) == (always, 1)
+    assert easy_console_display_settings(GFX_2D, False) == (always, None)
+    assert easy_console_display_settings(GFX_VIRGL, True) == (never, 1)
+    assert easy_console_display_settings(GFX_VENUS, True) == (never, 1)
+    assert easy_console_display_settings(GFX_VIRGL, False) == (None, None)
+
+
+def test_easy_mode_linux_2d_scales_display_always():
+    easy = _easy_mode()
+    from virtManager.easymode import GFX_2D, easy_console_display_settings
+    from virtManager.config import vmmConfig
+
+    try:
+        _select_os(easy, "debian13")
+        easy.widget("easy-use-desktop").set_active(True)
+        easy.widget("easy-gfx-2d").set_active(True)
+        easy.widget("easy-win-follow").set_active(True)
+
+        pending = easy._pending_console_from_ui()
+        assert pending["gfx"] == GFX_2D
+        assert pending["follow"] is True
+        assert easy_console_display_settings(pending["gfx"], pending["follow"]) == (
+            vmmConfig.CONSOLE_SCALE_ALWAYS,
+            1,
+        )
+    finally:
+        easy._close()
+
+
+def test_easy_mode_linux_2d_fallback_scales_display_always():
+    easy = _easy_mode()
+    from virtManager.easymode import GFX_2D, easy_console_display_settings
+    from virtManager.config import vmmConfig
+
+    original_caps = easy._host_3d_caps
+    try:
+        easy._host_3d_caps = lambda: (
+            False,
+            False,
+            "This computer cannot run VirGL, so Virtio 2D will be used.",
+        )
+        _select_os(easy, "debian13")
+        easy.widget("easy-use-desktop").set_active(True)
+        easy._gfx_edited = False
+        easy._update_graphics_status()
+        easy._apply_purpose_defaults()
+
+        assert easy.widget("easy-gfx-2d").get_active()
+        pending = easy._pending_console_from_ui()
+        assert pending["gfx"] == GFX_2D
+        assert pending["follow"] is True
+        assert easy_console_display_settings(pending["gfx"], pending["follow"]) == (
+            vmmConfig.CONSOLE_SCALE_ALWAYS,
+            1,
+        )
+    finally:
+        easy._host_3d_caps = original_caps
+        easy._close()
+
+
+def test_easy_mode_linux_virgl_follow_keeps_scale_never():
+    easy = _easy_mode()
+    from virtManager.easymode import GFX_VIRGL, easy_console_display_settings
+    from virtManager.config import vmmConfig
+
+    try:
+        _select_os(easy, "debian13")
+        easy.widget("easy-use-desktop").set_active(True)
+        easy._gfx_edited = False
+        easy._apply_purpose_defaults()
+
+        pending = easy._pending_console_from_ui()
+        assert pending["gfx"] == GFX_VIRGL
+        assert pending["follow"] is True
+        assert easy_console_display_settings(pending["gfx"], pending["follow"]) == (
+            vmmConfig.CONSOLE_SCALE_NEVER,
+            1,
+        )
+    finally:
+        easy._close()
+
+
+def test_easy_mode_windows_2d_scales_display_always():
+    easy = _easy_mode()
+    from virtManager.easymode import GFX_2D, easy_console_display_settings
+    from virtManager.config import vmmConfig
+
+    try:
+        _select_os(easy, "win10")
+        pending = easy._pending_console_from_ui()
+        assert pending["gfx"] == GFX_2D
+        assert pending["follow"] is True
+        assert easy_console_display_settings(pending["gfx"], pending["follow"]) == (
+            vmmConfig.CONSOLE_SCALE_ALWAYS,
+            1,
+        )
     finally:
         easy._close()

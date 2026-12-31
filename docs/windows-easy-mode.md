@@ -9,7 +9,7 @@ Windows Easy Mode has four steps:
 3. **Setup**: choose memory, processors, disk size, and the VM folder.
 4. **Review**: check the summary and create the VM.
 
-Windows Easy Mode does not ask whether the VM is for a desktop, games, or a server. It uses Virtio 2D, a desktop mouse, and a screen that can follow the window after the guest tools are installed.
+Windows Easy Mode does not ask whether the VM is for a desktop, games, or a server. It uses Virtio 2D, a desktop mouse, and a screen that is scaled to fit the window. After the guest tools are installed, the Windows screen can also follow the window.
 
 Windows 7, Windows 8.1, and Windows Server stay on Advanced Mode.
 
@@ -50,7 +50,7 @@ A Windows Easy Mode VM uses:
 - A TPM, when this computer can provide one
 - A virtio disk and a virtio network card
 - SATA CD drives for the Windows ISO, the answer-file ISO, and the virtio-win ISO
-- Virtio 2D graphics, a Spice display, and a USB tablet
+- Virtio 2D graphics, a display that is scaled to fit the window, and a USB tablet
 
 Windows Setup cannot see a virtio disk until the storage driver is loaded. Easy Mode loads that driver from the virtio-win ISO, then installs Windows onto the virtio disk.
 
