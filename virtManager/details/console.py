@@ -1123,7 +1123,12 @@ class vmmConsolePages(vmmGObjectUI):
             self._viewer.console_open()
         except Exception as e:
             log.exception("Error connecting to graphical console")
-            self._activate_gfx_unavailable_page(_("Error connecting to graphical console:\n%s") % e)
+            from ..lib import sessionbus
+
+            errmsg = sessionbus.console_error_message(e)
+            self._activate_gfx_unavailable_page(
+                _("Error connecting to graphical console:\n%s") % errmsg
+            )
 
     def _set_credentials(self, src_ignore=None):
         passwd = self.widget("console-auth-password")

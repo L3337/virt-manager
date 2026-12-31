@@ -1107,10 +1107,17 @@ class SpiceViewer(Viewer):
         self._display.connect("key-release-event", self._display_key_release_cb)
 
     def _create_spice_session(self):
-        self._spice_session = SpiceClientGLib.Session()
-        SpiceClientGLib.set_session_option(self._spice_session)
-        gtk_session = SpiceClientGtk.GtkSession.get(self._spice_session)
-        gtk_session.set_property("auto-clipboard", True)
+        try:
+            self._spice_session = SpiceClientGLib.Session()
+            SpiceClientGLib.set_session_option(self._spice_session)
+            gtk_session = SpiceClientGtk.GtkSession.get(self._spice_session)
+            gtk_session.set_property("auto-clipboard", True)
+        except Exception as exc:
+            from ..lib import sessionbus
+
+            if sessionbus.is_session_bus_error(exc):
+                raise RuntimeError(sessionbus.user_message()) from exc
+            raise
 
         _SIGS.connect(self._spice_session, "channel-new", self._channel_new_cb)
 
