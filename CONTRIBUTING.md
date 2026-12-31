@@ -6,7 +6,7 @@ Generally virt-* tools can be run straight from git. For example
 for virt-manager:
 
 ```
-git clone https://github.com/virt-manager/virt-manager
+git clone https://github.com/L3337/virt-manager
 cd virt-manager
 ./virt-manager --debug
 ```
@@ -17,11 +17,14 @@ packages and the distro libraries that pip cannot provide.
 
 ## Bug reporting
 
-Bug reports should go to our [github issue tracker](https://github.com/virt-manager/virt-manager/issues).
+Bug reports should go to our [github issue tracker](https://github.com/L3337/virt-manager/issues).
 
 The bug tracker is for issues affecting the latest code only.
-If you are using a distro provided package like from Ubuntu or
-Fedora, please file a bug in their bug tracker.
+If you installed L3337 virt-manager from this project's Fedora,
+Enterprise Linux, Debian, Ubuntu, or Flatpak packages, file the
+bug here. If you are using a distribution virt-manager package
+from Ubuntu, Fedora, or another distro, please file a bug in
+their bug tracker.
 
 If you suspect the bug also affects upstream code, please confirm
 it by running the latest code using the steps above.
@@ -77,7 +80,7 @@ UI. See the files in the ui/ directory.
 
 ## Submitting patches
 
-The [virt-manager git repo](https://github.com/virt-manager/virt-manager)
+The [virt-manager git repo](https://github.com/L3337/virt-manager)
 is hosted on github. All patches should be submitted there.
 
 
@@ -86,29 +89,18 @@ is hosted on github. All patches should be submitted there.
 If you are planning to add a feature to virt-manager's UI, please read
 [DESIGN.md](DESIGN.md) first. Features that do not fit the goals specified
 in that document may be rejected. If you are unsure if your feature is a
-good fit for virt-manager, please ask on the mailing list before you start
+good fit for virt-manager, please open a
+[GitHub issue](https://github.com/L3337/virt-manager/issues) before you start
 coding!
-
-
-## Introductory tasks
-
-Extending the virt-install or virt-xml command line is a good introductory
-task for virt-manager. See [the wiki](https://github.com/virt-manager/virt-manager/wiki)
-for both a patch tutorial, and a list of libvirt `<domain>` XML options
-that still need to be added to our command line.
 
 
 ## Translations
 
-Translations are handled through the Weblate instance hosted by the Fedora Project.
+Currently the fork has no translators, the new translations are somewhat out of
+date and falling back to English in many instances.
 
-* https://translate.fedoraproject.org/projects/virt-manager/virt-manager/
-* More info about translating as part of Fedora: https://fedoraproject.org/wiki/L10N/Translate_on_Weblate
-* The up to date translation `.pot` template is stored in the `main` branch
-* Translations are submitted by Weblate as pull requests, usually merged to the
-  `main` branch before release and whenever needed (e.g. before updating the
-  `.pot` template)
-
+If there is sufficient interest in providing translations, please submit a Github
+issue and we will assist.
 
 ## Bump the version
 

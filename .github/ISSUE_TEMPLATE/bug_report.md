@@ -11,8 +11,8 @@ bug with your distro instead. Testing the code in this repo is
 pretty easy, see CONTRIBUTING.md for details.
 
 If your bug involves connecting to the VM graphical console, please
-help us out and run through these debugging steps to help narrow
-down where the issue may be:
+help us out and run through these upstream debugging notes to help
+narrow down where the issue may be:
 https://github.com/virt-manager/virt-manager/wiki/Debugging-VM-graphical-display-issues
 
 Thank you!
