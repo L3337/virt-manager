@@ -43,10 +43,38 @@ tar -C "$ROOT" \
 
 # CI containers can set FLATPAK_BUILDER_ARGS, for example
 # --disable-rofiles-fuse when FUSE or D-Bus is unavailable.
+download_sources() {
+  # shellcheck disable=SC2086
+  flatpak-builder \
+    --download-only \
+    --default-branch=stable \
+    --rebuild-on-sdk-change \
+    ${FLATPAK_BUILDER_ARGS:-} \
+    --state-dir="$STATE_DIR" \
+    "$BUILD_DIR" \
+    "$MANIFEST"
+}
+
+attempt=1
+max_attempts=3
+while :; do
+  if download_sources; then
+    break
+  fi
+  if [ "$attempt" -ge "$max_attempts" ]; then
+    echo "Failed to download Flatpak sources after $max_attempts attempts." >&2
+    exit 1
+  fi
+  echo "Flatpak source download failed (attempt $attempt/$max_attempts); retrying..." >&2
+  attempt=$((attempt + 1))
+  sleep 5
+done
+
 # shellcheck disable=SC2086
 flatpak-builder \
   --force-clean \
   --default-branch=stable \
+  --rebuild-on-sdk-change \
   ${FLATPAK_BUILDER_ARGS:-} \
   --state-dir="$STATE_DIR" \
   --repo="$REPO_DIR" \
