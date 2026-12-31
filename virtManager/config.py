@@ -723,6 +723,18 @@ class vmmConfig:
     def set_details_toolbar_side_labels(self, val):
         self.conf.set("/details/toolbar-side-labels", bool(val))
 
+    def get_details_show_disk_activity_light(self):
+        return bool(self.conf.get("/details/show-disk-activity-light"))
+
+    def set_details_show_disk_activity_light(self, val):
+        self.conf.set("/details/show-disk-activity-light", bool(val))
+
+    def get_details_show_network_activity_light(self):
+        return bool(self.conf.get("/details/show-network-activity-light"))
+
+    def set_details_show_network_activity_light(self, val):
+        self.conf.set("/details/show-network-activity-light", bool(val))
+
     def get_details_menu_style(self):
         ret = self.conf.get("/details/menu-style")
         if ret not in ["hamburger", "classic"]:
@@ -738,6 +750,8 @@ class vmmConfig:
             "/details/show-toolbar",
             "/details/toolbar-position",
             "/details/toolbar-side-labels",
+            "/details/show-disk-activity-light",
+            "/details/show-network-activity-light",
             "/details/menu-style",
         ]:
             handles.append(self.conf.notify_add(key, cb))

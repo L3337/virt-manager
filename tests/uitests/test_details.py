@@ -159,6 +159,54 @@ def testDetailsRenameNVRAM(app):
     _testRename(app, win, origname, "test-new-name")
 
 
+def testDetailsActivityLightsMenu(app):
+    """
+    Global menu can hide the hard drive and network activity lights.
+    """
+    win = app.manager_open_details("test")
+    disk = win.find("Hard drive activity")
+    net = win.find("Network activity")
+    lib.utils.check(lambda: disk.showing)
+    lib.utils.check(lambda: net.showing)
+
+    app.details_open_menu(win, "^Global$")
+    posmenu = win.find("Toolbar Position", "menu")
+    posmenu.point()
+    posmenu.find("Top", "radio menu item")
+    posmenu.find("Left", "radio menu item")
+    posmenu.find("Right", "radio menu item")
+    posmenu.find("Bottom", "radio menu item")
+    app.rawinput.pressKey("Escape")
+
+    app.details_open_menu(win, "^Global$")
+    lightsmenu = win.find("Indicator Lights", "menu")
+    lightsmenu.point()
+    lightsmenu.find("Hard Drive", "check menu item").click()
+    lib.utils.check(lambda: not disk.showing)
+    lib.utils.check(lambda: net.showing)
+
+    app.details_open_menu(win, "^Global$")
+    lightsmenu = win.find("Indicator Lights", "menu")
+    lightsmenu.point()
+    lightsmenu.find("Network", "check menu item").click()
+    lib.utils.check(lambda: not disk.showing)
+    lib.utils.check(lambda: not net.showing)
+    lib.utils.check(lambda: not win.find("Activity lights").showing)
+
+    app.details_open_menu(win, "^Global$")
+    lightsmenu = win.find("Indicator Lights", "menu")
+    lightsmenu.point()
+    lightsmenu.find("Hard Drive", "check menu item").click()
+    app.details_open_menu(win, "^Global$")
+    lightsmenu = win.find("Indicator Lights", "menu")
+    lightsmenu.point()
+    lightsmenu.find("Network", "check menu item").click()
+    lib.utils.check(lambda: disk.showing)
+    lib.utils.check(lambda: net.showing)
+
+    win.window_close()
+
+
 def testDetailsStateMisc(app):
     """
     Test state changes and unapplied changes warnings
