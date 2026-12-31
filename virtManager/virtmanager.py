@@ -239,6 +239,10 @@ def main():
     if leftovers:
         raise RuntimeError("Unhandled command line options '%s'" % leftovers)
 
+    from .lib import sessionbus
+
+    sessionbus.check_session_bus()
+
     log.debug(
         "PyGObject version: %d.%d.%d", gi.version_info[0], gi.version_info[1], gi.version_info[2]
     )
@@ -319,4 +323,8 @@ def runcli():
     except Exception as run_e:
         if "Gtk" not in globals():
             raise  # pragma: no cover
-        _show_startup_error(str(run_e), "".join(traceback.format_exc()))
+        from .lib import sessionbus
+
+        tbtext = "".join(traceback.format_exc())
+        msg, details = sessionbus.startup_error_parts(run_e, tbtext)
+        _show_startup_error(msg, details)

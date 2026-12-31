@@ -235,7 +235,14 @@ class vmmEngine(vmmGObject):
 
     def _init_gtk_application(self):
         self._application = Gtk.Application(application_id="io.github.l3337.virt-manager", flags=0)
-        self._application.register(None)
+        try:
+            self._application.register(None)
+        except Exception as exc:
+            from .lib import sessionbus
+
+            if sessionbus.is_session_bus_error(exc):
+                raise sessionbus.SessionBusUnavailable(str(exc)) from exc
+            raise
         self._application.connect("activate", self._on_gtk_application_activated)
 
         # pylint: disable=no-member
