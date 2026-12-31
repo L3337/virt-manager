@@ -419,6 +419,10 @@ class vmmDomain(vmmLibvirtObject):
                 self._status_reason = self._backend.state()[1]
         return self._status_reason
 
+    def force_status_refresh(self):
+        self._status_reason = None
+        vmmLibvirtObject.force_status_refresh(self)
+
     # If manual shutdown or destroy specified, make sure we don't continue
     # install process
     def get_install_abort(self):
@@ -1524,7 +1528,17 @@ class vmmDomain(vmmLibvirtObject):
 
     @vmmLibvirtObject.lifecycle_action
     def resume(self):
-        self._backend.resume()
+        try:
+            self._backend.resume()
+        except libvirt.libvirtError:
+            # The UI can still think a guest is paused after a missed
+            # startup event. If libvirt already has it running, refresh
+            # the cache and treat resume as successful.
+            self.recache_from_event_loop()
+            if self.status() == libvirt.VIR_DOMAIN_RUNNING:
+                log.debug("Resume requested for %s, but domain is already running", self)
+            else:
+                raise
         self._async_set_time()
 
     @vmmLibvirtObject.lifecycle_action

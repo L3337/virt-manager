@@ -1096,6 +1096,13 @@ class vmmConnection(vmmGObject):
                 obj.cleanup()
                 return
 
+            # Domain init can sample PAUSED while a new guest is still
+            # starting up. Lifecycle events during that window cannot
+            # recache the object because it is not tracked yet, so refresh
+            # live state now that the VM is visible to event lookup.
+            if obj.is_domain():
+                obj.recache_from_event_loop()
+
             if not obj.is_nodedev():
                 # Skip nodedev logging since it's noisy and not interesting
                 log.debug("%s=%s status=%s added", class_name, obj.get_name(), obj.run_status())

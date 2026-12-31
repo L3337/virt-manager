@@ -244,11 +244,22 @@ class vmmLibvirtObject(vmmGObject):
     # Public XML API #
     ##################
 
+    def force_status_refresh(self):
+        """
+        Re-read backend status even when events are enabled.
+
+        Domain ticks skip status updates while events are in use, so this
+        is the fallback when an event recache fails and the cached state
+        would otherwise stay stale.
+        """
+        self.__status = None
+        self._refresh_status()
+
     def recache_from_event_loop(self):
         """
         Updates the VM status and XML, because we received an event from
-        libvirt's event implementations. That's the only time this should
-        be used.
+        libvirt's event implementations, or because a newly published
+        object may have missed events while it was initializing.
 
         We refresh status and XML because they are tied together in subtle
         ways, like runtime XML changing when a VM is started.
@@ -262,6 +273,15 @@ class vmmLibvirtObject(vmmGObject):
             # If we hit an exception here, it's often that the object
             # disappeared, so request the poll loop to be updated
             log.debug("Error refreshing %s from events: %s", self, e)
+            if self.is_domain():
+                try:
+                    self.force_status_refresh()
+                except Exception:
+                    log.debug(
+                        "Could not refresh status for %s after event error",
+                        self,
+                        exc_info=True,
+                    )
             poll_param = self._conn_tick_poll_param()
             if poll_param:
                 kwargs = {"force": True, poll_param: True}
