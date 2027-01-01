@@ -1702,7 +1702,8 @@ class vmmCreateVM(vmmGObjectUI):
 
         net = self._netlist.build_device(macaddr)
 
-        self._netlist.validate_device(net)
+        if self._netlist.validate_device(net) is False:
+            return False
         self._gdata.interface = net
         return True
 

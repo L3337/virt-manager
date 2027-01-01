@@ -27,6 +27,7 @@ from .connmanager import vmmConnectionManager
 from .device.addstorage import vmmAddStorage
 from .engine import vmmEngine
 from .lib import flatpak
+from .lib import netstart
 from .lib import uiutil
 from .oslist import vmmOSList
 from .vmwindow import vmmVMWindow
@@ -1747,10 +1748,19 @@ class vmmEasyMode(vmmGObjectUI):
         if not netobj or netobj.is_active():
             return
         try:
-            netobj.start()
-            log.debug("Started network '%s'", net.source)
-        except Exception:
-            log.debug("Could not start network '%s'", net.source, exc_info=True)
+            netstart.prepare_virtual_network(
+                self.conn, netobj, self.err.yes_no
+            )
+        except netstart.NetworkStartCancelled as e:
+            raise RuntimeError(str(e)) from e
+        except Exception as e:
+            raise RuntimeError(
+                _("Could not start virtual network '%(device)s': %(error)s")
+                % {
+                    "device": net.source,
+                    "error": str(e),
+                }
+            ) from e
 
     def _apply_easy_overrides(self, guest):
         gfx = self._selected_gfx()

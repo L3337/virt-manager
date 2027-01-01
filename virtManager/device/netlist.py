@@ -8,6 +8,7 @@ from gi.repository import Gtk
 import virtinst
 from virtinst import log
 
+from ..lib import netstart
 from ..lib import uiutil
 from ..baseclass import vmmGObjectUI
 
@@ -190,7 +191,7 @@ class vmmNetworkList(vmmGObjectUI):
     def _check_network_is_running(self, net):
         # Make sure VirtualNetwork is running
         if not net.type == virtinst.DeviceInterface.TYPE_VIRTUAL:
-            return
+            return True
         devname = net.source
 
         netobj = None
@@ -198,28 +199,24 @@ class vmmNetworkList(vmmGObjectUI):
             netobj = self.conn.get_net_by_name(devname)
 
         if not netobj or netobj.is_active():
-            return
+            return True
 
-        res = self.err.yes_no(
-            _("Virtual Network is not active."),
-            _("Virtual Network '%s' is not active. Would you like to start the network now?")
-            % devname,
-        )
-        if not res:
-            return  # pragma: no cover
-
-        # Try to start the network
         try:
-            netobj.start()
-            log.debug("Started network '%s'", devname)
-        except Exception as e:  # pragma: no cover
-            return self.err.show_err(
+            netstart.prepare_virtual_network(
+                self.conn, netobj, self.err.yes_no, prompt_start=True
+            )
+        except netstart.NetworkStartCancelled:
+            return False
+        except Exception as e:
+            self.err.show_err(
                 _("Could not start virtual network '%(device)s': %(error)s")
                 % {
                     "device": devname,
                     "error": str(e),
                 }
             )
+            return False
+        return True
 
     def _find_rowiter_for_dev(self, net):
         """
@@ -315,9 +312,11 @@ class vmmNetworkList(vmmGObjectUI):
         return net
 
     def validate_device(self, net):
-        self._check_network_is_running(net)
+        if self._check_network_is_running(net) is False:
+            return False
         virtinst.DeviceInterface.check_mac_in_use(net.conn, net.macaddr)
         net.validate()
+        return True
 
     def reset_state(self):
         self.widget("net-default-warn-box").set_visible(False)

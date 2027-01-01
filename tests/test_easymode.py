@@ -250,6 +250,74 @@ def test_easy_mode_linux_virgl_follow_keeps_scale_never():
         easy._close()
 
 
+def test_easy_mode_network_start_failure_aborts_create(monkeypatch):
+    easy = _easy_mode()
+    import virtinst
+
+    started = {"install": False}
+    errors = []
+
+    def fail_install(*args, **kwargs):
+        ignore = args
+        ignore = kwargs
+        started["install"] = True
+        raise AssertionError(
+            "guest create should not start after network failure"
+        )
+
+    def capture_err(summary, details=None, **kwargs):
+        ignore = kwargs
+        errors.append((summary, details))
+
+    try:
+        _select_os(easy, "debian11")
+        from virtManager.easymode import PAGE_HW, PAGE_NAME
+
+        assert easy._validate(PAGE_NAME)
+        easy.widget("easy-pages").set_current_page(PAGE_HW)
+        assert easy._validate(PAGE_HW)
+        _wait_for_folder_pool(easy)
+
+        netobj = easy.conn.get_net_by_name("default")
+        was_active = netobj.is_active()
+        if was_active:
+            netobj.stop()
+            netobj.force_status_refresh()
+        assert not netobj.is_active()
+
+        def fail_start():
+            raise RuntimeError("internal error: could not start network")
+
+        monkeypatch.setattr(netobj, "start", fail_start)
+
+        def use_default_network(self):
+            self.type = self.TYPE_VIRTUAL
+            self.source = "default"
+
+        monkeypatch.setattr(
+            virtinst.DeviceInterface, "set_default_source", use_default_network
+        )
+        monkeypatch.setattr(easy, "_start_install", fail_install)
+        monkeypatch.setattr(easy.err, "show_err", capture_err)
+
+        with pytest.raises(RuntimeError, match="could not start network"):
+            easy._build_guest()
+
+        easy._create_clicked(None)
+        assert started["install"] is False
+        assert errors
+        assert "could not start network" in str(errors[0][1])
+    finally:
+        monkeypatch.undo()
+        try:
+            netobj = easy.conn.get_net_by_name("default")
+            if not netobj.is_active():
+                netobj.start()
+        except Exception:
+            pass
+        easy._close()
+
+
 def test_easy_mode_windows_2d_scales_display_always():
     easy = _easy_mode()
     from virtManager.easymode import GFX_2D, easy_console_display_settings

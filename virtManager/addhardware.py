@@ -1361,7 +1361,8 @@ class vmmAddHardware(vmmGObjectUI):
                 return False
 
         if dev.DEVICE_TYPE == "interface":
-            self._netlist.validate_device(dev)
+            if self._netlist.validate_device(dev) is False:
+                return False
 
         if dev.DEVICE_TYPE == "hostdev":
             if self._validate_hostdev_collision(dev) is False:

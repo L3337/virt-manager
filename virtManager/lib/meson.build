@@ -7,6 +7,7 @@ virtmanager_lib_sources = files(
   'keyring.py',
   'libvirtenummap.py',
   'module_trace.py',
+  'netstart.py',
   'sessionbus.py',
   'activitymonitor.py',
   'activitysampler.py',
