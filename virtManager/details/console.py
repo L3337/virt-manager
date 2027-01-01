@@ -5,6 +5,8 @@
 # This work is licensed under the GNU GPLv2 or later.
 # See the COPYING file in the top-level directory.
 
+import math
+
 import cairo
 
 from gi.repository import Gtk
@@ -30,6 +32,89 @@ from ..lib.keyring import vmmKeyring
 
 # console-gfx-pages IDs
 (_GFX_PAGE_VIEWER, _GFX_PAGE_AUTH, _GFX_PAGE_UNAVAILABLE) = range(3)
+
+
+def spice_paused_image_rect(alloc_w, alloc_h, fb_w, fb_h, scaling, scale_factor):
+    """
+    Logical destination rectangle for a SPICE framebuffer still.
+
+    spice-gtk sizes and scales in device pixels, then converts back to
+    logical widget coordinates by dividing by the host scale factor.
+    """
+    scale_factor = max(int(scale_factor or 1), 1)
+    if alloc_w <= 0 or alloc_h <= 0 or fb_w <= 0 or fb_h <= 0:
+        return (0.0, 0.0, float(max(alloc_w, 1)), float(max(alloc_h, 1)))
+
+    ww = alloc_w * scale_factor
+    wh = alloc_h * scale_factor
+    if scaling:
+        scale = min(float(ww) / fb_w, float(wh) / fb_h)
+        width = math.floor(fb_w * scale + 0.5)
+        height = math.floor(fb_h * scale + 0.5)
+        x = (ww - width) / 2.0
+        y = (wh - height) / 2.0
+    else:
+        width = fb_w
+        height = fb_h
+        x = (ww - fb_w) / 2.0 if ww > fb_w else 0.0
+        y = (wh - fb_h) / 2.0 if wh > fb_h else 0.0
+    return (
+        x / scale_factor,
+        y / scale_factor,
+        width / float(scale_factor),
+        height / float(scale_factor),
+    )
+
+
+def vnc_paused_image_rect(alloc_w, alloc_h, fb_w, fb_h, scaling, keep_aspect=True):
+    """
+    Logical destination rectangle for a GTK-VNC framebuffer still.
+
+    gtk-vnc maps framebuffer pixels to logical widget pixels and optionally
+    keeps the guest aspect ratio while scaling.
+    """
+    if alloc_w <= 0 or alloc_h <= 0 or fb_w <= 0 or fb_h <= 0:
+        return (0.0, 0.0, float(max(alloc_w, 1)), float(max(alloc_h, 1)))
+
+    if scaling:
+        scale_x = float(alloc_w) / fb_w
+        scale_y = float(alloc_h) / fb_h
+        if keep_aspect:
+            if scale_x > scale_y:
+                width = fb_w * scale_y
+                height = float(alloc_h)
+                x = (alloc_w - width) / 2.0
+                y = 0.0
+            elif scale_x < scale_y:
+                width = float(alloc_w)
+                height = fb_h * scale_x
+                x = 0.0
+                y = (alloc_h - height) / 2.0
+            else:
+                width = float(alloc_w)
+                height = float(alloc_h)
+                x = 0.0
+                y = 0.0
+        else:
+            width = float(alloc_w)
+            height = float(alloc_h)
+            x = 0.0
+            y = 0.0
+        return (x, y, width, height)
+
+    if alloc_w > fb_w:
+        x = (alloc_w - fb_w) / 2.0
+        width = float(fb_w)
+    else:
+        x = 0.0
+        width = float(fb_w)
+    if alloc_h > fb_h:
+        y = (alloc_h - fb_h) / 2.0
+        height = float(fb_h)
+    else:
+        y = 0.0
+        height = float(fb_h)
+    return (x, y, width, height)
 
 
 class _TimedRevealer(vmmGObject):
@@ -433,7 +518,9 @@ class vmmConsolePages(vmmGObjectUI):
         self.widget("console-gfx-pages").set_show_tabs(False)
 
         self._paused_pixbuf = None
+        self._paused_from_widget = False
         self._last_console_pixbuf = None
+        self._last_capture_from_widget = False
         self._console_cache_id = None
         self._pause_inset_left = 0
         self._pause_inset_top = 0
@@ -446,6 +533,7 @@ class vmmConsolePages(vmmGObjectUI):
         self._paused_area.set_valign(Gtk.Align.FILL)
         self._paused_area.get_accessible().set_name("Paused display")
         self._paused_area.connect("draw", self._draw_paused_display_cb)
+        self._paused_area.connect("notify::scale-factor", self._paused_scale_factor_cb)
         self.widget("console-overlay").add_overlay(self._paused_area)
         self._paused_area.hide()
 
@@ -496,7 +584,9 @@ class vmmConsolePages(vmmGObjectUI):
         self._stop_console_frame_cache()
         self._cancel_paused_capture_retry()
         self._paused_pixbuf = None
+        self._paused_from_widget = False
         self._last_console_pixbuf = None
+        self._last_capture_from_widget = False
         self._paused_area.hide()
         self._cursor_area.hide()
         self._scaled_cursor_pixbuf = None
@@ -669,8 +759,12 @@ class vmmConsolePages(vmmGObjectUI):
     def _capture_console_pixbuf(self):
         pixbuf = self._usable_pixbuf_copy(self._safe_get_pixbuf())
         if pixbuf is not None:
+            self._last_capture_from_widget = False
             return pixbuf
-        return self._usable_pixbuf_copy(self._capture_widget_pixbuf())
+        pixbuf = self._usable_pixbuf_copy(self._capture_widget_pixbuf())
+        if pixbuf is not None:
+            self._last_capture_from_widget = True
+        return pixbuf
 
     def _cache_console_frame(self):
         if self.vm and self.vm.is_paused():
@@ -714,17 +808,70 @@ class vmmConsolePages(vmmGObjectUI):
         return blurred if blurred is not None else gray
 
     def _capture_paused_display(self):
+        from_widget = False
         pixbuf = self._capture_console_pixbuf()
-        if pixbuf is None:
+        if pixbuf is not None:
+            from_widget = self._last_capture_from_widget
+        else:
             pixbuf = self._usable_pixbuf_copy(self._last_console_pixbuf)
+            from_widget = self._last_capture_from_widget
         if pixbuf is None:
             return False
         paused = self._make_paused_pixbuf(pixbuf)
         if paused is None:
             return False
         self._paused_pixbuf = paused
+        self._paused_from_widget = from_widget
         self._last_console_pixbuf = pixbuf
+        self._last_capture_from_widget = from_widget
         return True
+
+    def _paused_scale_factor_cb(self, widget, _pspec):
+        widget.queue_draw()
+
+    def _pixbuf_matches_widget_capture(self, pixbuf, display):
+        alloc = display.get_allocation()
+        if pixbuf.get_width() != alloc.width or pixbuf.get_height() != alloc.height:
+            return False
+        if not self._viewer:
+            return False
+        fb_w, fb_h = self._viewer.console_get_desktop_resolution()
+        return fb_w > 0 and fb_h > 0 and (fb_w != alloc.width or fb_h != alloc.height)
+
+    def _paused_pixbuf_dest(self, overlay, pixbuf):
+        pix_w = pixbuf.get_width()
+        pix_h = pixbuf.get_height()
+        display = self._viewer.console_get_display() if self._viewer else None
+        if display is None or not display.get_mapped():
+            alloc = overlay.get_allocation()
+            return vnc_paused_image_rect(alloc.width, alloc.height, pix_w, pix_h, True)
+
+        alloc = display.get_allocation()
+        origin = display.translate_coordinates(overlay, 0, 0)
+        origin_x, origin_y = origin if origin else (0, 0)
+        if self._paused_from_widget or self._pixbuf_matches_widget_capture(pixbuf, display):
+            return (origin_x, origin_y, float(alloc.width), float(alloc.height))
+
+        scaling = True
+        try:
+            scaling = bool(display.get_property("scaling"))
+        except Exception:
+            scaling = True
+
+        if isinstance(self._viewer, SpiceViewer):
+            x, y, width, height = spice_paused_image_rect(
+                alloc.width,
+                alloc.height,
+                pix_w,
+                pix_h,
+                scaling,
+                display.get_scale_factor(),
+            )
+        else:
+            x, y, width, height = vnc_paused_image_rect(
+                alloc.width, alloc.height, pix_w, pix_h, scaling
+            )
+        return (origin_x + x, origin_y + y, width, height)
 
     def _draw_paused_display_cb(self, widget, cr):
         alloc = widget.get_allocation()
@@ -732,24 +879,20 @@ class vmmConsolePages(vmmGObjectUI):
         if pixbuf is not None:
             cr.set_source_rgb(0, 0, 0)
             cr.paint()
-            inset_left = self._pause_inset_left
-            inset_top = self._pause_inset_top
-            inset_right = self._pause_inset_right
-            inset_bottom = self._pause_inset_bottom
-            avail_w = max(alloc.width - inset_left - inset_right, 1)
-            avail_h = max(alloc.height - inset_top - inset_bottom, 1)
             pix_w = pixbuf.get_width()
             pix_h = pixbuf.get_height()
-            if pix_w <= avail_w:
-                x = inset_left + (avail_w - pix_w) // 2
-            else:
-                x = inset_left
-            if pix_h <= avail_h:
-                y = inset_top + (avail_h - pix_h) // 2
-            else:
-                y = inset_top
-            Gdk.cairo_set_source_pixbuf(cr, pixbuf, x, y)
-            cr.paint()
+            dest = self._paused_pixbuf_dest(widget, pixbuf)
+            if dest is not None and pix_w > 0 and pix_h > 0:
+                x, y, width, height = dest
+                if width > 0 and height > 0:
+                    cr.save()
+                    cr.rectangle(0, 0, alloc.width, alloc.height)
+                    cr.clip()
+                    cr.translate(x, y)
+                    cr.scale(width / float(pix_w), height / float(pix_h))
+                    Gdk.cairo_set_source_pixbuf(cr, pixbuf, 0, 0)
+                    cr.paint()
+                    cr.restore()
         else:
             # Keep the live last frame visible if no still could be captured.
             cr.save()
@@ -925,6 +1068,7 @@ class vmmConsolePages(vmmGObjectUI):
         if not paused or not self._viewer_is_visible():
             self._cancel_paused_capture_retry()
             self._paused_pixbuf = None
+            self._paused_from_widget = False
             self._paused_area.hide()
             self._sync_cursor_overlay()
             if self._viewer and self._viewer.console_is_open():
@@ -1000,7 +1144,9 @@ class vmmConsolePages(vmmGObjectUI):
         self._stop_console_frame_cache()
         self._cancel_paused_capture_retry()
         self._paused_pixbuf = None
+        self._paused_from_widget = False
         self._last_console_pixbuf = None
+        self._last_capture_from_widget = False
         self._paused_area.hide()
         self._cursor_area.hide()
         self._scaled_cursor_pixbuf = None
