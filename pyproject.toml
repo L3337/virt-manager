@@ -1,7 +1,7 @@
 # virt-manager is built and installed with Meson. This setuptools config
 # lets `pip install -e .` work for local development. Python packages that
 # pip can install are listed below. GTK and GObject introspection libraries
-# still come from distro packages; see INSTALL.md.
+# still come from distro packages; see CONTRIBUTING.md.
 [build-system]
 requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"

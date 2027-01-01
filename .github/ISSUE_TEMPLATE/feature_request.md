@@ -6,8 +6,8 @@ about: Suggest an idea for this project
 
 <!--
 If you are requesting a feature or UI change, please read DESIGN.md
-first, especially the section at the end about previously rejected
-features.
+first. Features that do not fit the goals in that document may be
+rejected.
 
 Thank you!
 -->

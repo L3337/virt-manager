@@ -5,10 +5,12 @@ about: Create a report to help us improve
 ---
 
 <!--
-If you are using distro provided packages and you have not confirmed
-the bug exists in this repo with the latest code, then please file a
-bug with your distro instead. Testing the code in this repo is
-pretty easy, see CONTRIBUTING.md for details.
+If you installed L3337 virt-manager from this project's Fedora,
+Enterprise Linux, Debian, Ubuntu, or Flatpak packages, file the bug
+here. If you are using a distribution virt-manager package from
+Ubuntu, Fedora, or another distro, please file a bug in their bug
+tracker. Testing the code in this repo is pretty easy, see
+CONTRIBUTING.md for details.
 
 If your bug involves connecting to the VM graphical console, please
 help us out and run through these upstream debugging notes to help

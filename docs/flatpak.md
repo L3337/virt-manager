@@ -331,4 +331,4 @@ packaging/flatpak/install.sh
 flatpak run io.github.l3337.virt-manager
 ```
 
-The local manifest is a development recipe. It builds from the working tree and exports the `stable` branch. See [INSTALL.md](../INSTALL.md).
+The local manifest is a development recipe. It builds from the working tree and exports the `stable` branch. See [CONTRIBUTING.md](../CONTRIBUTING.md#build-the-flatpak).

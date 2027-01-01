@@ -23,7 +23,7 @@ should not have both open at the same time while changing the same VMs.
 - [Installation](#installation)
   - [Fedora](#fedora)
   - [Enterprise Linux 10](#enterprise-linux-10)
-  - [Debian 13](#debian-13)
+  - [Debian and Ubuntu](#debian-and-ubuntu)
   - [Flatpak](#flatpak)
 - [Project Non-Goals](#project-non-goals)
 
@@ -118,7 +118,7 @@ Including RHEL, CentOS, Rocky, Alma, Oracle, etc...
 
 See [INSTALL.md](INSTALL.md#enterprise-linux).
 
-## Debian 13
+## Debian and Ubuntu
 
 See [INSTALL.md](INSTALL.md#debian-and-ubuntu).
 
