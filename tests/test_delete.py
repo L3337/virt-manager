@@ -60,29 +60,55 @@ def test_pretty_file_size_units():
     assert pretty(2 * _TB) == "2.00 TB"
 
 
-def test_local_path_size_uses_file_bytes():
-    local_path_size = _delete_helpers()._local_path_size
+def test_local_sizes_distinguish_sparse_files():
+    delete_mod = _delete_helpers()
     with tempfile.NamedTemporaryFile() as tmp:
         tmp.write(b"abcd")
         tmp.flush()
-        assert local_path_size(tmp.name) == 4
+        allocated = delete_mod._local_allocated_size_bytes(tmp.name)
+        real = delete_mod._local_real_size_bytes(tmp.name)
+        assert allocated == 4
+        assert real is not None
+        assert real >= 4
 
-    assert local_path_size("/no/such/virt-manager-delete-size") is None
-    assert local_path_size(tempfile.gettempdir()) is None
+    with tempfile.NamedTemporaryFile() as tmp:
+        tmp.truncate(50 * _MB)
+        tmp.flush()
+        allocated = delete_mod._local_allocated_size_bytes(tmp.name)
+        real = delete_mod._local_real_size_bytes(tmp.name)
+        assert allocated == 50 * _MB
+        assert real is not None
+        assert real < allocated
+
+    missing = "/no/such/virt-manager-delete-size"
+    assert delete_mod._local_real_size_bytes(missing) is None
+    assert delete_mod._local_allocated_size_bytes(missing) is None
+    assert delete_mod._local_real_size_bytes(tempfile.gettempdir()) is None
+    assert delete_mod._local_allocated_size_bytes(tempfile.gettempdir()) is None
 
 
-def test_storage_size_prefers_local_file_then_volume():
+def test_storage_sizes_use_real_usage_and_volume_capacity():
     delete_mod = _delete_helpers()
     with tempfile.NamedTemporaryFile() as tmp:
-        tmp.write(b"abcdef")
+        tmp.truncate(50 * _MB)
         tmp.flush()
-        vol = _FakeVol(allocation=50, capacity=100)
-        assert delete_mod._storage_size_bytes(_FakeConn(), vol, tmp.name) == 6
+        vol = _FakeVol(allocation=50, capacity=100 * _MB)
+        real, allocated = delete_mod._storage_sizes(_FakeConn(), vol, tmp.name)
+        assert allocated == 100 * _MB
+        assert real is not None
+        assert real < 50 * _MB
+
+        real, allocated = delete_mod._storage_sizes(_FakeConn(), None, tmp.name)
+        assert allocated == 50 * _MB
+        assert real is not None
+        assert real < allocated
 
     missing = "/no/such/virt-manager-delete-size"
     vol = _FakeVol(allocation=50000, capacity=1000000)
-    assert delete_mod._storage_size_bytes(_FakeConn(), vol, missing) == 50000
-    assert delete_mod._storage_size_bytes(_FakeConn(remote=True), vol, missing) == 50000
-    assert delete_mod._storage_size_bytes(_FakeConn(), None, missing) is None
-    assert delete_mod._volume_size_bytes(_FakeVol(allocation=None, capacity=42)) == 42
-    assert delete_mod._volume_size_bytes(_FakeVol(allocation=None, capacity=None)) is None
+    assert delete_mod._storage_sizes(_FakeConn(), vol, missing) == (50000, 1000000)
+    assert delete_mod._storage_sizes(_FakeConn(remote=True), vol, missing) == (50000, 1000000)
+    assert delete_mod._storage_sizes(_FakeConn(), None, missing) == (None, None)
+    assert delete_mod._volume_real_size_bytes(_FakeVol(allocation=None, capacity=42)) == 42
+    assert delete_mod._volume_allocated_size_bytes(_FakeVol(allocation=7, capacity=None)) == 7
+    assert delete_mod._volume_real_size_bytes(_FakeVol(allocation=None, capacity=None)) is None
+    assert delete_mod._volume_allocated_size_bytes(_FakeVol(allocation=None, capacity=None)) is None

@@ -13,12 +13,13 @@ class _DeleteRow:
     Helper class for interacting with the delete dialog rows
     """
 
-    def __init__(self, cell1, cell2, cell3, cell4, cell5):
-        ignore = cell5
+    def __init__(self, cell1, cell2, cell3, cell4, cell5, cell6):
+        ignore = cell6
         self.chkcell = cell1
         self.path = cell2.text
-        self.size = cell3.text
-        self.target = cell4.text
+        self.real_size = cell3.text
+        self.allocated_size = cell4.text
+        self.target = cell5.text
         self.undeletable = not self.chkcell.sensitive
         self.default = self.chkcell.checked
         self.notdefault = not self.undeletable and not self.default
@@ -83,8 +84,8 @@ def _get_all_rows(delete):
     idx = 0
     rows = []
     while idx < len(cells):
-        rows.append(_DeleteRow(*cells[idx : idx + 5]))
-        idx += 5
+        rows.append(_DeleteRow(*cells[idx : idx + 6]))
+        idx += 6
     return rows
 
 

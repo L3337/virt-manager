@@ -86,6 +86,24 @@ def _easy_mode():
     return easy
 
 
+def _wait_for_folder_pool(easy, timeout=5):
+    from gi.repository import GLib
+    from gi.repository import Gtk
+
+    folder = easy.widget("easy-folder").get_text().strip()
+    deadline = time.time() + timeout
+    ctx = GLib.MainContext.default()
+    while time.time() < deadline:
+        if easy._pool_for_folder(folder):
+            return
+        while Gtk.events_pending():
+            Gtk.main_iteration_do(False)
+        while ctx.pending():
+            ctx.iteration(False)
+        time.sleep(0.05)
+    raise AssertionError("storage pool for %s did not appear" % folder)
+
+
 def _select_os(easy, name):
     from virtinst.osdict import OSDB
 
@@ -115,9 +133,14 @@ def test_easy_mode_keeps_user_disk_size_on_create():
         assert easy._validate(PAGE_NAME)
         assert easy.widget("easy-disk").get_value() == 50
 
+        _wait_for_folder_pool(easy)
         guest, _installer = easy._build_guest()
         disk = guest.devices.disk[0]
-        assert disk.get_vol_install().capacity == 50 * 1024 * 1024 * 1024
+        vol = disk.get_vol_install()
+        assert vol.capacity == 50 * 1024 * 1024 * 1024
+        # Easy Mode must not preallocate the full virtual disk.
+        assert vol.allocation == 0
+        assert vol.format == "qcow2"
     finally:
         easy._close()
 

@@ -28,8 +28,10 @@ STORAGE_ROW_ICON_SHOW = 4
 STORAGE_ROW_ICON = 5
 STORAGE_ROW_ICON_SIZE = 6
 STORAGE_ROW_TOOLTIP = 7
-STORAGE_ROW_SIZE = 8
-STORAGE_ROW_SIZE_BYTES = 9
+STORAGE_ROW_REAL_SIZE = 8
+STORAGE_ROW_REAL_SIZE_BYTES = 9
+STORAGE_ROW_ALLOCATED_SIZE = 10
+STORAGE_ROW_ALLOCATED_SIZE_BYTES = 11
 
 _SIZE_MB = 1024 * 1024
 _SIZE_GB = 1024 * 1024 * 1024
@@ -97,7 +99,7 @@ class _vmmDeleteBase(vmmGObjectUI):
         title_str = "<span size='large'>%s</span>" % xmlutil.xml_escape(text)
         self.widget("header-label").set_markup(title_str)
 
-        self.topwin.resize(760, 540)
+        self.topwin.resize(860, 540)
         self.widget("delete-cancel").grab_focus()
 
         # Show warning message if VM is running
@@ -513,7 +515,7 @@ def _populate_storage_list(storage_list, vm, conn, diskdatas):
 
         icon = "dialog-warning"
         icon_size = Gtk.IconSize.LARGE_TOOLBAR
-        size_bytes = _storage_size_bytes(conn, vol, diskdata.path)
+        real_bytes, allocated_bytes = _storage_sizes(conn, vol, diskdata.path)
 
         row = [
             default,
@@ -524,16 +526,19 @@ def _populate_storage_list(storage_list, vm, conn, diskdatas):
             icon,
             icon_size,
             info,
-            _pretty_file_size(size_bytes),
-            -1 if size_bytes is None else size_bytes,
+            _pretty_file_size(real_bytes),
+            -1 if real_bytes is None else real_bytes,
+            _pretty_file_size(allocated_bytes),
+            -1 if allocated_bytes is None else allocated_bytes,
         ]
         model.append(row)
 
 
 def _prepare_storage_list(storage_list):
     # Checkbox, deletable?, storage path, target (hda), icon name,
-    # icon size, tooltip, pretty size, size in bytes
-    model = Gtk.ListStore(bool, bool, str, str, bool, str, int, str, str, object)
+    # icon size, tooltip, pretty real size, real size in bytes,
+    # pretty allocated size, allocated size in bytes
+    model = Gtk.ListStore(bool, bool, str, str, bool, str, int, str, str, object, str, object)
     storage_list.set_model(model)
     storage_list.set_tooltip_column(STORAGE_ROW_TOOLTIP)
 
@@ -543,12 +548,15 @@ def _prepare_storage_list(storage_list):
     pathCol = Gtk.TreeViewColumn(_("Storage Path"))
     pathCol.set_sizing(Gtk.TreeViewColumnSizing.AUTOSIZE)
     pathCol.set_expand(True)
-    sizeCol = Gtk.TreeViewColumn(_("Size"))
-    sizeCol.set_sizing(Gtk.TreeViewColumnSizing.AUTOSIZE)
+    realSizeCol = Gtk.TreeViewColumn(_("Real Size"))
+    realSizeCol.set_sizing(Gtk.TreeViewColumnSizing.AUTOSIZE)
+    allocatedSizeCol = Gtk.TreeViewColumn(_("Allocated Size"))
+    allocatedSizeCol.set_sizing(Gtk.TreeViewColumnSizing.AUTOSIZE)
 
     storage_list.append_column(confirmCol)
     storage_list.append_column(pathCol)
-    storage_list.append_column(sizeCol)
+    storage_list.append_column(realSizeCol)
+    storage_list.append_column(allocatedSizeCol)
     storage_list.append_column(targetCol)
     storage_list.append_column(infoCol)
 
@@ -573,14 +581,25 @@ def _prepare_storage_list(storage_list):
     pathCol.pack_start(path_txt, True)
     pathCol.add_attribute(path_txt, "text", STORAGE_ROW_PATH)
     pathCol.set_sort_column_id(STORAGE_ROW_PATH)
-    path_txt.set_property("ellipsize", Pango.EllipsizeMode.NONE)
+    pathCol.set_min_width(180)
+    path_txt.set_property("ellipsize", Pango.EllipsizeMode.MIDDLE)
 
-    size_txt = Gtk.CellRendererText()
-    size_txt.set_property("xalign", 1.0)
-    sizeCol.pack_start(size_txt, False)
-    sizeCol.add_attribute(size_txt, "text", STORAGE_ROW_SIZE)
-    sizeCol.set_sort_column_id(STORAGE_ROW_SIZE_BYTES)
-    sizeCol.set_alignment(1.0)
+    realSizeCol.set_min_width(90)
+    allocatedSizeCol.set_min_width(110)
+
+    real_size_txt = Gtk.CellRendererText()
+    real_size_txt.set_property("xalign", 1.0)
+    realSizeCol.pack_start(real_size_txt, False)
+    realSizeCol.add_attribute(real_size_txt, "text", STORAGE_ROW_REAL_SIZE)
+    realSizeCol.set_sort_column_id(STORAGE_ROW_REAL_SIZE_BYTES)
+    realSizeCol.set_alignment(1.0)
+
+    allocated_size_txt = Gtk.CellRendererText()
+    allocated_size_txt.set_property("xalign", 1.0)
+    allocatedSizeCol.pack_start(allocated_size_txt, False)
+    allocatedSizeCol.add_attribute(allocated_size_txt, "text", STORAGE_ROW_ALLOCATED_SIZE)
+    allocatedSizeCol.set_sort_column_id(STORAGE_ROW_ALLOCATED_SIZE_BYTES)
+    allocatedSizeCol.set_alignment(1.0)
 
     target_txt = Gtk.CellRendererText()
     targetCol.pack_start(target_txt, False)
@@ -623,34 +642,71 @@ def _pretty_file_size(size):
     return "%.2f MB" % mb
 
 
-def _local_path_size(path):
+def _stat_path(path):
     try:
-        st = os.stat(path)
+        return os.stat(path)
     except OSError:
         return None
 
-    if stat.S_ISBLK(st.st_mode):
+
+def _block_device_size(path):
+    try:
+        fd = os.open(path, os.O_RDONLY)
         try:
-            fd = os.open(path, os.O_RDONLY)
-            try:
-                return os.lseek(fd, 0, os.SEEK_END)
-            finally:
-                os.close(fd)
-        except OSError:  # pragma: no cover
-            return None
+            return os.lseek(fd, 0, os.SEEK_END)
+        finally:
+            os.close(fd)
+    except OSError:  # pragma: no cover
+        return None
+
+
+def _local_real_size_bytes(path):
+    """
+    Bytes actually used on disk. Sparse files report far less than st_size.
+    """
+    st = _stat_path(path)
+    if st is None:
+        return None
+
+    if stat.S_ISBLK(st.st_mode):
+        return _block_device_size(path)
+
+    if stat.S_ISREG(st.st_mode):
+        blocks = getattr(st, "st_blocks", None)
+        if blocks is None:  # pragma: no cover
+            return st.st_size
+        return int(blocks) * 512
+    return None
+
+
+def _local_allocated_size_bytes(path):
+    """
+    Apparent file size. For a sparse raw image this is the allocated length.
+    """
+    st = _stat_path(path)
+    if st is None:
+        return None
+
+    if stat.S_ISBLK(st.st_mode):
+        return _block_device_size(path)
 
     if stat.S_ISREG(st.st_mode):
         return st.st_size
     return None
 
 
-def _volume_size_bytes(vol):
+def _volume_xml(vol):
     try:
-        xml = vol.get_xmlobj()
+        return vol.get_xmlobj()
     except Exception:  # pragma: no cover
         log.debug("Failed to read storage volume size", exc_info=True)
         return None
 
+
+def _volume_real_size_bytes(vol):
+    xml = _volume_xml(vol)
+    if xml is None:
+        return None
     if xml.allocation is not None:
         return int(xml.allocation)
     if xml.capacity is not None:
@@ -658,14 +714,37 @@ def _volume_size_bytes(vol):
     return None
 
 
-def _storage_size_bytes(conn, vol, path):
-    if path and not conn.is_remote():
-        size = _local_path_size(path)
-        if size is not None:
-            return size
-    if vol is not None:
-        return _volume_size_bytes(vol)
+def _volume_allocated_size_bytes(vol):
+    xml = _volume_xml(vol)
+    if xml is None:
+        return None
+    if xml.capacity is not None:
+        return int(xml.capacity)
+    if xml.allocation is not None:
+        return int(xml.allocation)
     return None
+
+
+def _storage_sizes(conn, vol, path):
+    """
+    Return (real on-disk bytes, allocated/virtual bytes) for a storage path.
+    """
+    real = None
+    allocated = None
+    if path and not conn.is_remote():
+        real = _local_real_size_bytes(path)
+        allocated = _local_allocated_size_bytes(path)
+
+    if vol is not None:
+        if real is None:
+            real = _volume_real_size_bytes(vol)
+        # Volume capacity is the size allocated to the guest. Prefer it over
+        # qcow2 st_size, which is only the current container length.
+        capacity = _volume_allocated_size_bytes(vol)
+        if capacity is not None:
+            allocated = capacity
+
+    return real, allocated
 
 
 def _can_delete(conn, vol, path):

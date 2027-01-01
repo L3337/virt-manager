@@ -1702,9 +1702,12 @@ class vmmEasyMode(vmmGObjectUI):
         disk.device = "disk"
         pool = disk.get_parent_pool()
         size = float(self.widget("easy-disk").get_value())
+        # Keep Easy Mode disks sparse so a new image only consumes space as
+        # the guest writes. allocation=0 is the libvirt sparse/thin request.
         vol = virtinst.DeviceDisk.build_vol_install(
-            disk.conn, os.path.basename(path), pool, size, fmt != "raw"
+            disk.conn, os.path.basename(path), pool, size, True
         )
+        vol.allocation = 0
         disk.set_vol_install(vol)
         if disk.get_vol_install().supports_format():
             disk.get_vol_install().format = fmt
