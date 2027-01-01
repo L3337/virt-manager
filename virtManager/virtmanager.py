@@ -55,6 +55,7 @@ def _import_gtk(leftovers):
     origargv = sys.argv
     try:
         sys.argv = origargv[:1] + leftovers[:]
+        from gi.repository import GLib
         from gi.repository import Gtk
 
         leftovers = sys.argv[1:]
@@ -66,6 +67,12 @@ def _import_gtk(leftovers):
         # This will error if Gtk wasn't correctly initialized
         Gtk.init()
         globals()["Gtk"] = Gtk
+
+        # GTK 3 uses prgname as the Wayland app_id and X11 WM_CLASS. The
+        # desktop file is io.github.l3337.virt-manager.desktop, while the
+        # executable may be virt-manager or l3337-virt-manager. GNOME only
+        # remembers shortcut-inhibit permission when those IDs match.
+        GLib.set_prgname("io.github.l3337.virt-manager")
 
         # This ensures we can init gsettings correctly
         from . import config
