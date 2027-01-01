@@ -92,6 +92,118 @@
     padding: 2px;
 }
 
+/* Opposite-luminance VM toolbar. Background uses the theme text color
+ * and text uses the theme background, so a dark app gets a light bar. */
+.vmm-vm-actionbar.vmm-vm-contrast,
+.vmm-vm-actionbar.vmm-vm-contrast.vmm-actionbar-side {
+    background-color: @theme_fg_color;
+}
+
+.vmm-vm-actionbar.vmm-vm-contrast button,
+.vmm-vm-actionbar.vmm-vm-contrast button > image,
+.vmm-vm-actionbar.vmm-vm-contrast button alignment label,
+.vmm-vm-actionbar.vmm-vm-contrast button alignment image,
+.vmm-vm-actionbar.vmm-vm-contrast .vmm-activity-meter {
+    color: @theme_bg_color;
+}
+
+.vmm-vm-actionbar.vmm-vm-contrast button {
+    background-image: none;
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+/* Adwaita keeps a 1px text/icon shadow on unselected buttons. After the
+ * toolbar invert that shadow is the wrong luminance and looks like extra
+ * stroke weight. Checked and active buttons already drop it. */
+.vmm-vm-actionbar.vmm-vm-contrast button,
+.vmm-vm-actionbar.vmm-vm-contrast button:hover,
+.vmm-vm-actionbar.vmm-vm-contrast button:active,
+.vmm-vm-actionbar.vmm-vm-contrast button:checked,
+.vmm-vm-actionbar.vmm-vm-contrast button.suggested-action {
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+}
+
+.vmm-vm-actionbar.vmm-vm-contrast button:hover:not(:disabled),
+.vmm-vm-actionbar.vmm-vm-contrast button:active:not(:disabled) {
+    background-image: none;
+}
+
+.vmm-vm-actionbar.vmm-vm-contrast button:hover:not(:disabled) {
+    background-color: alpha(@theme_bg_color, 0.12);
+    border-color: alpha(@theme_bg_color, 0.28);
+}
+
+.vmm-vm-actionbar.vmm-vm-contrast button:active:not(:disabled) {
+    background-color: alpha(@theme_bg_color, 0.18);
+    border-color: alpha(@theme_bg_color, 0.34);
+}
+
+.vmm-vm-actionbar.vmm-vm-contrast button.suggested-action,
+.vmm-vm-actionbar.vmm-vm-contrast button.suggested-action alignment label,
+.vmm-vm-actionbar.vmm-vm-contrast button.suggested-action alignment image {
+    color: @theme_selected_fg_color;
+}
+
+.vmm-vm-actionbar.vmm-vm-contrast button.suggested-action {
+    background-color: @theme_selected_bg_color;
+    border-color: @theme_selected_bg_color;
+}
+
+.vmm-vm-actionbar.vmm-vm-contrast button.suggested-action:hover:not(:disabled) {
+    background-color: shade(@theme_selected_bg_color, 1.12);
+    border-color: shade(@theme_selected_bg_color, 1.12);
+}
+
+.vmm-vm-actionbar.vmm-vm-contrast button.suggested-action:active:not(:disabled) {
+    background-color: shade(@theme_selected_bg_color, 0.92);
+    border-color: shade(@theme_selected_bg_color, 0.92);
+}
+
+.vmm-vm-actionbar.vmm-vm-contrast .vmm-view-switcher button:checked,
+.vmm-vm-actionbar.vmm-vm-contrast .vmm-view-switcher button:checked:hover,
+.vmm-vm-actionbar.vmm-vm-contrast .vmm-view-switcher button:checked:focus,
+.vmm-vm-actionbar.vmm-vm-contrast .vmm-view-switcher button:checked:active,
+.vmm-vm-actionbar.vmm-vm-contrast .vmm-view-switcher .radio:checked,
+.vmm-vm-actionbar.vmm-vm-contrast .vmm-view-switcher .radio:checked:hover,
+.vmm-vm-actionbar.vmm-vm-contrast .vmm-view-switcher .radio:checked:focus,
+.vmm-vm-actionbar.vmm-vm-contrast .vmm-view-switcher .radio:checked:active,
+.vmm-vm-actionbar.vmm-vm-contrast button.vmm-toolbar-pin:checked,
+.vmm-vm-actionbar.vmm-vm-contrast button.vmm-toolbar-pin:checked:hover,
+.vmm-vm-actionbar.vmm-vm-contrast button.vmm-toolbar-pin:checked:focus,
+.vmm-vm-actionbar.vmm-vm-contrast button.vmm-toolbar-pin:checked:active,
+.vmm-vm-actionbar.vmm-vm-contrast button.vmm-latched,
+.vmm-vm-actionbar.vmm-vm-contrast button.vmm-latched:hover,
+.vmm-vm-actionbar.vmm-vm-contrast button.vmm-latched:focus,
+.vmm-vm-actionbar.vmm-vm-contrast button.vmm-latched:active {
+    border-color: @theme_selected_bg_color;
+}
+
+/* Padding insets the guest so the placeholder background reads as a frame.
+ * A border on this box is covered by the console notebook. */
+.vmm-console-contrast {
+    padding: 2px;
+    background-color: @theme_fg_color;
+}
+
+/* Toolbar popups attach to the contrast buttons, so their labels would
+ * otherwise inherit the opposite-luminance toolbar color. AccelLabel uses
+ * the CSS node name label. */
+menu.vmm-system-menu,
+menu.vmm-system-menu menuitem,
+menu.vmm-system-menu label {
+    color: @theme_fg_color;
+}
+
+menu.vmm-system-menu menuitem:hover,
+menu.vmm-system-menu menuitem:selected,
+menu.vmm-system-menu menuitem:hover > label,
+menu.vmm-system-menu menuitem:selected > label {
+    color: @theme_selected_fg_color;
+}
+
 .vmm-activity-meter {
     min-width: 22px;
     min-height: 26px;

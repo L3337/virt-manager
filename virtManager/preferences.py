@@ -45,6 +45,8 @@ class vmmPreferences(vmmGObjectUI):
         self.refresh_console_autoconnect()
         self.refresh_details_toolbar_position()
         self.refresh_details_toolbar_side_labels()
+        self.refresh_details_contrast_toolbar()
+        self.refresh_details_guest_display_border()
         self.refresh_details_activity_lights()
         self.refresh_graphics_type()
         self.refresh_storage_format()
@@ -76,6 +78,10 @@ class vmmPreferences(vmmGObjectUI):
                 "on_prefs_console_autoconnect_toggled": self.change_console_autoconnect,
                 "on_prefs_details_toolbar_position_changed": self.change_details_toolbar_position,
                 "on_prefs_details_toolbar_labels_toggled": self.change_details_toolbar_side_labels,
+                "on_prefs_details_contrast_toolbar_toggled": self.change_details_contrast_toolbar,
+                "on_prefs_details_guest_display_border_toggled": (
+                    self.change_details_guest_display_border
+                ),
                 "on_prefs_details_disk_activity_light_toggled": (
                     self.change_details_disk_activity_light
                 ),
@@ -104,6 +110,9 @@ class vmmPreferences(vmmGObjectUI):
 
         self.bind_escape_key_close()
 
+        for handle in self.config.on_details_layout_changed(self._refresh_details_layout):
+            self.add_gsettings_handle(handle)
+
     def close(self, ignore1=None, ignore2=None):
         log.debug("Closing preferences")
         self.topwin.hide()
@@ -113,6 +122,8 @@ class vmmPreferences(vmmGObjectUI):
         log.debug("Showing preferences")
         self.refresh_details_toolbar_position()
         self.refresh_details_toolbar_side_labels()
+        self.refresh_details_contrast_toolbar()
+        self.refresh_details_guest_display_border()
         self.refresh_details_activity_lights()
         # Polling can change from Meters or Performance while this dialog is hidden.
         self.refresh_update_interval()
@@ -292,6 +303,23 @@ class vmmPreferences(vmmGObjectUI):
         self.widget("label-toolbar-labels").set_visible(side)
         self.widget("prefs-details-toolbar-labels").set_visible(side)
 
+    def _refresh_details_layout(self, *args, **kwargs):
+        ignore = args
+        ignore = kwargs
+        self.refresh_details_toolbar_position()
+        self.refresh_details_toolbar_side_labels()
+        self.refresh_details_contrast_toolbar()
+        self.refresh_details_guest_display_border()
+        self.refresh_details_activity_lights()
+
+    def refresh_details_contrast_toolbar(self):
+        active = self.config.get_details_contrast_toolbar()
+        self.widget("prefs-details-contrast-toolbar").set_active(active)
+
+    def refresh_details_guest_display_border(self):
+        active = self.config.get_details_guest_display_border()
+        self.widget("prefs-details-guest-display-border").set_active(active)
+
     def refresh_details_activity_lights(self):
         self.widget("prefs-details-disk-activity-light").set_active(
             self.config.get_details_show_disk_activity_light()
@@ -465,6 +493,12 @@ class vmmPreferences(vmmGObjectUI):
 
     def change_details_toolbar_side_labels(self, src):
         self.config.set_details_toolbar_side_labels(src.get_active())
+
+    def change_details_contrast_toolbar(self, src):
+        self.config.set_details_contrast_toolbar(src.get_active())
+
+    def change_details_guest_display_border(self, src):
+        self.config.set_details_guest_display_border(src.get_active())
 
     def change_details_disk_activity_light(self, src):
         self.config.set_details_show_disk_activity_light(src.get_active())

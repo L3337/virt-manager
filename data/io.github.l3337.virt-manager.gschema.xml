@@ -259,6 +259,16 @@
       <summary>Show words on the side toolbar</summary>
       <description>Whether the left and right VM window toolbars show a word under each icon.</description>
     </key>
+    <key name="contrast-toolbar" type="b">
+      <default>false</default>
+      <summary>High Contrast Toolbar</summary>
+      <description>Whether the VM window toolbar uses the opposite luminance of the system theme.</description>
+    </key>
+    <key name="guest-display-border" type="b">
+      <default>false</default>
+      <summary>Guest Display Border</summary>
+      <description>Whether the VM window draws a visible border around the guest display. The border is not drawn in fullscreen.</description>
+    </key>
     <key name="show-disk-activity-light" type="b">
       <default>true</default>
       <summary>Show the hard drive activity light</summary>

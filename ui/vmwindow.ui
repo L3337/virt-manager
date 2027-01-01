@@ -322,19 +322,45 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkSeparatorMenuItem" id="details-menu-global-labels-separator">
+                      <object class="GtkMenuItem" id="details-menu-global-accessibility">
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkCheckMenuItem" id="details-menu-global-side-labels">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="label" translatable="yes">Show _text on the side toolbar buttons</property>
+                        <property name="label" translatable="yes">_Accessibility</property>
                         <property name="use-underline">True</property>
-                        <property name="active">True</property>
-                        <signal name="toggled" handler="on_details_menu_global_side_labels_toggled" swapped="no"/>
+                        <child type="submenu">
+                          <object class="GtkMenu" id="details-menu-global-accessibility-menu">
+                            <property name="visible">True</property>
+                            <property name="can-focus">False</property>
+                            <child>
+                              <object class="GtkCheckMenuItem" id="details-menu-global-contrast-toolbar">
+                                <property name="visible">True</property>
+                                <property name="can-focus">False</property>
+                                <property name="label" translatable="yes">_High Contrast Toolbar</property>
+                                <property name="use-underline">True</property>
+                                <signal name="toggled" handler="on_details_menu_global_contrast_toolbar_toggled" swapped="no"/>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkCheckMenuItem" id="details-menu-global-guest-display-border">
+                                <property name="visible">True</property>
+                                <property name="can-focus">False</property>
+                                <property name="label" translatable="yes">Guest Display _Border</property>
+                                <property name="use-underline">True</property>
+                                <signal name="toggled" handler="on_details_menu_global_guest_display_border_toggled" swapped="no"/>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkCheckMenuItem" id="details-menu-global-side-labels">
+                                <property name="visible">True</property>
+                                <property name="can-focus">False</property>
+                                <property name="label" translatable="yes">Show _text on the side toolbar buttons</property>
+                                <property name="use-underline">True</property>
+                                <property name="active">True</property>
+                                <signal name="toggled" handler="on_details_menu_global_side_labels_toggled" swapped="no"/>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
                       </object>
                     </child>
                   </object>

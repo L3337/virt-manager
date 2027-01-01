@@ -80,7 +80,9 @@ class VMMActivityMeter(Gtk.DrawingArea):
         alloc = self.get_allocation()
         width = alloc.width
         height = alloc.height
-        fg = _theme_rgba(self, "theme_fg_color", Gdk.RGBA(0.18, 0.20, 0.21, 1))
+        fg = self.get_style_context().get_color(Gtk.StateFlags.NORMAL)
+        if fg.alpha == 0:
+            fg = _theme_rgba(self, "theme_fg_color", Gdk.RGBA(0.18, 0.20, 0.21, 1))
         idle = Gdk.RGBA(fg.red, fg.green, fg.blue, 0.28)
         inbound = _theme_rgba(self, "success_color", Gdk.RGBA(0.20, 0.82, 0.48, 1))
         outbound = _theme_rgba(self, "error_color", Gdk.RGBA(0.88, 0.11, 0.14, 1))

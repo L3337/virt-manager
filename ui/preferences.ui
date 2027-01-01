@@ -789,7 +789,7 @@ identical CPUs in order to migrate the VM.</property>
                     <property name="label-xalign">0</property>
                     <property name="shadow-type">none</property>
                     <child>
-                      <!-- n-columns=2 n-rows=4 -->
+                      <!-- n-columns=2 n-rows=5 -->
                       <object class="GtkGrid" id="table-vmwindow-controls">
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
@@ -915,6 +915,70 @@ identical CPUs in order to migrate the VM.</property>
                           <packing>
                             <property name="left-attach">1</property>
                             <property name="top-attach">3</property>
+                          </packing>
+                        </child>
+                        <child>
+                          <object class="GtkLabel" id="label-contrast-toolbar">
+                            <property name="visible">True</property>
+                            <property name="can-focus">False</property>
+                            <property name="halign">start</property>
+                            <property name="label" translatable="yes">_High Contrast Toolbar</property>
+                            <property name="use-underline">True</property>
+                            <property name="mnemonic-widget">prefs-details-contrast-toolbar</property>
+                          </object>
+                          <packing>
+                            <property name="left-attach">0</property>
+                            <property name="top-attach">4</property>
+                          </packing>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="prefs-details-contrast-toolbar">
+                            <property name="visible">True</property>
+                            <property name="can-focus">True</property>
+                            <property name="receives-default">False</property>
+                            <property name="draw-indicator">True</property>
+                            <signal name="toggled" handler="on_prefs_details_contrast_toolbar_toggled" swapped="no"/>
+                            <child internal-child="accessible">
+                              <object class="AtkObject" id="prefs-details-contrast-toolbar-accessible">
+                                <property name="AtkObject::accessible-name">High Contrast Toolbar</property>
+                              </object>
+                            </child>
+                          </object>
+                          <packing>
+                            <property name="left-attach">1</property>
+                            <property name="top-attach">4</property>
+                          </packing>
+                        </child>
+                        <child>
+                          <object class="GtkLabel" id="label-guest-display-border">
+                            <property name="visible">True</property>
+                            <property name="can-focus">False</property>
+                            <property name="halign">start</property>
+                            <property name="label" translatable="yes">Guest Display _Border</property>
+                            <property name="use-underline">True</property>
+                            <property name="mnemonic-widget">prefs-details-guest-display-border</property>
+                          </object>
+                          <packing>
+                            <property name="left-attach">0</property>
+                            <property name="top-attach">5</property>
+                          </packing>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="prefs-details-guest-display-border">
+                            <property name="visible">True</property>
+                            <property name="can-focus">True</property>
+                            <property name="receives-default">False</property>
+                            <property name="draw-indicator">True</property>
+                            <signal name="toggled" handler="on_prefs_details_guest_display_border_toggled" swapped="no"/>
+                            <child internal-child="accessible">
+                              <object class="AtkObject" id="prefs-details-guest-display-border-accessible">
+                                <property name="AtkObject::accessible-name">Guest Display Border</property>
+                              </object>
+                            </child>
+                          </object>
+                          <packing>
+                            <property name="left-attach">1</property>
+                            <property name="top-attach">5</property>
                           </packing>
                         </child>
                       </object>

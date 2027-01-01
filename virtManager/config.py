@@ -723,6 +723,18 @@ class vmmConfig:
     def set_details_toolbar_side_labels(self, val):
         self.conf.set("/details/toolbar-side-labels", bool(val))
 
+    def get_details_contrast_toolbar(self):
+        return bool(self.conf.get("/details/contrast-toolbar"))
+
+    def set_details_contrast_toolbar(self, val):
+        self.conf.set("/details/contrast-toolbar", bool(val))
+
+    def get_details_guest_display_border(self):
+        return bool(self.conf.get("/details/guest-display-border"))
+
+    def set_details_guest_display_border(self, val):
+        self.conf.set("/details/guest-display-border", bool(val))
+
     def get_details_show_disk_activity_light(self):
         return bool(self.conf.get("/details/show-disk-activity-light"))
 
@@ -750,6 +762,8 @@ class vmmConfig:
             "/details/show-toolbar",
             "/details/toolbar-position",
             "/details/toolbar-side-labels",
+            "/details/contrast-toolbar",
+            "/details/guest-display-border",
             "/details/show-disk-activity-light",
             "/details/show-network-activity-light",
             "/details/menu-style",

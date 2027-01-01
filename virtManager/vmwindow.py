@@ -230,6 +230,12 @@ class vmmVMWindow(vmmGObjectUI):
                 "on_details_menu_global_toolbar_right_toggled": self._global_toolbar_position_cb,
                 "on_details_menu_global_toolbar_bottom_toggled": self._global_toolbar_position_cb,
                 "on_details_menu_global_side_labels_toggled": self._global_side_labels_cb,
+                "on_details_menu_global_contrast_toolbar_toggled": (
+                    self._global_contrast_toolbar_cb
+                ),
+                "on_details_menu_global_guest_display_border_toggled": (
+                    self._global_guest_display_border_cb
+                ),
                 "on_details_menu_global_disk_activity_light_toggled": (
                     self._global_disk_activity_light_cb
                 ),
@@ -397,6 +403,7 @@ class vmmVMWindow(vmmGObjectUI):
         # Power menu stays on the toolbar. The Virtual Machine menu keeps
         # clone, migrate, and USB redirection.
         self._shutdownmenu = vmmenu.VMShutdownMenu(self, lambda: self.vm)
+        self._style_system_menu(self._shutdownmenu)
         self._attach_tool_menu("control-shutdown", self._shutdownmenu)
 
         self.widget("details-pages").set_show_tabs(False)
@@ -406,17 +413,19 @@ class vmmVMWindow(vmmGObjectUI):
         keymenu = self._console.vmwindow_get_keycombo_menu()
         self._sendkeymenu = keymenu
         keymenu.get_accessible().set_name("send-key-menu")
+        self._style_system_menu(keymenu)
         self._attach_tool_menu("control-send-key", keymenu)
 
         self._hamburger_menu = Gtk.Menu()
         self._hamburger_menu.get_accessible().set_name("window-menu-popup")
+        self._style_system_menu(self._hamburger_menu)
         self.widget("control-window-menu").set_popup(self._hamburger_menu)
         self._apply_chrome_layout()
 
         # Serial list menu
-        self.widget("details-menu-view-console-list").set_submenu(
-            self._console.vmwindow_get_console_list_menu()
-        )
+        console_list = self._console.vmwindow_get_console_list_menu()
+        self._style_system_menu(console_list)
+        self.widget("details-menu-view-console-list").set_submenu(console_list)
 
     def _attach_tool_menu(self, button_id, menu):
         button = self.widget(button_id)
@@ -725,11 +734,44 @@ class vmmVMWindow(vmmGObjectUI):
             target.append(item)
             item.show()
         target.show_all()
+        self._style_system_menu(target)
         self.widget("details-menubar").hide()
+
+    def _style_system_menu(self, menu):
+        if menu is None:
+            return
+        menu.get_style_context().add_class("vmm-system-menu")
+        for item in menu.get_children():
+            submenu = item.get_submenu() if hasattr(item, "get_submenu") else None
+            if submenu is not None:
+                self._style_system_menu(submenu)
+
+    def _apply_contrast(self):
+        contrast = self.config.get_details_contrast_toolbar()
+        toolbar = self.widget("toolbar-box").get_style_context()
+        if contrast:
+            toolbar.add_class("vmm-vm-contrast")
+        else:
+            toolbar.remove_class("vmm-vm-contrast")
+
+        # The console placeholder frames the guest display on every side.
+        # Fullscreen keeps the guest flush with the screen edge.
+        border = self.config.get_details_guest_display_border() and not self._fullscreen_active()
+        console = self.widget("console-placeholder").get_style_context()
+        if border:
+            console.add_class("vmm-console-contrast")
+        else:
+            console.remove_class("vmm-console-contrast")
+
+        lights = self.widget("activity-lights")
+        lights.queue_draw()
+        for child in lights.get_children():
+            child.queue_draw()
 
     def _apply_chrome_layout(self, *args, **kwargs):
         ignore = args
         ignore = kwargs
+        self._apply_contrast()
         if self.is_customize_dialog or not self.vm:
             return
 
@@ -862,7 +904,10 @@ class vmmVMWindow(vmmGObjectUI):
 
         self._fs_toolbar_spacer = Gtk.Box()
         self._fs_toolbar_spacer.set_no_show_all(True)
-        self.widget("toolbar-box").pack_start(self._fs_toolbar_spacer, True, True, 0)
+        # details-toolbar already expands and keeps the power buttons above
+        # the activity lights. An expanding spacer would split that leftover
+        # height and leave those buttons in the middle of a side rail.
+        self.widget("toolbar-box").pack_start(self._fs_toolbar_spacer, False, True, 0)
 
     def _make_fullscreen_chrome_ebox(self, child):
         ebox = Gtk.EventBox()
@@ -1562,7 +1607,12 @@ class vmmVMWindow(vmmGObjectUI):
             labels = self.widget("details-menu-global-side-labels")
             labels.set_visible(True)
             labels.set_active(self.config.get_details_toolbar_side_labels())
-            self.widget("details-menu-global-labels-separator").set_visible(True)
+            self.widget("details-menu-global-contrast-toolbar").set_active(
+                self.config.get_details_contrast_toolbar()
+            )
+            self.widget("details-menu-global-guest-display-border").set_active(
+                self.config.get_details_guest_display_border()
+            )
             self.widget("details-menu-global-disk-activity-light").set_active(
                 self.config.get_details_show_disk_activity_light()
             )
@@ -1590,6 +1640,16 @@ class vmmVMWindow(vmmGObjectUI):
         if self._syncing_global_menu:
             return
         self.config.set_details_toolbar_side_labels(src.get_active())
+
+    def _global_contrast_toolbar_cb(self, src):
+        if self._syncing_global_menu:
+            return
+        self.config.set_details_contrast_toolbar(src.get_active())
+
+    def _global_guest_display_border_cb(self, src):
+        if self._syncing_global_menu:
+            return
+        self.config.set_details_guest_display_border(src.get_active())
 
     def _global_disk_activity_light_cb(self, src):
         if self._syncing_global_menu:

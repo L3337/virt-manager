@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VM window contrast</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Cantarell, "Segoe UI", sans-serif;
+    background: #e8e6e3;
+    color: #241f31;
+  }
+  header.page { padding: 28px 32px 4px; max-width: 1100px; }
+  header.page h1 { margin: 0 0 8px; font-size: 22px; }
+  header.page p { margin: 0 0 8px; color: #5e5c64; line-height: 1.45; }
+  h2 { margin: 28px 32px 8px; font-size: 15px; }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 8px 32px 12px;
+    align-items: flex-start;
+  }
+  figure { margin: 0; }
+  figcaption { margin: 0 0 6px; font-size: 13px; font-weight: 700; }
+  figcaption span { font-weight: 400; color: #5e5c64; }
+  .light {
+    --bg: #fafafa; --fg: #241f31; --menu: #f2f2f2;
+    --selected: #3584e4; --selected-fg: #fff;
+    --guest: #f4f4f4; --guest-fg: #3d3d3d;
+    --bar: #fafafa; --bar-fg: #241f31;
+    --edge: #241f31;
+  }
+  .dark {
+    --bg: #242424; --fg: #fff; --menu: #303030;
+    --selected: #62a0ea; --selected-fg: #fff;
+    --guest: #1a1a1a; --guest-fg: #c8c8c8;
+    --bar: #242424; --bar-fg: #fff;
+    --edge: #ffffff;
+  }
+  .contrast.dark {
+    --bar: #fff; --bar-fg: #242424;
+  }
+  .contrast.light {
+    --bar: #241f31; --bar-fg: #fafafa;
+  }
+  .window {
+    background: var(--bg);
+    color: var(--fg);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    width: 420px;
+    height: 280px;
+  }
+  .titlebar {
+    background: var(--menu);
+    font-size: 12px;
+    text-align: center;
+    padding: 5px 8px;
+  }
+  .body { display: flex; flex: 1; min-height: 0; }
+  .body.top { flex-direction: column; }
+  .rail, .topbar {
+    background: var(--bar);
+    color: var(--bar-fg);
+  }
+  .rail {
+    width: 76px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 4px;
+    min-height: 32px;
+  }
+  .rail button, .topbar button {
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 11px;
+  }
+  .rail button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 2px;
+  }
+  .topbar button { height: 28px; padding: 0 8px; font-size: 13px; }
+  .rail button.on, .topbar button.on {
+    outline: 1px solid var(--selected);
+  }
+  .guest {
+    flex: 1;
+    margin: 0;
+    background: var(--guest);
+    color: var(--guest-fg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: ui-monospace, monospace;
+    font-size: 13px;
+  }
+  .bordered .guest {
+    box-shadow: inset 0 0 0 2px var(--edge);
+  }
+  .note { font-size: 12px; color: #5e5c64; margin-top: 4px; max-width: 420px; }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>VM window contrast</h1>
+  <p>When the host and guest are both dark, the VM toolbar and the guest display sit at nearly the same brightness. The same happens with a light host and a light guest that fills the window. The app stays on the system theme. High Contrast Toolbar uses the opposite luminance of that theme. Guest Display Border draws a 2px edge around the guest on every side. The two settings are independent. Title bar, menus, and the manager window stay on the system theme.</p>
+  <p>Preferences and the VM window Global &gt; Accessibility menu both expose High Contrast Toolbar and Guest Display Border. Both default to off. The guest border is not drawn in fullscreen.</p>
+</header>
+
+<h2>Dark host, dark guest</h2>
+<div class="row">
+  <figure>
+    <figcaption>Today <span>left rail matches the guest</span></figcaption>
+    <div class="window dark">
+      <div class="titlebar">fedora on QEMU/KVM</div>
+      <div class="body">
+        <div class="rail">
+          <button class="on">Console</button>
+          <button>Details</button>
+          <button>Snapshots</button>
+        </div>
+        <div class="guest">guest desktop</div>
+      </div>
+    </div>
+    <div class="note">The rail, letterbox, and guest desktop are all dark, so the guest edge is hard to see.</div>
+  </figure>
+  <figure>
+    <figcaption>High Contrast Toolbar <span>light rail and guest edge</span></figcaption>
+    <div class="window dark contrast bordered">
+      <div class="titlebar">fedora on QEMU/KVM</div>
+      <div class="body">
+        <div class="rail">
+          <button class="on">Console</button>
+          <button>Details</button>
+          <button>Snapshots</button>
+        </div>
+        <div class="guest">guest desktop</div>
+      </div>
+    </div>
+    <div class="note">The title bar stays dark. The light rail and the guest edge show where the VM window ends.</div>
+  </figure>
+  <figure>
+    <figcaption>High Contrast Toolbar, top bar <span>same treatment</span></figcaption>
+    <div class="window dark contrast bordered">
+      <div class="titlebar">fedora on QEMU/KVM</div>
+      <div class="body top">
+        <div class="topbar">
+          <button class="on">Console</button>
+          <button>Details</button>
+          <button>Snapshots</button>
+        </div>
+        <div class="guest">guest desktop</div>
+      </div>
+    </div>
+    <div class="note">A top bar only borders one side, so the guest edge still marks the other three sides.</div>
+  </figure>
+</div>
+
+<h2>Light host, light guest</h2>
+<div class="row">
+  <figure>
+    <figcaption>Today <span>left rail matches the guest</span></figcaption>
+    <div class="window light">
+      <div class="titlebar">fedora on QEMU/KVM</div>
+      <div class="body">
+        <div class="rail">
+          <button class="on">Console</button>
+          <button>Details</button>
+          <button>Snapshots</button>
+        </div>
+        <div class="guest">guest desktop</div>
+      </div>
+    </div>
+    <div class="note">A light guest that fills the window has the same edge problem in reverse.</div>
+  </figure>
+  <figure>
+    <figcaption>High Contrast Toolbar <span>dark rail and guest edge</span></figcaption>
+    <div class="window light contrast bordered">
+      <div class="titlebar">fedora on QEMU/KVM</div>
+      <div class="body">
+        <div class="rail">
+          <button class="on">Console</button>
+          <button>Details</button>
+          <button>Snapshots</button>
+        </div>
+        <div class="guest">guest desktop</div>
+      </div>
+    </div>
+    <div class="note">The toolbar uses the theme text color as its background, so it stays tied to the system theme.</div>
+  </figure>
+  <figure>
+    <figcaption>Guest Display Border only <span>system toolbar, guest edge</span></figcaption>
+    <div class="window light bordered">
+      <div class="titlebar">fedora on QEMU/KVM</div>
+      <div class="body">
+        <div class="rail">
+          <button class="on">Console</button>
+          <button>Details</button>
+          <button>Snapshots</button>
+        </div>
+        <div class="guest">guest desktop</div>
+      </div>
+    </div>
+    <div class="note">The border can stay on when the toolbar follows the system theme.</div>
+  </figure>
+</div>
+</body>
+</html>
