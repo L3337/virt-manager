@@ -202,9 +202,7 @@ class vmmNetworkList(vmmGObjectUI):
             return True
 
         try:
-            netstart.prepare_virtual_network(
-                self.conn, netobj, self.err.yes_no, prompt_start=True
-            )
+            netstart.prepare_virtual_network(self.conn, netobj, self.err.yes_no, prompt_start=True)
         except netstart.NetworkStartCancelled:
             return False
         except Exception as e:

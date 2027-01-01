@@ -55,3 +55,30 @@ jobs:
       with:
         name: l3337-virt-manager-deb
         path: packaging/debian/out/l3337-virt-manager_*.deb
+
+  deb-install:
+    needs: deb
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        image:
+          - debian:bookworm
+          - ubuntu:24.04
+    container:
+      image: ${{ matrix.image }}
+
+    steps:
+    - name: Download Debian package
+      uses: actions/download-artifact@v8
+      with:
+        name: l3337-virt-manager-deb
+        path: deb
+
+    - name: Test install Debian package
+      run: |
+        apt-get update
+        # apt treats a relative path without ./ as a package name.
+        deb=$(ls "$PWD"/deb/l3337-virt-manager_*.deb)
+        DEBIAN_FRONTEND=noninteractive apt-get install -y "$deb"
+        l3337-virt-manager --help

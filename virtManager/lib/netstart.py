@@ -65,9 +65,7 @@ def read_host_route_text(route_file=ROUTE_FILE):
         with open(route_file) as handle:
             return handle.read()
     except Exception:
-        log.debug(
-            "Could not read host routes from %s", route_file, exc_info=True
-        )
+        log.debug("Could not read host routes from %s", route_file, exc_info=True)
         return ""
 
 
@@ -139,23 +137,15 @@ def rewrite_network_ipv4(xmlobj, new_net):
     ipobj = _ipv4_ipobj(xmlobj)
     old_net = ipv4_network_from_xml(xmlobj)
     if not ipobj or old_net is None:
-        raise RuntimeError(
-            _("The default network has no IPv4 subnet to move.")
-        )
+        raise RuntimeError(_("The default network has no IPv4 subnet to move."))
     if old_net.prefixlen != 24 or new_net.prefixlen != 24:
-        raise RuntimeError(
-            _("Only /24 virtual networks can be moved automatically.")
-        )
+        raise RuntimeError(_("Only /24 virtual networks can be moved automatically."))
 
     ipobj.address = _remap_ipv4_address(ipobj.address, old_net, new_net)
     if ipobj.bootp_server:
-        ipobj.bootp_server = _remap_ipv4_address(
-            ipobj.bootp_server, old_net, new_net
-        )
+        ipobj.bootp_server = _remap_ipv4_address(ipobj.bootp_server, old_net, new_net)
     for dhcp_range in ipobj.ranges:
-        dhcp_range.start = _remap_ipv4_address(
-            dhcp_range.start, old_net, new_net
-        )
+        dhcp_range.start = _remap_ipv4_address(dhcp_range.start, old_net, new_net)
         dhcp_range.end = _remap_ipv4_address(dhcp_range.end, old_net, new_net)
     for host in ipobj.hosts:
         host.ip = _remap_ipv4_address(host.ip, old_net, new_net)
@@ -171,9 +161,7 @@ def _guest_uses_network(vm, netname):
     try:
         xmlobjs.append(vm.get_xmlobj(inactive=True))
     except Exception:
-        log.debug(
-            "Could not read inactive guest XML for %s", vm, exc_info=True
-        )
+        log.debug("Could not read inactive guest XML for %s", vm, exc_info=True)
 
     for xmlobj in xmlobjs:
         for iface in xmlobj.devices.interface:
@@ -262,9 +250,7 @@ def _remap_default_network(conn, netobj, ask_yes_no, routes, start_error):
     if new_net is None:
         if start_error:
             raise start_error
-        raise RuntimeError(
-            _("No unused private subnet is available for the default network.")
-        )
+        raise RuntimeError(_("No unused private subnet is available for the default network."))
 
     current_text = str(current) if current else _("the current subnet")
     accepted = ask_yes_no(
@@ -276,17 +262,13 @@ def _remap_default_network(conn, netobj, ask_yes_no, routes, start_error):
         % {"current": current_text, "new": str(new_net)},
     )
     if not accepted:
-        raise NetworkStartCancelled(
-            _("The default virtual network was not moved.")
-        )
+        raise NetworkStartCancelled(_("The default virtual network was not moved."))
 
     autostart = False
     try:
         autostart = bool(netobj.get_autostart())
     except Exception:
-        log.debug(
-            "Could not read autostart for default network", exc_info=True
-        )
+        log.debug("Could not read autostart for default network", exc_info=True)
 
     rewrite_network_ipv4(xmlobj, new_net)
     netobj.define_xml(xmlobj.get_xml())
@@ -301,9 +283,7 @@ def _remap_default_network(conn, netobj, ask_yes_no, routes, start_error):
     log.debug("Moved default network to %s and started it", new_net)
 
 
-def prepare_virtual_network(
-    conn, netobj, ask_yes_no, prompt_start=False, route_text=None
-):
+def prepare_virtual_network(conn, netobj, ask_yes_no, prompt_start=False, route_text=None):
     """
     Start an inactive virtual network, remapping default on subnet collision.
 
@@ -316,16 +296,11 @@ def prepare_virtual_network(
     if prompt_start:
         accepted = ask_yes_no(
             _("Virtual Network is not active."),
-            _(
-                "Virtual Network '%s' is not active. "
-                "Would you like to start the network now?"
-            )
+            _("Virtual Network '%s' is not active. Would you like to start the network now?")
             % netname,
         )
         if not accepted:
-            raise NetworkStartCancelled(
-                _("Virtual Network '%s' is not active.") % netname
-            )
+            raise NetworkStartCancelled(_("Virtual Network '%s' is not active.") % netname)
 
     routes = _host_routes_for_conn(conn, route_text)
     subnet = ipv4_network_from_xml(netobj.get_xmlobj(inactive=True))
@@ -341,8 +316,6 @@ def prepare_virtual_network(
     except Exception as start_error:
         collision = is_collision_error(start_error)
         if collision and can_remap_default_network(conn, netobj):
-            _remap_default_network(
-                conn, netobj, ask_yes_no, routes, start_error
-            )
+            _remap_default_network(conn, netobj, ask_yes_no, routes, start_error)
             return
         raise

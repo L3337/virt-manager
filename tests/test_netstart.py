@@ -65,9 +65,7 @@ class _FakeVM:
 class _FakeNet:
     def __init__(self, name="default", xml=DEFAULT_XML, start_error=None):
         self._name = name
-        self._xml = xml.replace(
-            "<name>default</name>", "<name>%s</name>" % name
-        )
+        self._xml = xml.replace("<name>default</name>", "<name>%s</name>" % name)
         self._active = False
         self._autostart = True
         self.start_error = start_error
@@ -139,9 +137,7 @@ def test_parse_host_routes_skips_default_and_reads_nested_subnet():
 def test_find_unused_private_subnet_prefers_123_when_122_is_used():
     used = netstart.parse_host_routes(NESTED_ROUTES)
     used.append(ipaddress.ip_network("192.168.122.0/24"))
-    assert netstart.find_unused_private_subnet(used) == ipaddress.ip_network(
-        "192.168.123.0/24"
-    )
+    assert netstart.find_unused_private_subnet(used) == ipaddress.ip_network("192.168.123.0/24")
 
 
 def test_find_unused_private_subnet_skips_occupied_preferred_range():
@@ -149,9 +145,7 @@ def test_find_unused_private_subnet_skips_occupied_preferred_range():
         ipaddress.ip_network("192.168.122.0/24"),
         ipaddress.ip_network("192.168.123.0/24"),
     ]
-    assert netstart.find_unused_private_subnet(used) == ipaddress.ip_network(
-        "192.168.124.0/24"
-    )
+    assert netstart.find_unused_private_subnet(used) == ipaddress.ip_network("192.168.124.0/24")
 
 
 def test_rewrite_network_ipv4_moves_bridge_dhcp_host_and_bootp():
@@ -174,9 +168,7 @@ def test_prepare_virtual_network_starts_inactive_network():
     conn = _FakeConn(nets=[netobj], test=True)
     asked = []
 
-    netstart.prepare_virtual_network(
-        conn, netobj, lambda *args: asked.append(args) or True
-    )
+    netstart.prepare_virtual_network(conn, netobj, lambda *args: asked.append(args) or True)
 
     assert netobj.started
     assert not asked
@@ -195,9 +187,7 @@ def test_prepare_virtual_network_start_failure_is_raised():
 
 
 def test_prepare_virtual_network_remap_on_collision_error():
-    error = RuntimeError(
-        "internal error: Network is already in use by interface enp1s0"
-    )
+    error = RuntimeError("internal error: Network is already in use by interface enp1s0")
     starts = {"count": 0}
 
     netobj = _FakeNet()
@@ -230,9 +220,7 @@ def test_prepare_virtual_network_remap_on_collision_error():
 
 
 def test_prepare_virtual_network_remap_declined_aborts():
-    error = RuntimeError(
-        "internal error: Network is already in use by interface enp1s0"
-    )
+    error = RuntimeError("internal error: Network is already in use by interface enp1s0")
     netobj = _FakeNet(start_error=error)
     conn = _FakeConn(nets=[netobj], test=True)
 
@@ -244,9 +232,7 @@ def test_prepare_virtual_network_remap_declined_aborts():
 
 
 def test_prepare_virtual_network_custom_network_is_not_remapped():
-    error = RuntimeError(
-        "internal error: Network is already in use by interface enp1s0"
-    )
+    error = RuntimeError("internal error: Network is already in use by interface enp1s0")
     netobj = _FakeNet(name="labnet", start_error=error)
     conn = _FakeConn(nets=[netobj], test=True)
 
@@ -257,9 +243,7 @@ def test_prepare_virtual_network_custom_network_is_not_remapped():
 
 
 def test_prepare_virtual_network_skips_remap_when_guest_uses_default():
-    error = RuntimeError(
-        "internal error: Network is already in use by interface enp1s0"
-    )
+    error = RuntimeError("internal error: Network is already in use by interface enp1s0")
     netobj = _FakeNet(start_error=error)
     conn = _FakeConn(vms=[_FakeVM("default")], nets=[netobj], test=True)
 
@@ -278,9 +262,7 @@ def test_prepare_virtual_network_predetects_host_route_collision():
         asked.append((text1, text2))
         return True
 
-    netstart.prepare_virtual_network(
-        conn, netobj, ask, route_text=NESTED_ROUTES
-    )
+    netstart.prepare_virtual_network(conn, netobj, ask, route_text=NESTED_ROUTES)
 
     assert asked
     assert netobj.defined_xml is not None
@@ -302,8 +284,6 @@ def test_prepare_virtual_network_prompt_start_cancel_aborts():
     conn = _FakeConn(nets=[netobj], test=True)
 
     with pytest.raises(netstart.NetworkStartCancelled):
-        netstart.prepare_virtual_network(
-            conn, netobj, lambda *args: False, prompt_start=True
-        )
+        netstart.prepare_virtual_network(conn, netobj, lambda *args: False, prompt_start=True)
 
     assert not netobj.started
