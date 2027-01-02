@@ -115,6 +115,42 @@ def windows_driver_tag(os_name):
     return "w10"
 
 
+def windows_unattend_arch(arch):
+    arch = (arch or "amd64").strip().lower()
+    if arch in ("aarch64", "arm64"):
+        return "arm64"
+    if arch in ("i686", "i386", "x86"):
+        return "x86"
+    return "amd64"
+
+
+def windows_driver_folder(arch):
+    if windows_unattend_arch(arch) == "arm64":
+        return "ARM64"
+    if windows_unattend_arch(arch) == "x86":
+        return "x86"
+    return "amd64"
+
+
+def windows_cdrom_bus(guest):
+    if guest.os.is_x86():
+        return "sata"
+    if guest.supports_virtioscsi():
+        return "scsi"
+    return "usb"
+
+
+def windows_easy_mode_supported(osobj, host_arch):
+    if not os_is_easy_windows(osobj):
+        return False
+    host_arch = (host_arch or "").strip().lower()
+    if host_arch in ("x86_64", "i686", "i386", "amd64"):
+        return True
+    if host_arch in ("aarch64", "arm64"):
+        return osobj.name == "win11"
+    return False
+
+
 def windows_image_name(os_name, edition):
     return IMAGE_NAMES.get((os_name, edition), IMAGE_NAMES[("win10", EDITION_PRO)])
 
@@ -155,12 +191,13 @@ def _component_attrs(arch):
     ) % _xml(arch)
 
 
-def _driver_paths_xml(os_name):
+def _driver_paths_xml(os_name, arch="amd64"):
     tag = windows_driver_tag(os_name)
+    folder = windows_driver_folder(arch)
     folders = (
-        "viostor\\%s\\amd64" % tag,
-        "vioscsi\\%s\\amd64" % tag,
-        "NetKVM\\%s\\amd64" % tag,
+        "viostor\\%s\\%s" % (tag, folder),
+        "vioscsi\\%s\\%s" % (tag, folder),
+        "NetKVM\\%s\\%s" % (tag, folder),
     )
     lines = ["                <DriverPaths>"]
     key = 1
@@ -344,7 +381,7 @@ def _oobe_xml(username, password, create_account, arch):
     }
 
 
-def generate_guest_tools_script():
+def generate_guest_tools_script(arch="amd64"):
     # The default virtio-win guest-tools install leaves VioGpu Resolution
     # Service off. Virtio 2D auto-resize needs that service, so this script
     # installs the tools and then enables the service. First logon may start
@@ -417,7 +454,12 @@ def generate_guest_tools_script():
             "}",
             "",
             'if ((-not (Test-GuestService "VioGpuSrv")) -and (Test-GuestService "spice-agent")) {',
-            '    $msi = Join-Path $root "virtio-win-gt-x64.msi"',
+            '    $msi = Join-Path $root "%s"'
+            % (
+                "virtio-win-gt-x64.msi"
+                if windows_driver_folder(arch) != "ARM64"
+                else "virtio-win-gt-arm64.msi"
+            ),
             "    if (Test-Path $msi) {",
             "        $msiArgs = @(",
             '            "/i", $msi, "/qn", "/norestart",',
@@ -433,7 +475,8 @@ def generate_guest_tools_script():
             'if (-not (Test-GuestService "VioGpuSrv")) {',
             '    $tag = "w10"',
             '    if ([Environment]::OSVersion.Version.Build -ge 22000) { $tag = "w11" }',
-            '    $src = Join-Path $root ("viogpudo\\" + $tag + "\\amd64")',
+            '    $src = Join-Path $root ("viogpudo\\" + $tag + "\\%s")'
+            % windows_driver_folder(arch),
             '    $svc = Join-Path $src "vgpusrv.exe"',
             '    $helper = Join-Path $src "viogpuap.exe"',
             "    if ((Test-Path $svc) -and (Test-Path $helper)) {",
@@ -537,7 +580,7 @@ def generate_autounattend_xml(options):
     password = options.get("password") or ""
     hostname = _hostname_from_vm_name(options.get("hostname") or "windows")
     lang = options.get("locale") or host_ui_language()
-    arch = options.get("arch") or "amd64"
+    arch = windows_unattend_arch(options.get("arch") or "amd64")
     product_key = options.get("product_key") or ""
 
     parts = [
@@ -556,7 +599,7 @@ def generate_autounattend_xml(options):
         "            </component>",
         '            <component name="Microsoft-Windows-PnpCustomizationsWinPE" %s>'
         % _component_attrs(arch),
-        _driver_paths_xml(os_name),
+        _driver_paths_xml(os_name, arch),
         "            </component>",
     ]
     setup = _setup_component_xml(os_name, edition, product_key, arch, unattended)
@@ -691,7 +734,7 @@ def download_virtio_win(guest, meter=None, cancel_check=None):
                 pass
 
 
-def build_unattended_iso(guest, xml_text, script_text=None):
+def build_unattended_iso(guest, xml_text, script_text=None, arch=None):
     scratchdir = InstallerTreeMedia.make_scratchdir(guest)
     workdir = tempfile.mkdtemp(prefix="winunattend-", dir=scratchdir)
     try:
@@ -703,7 +746,7 @@ def build_unattended_iso(guest, xml_text, script_text=None):
         with open(script_path, "w", encoding="utf-8", newline="\r\n") as fh:
             fh.write(script_text or generate_first_logon_script())
         with open(ps1_path, "w", encoding="utf-8", newline="\r\n") as fh:
-            fh.write(generate_guest_tools_script())
+            fh.write(generate_guest_tools_script(arch))
         iso = perform_cdrom_injections([xml_path, script_path, ps1_path], scratchdir)
         try:
             os.chmod(iso, 0o644)
@@ -724,11 +767,12 @@ def _retarget_disks(guest):
 
 
 def force_windows_storage_layout(guest):
+    cd_bus = windows_cdrom_bus(guest)
     for disk in guest.devices.disk:
         if disk.device == "disk":
             disk.bus = "virtio"
         elif disk.is_cdrom():
-            disk.bus = "sata"
+            disk.bus = cd_bus
     _retarget_disks(guest)
 
 
@@ -738,13 +782,17 @@ def force_windows_nic(guest):
 
 
 def add_sata_cdrom(guest, path):
+    return add_windows_cdrom(guest, path)
+
+
+def add_windows_cdrom(guest, path):
     disk = virtinst.DeviceDisk(guest.conn)
     disk.device = disk.DEVICE_CDROM
-    disk.bus = "sata"
+    disk.bus = windows_cdrom_bus(guest)
     disk.set_source_path(path)
     disk.sync_path_props()
     disk.set_defaults(guest)
-    disk.bus = "sata"
+    disk.bus = windows_cdrom_bus(guest)
     guest.add_device(disk)
     _retarget_disks(guest)
     return disk
@@ -753,9 +801,9 @@ def add_sata_cdrom(guest, path):
 def attach_windows_install_media(guest, unattend_iso, virtio_iso):
     force_windows_storage_layout(guest)
     if unattend_iso:
-        add_sata_cdrom(guest, unattend_iso)
+        add_windows_cdrom(guest, unattend_iso)
     if virtio_iso:
-        add_sata_cdrom(guest, virtio_iso)
+        add_windows_cdrom(guest, virtio_iso)
     force_windows_storage_layout(guest)
 
 
@@ -792,8 +840,11 @@ def _allow_qemu_search(guest, path):
 def prepare_windows_install_media(guest, options, meter=None, cancel_check=None):
     virtio_iso = download_virtio_win(guest, meter=meter, cancel_check=cancel_check)
     _check_install_cancelled(cancel_check)
+    options = dict(options or {})
+    if not options.get("arch") and getattr(guest, "os", None) is not None:
+        options["arch"] = guest.os.arch
     xml_text = generate_autounattend_xml(options)
-    unattend_iso = build_unattended_iso(guest, xml_text)
+    unattend_iso = build_unattended_iso(guest, xml_text, arch=options.get("arch"))
     _allow_qemu_search(guest, virtio_iso)
     _allow_qemu_search(guest, unattend_iso)
     attach_windows_install_media(guest, unattend_iso, virtio_iso)

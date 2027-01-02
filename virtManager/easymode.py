@@ -18,6 +18,8 @@ import virtinst
 from virtinst import log
 from virtinst.buildconfig import BuildConfig
 from virtinst.osdict import OSDB
+from virtinst.osdict import firmware_package_hint
+from virtinst.osdict import map_media_arch_to_guest
 
 from . import gfxdriver
 from . import winunattend
@@ -31,6 +33,34 @@ from .lib import netstart
 from .lib import uiutil
 from .oslist import vmmOSList
 from .vmwindow import vmmVMWindow
+
+COMPRESSED_MEDIA_SUFFIXES = (".xz", ".gz", ".bz2", ".zst", ".zstd")
+DISK_IMAGE_SUFFIXES = (".raw", ".qcow2", ".qed", ".vmdk", ".vdi", ".img")
+EASY_MEDIA_EXTENSIONS = ["iso", "img", "raw", "qcow2", "xz", "gz"]
+
+
+def media_is_compressed(path):
+    name = os.path.basename(str(path or "")).lower()
+    return name.endswith(COMPRESSED_MEDIA_SUFFIXES)
+
+
+def media_looks_like_iso(path):
+    if not path:
+        return False
+    if str(path).lower().endswith(".iso"):
+        return True
+    try:
+        with open(path, "rb") as handle:
+            handle.seek(16 * 2048 + 1)
+            return handle.read(5) == b"CD001"
+    except Exception:
+        return False
+
+
+def media_is_disk_image(path):
+    if not path or media_is_compressed(path) or media_looks_like_iso(path):
+        return False
+    return os.path.basename(str(path)).lower().endswith(DISK_IMAGE_SUFFIXES)
 
 
 PAGE_NAME, PAGE_WINDOWS, PAGE_HW, PAGE_FINISH = range(4)
@@ -86,8 +116,14 @@ def os_is_easy_windows(osobj):
     return winunattend.os_is_easy_windows(osobj)
 
 
-def os_supports_easy_mode(osobj):
-    return winunattend.os_supports_easy_mode(osobj)
+def os_supports_easy_mode(osobj, host_arch=None):
+    if winunattend.os_is_easy_linux(osobj):
+        return True
+    if winunattend.os_is_easy_windows(osobj):
+        if host_arch is None:
+            return True
+        return winunattend.windows_easy_mode_supported(osobj, host_arch)
+    return False
 
 
 def _docs_path(filename):
@@ -272,6 +308,7 @@ class vmmEasyMode(vmmGObjectUI):
 
         self._detect_in_progress = False
         self._detected_for_iso = None
+        self._detected_media_arch = None
         self._purpose_lock = False
         self._hw_lock = False
         self._gfx_lock = False
@@ -444,6 +481,7 @@ class vmmEasyMode(vmmGObjectUI):
         self._pending_windows = None
         self._os_list.reset_state()
         self._detected_for_iso = None
+        self._detected_media_arch = None
         self._mem_edited = False
         self._cpu_edited = False
         self._disk_edited = False
@@ -453,7 +491,9 @@ class vmmEasyMode(vmmGObjectUI):
             self.widget("easy-disk").set_value(20)
         finally:
             self._hw_lock = False
-        self.widget("easy-os-status").set_text(_("Choose an ISO to detect the operating system"))
+        self.widget("easy-os-status").set_text(
+            _("Choose install media to detect the operating system")
+        )
         self.widget("easy-use-desktop").set_active(True)
         self._refresh_os_mode()
         self.widget("easy-games-share").set_active(True)
@@ -499,6 +539,7 @@ class vmmEasyMode(vmmGObjectUI):
         self._refresh_graphics_status()
         self._refresh_games_share()
         self._apply_resource_defaults()
+        self._refresh_os_mode()
         if not self._gfx_edited:
             self._apply_purpose_defaults()
 
@@ -521,6 +562,80 @@ class vmmEasyMode(vmmGObjectUI):
         if not self.conn:
             return 0
         return int(self.conn.host_memory_size() or 0) // 1024
+
+    def _host_arch(self):
+        if not self.conn:
+            return None
+        try:
+            return self.conn.caps.host.cpu.arch
+        except Exception:
+            log.debug("Could not read host architecture", exc_info=True)
+            return None
+
+    def _guest_arch(self):
+        if not self.conn:
+            return self._host_arch() or "x86_64"
+        try:
+            guest = virtinst.Guest(self.conn.get_backend())
+            guest.set_capabilities_defaults(guest.lookup_capsinfo())
+            return guest.os.arch or self._host_arch() or "x86_64"
+        except Exception:
+            log.debug("Could not read guest architecture", exc_info=True)
+            return self._host_arch() or "x86_64"
+
+    def _available_guest_archs(self):
+        archs = []
+        if not self.conn:
+            return archs
+        try:
+            for guest in self.conn.caps.guests:
+                if guest.arch not in archs:
+                    archs.append(guest.arch)
+        except Exception:
+            log.debug("Could not read available guest architectures", exc_info=True)
+        return archs
+
+    def _media_arch(self, iso=None):
+        if iso:
+            detected = OSDB.detect_media_arch(iso)
+            if detected:
+                return detected
+        return self._detected_media_arch
+
+    def _mapped_media_arch(self, iso=None):
+        return map_media_arch_to_guest(
+            self._media_arch(iso), self._host_arch(), self._available_guest_archs()
+        )
+
+    def _media_needs_advanced(self, iso):
+        media_arch = self._media_arch(iso)
+        if not media_arch:
+            return False
+        mapped = map_media_arch_to_guest(
+            media_arch, self._host_arch(), self._available_guest_archs()
+        )
+        host_arch = self._host_arch()
+        guest_arch = self._guest_arch()
+        if mapped and mapped == guest_arch:
+            return False
+        if mapped and host_arch and mapped == host_arch:
+            return False
+        return True
+
+    def _foreign_media_message(self, iso):
+        media_arch = self._media_arch(iso) or _("unknown")
+        mapped = map_media_arch_to_guest(
+            media_arch, self._host_arch(), self._available_guest_archs()
+        )
+        if not mapped:
+            return _(
+                "This install media is %(arch)s. The matching QEMU system emulator "
+                "is not installed. Continue in Advanced Mode after installing it."
+            ) % {"arch": media_arch}
+        return _(
+            "This install media is %(arch)s. Easy Mode creates a %(host)s virtual "
+            "machine for this computer. Continue in Advanced Mode to install it."
+        ) % {"arch": media_arch, "host": self._guest_arch()}
 
     def _host_cpu_counts(self):
         if not self.conn:
@@ -567,7 +682,7 @@ class vmmEasyMode(vmmGObjectUI):
             return 0
         try:
             res = osobj.get_recommended_resources()
-            ram = res.get_recommended_ram("x86_64") or 0
+            ram = res.get_recommended_ram(self._guest_arch()) or 0
             return int(ram // (1024 * 1024))
         except Exception:
             log.debug("Could not read Windows RAM recommendation", exc_info=True)
@@ -976,21 +1091,32 @@ class vmmEasyMode(vmmGObjectUI):
         install_later = self.widget("easy-install-later").get_active()
         iso = self.widget("easy-iso").get_text().strip()
         if not install_later and not iso:
-            return self.err.val_err(_("Choose an ISO file, or install the OS later."))
+            return self.err.val_err(_("Choose install media, or install the OS later."))
         if not install_later and not os.path.exists(iso):
-            return self.err.val_err(_("The ISO file could not be found."))
+            return self.err.val_err(_("The install media could not be found."))
+        if iso and media_is_compressed(iso):
+            return self.err.val_err(
+                _(
+                    "This image is compressed. Decompress it, then choose the "
+                    ".raw or .iso file. Disk images are imported in Advanced Mode."
+                )
+            )
+        if iso and media_is_disk_image(iso):
+            return self._offer_advanced(
+                _(
+                    "This file is a disk image. Easy Mode installs from an ISO "
+                    "or installer image. Continue in Advanced Mode to import it."
+                )
+            )
 
         osobj = self._resolve_os()
         if not osobj:
             return self.err.val_err(_("Choose the operating system you are installing."))
-        if not os_supports_easy_mode(osobj):
+        if not os_supports_easy_mode(osobj, self._host_arch()):
             self.widget("easy-nonlinux-box").show()
-            return self._offer_advanced(
-                _(
-                    "Easy Mode supports Linux, Windows 10, and Windows 11. "
-                    "Continue in Advanced Mode to install this operating system."
-                )
-            )
+            return self._offer_advanced(self._unsupported_os_message())
+        if iso and self._media_needs_advanced(iso):
+            return self._offer_advanced(self._foreign_media_message(iso))
 
         if iso:
             vmmAddStorage.check_path_search(self, self.conn, iso, beginner=True)
@@ -1062,8 +1188,7 @@ class vmmEasyMode(vmmGObjectUI):
     def _apply_os_recommendations(self, osobj):
         try:
             res = osobj.get_recommended_resources()
-            arch = "x86_64"
-            storage = res.get_recommended_storage(arch)
+            storage = res.get_recommended_storage(self._guest_arch())
         except Exception:
             log.debug("Could not read recommended resources", exc_info=True)
             return
@@ -1090,7 +1215,12 @@ class vmmEasyMode(vmmGObjectUI):
 
     def _browse_iso(self, src_ignore):
         start = self.config.get_default_directory("media") or None
-        path = self.err.browse_local(_("Choose an ISO file"), start_folder=start, _type="iso")
+        path = self.err.browse_local(
+            _("Choose install media or a disk image"),
+            start_folder=start,
+            _type=(EASY_MEDIA_EXTENSIONS, _("Install media and disk images")),
+            maximize=True,
+        )
         if path:
             self.widget("easy-iso").set_text(path)
             self.config.set_default_directory("media", os.path.dirname(path))
@@ -1140,13 +1270,14 @@ class vmmEasyMode(vmmGObjectUI):
         self.widget("easy-os-status").set_text(_("Detecting the operating system..."))
         self.widget("easy-forward").set_sensitive(False)
 
-        results = {"osobj": None, "failed": False}
+        results = {"osobj": None, "arch": None, "failed": False}
 
         def _detect():
             try:
                 guessed = OSDB.guess_os_by_iso(iso)
                 if guessed:
                     results["osobj"] = OSDB.lookup_os(guessed[0])
+                results["arch"] = OSDB.detect_media_arch(iso)
             except Exception:
                 log.exception("Easy Mode OS detection failed")
                 results["failed"] = True
@@ -1162,11 +1293,12 @@ class vmmEasyMode(vmmGObjectUI):
         if self.widget("easy-iso").get_text().strip() != iso:
             return False
         self._detected_for_iso = iso
+        self._detected_media_arch = results.get("arch")
         osobj = results.get("osobj")
         if osobj:
             self._os_list.select_os(osobj)
             self.widget("easy-os-status").set_text(
-                _("%(os)s (detected from ISO)") % {"os": osobj.label}
+                _("%(os)s (detected from install media)") % {"os": osobj.label}
             )
             self._refresh_os_mode()
         else:
@@ -1461,10 +1593,44 @@ class vmmEasyMode(vmmGObjectUI):
         for name in account_widgets:
             self.widget(name).set_sensitive(unattended and not later)
 
+    def _windows_easy_mode_label(self):
+        host_arch = (self._host_arch() or "").lower()
+        if host_arch in ("aarch64", "arm64"):
+            return _("Windows 11")
+        if host_arch in ("x86_64", "i686", "i386", "amd64", ""):
+            return _("Windows 10 or Windows 11")
+        return None
+
+    def _unsupported_os_message(self):
+        windows = self._windows_easy_mode_label()
+        if windows:
+            return _(
+                "Easy Mode supports Linux and %(windows)s. "
+                "Continue in Advanced Mode to install this operating system."
+            ) % {"windows": windows}
+        return _(
+            "Easy Mode supports Linux on this computer. "
+            "Continue in Advanced Mode to install this operating system."
+        )
+
     def _refresh_os_mode(self):
         osobj = self._os_list.get_selected_os()
         windows = os_is_easy_windows(osobj)
-        supported = os_supports_easy_mode(osobj) if osobj else True
+        supported = os_supports_easy_mode(osobj, self._host_arch()) if osobj else True
+        windows_label = self._windows_easy_mode_label()
+        if windows_label:
+            self.widget("easy-linux-note").set_text(
+                _(
+                    "Easy Mode can create Linux virtual machines, "
+                    "and %(windows)s virtual machines."
+                )
+                % {"windows": windows_label}
+            )
+        else:
+            self.widget("easy-linux-note").set_text(
+                _("Easy Mode can create Linux virtual machines on this computer.")
+            )
+        self.widget("easy-nonlinux-label").set_text(self._unsupported_os_message())
         self.widget("easy-nonlinux-box").set_visible(bool(osobj) and not supported)
         linux_use = (
             "easy-use-card",
@@ -1537,17 +1703,25 @@ class vmmEasyMode(vmmGObjectUI):
             video = virtinst.DeviceVideo(guest.conn)
             video.set_defaults(guest)
             guest.add_device(video)
-        video.model = "virtio"
+        if guest.os.is_arm():
+            video.model = "ramfb"
+        else:
+            video.model = "virtio"
         gfxdriver.apply_video_3d(guest, video, accel3d=False, sync_graphics=True)
 
     def _advanced_clicked(self, src_ignore):
         from .createvm import vmmCreateVM
 
+        iso = self.widget("easy-iso").get_text().strip()
         prefill = {
             "name": self.widget("easy-name").get_text().strip(),
-            "iso": self.widget("easy-iso").get_text().strip(),
             "osobj": self._resolve_os(),
+            "arch": self._media_arch(iso),
         }
+        if iso and media_is_disk_image(iso):
+            prefill["import_path"] = iso
+        else:
+            prefill["iso"] = iso
         uri = self.conn and self.conn.get_uri() or None
         parent = self.topwin.get_transient_for()
         self._close()
@@ -1675,7 +1849,13 @@ class vmmEasyMode(vmmGObjectUI):
         if os_is_easy_windows(osobj) or guest.prefers_uefi():
             try:
                 guest.enable_uefi()
-            except Exception:
+            except Exception as e:
+                if guest.prefers_uefi() or guest.os.is_arm():
+                    fw = firmware_package_hint(guest.os.arch)
+                    msg = _("UEFI firmware is required to install this virtual machine.")
+                    if fw:
+                        msg += " " + _("Install %s.") % fw
+                    raise RuntimeError("%s %s" % (msg, e)) from e
                 log.debug("UEFI was not enabled", exc_info=True)
 
         name = self.widget("easy-name").get_text().strip()
@@ -1748,9 +1928,7 @@ class vmmEasyMode(vmmGObjectUI):
         if not netobj or netobj.is_active():
             return
         try:
-            netstart.prepare_virtual_network(
-                self.conn, netobj, self.err.yes_no
-            )
+            netstart.prepare_virtual_network(self.conn, netobj, self.err.yes_no)
         except netstart.NetworkStartCancelled as e:
             raise RuntimeError(str(e)) from e
         except Exception as e:
@@ -1773,11 +1951,12 @@ class vmmEasyMode(vmmGObjectUI):
             video.set_defaults(guest)
             guest.add_device(video)
 
+        linux_video = "virtio"
         if gfx == GFX_2D:
-            video.model = "virtio"
+            video.model = linux_video
             gfxdriver.apply_video_3d(guest, video, accel3d=False, sync_graphics=True)
         else:
-            video.model = "virtio"
+            video.model = linux_video
             driver = gfxdriver.DRIVER_VENUS if gfx == GFX_VENUS else gfxdriver.DRIVER_VIRGL
             gfxdriver.apply_video_3d(
                 guest,
@@ -1808,7 +1987,7 @@ class vmmEasyMode(vmmGObjectUI):
                 tablet.bus = "usb"
                 tablet.set_defaults(guest)
                 guest.add_device(tablet)
-            if not has_ps2_mouse:
+            if not has_ps2_mouse and guest.os.is_x86():
                 mouse = virtinst.DeviceInput(guest.conn)
                 mouse.type = "mouse"
                 mouse.bus = "ps2"
@@ -1845,6 +2024,7 @@ class vmmEasyMode(vmmGObjectUI):
             "hostname": guest.name,
             "unattended": self.widget("easy-win-unattended").get_active(),
             "create_account_during_setup": self.widget("easy-win-account-later").get_active(),
+            "arch": guest.os.arch,
         }
 
     def _prepare_windows_media(self, guest, meter):

@@ -585,7 +585,7 @@ def testNewPPC64(app):
     app.uri = tests.utils.URIs.kvm_x86
     newvm = app.manager_open_newvm()
 
-    newvm.find_fuzzy("Architecture options", "toggle").click()
+    newvm.find_fuzzy("CPU architecture", "toggle").click()
     newvm.combo_select("Architecture", ".*ppc64.*")
     newvm.combo_check_default("Machine Type", ".*pseries.*")
 
@@ -671,7 +671,7 @@ def testNewVMArmKernel(app):
     app.uri = tests.utils.URIs.kvm_armv7l_nodomcaps
     newvm = app.manager_open_newvm()
 
-    newvm.find_fuzzy("Architecture options", "toggle").click_expander()
+    newvm.find_fuzzy("CPU architecture", "toggle").click_expander()
     newvm.find_fuzzy("Virt Type", "combo").click()
     KVM = newvm.find_fuzzy("KVM", "menu item")
     TCG = newvm.find_fuzzy("TCG", "menu item")
@@ -967,7 +967,7 @@ def testNewVMXenPV(app):
     app.uri = tests.utils.URIs.xen
     newvm = app.manager_open_newvm()
 
-    newvm.find_fuzzy("Architecture options", "toggle").click()
+    newvm.find_fuzzy("CPU architecture", "toggle").click()
     newvm.combo_select("Xen Type", ".*paravirt.*")
 
     newvm.find_fuzzy("Import", "radio").click()

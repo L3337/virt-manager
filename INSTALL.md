@@ -41,6 +41,17 @@ sudo usermod -aG libvirt "$USER"
 Log out and back in after the group change. Then connect to
 `qemu:///system`.
 
+`qemu-kvm` installs the QEMU system emulator for this computer's
+architecture. On an aarch64 computer, also install UEFI firmware:
+
+```sh
+sudo dnf install edk2-aarch64
+```
+
+To create a virtual machine for another CPU architecture, install the
+matching `qemu-system-*` package, and for aarch64 also `edk2-aarch64`.
+See [docs/cpu-architecture.md](docs/cpu-architecture.md).
+
 ## Enterprise Linux
 
 These commands work on AlmaLinux 10, Rocky Linux 10, RHEL 10, and
@@ -65,6 +76,10 @@ sudo systemctl enable --now libvirtd.service virtqemud.socket
 sudo usermod -aG libvirt "$USER"
 sudo usermod -aG kvm "$USER"
 ```
+
+`qemu-kvm` installs the QEMU system emulator for this computer's
+architecture. On an aarch64 computer, also install `edk2-aarch64`.
+Other CPU architectures need the matching `qemu-system-*` package.
 
 Log out and back in after the group change. Then connect to
 `qemu:///system`.
@@ -106,10 +121,21 @@ host QEMU and libvirt if needed, start the system daemon, and add
 your user to the `libvirt` and `kvm` groups:
 
 ```sh
-sudo apt install qemu-system-x86 libvirt-daemon-system libvirt-clients
+sudo apt install qemu-system libvirt-daemon-system libvirt-clients
 sudo systemctl enable --now libvirtd
 sudo usermod -aG libvirt,kvm "$USER"
 ```
+
+`qemu-system` installs the QEMU system emulator for this computer's
+architecture. On an aarch64 computer, also install UEFI firmware:
+
+```sh
+sudo apt install qemu-efi-aarch64
+```
+
+To create a virtual machine for another CPU architecture, install the
+matching `qemu-system-*` package, and for aarch64 also `qemu-efi-aarch64`.
+See [docs/cpu-architecture.md](docs/cpu-architecture.md).
 
 Log out and back in after the group change. `newgrp` is not enough
 for a GUI session. Then connect to `qemu:///system`.

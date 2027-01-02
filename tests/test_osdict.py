@@ -9,6 +9,11 @@ from virtinst import Guest
 from virtinst import OSDB
 from virtinst import xmlutil
 from virtinst.install import urldetect
+from virtinst.osdict import canonical_arch
+from virtinst.osdict import firmware_package_hint
+from virtinst.osdict import guess_arch_from_filename
+from virtinst.osdict import map_media_arch_to_guest
+from virtinst.osdict import resolve_media_arch
 
 from tests import utils
 
@@ -95,6 +100,52 @@ def test_related_to():
     assert win10._is_related_to("winxp") is True
     assert win10._is_related_to("win10") is True
     assert win10._is_related_to("fedora26") is False
+
+
+def test_canonical_arch_and_filename_hints():
+    assert canonical_arch(None) is None
+    assert canonical_arch("") is None
+    assert canonical_arch("all") is None
+    assert canonical_arch("ALL") is None
+    assert canonical_arch("amd64") == "x86_64"
+    assert canonical_arch("ARM64") == "aarch64"
+    assert canonical_arch("i386") == "i686"
+    assert canonical_arch("x86_64") == "x86_64"
+
+    assert guess_arch_from_filename("Fedora-Server-dvd-aarch64-42.iso") == "aarch64"
+    assert guess_arch_from_filename("/tmp/Win11_English_Arm64.iso") == "aarch64"
+    assert guess_arch_from_filename("ubuntu-24.04-desktop-amd64.iso") == "x86_64"
+    assert guess_arch_from_filename("debian-12.0.0-ppc64el.iso") is None
+    assert guess_arch_from_filename("debian-12.0.0-ppc64le.iso") == "ppc64le"
+    assert guess_arch_from_filename("plain.iso") is None
+    assert guess_arch_from_filename(None) is None
+    assert guess_arch_from_filename("Fedora-Workstation-Live-45-1.4.aarch64.iso") == "aarch64"
+    assert guess_arch_from_filename("Fedora-Workstation-Disk-45-1.4.aarch64.raw.xz") == "aarch64"
+    assert resolve_media_arch("Fedora-Workstation-Live-45-1.4.aarch64.iso", "x86_64") == ("aarch64")
+    assert resolve_media_arch("plain.iso", "x86_64") == "x86_64"
+    assert resolve_media_arch("plain.iso", None) is None
+
+
+def test_map_media_arch_to_guest():
+    available = ["x86_64", "aarch64", "ppc64"]
+    assert map_media_arch_to_guest("all", "x86_64", available) is None
+    assert map_media_arch_to_guest(None, "x86_64", available) is None
+    assert map_media_arch_to_guest("i686", "x86_64", available) == "x86_64"
+    assert map_media_arch_to_guest("i386", "x86_64", available) == "x86_64"
+    assert map_media_arch_to_guest("aarch64", "x86_64", available) == "aarch64"
+    assert map_media_arch_to_guest("arm64", "x86_64", available) == "aarch64"
+    assert map_media_arch_to_guest("s390x", "x86_64", available) is None
+    assert map_media_arch_to_guest("aarch64", "aarch64", ["aarch64"]) == "aarch64"
+    assert map_media_arch_to_guest("x86_64", "aarch64", ["aarch64"]) is None
+
+
+def test_detect_media_arch_unknown_and_filename_fallback():
+    assert OSDB.detect_media_arch("/no/such/media.iso") is None
+    assert OSDB.detect_media_arch("/tmp/Fedora-Server-dvd-aarch64-42.iso") == "aarch64"
+    assert OSDB.detect_media_arch("/tmp/Fedora-Workstation-Live-45-1.4.aarch64.iso") == "aarch64"
+    assert OSDB.guess_os_by_iso("/no/such/media.iso") is None
+    assert firmware_package_hint("aarch64") == "edk2-aarch64"
+    assert firmware_package_hint("x86_64") == "edk2-ovmf"
 
 
 def test_drivers():

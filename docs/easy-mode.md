@@ -1,10 +1,10 @@
 # Easy Mode: create a virtual machine
 
-Easy Mode is the short path for creating a Linux virtual machine, or a Windows 10 or Windows 11 virtual machine, from an ISO file. Linux Easy Mode asks how you will use the VM, then chooses memory, processors, disk size, and a few display choices. Linux Easy Mode has three steps: **System**, **Setup**, and **Review**. Windows Easy Mode adds a **Windows install** step and uses Virtio 2D, a desktop mouse, and a screen that is scaled to fit the window.
+Easy Mode is the short path for creating a Linux virtual machine, or a Windows 10 or Windows 11 virtual machine, from installer media. Easy Mode creates a virtual machine for this computer's CPU architecture. On an aarch64 computer, Windows Easy Mode uses Windows 11. Linux Easy Mode asks how you will use the VM, then chooses memory, processors, disk size, and a few display choices. Linux Easy Mode has three steps: **System**, **Setup**, and **Review**. Windows Easy Mode adds a **Windows install** step and uses Virtio 2D, a desktop mouse, and a screen that is scaled to fit the window.
 
 For a full Linux gaming setup, follow [gaming.md](gaming.md). For Windows, follow [windows-easy-mode.md](windows-easy-mode.md).
 
-Easy Mode and Advanced Mode split on the first step. Use **Advanced Mode** when you need network install, an existing disk, a container, a remote host, Windows 7, Windows 8.1, Windows Server, or custom hardware. Later Easy Mode steps stay on the Easy Mode path.
+Easy Mode and Advanced Mode split on the first step. Use **Advanced Mode** when you need network install, an existing disk, a container, a remote host, Windows 7, Windows 8.1, Windows Server, another CPU architecture, or custom hardware. Later Easy Mode steps stay on the Easy Mode path.
 
 On the **Review** step, you can turn on **Customize configuration before install**. That opens the same hardware window as Advanced Mode, so you can change extra devices before the install starts.
 
@@ -14,11 +14,15 @@ Linux installers usually include the drivers a virtual machine needs. Windows 10
 
 If the ISO is Windows 7, Windows 8.1, Windows Server, FreeBSD, or another unsupported system, Easy Mode offers to continue in Advanced Mode and keeps the name and ISO you already chose.
 
+If the install media is for a different CPU architecture than this computer, Easy Mode offers Advanced Mode and keeps the name, media, and detected architecture.
+
 If the ISO cannot be identified, choose the operating system yourself. Linux, Windows 10, and Windows 11 stay in Easy Mode.
 
 ## Choosing an ISO
 
-Click **Browse** and pick the `.iso` file you downloaded. The file can stay in your Downloads folder. Easy Mode does not copy large ISO files.
+Click **Browse** and pick the install media you downloaded. The selector shows `.iso`, installer `.img`, and disk images such as `.raw` and `.qcow2`, including a compressed `.raw.xz` download. The file can stay in your Downloads folder. Easy Mode does not copy large install media.
+
+Use an `.iso` or installer `.img` to install an operating system. A `.raw`, `.qcow2`, or other disk image already contains an installed system. Easy Mode offers Advanced Mode so you can import that disk. If the download is compressed, such as `.raw.xz`, decompress it first and then import the `.raw` file. Architecture notes are in [cpu-architecture.md](cpu-architecture.md).
 
 If the virtual machine is not allowed to open that file, Easy Mode can offer to allow access.
 

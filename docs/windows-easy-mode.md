@@ -2,6 +2,8 @@
 
 Easy Mode can create a Windows 10 or Windows 11 virtual machine from an ISO file. It can also install Windows automatically, load the virtio disk drivers, and install the guest tools after the first sign-in.
 
+On an x86_64 computer, use a Windows 10 or Windows 11 x64 ISO. On an aarch64 computer, use a Windows 11 ARM64 ISO. Windows Easy Mode uses this computer's architecture.
+
 Windows Easy Mode has four steps:
 
 1. **System**: choose the Windows ISO and a name.
@@ -49,8 +51,8 @@ A Windows Easy Mode VM uses:
 - UEFI firmware
 - A TPM, when this computer can provide one
 - A virtio disk and a virtio network card
-- SATA CD drives for the Windows ISO, the answer-file ISO, and the virtio-win ISO
-- Virtio 2D graphics, a display that is scaled to fit the window, and a USB tablet
+- CD drives for the Windows ISO, the answer-file ISO, and the virtio-win ISO
+- Virtio 2D graphics on x86_64, a firmware framebuffer during Windows 11 ARM64 setup, a display that is scaled to fit the window, and a USB tablet
 
 Windows Setup cannot see a virtio disk until the storage driver is loaded. Easy Mode loads that driver from the virtio-win ISO, then installs Windows onto the virtio disk.
 
@@ -93,16 +95,20 @@ If the guest tools are present but the window still does not resize the Windows 
 3. Or, in an Administrator PowerShell window, run:
 
 ```
-$cd = (Get-PSDrive -PSProvider FileSystem | Where-Object { Test-Path (Join-Path $_.Root 'virtio-win-gt-x64.msi') } | Select-Object -First 1).Root
-msiexec /i (Join-Path $cd 'virtio-win-gt-x64.msi') /qn /norestart ADDLOCAL=FE_viogpudo_service REBOOT=ReallySuppress
+$msi = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { 'virtio-win-gt-arm64.msi' } else { 'virtio-win-gt-x64.msi' }
+$cd = (Get-PSDrive -PSProvider FileSystem | Where-Object { Test-Path (Join-Path $_.Root $msi) } | Select-Object -First 1).Root
+msiexec /i (Join-Path $cd $msi) /qn /norestart ADDLOCAL=FE_viogpudo_service REBOOT=ReallySuppress
 ```
+
+On Windows 11 ARM64, use `virtio-win-gt-arm64.msi` when that file is on the virtio-win ISO. If the MSI is missing, use the driver-folder steps below with `ARM64` instead of `amd64`.
 
 4. If the service is still missing, copy the helper programs and register the service:
 
 ```
 $cd = (Get-PSDrive -PSProvider FileSystem | Where-Object { Test-Path (Join-Path $_.Root 'virtio-win-guest-tools.exe') } | Select-Object -First 1).Root
 $tag = if ([Environment]::OSVersion.Version.Build -ge 22000) { 'w11' } else { 'w10' }
-$src = Join-Path $cd ("viogpudo\$tag\amd64")
+$arch = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { 'ARM64' } else { 'amd64' }
+$src = Join-Path $cd ("viogpudo\$tag\$arch")
 Copy-Item (Join-Path $src 'vgpusrv.exe') C:\Windows\System32\vgpusrv.exe -Force
 Copy-Item (Join-Path $src 'viogpuap.exe') C:\Windows\System32\viogpuap.exe -Force
 C:\Windows\System32\vgpusrv.exe -i

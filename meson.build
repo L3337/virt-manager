@@ -22,6 +22,7 @@ subdir('ui')
 
 install_data(
   [
+    'docs/cpu-architecture.md',
     'docs/easy-mode.md',
     'docs/flatpak.md',
     'docs/games-folder.md',

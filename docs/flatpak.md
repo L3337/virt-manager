@@ -42,6 +42,8 @@ sudo systemctl enable --now virtqemud.socket
 sudo usermod -aG libvirt "$USER"
 ```
 
+`qemu-kvm` installs the QEMU system emulator for this computer's architecture. On an aarch64 computer, also install `edk2-aarch64`. Other CPU architectures need the matching `qemu-system-*` package.
+
 Log out and back in after the group change. Fedora uses modular libvirt sockets. If the socket is enabled but not active, reboot or start `virtqemud.socket`. Fedora 45 typically uses `/run/libvirt/virtqemud-sock`.
 
 A desktop session can also authorize `qemu:///system` through polkit. SSH sessions and sessions without a polkit agent still need `libvirt` group membership.
@@ -81,10 +83,12 @@ Log out and back in if the desktop does not show Flatpak apps yet.
 Install host QEMU and libvirt, start the system daemon, and add your user to the `libvirt` and `kvm` groups:
 
 ```sh
-sudo apt install qemu-system-x86 libvirt-daemon-system libvirt-clients
+sudo apt install qemu-system libvirt-daemon-system libvirt-clients
 sudo systemctl enable --now libvirtd
 sudo usermod -aG libvirt,kvm "$USER"
 ```
+
+`qemu-system` installs the QEMU system emulator for this computer's architecture. On an aarch64 computer, also install `qemu-efi-aarch64`.
 
 Log out and back in after the group change. Ubuntu 26.04 typically uses `/run/libvirt/libvirt-sock`.
 
@@ -121,10 +125,12 @@ flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.f
 Install host QEMU and libvirt, start the system daemon, and add your user to the `libvirt` and `kvm` groups:
 
 ```sh
-sudo apt install qemu-system-x86 libvirt-daemon-system libvirt-clients
+sudo apt install qemu-system libvirt-daemon-system libvirt-clients
 sudo systemctl enable --now libvirtd
 sudo usermod -aG libvirt,kvm "$USER"
 ```
+
+`qemu-system` installs the QEMU system emulator for this computer's architecture. On an aarch64 computer, also install `qemu-efi-aarch64`.
 
 Log out and back in after the group change. Debian 13 typically uses `/run/libvirt/libvirt-sock`.
 
@@ -165,6 +171,8 @@ sudo pacman -S qemu-full libvirt dnsmasq
 sudo systemctl enable --now virtqemud.socket
 sudo usermod -aG libvirt "$USER"
 ```
+
+`qemu-full` installs QEMU system emulators, including the emulator for this computer's architecture. On an aarch64 computer, also install the matching UEFI firmware package.
 
 Log out and back in after the group change. Arch Linux typically uses `/run/libvirt/virtqemud-sock`.
 
@@ -208,6 +216,8 @@ sudo systemctl enable --now virtqemud.socket
 sudo usermod -aG libvirt "$USER"
 ```
 
+`qemu-kvm` installs the QEMU system emulator for this computer's architecture. On an aarch64 computer, also install `edk2-aarch64`.
+
 Log out and back in after the group change. AlmaLinux 10 typically uses `/run/libvirt/virtqemud-sock`.
 
 A desktop session can also authorize `qemu:///system` through polkit. SSH sessions and sessions without a polkit agent still need `libvirt` group membership.
@@ -249,6 +259,8 @@ sudo zypper install qemu-kvm libvirt
 sudo systemctl enable --now virtqemud.socket
 sudo usermod -aG libvirt "$USER"
 ```
+
+`qemu-kvm` installs the QEMU system emulator for this computer's architecture. On an aarch64 computer, also install the matching UEFI firmware package.
 
 Log out and back in after the group change. Leap 16 typically uses `/run/libvirt/virtqemud-sock`.
 

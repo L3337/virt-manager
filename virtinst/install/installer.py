@@ -555,6 +555,47 @@ class Installer:
         log.debug("installer.detect_distro returned=%s", ret)
         return ret
 
+    def detect_arch(self, guest):
+        """
+        Attempt to detect the install media architecture. Returns a canonical
+        architecture string, or None.
+        """
+        arch = None
+        location = None
+        if self._treemedia:
+            location = self._treemedia.cdrom_path() or self._treemedia.is_network_url()
+            if not location:
+                location = self.location
+            try:
+                os_tree = self._treemedia.get_os_tree(guest, None)
+                os_media = self._treemedia.get_os_media(guest, None)
+            except Exception:
+                log.debug("Error detecting tree architecture", exc_info=True)
+                os_tree = None
+                os_media = None
+            if os_tree and hasattr(os_tree, "get_architecture"):
+                arch = os_tree.get_architecture()
+            elif os_media and hasattr(os_media, "get_architecture"):
+                arch = os_media.get_architecture()
+            if not arch and location:
+                arch = OSDB.detect_media_arch(location, tree=True)
+        elif self.cdrom:
+            location = self.cdrom
+            if guest.conn.is_remote():
+                log.debug("Can't detect media architecture for remote cdrom.")
+            else:
+                osguess = OSDB.guess_os_by_iso(self.cdrom)
+                if osguess:
+                    arch = osguess[1].get_architecture()
+        if location:
+            detected = OSDB.detect_media_arch(
+                location, tree=bool(self._treemedia and not self.cdrom)
+            )
+            if detected:
+                arch = detected
+        log.debug("installer.detect_arch returned=%s", arch)
+        return arch
+
     def set_unattended_data(self, unattended_data):
         self._unattended_data = unattended_data
 

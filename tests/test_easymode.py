@@ -38,6 +38,8 @@ pytestmark = pytest.mark.skipif(
     not _gtk_display_available(), reason="Easy Mode needs a GTK display"
 )
 
+_APP_KEEPALIVE = False
+
 
 def _easy_mode():
     import gi
@@ -79,6 +81,13 @@ def _easy_mode():
                 break
             time.sleep(0.05)
         assert conn.is_active()
+
+    global _APP_KEEPALIVE
+    if not _APP_KEEPALIVE:
+        # Closing the Easy Mode window drops the counter to zero and would
+        # otherwise schedule app exit, which breaks later connection opens.
+        vmmEngine.get_instance().increment_window_counter()
+        _APP_KEEPALIVE = True
 
     easy = vmmEasyMode()
     easy.show(None, "test:///default")
@@ -261,9 +270,7 @@ def test_easy_mode_network_start_failure_aborts_create(monkeypatch):
         ignore = args
         ignore = kwargs
         started["install"] = True
-        raise AssertionError(
-            "guest create should not start after network failure"
-        )
+        raise AssertionError("guest create should not start after network failure")
 
     def capture_err(summary, details=None, **kwargs):
         ignore = kwargs
@@ -294,9 +301,7 @@ def test_easy_mode_network_start_failure_aborts_create(monkeypatch):
             self.type = self.TYPE_VIRTUAL
             self.source = "default"
 
-        monkeypatch.setattr(
-            virtinst.DeviceInterface, "set_default_source", use_default_network
-        )
+        monkeypatch.setattr(virtinst.DeviceInterface, "set_default_source", use_default_network)
         monkeypatch.setattr(easy, "_start_install", fail_install)
         monkeypatch.setattr(easy.err, "show_err", capture_err)
 
@@ -315,6 +320,206 @@ def test_easy_mode_network_start_failure_aborts_create(monkeypatch):
                 netobj.start()
         except Exception:
             pass
+        easy._close()
+
+
+def _pump_until(conn, timeout=5):
+    from gi.repository import GLib
+    from gi.repository import Gtk
+
+    deadline = time.time() + timeout
+    ctx = GLib.MainContext.default()
+    while time.time() < deadline:
+        while Gtk.events_pending():
+            Gtk.main_iteration_do(False)
+        while ctx.pending():
+            ctx.iteration(False)
+        if conn.is_active():
+            return
+        time.sleep(0.05)
+    raise AssertionError("connection did not become active")
+
+
+def test_easy_mode_uses_guest_arch_for_resources():
+    easy = _easy_mode()
+    try:
+        assert easy._guest_arch()
+        _select_os(easy, "debian13")
+        easy._disk_edited = False
+        easy._apply_os_recommendations(easy._os_list.get_selected_os())
+        assert easy.widget("easy-disk").get_value() == 20
+    finally:
+        easy._close()
+
+
+def test_easy_mode_foreign_media_needs_advanced():
+    easy = _easy_mode()
+    try:
+        easy._detected_media_arch = "aarch64"
+        assert easy._media_needs_advanced("Fedora-Server-dvd-aarch64.iso")
+        easy._detected_media_arch = "x86_64"
+        assert easy._media_needs_advanced("Fedora-Workstation-Live-45-1.4.aarch64.iso")
+        easy._detected_media_arch = easy._guest_arch()
+        assert not easy._media_needs_advanced("native.iso")
+        assert easy._mapped_media_arch("native.iso") == easy._guest_arch()
+        easy._detected_media_arch = None
+        assert not easy._media_needs_advanced("plain.iso")
+    finally:
+        easy._close()
+
+
+def test_easy_mode_media_kinds():
+    from virtManager.easymode import EASY_MEDIA_EXTENSIONS
+    from virtManager.easymode import media_is_compressed
+    from virtManager.easymode import media_is_disk_image
+
+    assert "raw" in EASY_MEDIA_EXTENSIONS
+    assert "xz" in EASY_MEDIA_EXTENSIONS
+    assert media_is_compressed("Fedora-Workstation-Disk-45-1.4.aarch64.raw.xz")
+    assert not media_is_disk_image("Fedora-Workstation-Disk-45-1.4.aarch64.raw.xz")
+    assert media_is_disk_image("Fedora-Workstation-Disk-45-1.4.aarch64.raw")
+    assert not media_is_disk_image("Fedora-Workstation-Live-45-1.4.aarch64.iso")
+
+
+def test_easy_mode_advanced_prefill_uses_media_arch():
+    easy = _easy_mode()
+    from tests import utils
+    from virtManager.connmanager import vmmConnectionManager
+    from virtManager.createvm import vmmCreateVM
+    from virtManager.easymode import vmmEasyMode
+    from virtManager.lib import uiutil
+
+    uri = utils.URIs.kvm_x86
+    iso = os.path.join(tempfile.gettempdir(), "Fedora-Workstation-Live-45-1.4.aarch64.iso")
+    created = False
+    try:
+        with open(iso, "wb") as handle:
+            handle.write(b"not-an-iso")
+        conn = vmmConnectionManager.get_instance().add_conn(uri)
+        conn.open()
+        _pump_until(conn)
+        easy._close()
+        easy = vmmEasyMode()
+        easy.show(None, uri)
+        easy.widget("easy-name").set_text("fedora-arm")
+        easy.widget("easy-iso").set_text(iso)
+        easy._advanced_clicked(None)
+        created = True
+        create = vmmCreateVM._instance
+        assert create is not None
+        assert create.is_visible()
+        assert create.widget("create-vm-name").get_text() == "fedora-arm"
+        assert create._mediacombo.get_path(store_media=False) == iso
+        assert uiutil.get_list_selection(create.widget("arch"), column=1) == "aarch64"
+        assert create.widget("arch-expander").get_expanded()
+        create.widget("method-manual").set_active(True)
+        if not create._os_list.get_selected_os():
+            from virtinst.osdict import OSDB
+
+            create._os_list.select_os(OSDB.lookup_os("debian13"))
+        assert create._validate_install_page() is True
+        assert create.widget("create-vm-name").get_text() == "fedora-arm"
+    finally:
+        if created and vmmCreateVM._instance:
+            vmmCreateVM._instance._close()
+        easy._close()
+        if os.path.exists(iso):
+            os.remove(iso)
+
+
+def test_easy_mode_advanced_generates_name_when_empty():
+    easy = _easy_mode()
+    from tests import utils
+    from virtManager.connmanager import vmmConnectionManager
+    from virtManager.createvm import vmmCreateVM
+    from virtManager.easymode import vmmEasyMode
+    from virtinst.osdict import OSDB
+
+    uri = utils.URIs.kvm_x86
+    created = False
+    try:
+        conn = vmmConnectionManager.get_instance().add_conn(uri)
+        conn.open()
+        _pump_until(conn)
+        easy._close()
+        easy = vmmEasyMode()
+        easy.show(None, uri)
+        easy.widget("easy-name").set_text("")
+        easy._advanced_clicked(None)
+        created = True
+        create = vmmCreateVM._instance
+        assert create is not None
+        assert create.widget("create-vm-name").get_text() == ""
+        create.widget("method-manual").set_active(True)
+        create._os_list.select_os(OSDB.lookup_os("debian13"))
+        assert create._validate_install_page() is True
+        assert create.widget("create-vm-name").get_text()
+    finally:
+        if created and vmmCreateVM._instance:
+            vmmCreateVM._instance._close()
+        easy._close()
+
+
+def test_easy_mode_aarch64_guest_defaults():
+    easy = _easy_mode()
+    from tests import utils
+    from virtManager.connmanager import vmmConnectionManager
+    from virtManager.easymode import vmmEasyMode
+
+    uri = utils.URIs.kvm_aarch64
+    try:
+        conn = vmmConnectionManager.get_instance().add_conn(uri)
+        conn.open()
+        _pump_until(conn)
+        easy._close()
+        easy = vmmEasyMode()
+        easy.show(None, uri)
+        easy.widget("easy-install-later").set_active(True)
+        _select_os(easy, "debian13")
+        easy.widget("easy-name").set_text("aarch64-easy")
+        easy.widget("easy-use-gaming").set_active(True)
+        easy.widget("easy-mouse-game").set_active(True)
+        _wait_for_folder_pool(easy)
+        guest, _installer = easy._build_guest()
+        assert guest.os.arch == "aarch64"
+        assert guest.is_uefi()
+        buses = [inp.bus for inp in guest.devices.input if inp.type == "mouse"]
+        assert "ps2" not in buses
+        assert easy._guest_arch() == "aarch64"
+        assert "Windows 11" in (easy._windows_easy_mode_label() or "")
+    finally:
+        easy._close()
+
+
+def test_easy_mode_windows_arm64_guest_defaults():
+    easy = _easy_mode()
+    from tests import utils
+    from virtManager.connmanager import vmmConnectionManager
+    from virtManager.easymode import os_supports_easy_mode, vmmEasyMode
+    from virtinst.osdict import OSDB
+
+    uri = utils.URIs.kvm_aarch64
+    try:
+        conn = vmmConnectionManager.get_instance().add_conn(uri)
+        conn.open()
+        _pump_until(conn)
+        easy._close()
+        easy = vmmEasyMode()
+        easy.show(None, uri)
+        easy.widget("easy-install-later").set_active(True)
+        _select_os(easy, "win11")
+        easy.widget("easy-name").set_text("win11-arm64-easy")
+        _wait_for_folder_pool(easy)
+        guest, _installer = easy._build_guest()
+        assert guest.os.arch == "aarch64"
+        assert guest.is_uefi()
+        videos = [dev.model for dev in guest.devices.video]
+        assert "ramfb" in videos
+        assert os_supports_easy_mode(OSDB.lookup_os("win11"), "aarch64")
+        assert not os_supports_easy_mode(OSDB.lookup_os("win10"), "aarch64")
+        options = easy._windows_install_options(guest)
+        assert options["arch"] == "aarch64"
+    finally:
         easy._close()
 
 

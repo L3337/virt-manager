@@ -16,6 +16,8 @@ from gi.repository import Pango
 import virtinst
 import virtinst.generatename
 from virtinst import log
+from virtinst.osdict import firmware_package_hint
+from virtinst.osdict import map_media_arch_to_guest
 
 from .lib import uiutil
 from .asyncjob import vmmAsyncJob
@@ -205,6 +207,9 @@ class vmmCreateVM(vmmGObjectUI):
         # Distro detection state variables
         self._detect_os_in_progress = False
         self._os_already_detected_for_media = False
+        self._arch_user_changed = False
+        self._arch_syncing = False
+        self._detected_media_arch = None
 
         self._customize_window = None
 
@@ -274,15 +279,22 @@ class vmmCreateVM(vmmGObjectUI):
     def apply_easy_prefill(self, prefill):
         name = (prefill or {}).get("name") or ""
         iso = (prefill or {}).get("iso") or ""
+        import_path = (prefill or {}).get("import_path") or ""
         osobj = (prefill or {}).get("osobj")
+        arch = (prefill or {}).get("arch")
         if name:
             self.widget("create-vm-name").set_text(name)
-        if iso:
+        if import_path:
+            self.widget("method-import").set_active(True)
+            self.widget("install-import-entry").set_text(import_path)
+        elif iso:
             self.widget("method-local").set_active(True)
             self._mediacombo.set_path(iso)
         if osobj:
             self.widget("install-detect-os").set_active(False)
             self._os_list.select_os(osobj)
+        if arch:
+            self._apply_detected_arch(arch)
 
     def _close(self, ignore1=None, ignore2=None):
         if self.is_visible():
@@ -423,6 +435,8 @@ class vmmCreateVM(vmmGObjectUI):
         # Distro/Variant
         self._os_list.reset_state()
         self._os_already_detected_for_media = False
+        self._arch_user_changed = False
+        self._detected_media_arch = None
 
         def _populate_media_model(media_model, urls):
             media_model.clear()
@@ -508,6 +522,9 @@ class vmmCreateVM(vmmGObjectUI):
                 installable_arch = False
                 log.debug("Error checking for UEFI default", exc_info=True)
                 msg = _("Failed to setup UEFI: %s\nInstall options are limited.") % e
+                fw = firmware_package_hint(guest.os.arch)
+                if fw:
+                    msg += "\n" + _("Install UEFI firmware such as %s.") % fw
                 self._show_arch_warning(msg)
 
         # Install Options
@@ -564,6 +581,7 @@ class vmmCreateVM(vmmGObjectUI):
         self.widget("virt-install-box").set_visible(not is_container_only and not is_vz_container)
 
         self.widget("kernel-info-box").set_visible(not installable_arch)
+        self._refresh_arch_note()
 
     def _populate_conn_state(self):
         """
@@ -810,7 +828,11 @@ class vmmCreateVM(vmmGObjectUI):
 
         show = not (len(archs) < 2)
         uiutil.set_grid_row_visible(self.widget("arch"), show)
-        self.widget("arch").set_active(default)
+        self._arch_syncing = True
+        try:
+            self.widget("arch").set_active(default)
+        finally:
+            self._arch_syncing = False
 
     def _populate_virt_type(self):
         model = self.widget("virt-type").get_model()
@@ -978,6 +1000,14 @@ class vmmCreateVM(vmmGObjectUI):
         self.widget("summary-install").set_text(install)
         self.widget("summary-mem").set_text(mem)
         self.widget("summary-cpu").set_text(cpu)
+        arch_text = guest.os.arch or ""
+        try:
+            host_arch = self.conn.caps.host.cpu.arch
+        except Exception:
+            host_arch = None
+        if arch_text and host_arch and arch_text != host_arch:
+            arch_text = _("%(arch)s (software emulation)") % {"arch": arch_text}
+        self.widget("summary-arch").set_text(arch_text)
         self._populate_summary_storage()
 
         nsource = self._netlist.get_network_selection()[1]
@@ -1157,8 +1187,79 @@ class vmmCreateVM(vmmGObjectUI):
         if not arch:
             return
 
+        if not self._arch_syncing:
+            self._arch_user_changed = True
         self._change_caps(self._capsinfo.os_type, arch)
         self._populate_virt_type()
+        self._refresh_arch_note()
+
+    def _available_guest_archs(self):
+        archs = []
+        if not self.conn or not self._capsinfo:
+            return archs
+        for guest in self.conn.caps.guests:
+            if guest.os_type == self._capsinfo.os_type and guest.arch not in archs:
+                archs.append(guest.arch)
+        return archs
+
+    def _refresh_arch_note(self):
+        if not self.conn or not self._capsinfo:
+            return
+        if self.widget("arch-warning-box").get_visible():
+            return
+
+        host_arch = self.conn.caps.host.cpu.arch
+        guest_arch = self._capsinfo.arch
+        if guest_arch and host_arch and guest_arch != host_arch:
+            self._show_arch_warning(
+                _(
+                    "This VM uses %(guest)s on a %(host)s computer. "
+                    "It will run with software emulation and will be slower."
+                )
+                % {"guest": guest_arch, "host": host_arch}
+            )
+
+    def _apply_detected_arch(self, media_arch):
+        if not media_arch or not self.conn or not self._capsinfo:
+            return
+        if self._arch_user_changed:
+            return
+
+        host_arch = self.conn.caps.host.cpu.arch
+        available = self._available_guest_archs()
+        mapped = map_media_arch_to_guest(media_arch, host_arch, available)
+        if not mapped:
+            self._show_arch_warning(
+                _("Install media is %(arch)s. The matching QEMU system emulator is not installed.")
+                % {"arch": media_arch}
+            )
+            return
+
+        if mapped == self._capsinfo.arch:
+            if mapped != host_arch:
+                self._refresh_arch_note()
+            return
+
+        self._arch_syncing = True
+        try:
+            uiutil.set_list_selection(self.widget("arch"), mapped, column=1)
+        finally:
+            self._arch_syncing = False
+        self._change_caps(self._capsinfo.os_type, mapped)
+        self._populate_virt_type()
+        self.widget("arch-expander").set_expanded(True)
+        uiutil.set_grid_row_visible(self.widget("arch-expander"), True)
+        self._show_arch_warning(
+            _("Install media is %(arch)s. Architecture set to %(arch)s.") % {"arch": mapped}
+        )
+        if mapped != host_arch:
+            self._show_arch_warning(
+                _(
+                    "Install media is %(arch)s. Architecture set to %(arch)s. "
+                    "This VM will run with software emulation and will be slower."
+                )
+                % {"arch": mapped}
+            )
 
     def _virt_type_changed(self, ignore):
         domtype = uiutil.get_list_selection(self.widget("virt-type"), column=1)
@@ -1177,6 +1278,8 @@ class vmmCreateVM(vmmGObjectUI):
     # Install page listeners
     def _detectable_media_widget_changed(self, widget, checkfocus=True):
         self._os_already_detected_for_media = False
+        self._arch_user_changed = False
+        self._detected_media_arch = None
 
         # If the text entry widget has focus, don't fire detect_media_os,
         # it means the user is probably typing. It will be detected
@@ -1569,7 +1672,9 @@ class vmmCreateVM(vmmGObjectUI):
             return self.err.val_err(msg, e)
 
         try:
-            name = virtinst.Guest.generate_name(guest)
+            name = self.widget("create-vm-name").get_text().strip()
+            if not name:
+                name = virtinst.Guest.generate_name(guest)
             virtinst.Guest.validate_name(self._gdata.conn, name)
             self._gdata.name = name
         except Exception as e:  # pragma: no cover
@@ -1759,13 +1864,19 @@ class vmmCreateVM(vmmGObjectUI):
             def set_failed(self):
                 self._results = self._DETECT_FAILED
 
-            def set_distro(self, distro):
+            def set_distro(self, distro, arch=None):
                 self._results = distro
+                self._arch = arch
 
             def get_distro(self):
                 if self._results == self._DETECT_FAILED:
                     return None
                 return self._results
+
+            def get_arch(self):
+                if self._results == self._DETECT_FAILED:
+                    return None
+                return getattr(self, "_arch", None)
 
         thread_results = ThreadResults()
         detectThread = threading.Thread(
@@ -1788,8 +1899,10 @@ class vmmCreateVM(vmmGObjectUI):
         """
         try:
             installer = virtinst.Installer(self.conn.get_backend(), cdrom=cdrom, location=location)
-            distro = installer.detect_distro(self._gdata.build_guest())
-            thread_results.set_distro(distro)
+            guest = self._gdata.build_guest()
+            distro = installer.detect_distro(guest)
+            arch = installer.detect_arch(guest)
+            thread_results.set_distro(distro, arch)
         except Exception:
             log.exception("Error detecting distro.")
             thread_results.set_failed()
@@ -1817,8 +1930,10 @@ class vmmCreateVM(vmmGObjectUI):
                 return
 
             distro = thread_results.get_distro()
+            media_arch = thread_results.get_arch()
         except Exception:  # pragma: no cover
             distro = None
+            media_arch = None
             log.exception("Error in distro detect timeout")
 
         spin = self.widget("install-detect-os-spinner")
@@ -1839,6 +1954,10 @@ class vmmCreateVM(vmmGObjectUI):
         else:
             self._os_list.reset_state()
             self._os_list.search_entry.set_text(_("None detected"))
+
+        self._detected_media_arch = media_arch
+        if media_arch:
+            self._apply_detected_arch(media_arch)
 
         if forward_after_finish:
             self.idle_add(self._forward_clicked, ())

@@ -121,6 +121,26 @@ def test_unattended_xml_deferred_account():
     assert "install-guest-tools.cmd" in xml.split('pass="oobeSystem"', 1)[1]
 
 
+def test_unattended_xml_arm64_driver_paths():
+    xml = winunattend.generate_autounattend_xml(_options(arch="aarch64"))
+    assert 'processorArchitecture="arm64"' in xml
+    assert "viostor\\w11\\ARM64" in xml
+    assert "NetKVM\\w11\\ARM64" in xml
+    assert "amd64" not in xml
+    ps1 = winunattend.generate_guest_tools_script("aarch64")
+    assert "viogpudo\\" in ps1
+    assert "ARM64" in ps1
+    assert "virtio-win-gt-x64.msi" not in ps1
+    assert winunattend.windows_unattend_arch("aarch64") == "arm64"
+    assert winunattend.windows_driver_folder("arm64") == "ARM64"
+    win11 = OSDB.lookup_os("win11")
+    win10 = OSDB.lookup_os("win10")
+    assert winunattend.windows_easy_mode_supported(win11, "aarch64")
+    assert not winunattend.windows_easy_mode_supported(win10, "aarch64")
+    assert not winunattend.windows_easy_mode_supported(win11, "ppc64le")
+    assert winunattend.windows_easy_mode_supported(win10, "x86_64")
+
+
 def test_driver_only_xml_skips_disk_and_account():
     xml = winunattend.generate_autounattend_xml(_options(unattended=False, product_key=""))
     assert "<DriverPaths>" in xml
@@ -163,6 +183,43 @@ def test_build_unattended_iso_contains_answer_file():
         assert "autounattend.xml" in listing.lower()
         assert winunattend.FIRST_LOGON_SCRIPT in listing
         assert winunattend.FIRST_LOGON_PS1 in listing
+
+
+def test_windows_hardware_layout_uses_default_cd_on_aarch64():
+    conn = utils.URIs.openconn(utils.URIs.kvm_aarch64)
+    guest = Guest(conn)
+    guest.set_capabilities_defaults(guest.lookup_capsinfo())
+    guest.set_os_name("win11")
+    disk = DeviceDisk(conn)
+    disk.device = "disk"
+    guest.add_device(disk)
+    cdrom = DeviceDisk(conn)
+    cdrom.device = "cdrom"
+    guest.add_device(cdrom)
+    guest.set_defaults(None)
+
+    winunattend.force_windows_storage_layout(guest)
+
+    disks = [dev for dev in guest.devices.disk if dev.device == "disk"]
+    cdroms = [dev for dev in guest.devices.disk if dev.is_cdrom()]
+    expected_cd_bus = "scsi" if guest.supports_virtioscsi() else "usb"
+    assert disks
+    assert all(dev.bus == "virtio" for dev in disks)
+    assert cdroms
+    assert all(dev.bus == expected_cd_bus for dev in cdroms)
+    assert winunattend.windows_cdrom_bus(guest) == expected_cd_bus
+
+
+def test_linux_aarch64_default_cdrom_uses_scsi():
+    conn = utils.URIs.openconn(utils.URIs.kvm_aarch64)
+    guest = Guest(conn)
+    guest.set_capabilities_defaults(guest.lookup_capsinfo())
+    guest.set_os_name("debian13")
+    cdrom = DeviceDisk(conn)
+    cdrom.device = "cdrom"
+    guest.add_device(cdrom)
+    guest.set_defaults(None)
+    assert cdrom.bus == "scsi"
 
 
 def test_windows_hardware_layout_uses_virtio_disk_and_sata_cd():

@@ -26,6 +26,103 @@ def _media_create_from_location(location):
     return Libosinfo.Media.create_from_location_with_flags(location, None, 0)
 
 
+_ARCH_ALIASES = {
+    "amd64": "x86_64",
+    "x64": "x86_64",
+    "i386": "i686",
+    "arm64": "aarch64",
+}
+
+# Longer tokens first so aarch64 is not matched as arm, and ppc64le is not
+# matched as ppc64.
+_FILENAME_ARCH_PATTERNS = (
+    (re.compile(r"(^|[^a-z0-9])(aarch64|arm64)([^a-z0-9]|$)"), "aarch64"),
+    (re.compile(r"(^|[^a-z0-9])(x86_64|amd64)([^a-z0-9]|$)"), "x86_64"),
+    (re.compile(r"(^|[^a-z0-9])(ppc64le)([^a-z0-9]|$)"), "ppc64le"),
+    (re.compile(r"(^|[^a-z0-9])(ppc64)([^a-z0-9]|$)"), "ppc64"),
+    (re.compile(r"(^|[^a-z0-9])(riscv64)([^a-z0-9]|$)"), "riscv64"),
+    (re.compile(r"(^|[^a-z0-9])(loongarch64)([^a-z0-9]|$)"), "loongarch64"),
+    (re.compile(r"(^|[^a-z0-9])(s390x)([^a-z0-9]|$)"), "s390x"),
+    (re.compile(r"(^|[^a-z0-9])(armv7l|armhf)([^a-z0-9]|$)"), "armv7l"),
+    (re.compile(r"(^|[^a-z0-9])(i686|i386)([^a-z0-9]|$)"), "i686"),
+)
+
+
+def canonical_arch(arch):
+    """
+    Return a libvirt guest architecture name, or None for empty/all.
+    """
+    if not arch:
+        return None
+    arch = str(arch).strip().lower()
+    if not arch or arch == "all":
+        return None
+    return _ARCH_ALIASES.get(arch, arch)
+
+
+def guess_arch_from_filename(path):
+    """
+    Fallback architecture hint from an install-media filename.
+    """
+    if not path:
+        return None
+    name = os.path.basename(str(path)).lower()
+    for pattern, arch in _FILENAME_ARCH_PATTERNS:
+        if pattern.search(name):
+            return arch
+    return None
+
+
+def resolve_media_arch(location, libosinfo_arch=None):
+    """
+    Choose the install-media architecture.
+
+    A filename architecture wins over libosinfo. Fedora live ISOs share one
+    volume ID across architectures, and unmatched releases can be reported as
+    x86_64 even when the media is aarch64.
+    """
+    filename_arch = guess_arch_from_filename(location)
+    if filename_arch:
+        return filename_arch
+    return canonical_arch(libosinfo_arch)
+
+
+def map_media_arch_to_guest(media_arch, host_arch, available_archs=None):
+    """
+    Map detected media architecture onto a guest architecture.
+
+    i686/i386 media on an x86_64 host maps to x86_64, matching the create
+    wizard Architecture list. Returns None when the architecture is unknown
+    or not in available_archs.
+    """
+    media_arch = canonical_arch(media_arch)
+    host_arch = canonical_arch(host_arch)
+    if not media_arch:
+        return None
+
+    if media_arch == "i686" and host_arch == "x86_64":
+        media_arch = "x86_64"
+
+    if available_archs is not None:
+        available = [canonical_arch(arch) for arch in available_archs]
+        if media_arch not in available:
+            return None
+    return media_arch
+
+
+def firmware_package_hint(arch):
+    arch = canonical_arch(arch)
+    if arch == "aarch64":
+        return "edk2-aarch64"
+    if arch in ("armv7l", "armv6l"):
+        return "edk2-arm"
+    if arch == "riscv64":
+        return "edk2-riscv64"
+    if arch in ("x86_64", "i686"):
+        return "edk2-ovmf"
+    return None
+
+
 class _OsinfoIter:
     """
     Helper to turn osinfo style get_length/get_nth lists into python
@@ -123,6 +220,29 @@ class _OSDB:
         if not self._os_db.identify_media(media):
             return None
         return media.get_os().get_short_id(), _OsMedia(media)
+
+    def detect_media_arch(self, location, tree=False):
+        """
+        Return the architecture reported by libosinfo for ISO media or an
+        install tree. Falls back to a filename hint when libosinfo cannot
+        identify the media.
+        """
+        arch = None
+        guessed = None
+        try:
+            if tree:
+                guessed = self.guess_os_by_tree(location)
+            else:
+                guessed = self.guess_os_by_iso(location)
+        except Exception:
+            log.debug("Error detecting media architecture for %s", location, exc_info=True)
+            guessed = None
+
+        if guessed:
+            media = guessed[1]
+            if hasattr(media, "get_architecture"):
+                arch = canonical_arch(media.get_architecture())
+        return resolve_media_arch(location, arch)
 
     def guess_os_by_tree(self, location):
         if location.startswith("/"):
@@ -625,6 +745,13 @@ class _OsMedia:
     def get_osinfo_media(self):
         return self._media
 
+    def get_architecture(self):
+        try:
+            return canonical_arch(self._media.get_architecture())
+        except Exception:  # pragma: no cover
+            log.debug("Error reading media architecture", exc_info=True)
+            return None
+
 
 class _OsTree:
     def __init__(self, osinfo_tree):
@@ -632,3 +759,10 @@ class _OsTree:
 
     def get_osinfo_tree(self):
         return self._tree
+
+    def get_architecture(self):
+        try:
+            return canonical_arch(self._tree.get_architecture())
+        except Exception:  # pragma: no cover
+            log.debug("Error reading tree architecture", exc_info=True)
+            return None

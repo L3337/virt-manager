@@ -298,6 +298,7 @@ class vmmErrorDialog(vmmGObject):
         choose_label=None,
         default_name=None,
         confirm_overwrite=False,
+        maximize=False,
     ):
         """
         Helper function for launching a filechooser
@@ -306,16 +307,37 @@ class vmmErrorDialog(vmmGObject):
         @start_folder: Folder the filechooser is viewing at startup
         @_type: File extension to filter by (e.g. "iso", "png")
         @dialog_type: Maps to FileChooserDialog 'action'
+        @maximize: Open a maximizable file chooser dialog
         """
         if dialog_type is None:
             dialog_type = Gtk.FileChooserAction.OPEN
 
-        fcdialog = Gtk.FileChooserNative.new(
-            title=dialog_name,
-            parent=self.get_parent(),
-            action=dialog_type,
-            accept_label=choose_label,
-        )
+        if maximize:
+            # FileChooserNative cannot be maximized, and a restored chooser
+            # size can be larger than the current display.
+            fcdialog = Gtk.FileChooserDialog(
+                title=dialog_name,
+                parent=self.get_parent(),
+                action=dialog_type,
+            )
+            accept_label = choose_label
+            if not accept_label:
+                if dialog_type == Gtk.FileChooserAction.SAVE:
+                    accept_label = _("_Save")
+                else:
+                    accept_label = _("_Open")
+            fcdialog.add_button(_("_Cancel"), Gtk.ResponseType.CANCEL)
+            fcdialog.add_button(accept_label, Gtk.ResponseType.ACCEPT)
+            fcdialog.set_default_response(Gtk.ResponseType.ACCEPT)
+            fcdialog.set_modal(True)
+            fcdialog.maximize()
+        else:
+            fcdialog = Gtk.FileChooserNative.new(
+                title=dialog_name,
+                parent=self.get_parent(),
+                action=dialog_type,
+                accept_label=choose_label,
+            )
 
         if default_name:
             fcdialog.set_current_name(default_name)
@@ -331,10 +353,16 @@ class vmmErrorDialog(vmmGObject):
                 name = _type[1]
 
             f = Gtk.FileFilter()
-            f.add_pattern("*." + pattern)
+            patterns = pattern if isinstance(pattern, (list, tuple)) else [pattern]
+            for item in patterns:
+                f.add_pattern("*." + item)
             if name:
                 f.set_name(name)
-            fcdialog.set_filter(f)
+            fcdialog.add_filter(f)
+            all_files = Gtk.FileFilter()
+            all_files.set_name(_("All files"))
+            all_files.add_pattern("*")
+            fcdialog.add_filter(all_files)
 
         if start_folder is not None:
             if os.access(start_folder, os.R_OK):

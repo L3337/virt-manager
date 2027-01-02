@@ -1068,7 +1068,7 @@ class vmmDetails(vmmGObjectUI):
         cpu_list = self.widget("cpu-model")
         text = cpu_list.get_child().get_text()
 
-        if self.widget("cpu-copy-host").get_active():
+        if self.widget("cpu-copy-host").get_active() and self._cpu_copy_host_allowed():
             return virtinst.DomainCpu.SPECIAL_MODE_HOST_PASSTHROUGH
 
         key = None
@@ -1145,6 +1145,14 @@ class vmmDetails(vmmGObjectUI):
         # Warn about overcommit
         warn = bool(cur > host_active_count)
         self.widget("cpu-vcpus-warn-box").set_visible(warn)
+
+    def _cpu_copy_host_allowed(self):
+        guest_arch = self.vm.get_arch()
+        try:
+            host_arch = self.vm.conn.caps.host.cpu.arch
+        except Exception:
+            return True
+        return not guest_arch or not host_arch or guest_arch == host_arch
 
     def _cpu_copy_host_clicked_cb(self, src):
         uiutil.set_grid_row_visible(self.widget("cpu-model"), not src.get_active())
@@ -1747,6 +1755,22 @@ class vmmDetails(vmmGObjectUI):
         emu = self.vm.get_emulator() or _("None")
         self.widget("overview-arch").set_text(arch)
         self.widget("overview-emulator").set_text(emu)
+        host_arch = _("Unknown")
+        try:
+            host_arch = self.vm.conn.caps.host.cpu.arch or host_arch
+        except Exception:
+            log.debug("Could not read host architecture", exc_info=True)
+        self.widget("overview-host-arch").set_text(host_arch)
+        if arch and host_arch and arch != host_arch and host_arch != _("Unknown"):
+            self.widget("overview-cpu-exec").set_text(
+                _("Software emulation. The guest CPU differs from this computer.")
+            )
+        else:
+            hv = self.vm.get_pretty_hv_type() or ""
+            if "TCG" in hv:
+                self.widget("overview-cpu-exec").set_text(_("Software emulation"))
+            else:
+                self.widget("overview-cpu-exec").set_text(_("Hardware virtualization"))
 
         # Firmware
         domcaps = self.vm.get_domain_capabilities()
@@ -1955,12 +1979,25 @@ class vmmDetails(vmmGObjectUI):
                 self.widget("cpu-model"), virtinst.DomainCpu.SPECIAL_MODE_HV_DEFAULT, column=2
             )
 
-        self.widget("cpu-copy-host").set_active(bool(is_host))
+        copy_allowed = self._cpu_copy_host_allowed()
+        self.widget("cpu-copy-host").set_sensitive(copy_allowed)
+        if not copy_allowed:
+            self.widget("cpu-copy-host").set_active(False)
+            self.widget("cpu-copy-host").set_tooltip_text(
+                _(
+                    "Copy host CPU configuration is only available when the guest "
+                    "architecture matches this computer."
+                )
+            )
+        else:
+            self.widget("cpu-copy-host").set_tooltip_text("")
+            self.widget("cpu-copy-host").set_active(bool(is_host))
         text = _("Copy host CP_U configuration")
-        if is_host:
+        if is_host and copy_allowed:
             text += " (%s)" % cpu.mode
         self.widget("cpu-copy-host").set_label(text)
         self._cpu_copy_host_clicked_cb(self.widget("cpu-copy-host"))
+        self.widget("cpu-arch").set_text(self.vm.get_arch() or _("Unknown"))
 
         if not self._cpu_secure_is_available():
             self.widget("cpu-secure").set_sensitive(False)

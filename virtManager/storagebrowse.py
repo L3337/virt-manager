@@ -185,6 +185,7 @@ class vmmStorageBrowser(vmmGObjectUI):
             dialog_name=data.local_title,
             start_folder=start_folder,
             choose_label=data.choose_label,
+            maximize=(self._browse_reason == vmmStorageBrowser.REASON_ISO_MEDIA),
         )
 
         if not filename:
