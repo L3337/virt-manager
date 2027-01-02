@@ -29,6 +29,7 @@ ui/snapshotsnew.ui
 ui/snapshots.ui
 ui/storagebrowse.ui
 ui/tpmdetails.ui
+ui/videodetails.ui
 ui/vmwindow.ui
 ui/vsockdetails.ui
 ui/xmleditor.ui
@@ -110,6 +111,7 @@ virtinst/virtclone.py
 virtinst/virtinstall.py
 virtinst/virtxml.py
 virtinst/xmlapi.py
+virtinst/xmlbase.py
 virtinst/xmlbuilder.py
 virtinst/xmlutil.py
 virtManager/about.py
@@ -140,9 +142,11 @@ virtManager/device/__init__.py
 virtManager/device/mediacombo.py
 virtManager/device/netlist.py
 virtManager/device/tpmdetails.py
+virtManager/device/videodetails.py
 virtManager/device/vsockdetails.py
 virtManager/easymode.py
 virtManager/engine.py
+virtManager/gfxdriver.py
 virtManager/error.py
 virtManager/hostnets.py
 virtManager/host.py
@@ -155,6 +159,8 @@ virtManager/lib/inspection.py
 virtManager/lib/keyring.py
 virtManager/lib/libvirtenummap.py
 virtManager/lib/module_trace.py
+virtManager/lib/netstart.py
+virtManager/lib/sessionbus.py
 virtManager/lib/statsmanager.py
 virtManager/lib/testmock.py
 virtManager/lib/uiutil.py
@@ -173,4 +179,5 @@ virtManager/systray.py
 virtManager/virtmanager.py
 virtManager/vmmenu.py
 virtManager/vmwindow.py
+virtManager/winunattend.py
 virtManager/xmleditor.py

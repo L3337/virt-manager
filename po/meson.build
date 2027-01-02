@@ -23,6 +23,7 @@ i18n.gettext(
   args: [
     '--from-code=UTF-8',
     '--keyword=_',
+    '--keyword=_tr',
     '--add-comments=translators',
     '--directory=@0@'.format(meson.project_source_root()),
     '--files-from=@0@'.format(meson.current_source_dir() / 'POTFILES'),
