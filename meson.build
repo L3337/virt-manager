@@ -1,5 +1,5 @@
 project('virt-manager',
-  version: '5.1.1',
+  version: '5.1.2',
   meson_version: '>=0.63.0',
 )
 
