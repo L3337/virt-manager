@@ -81,7 +81,7 @@ headers needed to build PyGObject and libvirt-python:
 sudo dnf install \
   gtk3 libvirt-glib gtk-vnc2 spice-gtk3 vte291 gtksourceview4 \
   libosinfo python3-libxml2 dconf glib2 xorriso libvirt-client \
-  gcc python3-devel pkgconf-pkg-config \
+  gcc python3-devel pkgconf-pkg-config python3-docutils \
   gobject-introspection-devel cairo-gobject-devel libvirt-devel
 ```
 
@@ -119,7 +119,7 @@ headers needed to build PyGObject and libvirt-python:
 sudo pacman -S \
   gtk3 libvirt-glib gtk-vnc spice-gtk vte3 gtksourceview4 \
   libosinfo python-libxml2 dconf glib2 libisoburn cpio \
-  gcc pkgconf gobject-introspection cairo libvirt
+  gcc pkgconf gobject-introspection cairo libvirt python-docutils
 ```
 
 ## Bug reporting

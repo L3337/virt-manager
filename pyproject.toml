@@ -27,6 +27,7 @@ dev = [
   "pylint",
   "pycodestyle",
   "codespell",
+  "docutils",
 ]
 
 [tool.setuptools.packages.find]
